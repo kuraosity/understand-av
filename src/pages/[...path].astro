@@ -1,7 +1,8 @@
 ---
 import './style.css'
+import {topics} from '../lib/topics'
+import {posts, categoryPosts, relatedPosts} from '../lib/content'
 export function getStaticPaths(){
- const posts=Object.values(import.meta.glob('../guides/*.md',{eager:true})).map((m:any)=>({...m.frontmatter,body:m.rawContent(),html:m.compiledContent(),href:'/guides/'+m.frontmatter.slug+'/'})).filter(p=>!p.draft).sort((a,b)=>Number(b.featured)-Number(a.featured)||b.date.localeCompare(a.date)||a.id.localeCompare(b.id))
  const info={
  about:['About Understand AV','Understand AV is an independent educational project from Kuraosity. We write for people planning events and the technicians making them happen. Our guides start with a task you can try in a real room. Kuraosity publishes this site independently. For a first event, start with the conference planning guide. For a first shift in a meeting room, follow the signal flow guide.'],
  contact:['Contact us','Send a topic suggestion, correction or question to the address below. For corrections, include the guide title and a link to supporting documentation. Please leave out private event files and client information.'],
@@ -11,47 +12,61 @@ export function getStaticPaths(){
  terms:['Terms of use','Our guides provide general education. Confirm site-specific decisions with the venue and qualified professionals. Follow equipment documentation and venue requirements. Illustrations are conceptual. Links to other sites are provided for reference. Contact us about reuse of our content.'],
  '404':['Page not found','This address does not match a published page. Browse the guide library to find another article.']
  }
- const pages:any[]=[['','AV guides for event planners and technicians'],['articles','All guides'],...Object.entries(info).map(([key,[title,...copy]])=>[key,title,{copy}]),...posts.map(p=>['guides/'+p.slug,p.title,{p}]),...Array.from(new Map(posts.map(p=>[p.cat,[p.cat,p.label+' guides',{category:p.cat}]])).values())]
- return pages.map(([path,title,data])=>({params:{path:path||undefined},props:{title,posts,...data}}))
+ const pages:any[]=[['','AV guides for event planners and technicians'],['articles','All guides'],...Object.entries(info).map(([key,[title,...copy]])=>[key,title,{copy}]),...posts.map(p=>['guides/'+p.slug,p.title,{p}]),...topics.map(t=>[t.key,t.label+' guides',{category:t.key}])]
+ return pages.map(([path,title,data])=>({params:{path:path||undefined},props:{title,...data}}))
 }
-const {title,posts,p,category,copy}=Astro.props as any
+const {title,p,category,copy}=Astro.props as any
 const home=Astro.url.pathname==='/'
-const hero=posts[0],cats=[...new Map(posts.map((a:any)=>[a.cat,a.label])).entries()] as string[][]
-const list=posts.filter((a:any)=>p?p.related.includes(a.slug):category?a.cat===category:!home||(!a.flow&&a!==hero)||a.slug==="compare-av-quotes")
+const hero=posts[0],cats=topics.map(t=>[t.key,t.label])
+const list=p?relatedPosts(p):category?categoryPosts(category):home?posts.filter(a=>(!a.flow&&a!==hero)||a.slug==='compare-av-quotes'):posts
+const CardTitle=home||p?'h3':'h2'
 const url=new URL(Astro.url.pathname,Astro.site).href
-const context:Record<string,string>={
-'event-planning':'Build a room brief, walk the venue and compare bids on the same schedule.',
-audio:'Follow a voice through a PA, choose a microphone and rehearse without feedback.',
-video:'Match slides, displays and camera views to what the audience needs to see.',
-fundamentals:'Learn the vocabulary on a proposal and trace sound and picture from source to destination.',
-lighting:'Check faces, backgrounds and camera color under the lighting you will use on show day.',
-production:'Plan crew coverage, call a show and hand a working room to the next technician.'}
-const desc=(category&&context[category])||p?.desc||copy?.[0]||title+'. Explore practical audiovisual tutorials from Understand AV.'
+const desc=(category&&topics.find(t=>t.key===category)?.intro)||p?.desc||copy?.[0]||(home?'Practical audiovisual guides for event planners and technicians. Learn AV planning, sound systems, displays, lighting and production.':'Browse practical audiovisual guides by topic from Understand AV.')
 const publisher='ca-pub-4028590679673254'
-const cmp=process.env.CONTEXT==='production' && process.env.UAV_GOOGLE_CMP==='enabled'
 const live=process.env.CONTEXT==='production' && process.env.PUBLIC_LAUNCH!=='no'
-const org={'@type':'Organization',name:'Understand AV',url:Astro.site?.href}
-const schema={'@context':'https://schema.org','@graph':[org,...(p?[{'@type':'Article',headline:title,datePublished:p.date,author:org,image:new URL('/'+p.cat+'.webp',Astro.site).href},{'@type':'BreadcrumbList',itemListElement:[['Home','/'],[p.label,'/'+p.cat+'/'],[title,url]].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:new URL(path,Astro.site).href}))}]:[])]}
+const cmp=live && process.env.UAV_GOOGLE_CMP==='enabled'
+const analytics=live && process.env.UAV_ANALYTICS!=='disabled'
+const root=Astro.site!.href
+const absolute=(path:string)=>new URL(path,root).href
+const errorPage=Astro.params.path==='404'
+const isIndexable=live&&!errorPage
+const pageImage=absolute('/'+(p?.cat||category||hero.cat)+'.webp')
+const org={'@type':'Organization','@id':root+'#publisher',name:'Understand AV',url:absolute('/about/'),logo:{'@type':'ImageObject',url:absolute('/icon.png')}}
+const breadcrumbs=p?[['Home','/'],[p.label,'/'+p.cat+'/'],[title,url]]:category?[['Home','/'],[title,url]]:[['Home','/'],[title,url]]
+const schema={'@context':'https://schema.org','@graph':[
+ org,{'@type':'WebSite','@id':root+'#website',name:'Understand AV',url:root,publisher:{'@id':root+'#publisher'},inLanguage:'en'},
+ ...(!errorPage?[{'@type':'WebPage','@id':url+'#page',url,name:title,description:desc,isPartOf:{'@id':root+'#website'},inLanguage:'en',...(p?{mainEntity:{'@id':url+'#article'}}:{})}]:[]),
+ ...(!home&&!errorPage?[{'@type':'BreadcrumbList',itemListElement:breadcrumbs.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(path)}))}]:[]),
+ ...(p?[{'@type':'Article','@id':url+'#article',headline:title,description:p.desc,mainEntityOfPage:{'@id':url+'#page'},datePublished:p.date,...(p.updated?{dateModified:p.updated}:{}),author:{'@id':root+'#publisher'},publisher:{'@id':root+'#publisher'},articleSection:p.label,...(!p.flow?{image:pageImage}:{}),inLanguage:'en'}]:[])
+ ]}
+
 ---
-<!doctype html><html lang="en"><head><meta name="referrer" content="no-referrer"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<!doctype html><html lang="en"><head><meta name="referrer" content="strict-origin-when-cross-origin"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title} | Understand AV</title><meta name="description" content={desc.slice(0,175)}/><link rel="canonical" href={url}/>
-{(!live||copy?.[0]?.startsWith('This address'))&&<meta name="robots" content="noindex"/>}
-<link rel="icon" href="/icon.png"/><meta property="og:title" content={title}/><meta property="og:url" content={url}/><meta property="og:type" content={p?'article':'website'}/><meta property="og:description" content={desc}/><meta property="og:image" content={new URL('/'+(p?.cat||category||hero.cat)+'.webp',Astro.site).href}/><meta name="twitter:card" content="summary_large_image"/>
-<meta name="google-adsense-account" content={publisher}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/></head>
+{!isIndexable&&<meta name="robots" content="noindex"/>}
+<link rel="icon" href="/icon.png"/><meta property="og:title" content={title}/><meta property="og:url" content={url}/><meta property="og:type" content={p?'article':'website'}/><meta property="og:description" content={desc}/><meta property="og:image" content={pageImage}/><meta property="og:site_name" content="Understand AV"/><meta property="og:locale" content="en_US"/><meta name="twitter:card" content="summary_large_image"/>
+<meta name="google-adsense-account" content={publisher}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+<script is:inline src="/choices.js" data-analytics={analytics&&!errorPage?'enabled':'disabled'} data-cmp={cmp&&!errorPage?'enabled':'disabled'}></script>
+<script is:inline src="/search.js" defer></script></head>
 <body><header><div class="wrap bar"><a class="brand" href="/"><img src="/icon.png" width="40" height="40" alt=""/>Understand <span>AV</span></a>
 <nav>{cats.map(([k,v])=><a href={'/'+k+'/'}>{v}</a>)}</nav>
-<button aria-label="Search guides" onclick="document.querySelector('dialog').showModal()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></button>
+<button aria-label="Search guides" data-search-open><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></button>
 <details><summary>Menu</summary><nav>{cats.map(([k,v])=><a href={'/'+k+'/'}>{v}</a>)}</nav></details></div></header>
-<dialog><form method="dialog"><button aria-label="Close search">Close</button></form><h2>Search guides</h2><input type="search" aria-label="Search guides" autofocus placeholder="Try microphones or lighting" oninput="for(let a of this.parentNode.querySelectorAll('a'))a.hidden=!a.dataset.search.includes(this.value.toLowerCase().trim())"/>{posts.map((a:any)=><a href={a.href} data-search={[a.label,a.title,a.desc,a.body.replace(/<[^>]*>/g,' ')].join(' ').toLowerCase()}>{a.title}</a>)}<p>No matching guides. Try another term.</p></dialog>
-<main class="wrap">
+<dialog data-guide-search aria-labelledby="search-title"><form method="dialog"><button aria-label="Close search">Close</button></form><h2 id="search-title">Search guides</h2><input type="search" aria-label="Search guides" autofocus placeholder="Try microphones or lighting"/><p data-search-status role="status">Search our guides.</p><div data-search-results></div><a href="/articles/">Browse all guides →</a></dialog>
+<main class="wrap" id="main-content">
+<section id="analytics-choices" class="analytics-choice" data-analytics-panel hidden aria-label="Analytics choices">
+<div><strong>Optional analytics</strong><p>Help us improve our guides by allowing Google Analytics. Change your choice anytime in the footer. Advertising choices are separate. <a href="/privacy/">Privacy policy</a></p><p data-analytics-status role="status">Analytics off until you allow it.</p></div>
+<div class="analytics-actions"><button type="button" data-analytics-no aria-pressed="false">Decline analytics</button><button type="button" data-analytics-yes aria-pressed="false">Allow analytics</button></div>
+</section>
 {title==='About Understand AV'&&<p class="paths"><a href="/guides/conference-av/">Plan an event →</a> <a href="/guides/signal-flow/">Trace a signal →</a></p>}
-{home&&<><h1 class="sr">{title}</h1><a class="hero" href={hero.href}><img src={'/'+hero.cat+'.webp'} alt="" width="800" height="450"/><div><small>Featured guide</small><h2>{hero.title}</h2><p>{hero.desc}</p><b>Read the guide　→</b></div></a></>}
-{p&&<article><a href={'/'+p.cat+'/'}>← {p.label}</a><h1>{title}</h1><p class="intro">{p.desc}</p><div class="by">By <a href="/editorial-standards/">{p.author}</a> · <time datetime={p.date}>{p.date}</time> · {Math.ceil(p.body.split(/\s+/).length/200)} min read</div>{p.flow?<div aria-hidden="true" class={'flow '+p.cat}><div>{p.flow.split(' / ').map((v:string)=><b>{v}</b>)}</div></div>:<img src={'/'+p.cat+'.webp'} width="800" height="450" alt=""/>}<section set:html={p.html}/><hr/><h2>Further reading</h2><a href={p.url}>{p.source} ↗</a></article>}
+{home&&<><h1 class="home-title">{title}</h1><a class="hero" href={hero.href}><img src={'/'+hero.cat+'.webp'} alt="" width="800" height="450" fetchpriority="high"/><div><small>Featured guide</small><h2>{hero.title}</h2><p>{hero.desc}</p><b>Read the guide　→</b></div></a></>}
+{!home&&!errorPage&&<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{breadcrumbs.map(([name,path],i)=><li>{i===breadcrumbs.length-1?<span aria-current="page">{name}</span>:<a href={path}>{name}</a>}</li>)}</ol></nav>}
+{p&&<article><h1>{title}</h1><p class="intro">{p.desc}</p><div class="by">By <a href="/editorial-standards/">{p.author}</a> · <time datetime={p.date}>{p.date}</time>{p.updated&&<> · Updated <time datetime={p.updated}>{p.updated}</time></>} · {Math.ceil(p.body.split(/\s+/).length/200)} min read</div>{p.flow?<div aria-hidden="true" class={'flow '+p.cat}><div>{p.flow.split(' / ').map((v:string)=><b>{v}</b>)}</div></div>:<img src={'/'+p.cat+'.webp'} width="800" height="450" alt=""/>}<section set:html={p.html}/><hr/><h2>Further reading</h2><a href={p.url}>{p.source} ↗</a></article>}
 {copy?<article><h1>{title}</h1>{copy.map((x:string)=><p>{x}</p>)}
 {title==='Privacy and cookies'&&<section>
 <p>Last updated December 21, 2026. Contact: Kuraosity@gmail.com.</p>
 <h2>Reading and searching</h2>
-<p>Netlify hosts the site and Cloudflare provides DNS. These services may handle IP addresses, browser and device details, requested addresses and timestamps to deliver and protect the website. See <a href="https://www.netlify.com/privacy/">Netlify</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> for their privacy practices. Guide search runs on your device. We serve our own fonts and illustrations.</p>
+<p>Netlify hosts the site and Cloudflare provides DNS. These services may handle IP addresses, browser and device details, requested addresses and timestamps to deliver and protect the website. See <a href="https://www.netlify.com/privacy/">Netlify</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> for their privacy practices. Guide search retrieves an index of published guides from our site and matches your search terms on your device. We do not transmit the terms to a search service. We serve our own fonts and illustrations.</p>
 <h2>Advertising and consent</h2>
 <p>{cmp?'This website is configured to connect to Google AdSense and its consent service on understandav.com. Ad availability depends on Google approval and our settings.':'We are preparing Google AdSense. Advertising and the Google consent service are currently disabled in this build.'} When enabled, Google and other advertising vendors may use or read cookies, device identifiers, IP addresses, web beacons and similar technology to provide, secure and measure ads. Ads may be selected based on prior visits here and elsewhere. Google and its advertising partners may process and share information, including across borders, to select personalized ads where permitted.</p>
 <p>Google’s privacy messages describe applicable choices and participating vendors. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data on partner sites</a>, <a href="https://policies.google.com/privacy">Google’s privacy policy</a>, and <a href="https://myadcenter.google.com/">Google My Ad Center</a> to manage Google ad personalization. You can also visit <a href="https://optout.aboutads.info/">AdChoices</a> for participating vendors' opt-out controls.</p>
@@ -59,14 +74,14 @@ const schema={'@context':'https://schema.org','@graph':[org,...(p?[{'@type':'Art
 <p>Where available, use the privacy and cookie settings or the US privacy opt-out link supplied by Google on the page to change advertising choices, withdraw consent or opt out of applicable sale or sharing for targeted advertising. Browser settings can remove or block stored cookies. Changes may not erase information already processed. If a control is unavailable, contact us to ask about privacy choices.</p>
 <p>Depending on your location, you may have rights to access, correct or delete personal information, receive a copy, withdraw consent, object to processing, restrict processing, opt out of targeted advertising or appeal a request decision. Email us to exercise applicable rights or ask a question. We may verify your identity as reasonably necessary. You may also contact your local data protection authority where applicable.</p>
 <h2>Analytics</h2>
-<p>Google Analytics is not enabled in this release. We will update this notice and test consent before introducing analytics.</p>
+<p>{analytics?'Google Analytics 4 measures page visits, scrolling, external links and file downloads only after you allow optional analytics. Google may receive device and browser details, approximate location derived from IP, referring addresses, page activity and pseudonymous identifiers. Google Analytics uses first-party cookies (such as _ga and _ga_*) for measurement; our configuration requests a 180-day lifetime without refreshing it on each visit. We disable Google Signals and personalized advertising features in the Analytics tag. Your analytics choice is stored locally for up to 180 days. Change it anytime through Analytics choices in the footer. Refusal stops future analytics collection from this site and clears accessible Analytics cookies; it does not erase data already received by Google.':'Analytics is disabled in this preview or build.'} See <a href="https://policies.google.com/privacy">Google’s privacy policy</a> and <a href="https://support.google.com/analytics/answer/6004245">Google Analytics data safeguards</a>.</p>
 <h2>Contact and retention</h2>
 <p>Messages go to Kuraosity through Gmail. We use the address and message for responses, corrections and privacy requests, keeping correspondence as needed for those purposes or legal obligations. Hosting and advertising providers have separate retention practices. Please avoid including confidential details in messages.</p>
 <p>Read our <a href="/cookies/">cookie policy</a> for more information about browser storage.</p>
 </section>}
 {title==='Cookie policy'&&<section>
 <h2>Essential and optional storage</h2>
-<p>We host our guides and search without an analytics or advertising cookie of our own. Hosting and network providers may use information needed for service delivery and security. {cmp?'Google Privacy & Messaging may store privacy choices on our main website.':'Google Privacy & Messaging is not active in this build.'}</p>
+<p>Guide search runs locally. Your optional analytics preference is saved in browser local storage under uav.analytics.v1. When you allow analytics, GA4 may set _ga and _ga_* cookies for measurement. You can decline or withdraw using Analytics choices in the footer. Advertising consent is managed separately by Google. Hosting and network providers may use information needed for service delivery and security. {cmp?'Google Privacy & Messaging may store privacy choices on our main website.':'Google Privacy & Messaging is not active in this build.'}</p>
 <p>When AdSense is enabled, Google and participating advertising companies may set first-party or third-party cookies and read device identifiers for ad delivery, measurement and personalization. Cookie names, providers and lifetimes depend on Google and vendor configurations. See <a href="https://policies.google.com/technologies/cookies">Google’s cookie information</a> and the partner list in the applicable Google privacy message.</p>
 <h2>Change preferences</h2>
 <p>Use the Google privacy and cookie settings or opt-out link when displayed. You may also clear browsing data or manage cookies in your browser. For further choices and contact details, visit our <a href="/privacy/">privacy notice</a>.</p>
@@ -74,7 +89,7 @@ const schema={'@context':'https://schema.org','@graph':[org,...(p?[{'@type':'Art
 <div class="heading">{home||p?<h2>{home?'Essential guides':'Keep reading'}</h2>:<h1>{title}</h1>}{(home||category||p)&&<a href="/articles/">All guides →</a>}</div>
 {category&&<p class="intro">{desc}</p>}
 {!category&&!p&&!home&&<div class="paths">{cats.map(([k,v])=><a href={'/'+k+'/'}>{v}</a>)}</div>}
-<div class="grid">{list.map((a:any)=><a href={a.href}>{a.flow?<div aria-hidden="true" class={'flow '+a.cat}><div>{a.flow.split(' / ').map((v:string)=><b>{v}</b>)}</div></div>:<img width="800" height="450" src={'/'+a.cat+'.webp'} alt=""/>}<small>{a.label}</small><h3>{a.title}</h3><p>{a.desc}</p></a>)}</div>
+<div class="grid">{list.map((a:any)=><a href={a.href}>{a.flow?<div aria-hidden="true" class={'flow '+a.cat}><div>{a.flow.split(' / ').map((v:string)=><b>{v}</b>)}</div></div>:<img width="800" height="450" loading="lazy" decoding="async" src={'/'+a.cat+'.webp'} alt=""/>}<small>{a.label}</small><CardTitle>{a.title}</CardTitle><p>{a.desc}</p></a>)}</div>
 {home&&<aside><h2>Explore all guides</h2><a href="/guides/what-is-av/">Start with the fundamentals →</a><a href="/articles/">Browse the library →</a></aside>}</>}
 </main>
-<footer><div class="wrap"><strong>Understand AV</strong><p>Audiovisual production, explained.</p><div>{['articles','about','contact','editorial-standards','privacy','cookies','terms'].map(k=><a href={'/'+k+'/'}>{k==='articles'?'All guides':k.replace('-',' ')}</a>)}</div><p>© 2026 Understand AV · A Kuraosity project</p></div></footer><script is:inline src="/choices.js" data-cmp={cmp?'enabled':'disabled'}></script></body></html>
+<footer><div class="wrap"><strong>Understand AV</strong><p>Audiovisual production, explained.</p><div>{['articles','about','contact','editorial-standards','privacy','cookies','terms'].map(k=><a href={'/'+k+'/'}>{k==='articles'?'All guides':k.replace('-',' ')}</a>)}</div><button class="privacy-link" data-analytics-open hidden type="button">Analytics choices</button><p>© 2026 Understand AV · A Kuraosity project</p></div></footer></body></html>

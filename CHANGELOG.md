@@ -1,3 +1,7 @@
+# 1.1.0 | December 21, 2026
+
+Optional GA4 with independent analytics controls, footer-based withdrawal, four denied consent defaults, production-only Google loading from the head and a cross-origin referrer policy. Centralized categories, pillars, on-demand local search, breadcrumbs, structured data, sitemap dates, and automated validation. Existing 18 guides and all public routes retained.
+
 # 1.0.0 | December 21, 2026
 
 18 guides across six topics, production indexing, local full-text search, revised navigation and editorial pages. Existing Google loader and ads.txt retained.

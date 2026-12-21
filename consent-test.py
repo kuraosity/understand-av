@@ -1,10 +1,13 @@
-"""Local Chromium smoke test. AdSense requests intercepted, never sent."""
-import os, subprocess, tempfile
+"""Chromium integration smoke tests. Google requests are intercepted, never sent.
+Requires a working Chromium/Playwright installation. Run from project root."""
+import os, subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-def test(browser, enabled):
+def run(browser, enabled):
     env=dict(os.environ,CONTEXT="production",UAV_GOOGLE_CMP="enabled" if enabled else "disabled")
+    env.pop("PUBLIC_LAUNCH",None)
+    env.pop("UAV_ANALYTICS",None)
     subprocess.run(["npm","run","build"],env=env,check=True,stdout=subprocess.DEVNULL)
     for origin in ("https://understandav.com","https://understand-av.netlify.app"):
         context=browser.new_context(viewport={"width":375,"height":812})
@@ -16,23 +19,47 @@ def test(browser, enabled):
                 return r.fulfill(content_type="application/javascript",body="")
             path=Path("dist"+u[len(origin):].split("?")[0])
             if path.is_dir(): path=path/"index.html"
+            if not path.exists(): path=Path("dist/404.html")
             return r.fulfill(path=path)
         context.route("**/*",route)
         page=context.new_page()
-        page.add_init_script('localStorage.setItem("uav.privacy.v1","legacy");')
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        canonical=origin=="https://understandav.com"
         for path in ("","privacy/","cookies/","guides/pa-system/"):
             requests.clear()
             page.goto(origin+"/"+path)
-            assert not page.locator("#choices").count()
-            assert page.evaluate("localStorage.getItem('uav.privacy.v1')===null")
+            page.wait_for_load_state("networkidle")
             assert page.evaluate("document.body.scrollWidth<=innerWidth")
             assert page.locator('meta[name="google-adsense-account"]').get_attribute("content")=="ca-pub-4028590679673254"
-            expected=enabled and origin=="https://understandav.com"
-            assert len(requests)==int(expected), (origin,path,requests)
+            assert len(requests)==int(enabled and canonical),(origin,path,requests)
             assert not context.cookies()
+        if canonical:
+            requests.clear()
+            page.get_by_role("button",name="Allow analytics").click()
+            page.wait_for_load_state("networkidle")
+            assert len([u for u in requests if "gtag/js?id=G-RET23VR5ZG" in u])==1
+            assert page.evaluate("dataLayer.filter(x=>x[0]==='config').length") == 1
+            assert not page.locator("[data-analytics-panel]").is_visible()
+            page.goto(origin+"/audio/")
+            page.wait_for_load_state("networkidle")
+            assert page.evaluate("window['ga-disable-G-RET23VR5ZG']") is False
+            page.get_by_role("button",name="Analytics choices").click()
+            page.get_by_role("button",name="Decline analytics").click()
+            page.wait_for_load_state("networkidle")
+            assert page.evaluate("window['ga-disable-G-RET23VR5ZG']") is True
+            page.get_by_role("button",name="Analytics choices").click()
+            assert page.get_by_text("Analytics off.",exact=True).is_visible()
+        else:
+            assert not page.locator("[data-analytics-panel]").is_visible()
+        page.get_by_role("button",name="Search guides").click()
+        page.get_by_role("searchbox").fill("240-pixel")
+        page.get_by_role("link",name="How to fit 4:3 slides on a 16:9 event screen").click()
+        assert "/guides/slide-size/" in page.url
+        assert not errors,errors
         context.close()
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv("CHROME") or None,args=["--no-sandbox"])
-    test(browser,False)
-    test(browser,True)
-    print("Default, enabled, alternate origin, policy routes and legacy cleanup passed")
+    run(browser,False)
+    run(browser,True)
+    print("Consent and search Chromium interception tests passed")
