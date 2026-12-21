@@ -1,7 +1,7 @@
-# Understand AV v0.2.0 | Privacy release
+# Understand AV V0.3.0 | Google consent preparation
 
-Based on the original 28-file source archive. Added Privacy settings across the site, a conditional GA4 loader, a revised privacy notice, no-referrer policy, an interactive offline demo and browser tests. No Google ID, advertising or production indexing enabled in the default build.
+Adds a dedicated cookie policy, expanded privacy disclosures, publisher verification meta tag and ads.txt. Removes the custom analytics banner and replaces its loader with a production-only, opt-in AdSense tag. Default Google tag and GA4 are disabled. No ad units or paid services added. No article changes. The legacy analytics preference is cleared without altering third-party consent cookies.
 
-Verified both the default build and a production configuration using a dummy ID. All 20 pages passed the static checks. Chromium tests covered the offline demo, inactive controls and GPC across the site, rejection and reload, consent and mock tag loading, withdrawal across tabs, simulated cookie removal, expired and invalid choices and unavailable local storage. No live GA4, hosting, legal or AdSense certification testing.
+Checks: 21 static pages passed. Browser tests intercepted the Google script and verified the default-disabled state, activation only on the exact primary domain, inactive Netlify origin, policy navigation and legacy preference cleanup. Tests did not measure actual Google consent, advertising, approval, vendor behavior or legal compliance. Live Google messages must be published and tested separately. The offline preview is for policy review and does not display Google messages.
 
-For the GitHub update archive, extract and upload all contents together from inside the extracted folder to the repository root on main. Confirm the src/pages and public paths. The existing six Markdown files and images remain untouched. After Netlify deploys check the footer and /privacy/ in a private window.
+Verify the publisher ID and disabling Auto ads directly in AdSense before setting UAV_GOOGLE_CMP=enabled.

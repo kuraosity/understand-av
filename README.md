@@ -1,4 +1,4 @@
-# Understand AV v0.2.0 | Setup
+# Understand AV v0.3.0 | Setup
 
 ## Local review
 
@@ -17,17 +17,23 @@ Open the separate Preview HTML in Chrome. For the real site, use Node 24 in the 
 
 Duplicate a Markdown file in src/guides. Set a unique ID, descriptive slug, valid date, category key and label, byline, credit, source URL, two related slugs and draft flag. Keep one featured guide. A new category needs a matching public WebP. Check the featured story, categories and links after rebuilding. Each category needs published content. Do not put sensitive material in drafts.
 
-## Privacy release
+## Google Privacy & Messaging
 
-This build has analytics off unless BOTH UAV_ANALYTICS=enabled and UAV_GA_ID=your actual GA4 measurement ID are supplied at build time in Netlify production (CONTEXT=production). Only the exact HTTPS origin https://understandav.com can activate it. The indexing flag PUBLIC_LAUNCH is independent. Do not add any extra Google snippet. To disable, remove UAV_ANALYTICS and rebuild. The offline file demonstrates the choices without loading Google.
+V0.3.0 uses Google as the sole advertising consent manager. The old analytics-only custom preference is retired. GA4 remains off, including if old UAV_ANALYTICS settings remain in Netlify. The publisher ID ca-pub-4028590679673254 was read from the owner's AdSense dashboard screenshot. Verify it against the actual account before activation. The verification meta tag and ads.txt are present; they do not load third-party scripts.
 
-Before activation, verify the live domain and inspect cookies and storage from the deployed host. Confirm the operator, vendor handling, applicable regions, retention periods, privacy rights and opt-out channels. Review the notice and provider settings with counsel as needed. Configure GA4 retention, review data sharing, turn off unwanted enhanced measurement and advertising features. Never place private information in URLs. Review the policy whenever data use changes and change the preference key version to invalidate earlier choices.
+Upload all nine files in the GitHub update archive to the repository root on main. Test the deployed /privacy/, /cookies/ and /ads.txt routes. Before activation review the privacy notice, vendor settings, account identity, and applicable legal obligations. Check that Auto ads are off in the AdSense account and no manual ad units are configured. Publish the two Google messages in Privacy & messaging once the new disclosures are live. Set UAV_GOOGLE_CMP=enabled in Netlify's production environment and rebuild. The Google AdSense tag will load only on https://understandav.com from production builds. Google controls consent and ad serving. Removing the variable and rebuilding disables tag loading. The site retains staging noindex by default. The consent message may depend on site approval and Google serving status.
 
-With a test property, check a fresh browser before choosing, after rejection, after acceptance and after withdrawal. Check browser Network for Google tag and collection requests. Expect none before consent or on rejection. Check cookies, expiry, cross-tab behavior, repeat visits and GA4 DebugView or Realtime after voluntary acceptance. Confirm withdrawal suppresses further collection after reload. Check the Netlify address separately. No ad scripts are included. Review Google-certified CMP requirements before adding AdSense.
+Test from separate incognito sessions using:
+- https://understandav.com/?fc=alwaysshow&fctype=gdpr
+- https://understandav.com/?fc=alwaysshow&fctype=ccpa
+- https://understandav.com/?fc=alwaysshow&fctype=usnat
 
-Run npm run build and node preview.mjs. For optional local tests install Python Playwright and Chromium and run python consent-test.py from the project root. The test intercepts public requests locally. It uses a simulated tag and does not verify Google's own behavior.
+Verify acceptance, rejection, manage options, Google's footer revocation and US opt-out links, resulting browser requests and storage, refresh, mobile behavior and actual consent signals. Check vendor list and Global Privacy Control handling. Do not enable ads or analytics until this works. Publishing a CMP message alone does not install the AdSense tag. If Google does not serve messages before approval, investigate the account status and do not claim that consent is functioning. Google handles regional consent links; these must be confirmed on the deployed site. The standalone preview is offline and shows policies only.
 
-References
-- https://developers.google.com/tag-platform/security/concepts/consent-mode
-- https://support.google.com/analytics/answer/11397207
-- https://support.google.com/adsense/answer/13554116
+Build and smoke tests: npm run build; node preview.mjs. Optional Python Playwright test: CHROME=/path/to/chromium python consent-test.py. All Google requests are intercepted during the local tests. No actual Google CMP behavior is covered.
+
+Official references
+- https://support.google.com/adsense/answer/10924669
+- https://support.google.com/adsense/answer/10959060
+- https://support.google.com/adsense/answer/1348695
+- https://support.google.com/adsense/answer/12171612
