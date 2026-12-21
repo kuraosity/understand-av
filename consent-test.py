@@ -16,7 +16,7 @@ def run(browser, enabled):
             u=r.request.url
             if not u.startswith(origin+"/"):
                 requests.append(u)
-                return r.fulfill(content_type="application/javascript",body="")
+                return r.fulfill(content_type="application/javascript",body="window.googlefc.ConsentModePurposeStatusEnum={CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE:3};window.googlefc.getGoogleConsentModeValues=()=>({analyticsStoragePurposeConsentStatus:3});window.googlefc.callbackQueue[0].CONSENT_MODE_DATA_READY()" if "adsbygoogle" in u else "" )
             path=Path("dist"+u[len(origin):].split("?")[0])
             if path.is_dir(): path=path/"index.html"
             if not path.exists(): path=Path("dist/404.html")
@@ -34,7 +34,7 @@ def run(browser, enabled):
             assert page.locator('meta[name="google-adsense-account"]').get_attribute("content")=="ca-pub-4028590679673254"
             assert len(requests)==int(enabled and canonical),(origin,path,requests)
             assert not context.cookies()
-        if canonical:
+        if canonical and enabled:
             requests.clear()
             page.get_by_role("button",name="Allow analytics").click()
             page.wait_for_load_state("networkidle")
@@ -45,16 +45,16 @@ def run(browser, enabled):
             page.wait_for_load_state("networkidle")
             assert page.evaluate("window['ga-disable-G-RET23VR5ZG']") is False
             page.get_by_role("button",name="Analytics choices").click()
-            page.get_by_role("button",name="Decline analytics").click()
+            page.get_by_role("button",name="Turn off analytics").click()
             page.wait_for_load_state("networkidle")
             assert page.evaluate("window['ga-disable-G-RET23VR5ZG']") is True
             page.get_by_role("button",name="Analytics choices").click()
-            assert page.get_by_text("Analytics off.",exact=True).is_visible()
+            assert page.get_by_text("Analytics is off.",exact=True).is_visible()
         else:
             assert not page.locator("[data-analytics-panel]").is_visible()
         page.get_by_role("button",name="Search guides").click()
         page.get_by_role("searchbox").fill("240-pixel")
-        page.get_by_role("link",name="How to fit 4:3 slides on a 16:9 event screen").click()
+        page.locator("dialog").get_by_role("link",name="How to fit 4:3 slides on a 16:9 event screen").click()
         assert "/guides/slide-size/" in page.url
         assert not errors,errors
         context.close()

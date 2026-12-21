@@ -42,3 +42,57 @@ When two proposals arrive, compare what each team will do during the transition.
 Work back from doors opening. In a sample 9 a.m. program, doors open at 8:30 and the moderator can arrive at 8:15. That gives you fifteen minutes with the moderator in an empty room. Reserve those minutes for the walk, microphone check and first question. Test playback and chair moves with stand-ins earlier.
 
 If the keynote runs long, decide in advance who can shorten the panel. Assign a timekeeper and agree on the signal for the final question. Add that decision to the [crew run of show](/guides/run-of-show/) and use the same schedule when you [compare quotes](/guides/compare-av-quotes/).
+
+## Build the schedule around the busiest fifteen minutes
+
+At a fictional one-day conference, 180 people attend a keynote in Hall A. At 10:30 they split into two workshops. Room B seats 100 for a software demonstration. Room C seats 80 for a discussion with a remote guest. The keynote panel ends at 10:15. The organizer wants to move its laptop to B and its microphones to C during the break.
+
+Count backwards. Room B needs the laptop at 10:10 for a demonstration with the instructor. Room C needs sound at 10:05 so the remote guest can rehearse. Neither transfer works, even if the audience leaves exactly on time. A rental list organized by session start time hides those conflicts.
+
+Start the room schedule at the first technical check and finish at the last use. Include setup, transport, speaker fitting and time to confirm that the next system works. Have the provider identify any item it expects to move. A credible transfer plan names the person carrying the item and the time the receiving operator can test it.
+
+## A sample equipment schedule
+
+These are functional requirements for the example above. Speaker coverage, display size and final equipment selection depend on the actual room and program.
+
+| Room and first use | What needs to work | Who verifies it |
+| --- | --- | --- |
+| A, 8:00 | Presentation laptop, backup deck, screen, room sound, four panel microphones and one audience handheld | Show lead with moderator |
+| B, 10:10 | Instructor computer, matching display connection, readable software interface and speech reinforcement | Workshop host with room technician |
+| C, 10:05 | Call computer, camera, display, local microphones, room speakers and a separate audio feed to the guest | Call operator with remote guest |
+
+Room C needs a decision about audience participation. If attendees can ask questions directly, the guest needs to hear them. A handheld passed to the audience must reach the call as well as the room speakers. If the moderator will repeat every question, write that into the host instructions. Otherwise the first audience question becomes the first test.
+
+In Room B, ask the instructor to open the actual application and perform the smallest action the audience needs to follow. A slide with a large title tells you little about the size of a menu item. Try increasing the application zoom or showing only one window. Repeat the same task from the last row before paying for a different display.
+
+## Decide what gets recorded
+
+A request for a recording can mean a camera pointed at the speaker, a clean copy of the slides with narration, or a finished program alternating between both. Ask the person who will publish the recording to describe the first thirty seconds of the finished file. Does the viewer hear the host introduction? Does the speaker appear alongside a name graphic? Are audience questions included?
+
+For this conference, imagine the organizer wants just the keynote presentation and slides. The panel includes an unpublished discussion. Give the recording operator an explicit stop cue before the panel begins. Confirm permission and any attendee notices with the organizer. Put the name of the person authorized to receive the file in the brief.
+
+Request a short sample before doors open. Play it back on another device. Look for legible slides, a complete spoken sentence, and sound during an embedded clip. A moving meter on the recorder cannot tell you whether the correct words reached the file.
+
+## Give the venue a short list of open decisions
+
+Before signing the room order, send a marked floor plan with the production position, presentation area and audience layouts. Ask for the names of the people who can answer these questions.
+
+- When does each room become available to the crew, including any shared freight access?
+- Which services must be ordered through the venue and which charges will appear on a separate invoice?
+- Who can adjust house lighting during rehearsal and during the show?
+- Can the call operator test the intended network connection in Room C with the actual guest?
+- What accessibility services have attendees requested, and where will captions or interpretation appear?
+
+A promise of Wi-Fi in the building leaves open how the guest call will connect. Identify the exact service, access credentials process and support contact. Keep credentials outside the widely circulated schedule. Bring the remaining questions on your [venue walkthrough](/guides/venue-walkthrough/).
+
+## Rehearse the recovery as well as the presentation
+
+Choose one failure for each room. In A, the primary deck stops advancing. The operator takes a holding slide while the backup operator opens the matching slide number. In B, the demonstration requires an account login. The instructor switches to prepared screenshots while a colleague resolves access. In C, the guest loses audio. The moderator starts a prepared local question while the operator contacts the guest through a separate channel.
+
+Time each recovery once. If a two-minute backup procedure needs a host to fill the gap, give the host two minutes of useful material. Agree on who makes the decision to skip a segment entirely. Put those decisions on the crew schedule and send a shorter version to speakers.
+
+## The final handoff
+
+Freeze the technical schedule with a timestamp. Each room lead should be able to name the first file, the first person speaking, the first cue and the person to contact for help. When a change arrives, update the affected room and the master schedule together.
+
+Before releasing the crew, collect the recorded files, confirm any outstanding delivery dates and log equipment or staffing changes that could affect the invoice. For the next event, the most useful note may be that Room C needed a dedicated operator twenty-five minutes before the published session start.

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 const source=fs.readFileSync('public/choices.js','utf8')
 const key='uav.analytics.v1', disable='ga-disable-G-RET23VR5ZG'
-function test({initial=null,origin='https://understandav.com',active=true,cmp=true,gpc=false,preview=false,blocked=false}={}){
+function test({mode=3,initial=null,origin='https://understandav.com',active=true,cmp=true,gpc=false,preview=false,blocked=false}={}){
  const requests=[],handlers={},writes=[]
  let reload=0
  const storage=new Map(initial===null?[]:[[key,JSON.stringify(initial)]])
@@ -23,12 +23,33 @@ function test({initial=null,origin='https://understandav.com',active=true,cmp=tr
  const context={document,URL,navigator:{globalPrivacyControl:gpc},location:{origin,pathname:'/audio/',reload(){reload++}},localStorage:{getItem:k=>storage.get(k)??null,setItem(k,v){if(blocked)throw Error('blocked');storage.set(k,v)},removeItem:k=>storage.delete(k)},setTimeout:()=>1,clearTimeout:()=>{},addEventListener:(k,f)=>handlers[k]=f}
  context.window=context
  vm.runInNewContext(source,context)
+ function respond(code){
+   const fc=context.googlefc
+   if(!fc)return
+   fc.ConsentModePurposeStatusEnum={CONSENT_MODE_PURPOSE_STATUS_GRANTED:1,CONSENT_MODE_PURPOSE_STATUS_DENIED:2,CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE:3}
+   fc.getGoogleConsentModeValues=()=>({analyticsStoragePurposeConsentStatus:code})
+   fc.callbackQueue[0].CONSENT_MODE_DATA_READY()
+ }
+ if(mode!==null)respond(mode)
  handlers.DOMContentLoaded?.()
  const click=v=>handlers.click({target:{closest:q=>q==='[data-analytics-'+v+']'}})
  const count=()=>requests.filter(u=>u.includes('googletagmanager')).length
  const config=()=>Array.from(context.dataLayer||[],v=>Array.from(v)).filter(v=>v[0]==='config')
- return {click,count,config,context,requests,writes,storage,handlers,panel,footer,status,reloads:()=>reload}
+ return {respond,click,count,config,context,requests,writes,storage,handlers,panel,footer,status,reloads:()=>reload}
 }
+const google=test({mode:1})
+assert.equal(google.count(),1)
+assert.equal(google.panel.hidden,true)
+google.respond(2)
+assert.equal(google.context[disable],true)
+for(const mode of [null,0,2,4,99]){
+ const t=test({mode,initial:{value:'yes',until:Date.now()+30000}})
+ assert.equal(t.count(),0)
+ assert.equal(t.panel.hidden,true)
+ t.click('yes')
+ assert.equal(t.count(),0)
+}
+assert.equal(test({mode:1,initial:{value:'no',until:Date.now()+30000}}).count(),0)
 const fresh=test()
 assert.equal(fresh.count(),0);assert.equal(fresh.config().length,0);assert.equal(fresh.context[disable],true)
 assert.deepEqual(JSON.parse(JSON.stringify(fresh.context.dataLayer[0][2])),{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'})
@@ -57,4 +78,4 @@ const clearTabs=test({initial:{value:'yes',until:future}})
 clearTabs.storage.clear();clearTabs.handlers.storage({key:null});assert.equal(clearTabs.context[disable],true)
 assert.equal(test({cmp:false}).requests.length,0)
 assert.equal(test().requests.filter(x=>x.includes('adsbygoogle')).length,1)
-console.log('Passed: defaults, accept, reject, repeat, withdrawal, cookies, persistence, expiry, GPC, disabled build, other host, preview, blocked storage, tab sync, CMP independence')
+console.log('Passed: defaults, accept, reject, repeat, withdrawal, cookies, persistence, expiry, GPC, disabled build, other host, preview, blocked storage, tab sync, Google grant, denial, unknown, missing and inapplicable signals')

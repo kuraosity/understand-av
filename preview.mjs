@@ -6,7 +6,7 @@ for(const file of fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('
  const html=fs.readFileSync('dist/'+file,'utf8')
  if(file==='index.html')shell=html.split('<body>')[0].replace(/<script[^>]*src="\/(?:choices|search)\.js"[^>]*><\/script>/g,'')
  const path='/'+file.replace('index.html','')
- pages[path]=html.split('<body>')[1].split('</body>')[0].replaceAll(' src=', ' data-src=').replaceAll('href="/','href="#/')
+ pages[path]=html.split('<body>')[1].split('</body>')[0].replaceAll(' src=', ' data-src=').replaceAll('href="#','href="#'+path+'#').replaceAll('href="/','href="#/')
  titles[path]=html.match(/<title>(.*?)<\/title>/)[1]
 }
 const assets={}
@@ -15,6 +15,6 @@ for(const f of fs.readdirSync('public').filter(x=>/\.(png|webp|woff2)$/.test(x))
 }
 const index=JSON.parse(fs.readFileSync('dist/search-index.json','utf8'))
 shell=shell.replace('/inter.woff2',assets['/inter.woff2']).replace('/icon.png',assets['/icon.png'])
-let result=shell+'<body><div id="app"></div><script>window.UAV_PREVIEW_INDEX='+safeJson(index)+';const assets='+safeJson(assets)+',pages='+safeJson(pages)+',titles='+safeJson(titles)+';function show(){const key=location.hash.slice(1)||"/";document.title=titles[key]||titles["/404.html"];document.getElementById("app").innerHTML=pages[key]||pages["/404.html"];for(const img of document.images)img.src=assets[img.getAttribute("data-src")];scrollTo(0,0)}onhashchange=show;show()</script>'
+let result=shell+'<body><div id="app"></div><script>window.UAV_PREVIEW_INDEX='+safeJson(index)+';const assets='+safeJson(assets)+',pages='+safeJson(pages)+',titles='+safeJson(titles)+';function show(){const [route,anchor]=location.hash.slice(1).split("#");const key=route||"/";document.title=titles[key]||titles["/404.html"];document.getElementById("app").innerHTML=pages[key]||pages["/404.html"];for(const img of document.images)img.src=assets[img.getAttribute("data-src")];if(anchor)document.getElementById(anchor)?.scrollIntoView();else scrollTo(0,0)}onhashchange=show;show()</script>'
 result+='<script>'+fs.readFileSync('public/search.js','utf8')+'</script><script data-preview="true">'+fs.readFileSync('public/choices.js','utf8')+'</script></body></html>'
 fs.writeFileSync('preview.html',result+'<!--'+fs.readFileSync('public/font-license.txt','utf8')+'-->')

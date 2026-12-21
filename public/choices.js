@@ -1,4 +1,4 @@
-/* Google advertising messages and first-party analytics opt-in are independent. */
+/* Use Google consent mode where available. Local permission is only valid outside its scope. */
 (()=>{
   const scriptTag=document.currentScript
   const preview=scriptTag?.dataset.preview==='true'
@@ -7,6 +7,20 @@
   const cmp=canonical&&scriptTag?.dataset.cmp==='enabled'
   const key='uav.analytics.v1',failedKey='uav.analytics.stop',id='G-RET23VR5ZG',disable='ga-disable-'+id
   const ttl=180*24*60*60*1000
+  let mode=preview?'local':'unknown', dismissed=false, stopped=false, ready=false
+  function googleMode(){
+    if(preview)return 'local'
+    if(!ready)return 'unknown'
+    try{
+      const fc=window.googlefc, status=fc.getGoogleConsentModeValues().analyticsStoragePurposeConsentStatus
+      if(typeof status!=='number')return 'unknown'
+      const e=fc.ConsentModePurposeStatusEnum
+      if(status===e.CONSENT_MODE_PURPOSE_STATUS_GRANTED)return 'grant'
+      if(status===e.CONSENT_MODE_PURPOSE_STATUS_DENIED)return 'deny'
+      if(status===e.CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE)return 'local'
+    }catch{}
+    return 'unknown'
+  }
   let choice=null,loaded=false,expanded=false,failure='',expiryTimer
   const gpc=()=>navigator.globalPrivacyControl===true
   function record(){
@@ -52,10 +66,10 @@
     window[disable]=true
     window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'})
     try{localStorage.removeItem('uav.privacy.v1')}catch{}
-    choice=production?(gpc()?'no':read()):null
+    if(gpc()&&production)save('no')
   }
   function start(){
-    if(!production||choice!=='yes'||gpc()||loaded)return
+    if(!production||choice!=='yes'||gpc()||loaded||stopped||!['grant','local'].includes(mode))return
     loaded=true
     window[disable]=false
     window.gtag('consent','update',{analytics_storage:'granted'})
@@ -73,9 +87,14 @@
   function paint(){
     document.querySelectorAll('[data-analytics-open]').forEach(b=>b.hidden=!(production||preview))
     document.querySelectorAll('[data-analytics-panel]').forEach(p=>{
-      p.hidden=!(production||preview)||(!expanded&&choice!==null&&!failure)
-      p.querySelector('[data-analytics-status]').textContent=failure||(gpc()?'Analytics is off (Global Privacy Control).':choice==='yes'?'Analytics allowed.':choice==='no'?'Analytics off.':'Analytics off until you allow it.')
-      p.querySelector('[data-analytics-yes]').disabled=gpc()
+      p.hidden=!(production||preview)||(!expanded&&(dismissed||mode!=='local'||choice!==null||gpc()))
+      const status=gpc()?'Analytics is off (Global Privacy Control).':mode==='unknown'?'Analytics is off. Google has not provided a usable consent status.':mode==='deny'?'Analytics is off. Use Google’s privacy and cookie settings to change consent.':choice==='yes'?'Analytics allowed.':'Analytics is off.'
+      p.querySelector('[data-analytics-status]').textContent=failure||status
+      const yes=p.querySelector('[data-analytics-yes]')
+      yes.disabled=gpc()||!['grant','local'].includes(mode)
+      yes.hidden=mode!=='local'&&!(mode==='grant'&&choice==='no')
+      yes.textContent=mode==='grant'?'Remove local block':'Allow analytics'
+      p.querySelector('[data-analytics-no]').textContent=choice==='yes'?'Turn off analytics':'Decline analytics'
       p.querySelector('[data-analytics-yes]').setAttribute('aria-pressed',String(choice==='yes'))
       p.querySelector('[data-analytics-no]').setAttribute('aria-pressed',String(choice==='no'||gpc()))
     })
@@ -87,64 +106,75 @@
     clearAnalytics()
     if(loaded&&reload)location.reload()
   }
-  function schedule(){
-    if(expiryTimer)clearTimeout(expiryTimer)
-    if(!production||choice!=='yes')return
-    const remaining=(record()?.until||Date.now())-Date.now()
-    // Browsers clamp long timeout values. Recheck at least once a day.
-    expiryTimer=setTimeout(recheck,Math.max(0,Math.min(remaining,86400000)))
-  }
   function recheck(){
     if(!production)return
-    if(choice==='yes'&&(gpc()||read()!=='yes')){
-      choice=gpc()?'no':read()
-      retire(true)
-    }
-    schedule()
+    mode=googleMode()
+    const local=read()
+    const allowed=!stopped&&!gpc()&&local!=='no'&&(mode==='grant'||(mode==='local'&&local==='yes'))
+    choice=allowed?'yes':(mode==='local'&&!local&&!gpc()?null:'no')
+    if(allowed)start()
+    else if(loaded)retire(true)
+    else if(mode!=='unknown'||ready)clearAnalytics()
+    if(expiryTimer)clearTimeout(expiryTimer)
+    const until=record()?.until
+    if(until)expiryTimer=setTimeout(recheck,Math.max(1,Math.min(until-Date.now(),86400000)))
     paint()
+  }
+  function close(){
+    expanded=false
+    dismissed=true
+    paint()
+    document.querySelector('[data-analytics-open]')?.focus?.({preventScroll:true})
   }
   function set(v){
     if(!production&&!preview)return
-    if(gpc())v='no'
+    if(v==='yes'&&(gpc()||!['grant','local'].includes(googleMode())))return
     failure=''
-    const persisted=save(v)
-    if(!persisted){
+    if(!save(v)){
+      stopped=true
       choice='no'
-      failure='Analytics is off. Your browser did not save this choice.'
+      failure='Analytics off. Your browser could not save this choice.'
       retire(false)
+      expanded=true
       paint()
       return
     }
-    choice=v
-    expanded=false
-    if(v==='no')retire(true)
-    else start()
-    schedule()
-    paint()
+    stopped=false
+    if(preview)choice=v
+    if(v==='no'&&production)clearAnalytics()
+    close()
+    recheck()
   }
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-analytics-yes]'))set('yes')
     else if(e.target.closest('[data-analytics-no]'))set('no')
+    else if(e.target.closest('[data-analytics-close]'))close()
     else if(e.target.closest('[data-analytics-open]')){
       expanded=true
       paint()
-      const panel=document.querySelector('[data-analytics-panel]')
-      panel?.scrollIntoView({block:'center'})
-      panel?.querySelector('[data-analytics-no]')?.focus({preventScroll:true})
+      document.querySelector('[data-analytics-no]')?.focus?.({preventScroll:true})
     }
   })
-  window.addEventListener('storage',e=>{
-    if(production&&(e.key===key||e.key===null)){
-      const next=gpc()?'no':read()
-      if(next!=='yes'){choice=next;retire(true)}
-      else if(!loaded){choice='yes';start()}
-      schedule()
-      paint()
-    }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&document.querySelector('[data-analytics-panel]')?.hidden===false)close()
   })
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)recheck()})
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheck()})
   window.addEventListener('pageshow',recheck)
   window.addEventListener('hashchange',()=>setTimeout(paint,0))
+  if(cmp&&production){
+    const fc=window.googlefc=window.googlefc||{}
+    fc.callbackQueue=fc.callbackQueue||[]
+    fc.callbackQueue.push({CONSENT_MODE_DATA_READY:()=>{ready=true;recheck()}})
+    fc.callbackQueue.push({CONSENT_API_READY:()=>{
+      if(typeof window.__tcfapi==='function')window.__tcfapi('addEventListener',2,(data,ok)=>{
+        if(ok&&data?.eventStatus==='useractioncomplete'){
+          if(loaded){window[disable]=true;location.reload()}
+          else setTimeout(recheck,0)
+        }
+      })
+    }})
+  }
   // Use the official publisher script URL, placed in the page head. This requests
   // Google's certified CMP on the primary domain; Auto ads stay off in AdSense.
   if(cmp){
@@ -154,9 +184,8 @@
     s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028590679673254'
     document.head.appendChild(s)
   }
-  if(canonical&&(!production||choice!=='yes'))clearAnalytics()
-  start()
-  schedule()
+  if(canonical&&(!production||gpc()||read()==='no'))clearAnalytics()
+  recheck()
   // The script runs in <head>, so initialize the interface after the document parses.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint,{once:true})
   else paint()

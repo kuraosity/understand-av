@@ -39,3 +39,52 @@ Show a title slide, play a short clip with dialogue and then ask the instructor 
 Suppose a presenter says “the video is broken.” Ask what they can see on the laptop, what the audience sees and where anyone can hear sound. A useful report might read “The clip moves on both screens. Sound comes from the laptop only. The room microphone works.”
 
 That last sentence identifies a working part of the system. Give all three observations to the technician before restarting the laptop. Practice by sketching a [signal flow diagram](/guides/signal-flow/) for your own meeting, then match the boxes to the [terms on the proposal](/guides/av-glossary/).
+
+## Read the room from three points of view
+
+Imagine a presenter teaching a short course on a laptop. A participant in the last row needs to see what the presenter clicks. A guest on a video call needs to hear the question that prompted the click. The instructor needs to see private notes and a countdown. All three people are in the same session, but a single copy of the laptop screen will serve only some of them.
+
+Start with a sheet of paper divided into three columns. Write the person’s name or role in the first column. Use the second for what they need to see and the third for what they need to hear. In our example the sheet might look like this.
+
+| Person | Picture | Sound |
+| --- | --- | --- |
+| Instructor | Notes and next slide | Guest and audience |
+| Last row | Full-screen demonstration | Instructor, guest and clips |
+| Remote guest | Demonstration and room camera | Instructor, clips and questions |
+| Editor | Agreed camera and slide layout | All voices and clips |
+
+Read down one column at a time. The private notes should stay at the desk. The audience questions must go to a remote destination. The editor needs a saved file. Each difference points to a decision that the production team should understand.
+
+## What the common boxes do
+
+**Microphone and receiver.** The microphone converts sound into a signal. A wireless system adds a transmitter and a receiver so the person can move without a cable running back to the desk. Ask where the receiver output goes and who can check its status during the session.
+
+**Mixer.** The operator adjusts the contribution of different sound sources. A microphone might go to the room speakers and a call while the guest’s return sound goes only to the speakers. A useful question for the operator is whether those two mixes can be controlled independently.
+
+**Video switcher.** The operator selects which picture goes on screen. Switching between a title slide and a demonstration is a common use. Some models support several different outputs. A list that says “switcher” alone does not tell you whether the instructor can receive a separate notes display.
+
+**Display and loudspeaker.** These are the destinations the audience experiences directly. A display specification describes the device. A reader in the last row cares whether they can distinguish the two numbers on the chart. Write both the technical request and the practical test.
+
+**Recorder.** The recorder captures the selected picture and sound. What it receives depends on the route. A room camera can record a beautiful image of a speaker while the file contains only distant room noise. Play a sample back through headphones before trusting the record indicator.
+
+## Connect a guest without sending them their own voice
+
+Suppose the guest hears a delayed copy of everything they say. Sketch two sound routes. On the first, draw the room microphones and laptop clip feeding the remote call. On the second, draw the incoming guest feeding the room loudspeakers. Look for a place where that incoming guest has also been assigned to the outgoing call.
+
+An audio mix that excludes a particular source is often called a mix-minus. In this example, the outgoing mix leaves out the guest. Ask the operator to verify that assignment. A second possible route is acoustic. A room microphone can pick up the guest from the loudspeaker. The operator may need to check the room’s echo cancellation and microphone placement too.
+
+Run a conversation with short interruptions. Both people should be able to respond naturally. Then play a short clip and ask the guest to repeat a phrase from it. A successful conversation alone tells you nothing about the clip’s route.
+
+## What to ask when a venue says AV is included
+
+Request the list of installed devices, the connections available at your presentation position and the services included during the session. Ask whether a staff member will help connect the laptop, stay for the program or respond only when called. Find out who can adjust the sound if the presenter switches from speech to a recording.
+
+For a small meeting, a built-in screen and a working connection might be enough. A hybrid training session adds the remote participant, a camera and a two-way sound path. A recorded course adds the editor to your destination list. The number of attendees can remain exactly the same as those requirements change.
+
+## A short exercise before your first setup
+
+Take a familiar television and laptop. Without changing any settings, write down what you expect when you connect them. Will the screens match? Which device will play the sound? What would another person see if you opened your notes? Use a blank test presentation with no confidential material.
+
+Now compare your predictions with what happens. If the two screens match when you wanted different pictures, check the computer’s display mode. If the television has a picture but the laptop still plays sound, look at the selected audio output. Change one setting and repeat the same test.
+
+That exercise scales to a conference room. Name the source, identify the route, confirm the destination and describe what happened. The person supporting the room can often solve a precise observation much faster than a general report that the AV failed.

@@ -39,3 +39,59 @@ Give each look a name tied to the agenda, such as “welcome,” “panel” or 
 Set the chairs exactly where the panel will sit. Ask one person to lean forward, turn toward a neighbor and settle against the chair back. Watch for shadows from the lectern and differences in face brightness at the ends of the row.
 
 Now move from the keynote look to the panel look while someone carries a chair into position. Decide whether the change starts before or after the host invites guests on stage. Write down the trigger and preset name. If one chair looks warmer on camera, try the [two-chair white balance test](/guides/color-temperature/) before changing the entire stage.
+
+## Plan three looks for one stage
+
+Consider a small ballroom stage with a screen at the rear, a lectern on the audience’s left and four panel chairs across the center. The host opens at the lectern, introduces a film and returns to moderate the panel. The crew has one short rehearsal with the host, so the lighting team needs to know where to concentrate the test.
+
+Draw the stage from the audience’s point of view. Label the lectern L, the chairs A through D and the host’s stopping point H. Use physical objects that will stay in place. If a lectern moves after lunch, a mark defined as “one step from the lectern” moves with it.
+
+~~~text
+              Screen
+        A    B    C    D
+   L          H
+
+         Audience view
+~~~
+
+The sketch is a map of people. A qualified lighting provider determines fixture positions, support and power with the venue. Give that provider the seating plan, the approved stage layout and the camera positions before discussing fixture quantities.
+
+## Compare a standing face and a seated face
+
+At L, have a stand-in read from a printed page, look up and turn toward the screen. Check whether the lectern light leaves the eyes in deep shadow when the reader looks down. Move the same person to chair A and repeat a natural conversation with someone in chair D.
+
+Have a second observer sit in the audience near the side aisle. A shadow that is difficult to see from the control desk may obscure a face from that angle. Ask the observer to describe the exact moment it happened. “The moderator goes dark when she turns to D” gives the lighting team a repeatable test.
+
+For each position, compare the face with the background. A bright wall directly behind one seat can make the person appear less prominent even if the amount of light on their face matches the others. Ask the team to try reducing the background first, then compare the result before requesting more front light.
+
+## Write a cue sheet the operator can follow
+
+A lighting cue needs a visible or audible trigger, the intended change and a person responsible for calling it. These example cues assume the chairs are already in position. If they must be moved during the film, add an agreed working look for the changeover and rehearse the move with venue staff.
+
+| Cue | Trigger | Result to verify |
+| --- | --- | --- |
+| Welcome | Stage lead confirms host ready | L and the approach to H are visible |
+| Film | First frame confirmed on screen | Light on the screen falls while required room lighting stays on |
+| Return | Final logo appears | H is lit before the host enters |
+| Panel | Host invites the panelists | Faces at A through D are clear as people sit |
+| Questions | Moderator opens the floor | Moderator can see raised hands |
+
+Check who controls the room lights. A venue wall panel might be outside the production lighting system. Assign a person to that control and include them in rehearsal. Give them the same cue names as the show caller. If one preset affects the entire room, agree on the best compromise with the venue in advance.
+
+## Check the camera and projection together
+
+Ask the video team for a live view of the widest panel shot and a close view of each end seat. Use the same exposure settings during the first comparison. If the operator has to adjust exposure every time the camera changes seats, the crew needs to decide whether to change the lighting, the seating or the camera plan.
+
+Switch between a bright presentation slide and a dark photograph. Watch the projected image while the panel look is active. If the image loses contrast, ask the lighting operator to isolate the source of spill. A useful test is to compare one lighting area at a time while holding the room lighting constant.
+
+A camera can also reveal a color difference between two chairs. Compare a neutral reference under both positions using the [white balance walkthrough](/guides/color-temperature/). Record the chosen look with the camera operator present. Later, if a sponsor requests a new color on the wall, repeat the face check with the revised background.
+
+## Make a fallback for a missed cue
+
+Suppose the film finishes early and the host walks to H while the panel look is still waiting. Agree on a general speaking look the operator can recall immediately. It should cover L, H and all occupied chairs without depending on the next line of the script. Confirm the caller knows its name.
+
+When a guest leaves the stage for audience questions, the camera operator may want more room light. Test that change with the moderator in position. Avoid surprising the audience with an abrupt change during a quiet question. Ask the venue to maintain required aisle and exit lighting throughout.
+
+## Leave a record for the next session
+
+Photograph the approved stage layout with permission, record the lighting preset names and mark any chair that must stay in a specific spot. If the second panel has five guests, add the fifth chair during rehearsal and repeat the seated check. A saved lighting preset reproduces console settings, while the furniture and people determine what the audience sees.

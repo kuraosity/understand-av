@@ -1,3 +1,7 @@
+# 1.2.0 | Code Batch 6 | December 21, 2026
+
+Removed the header analytics prompt. Added consent status checks, compact fallback controls, revised privacy disclosures, guide navigation, six expanded guides and a simplified homepage. Tested with intercepted Google services. Verify real consent and ad delivery separately in production.
+
 # 1.1.0 | December 21, 2026
 
 Optional GA4 with independent analytics controls, footer-based withdrawal, four denied consent defaults, production-only Google loading from the head and a cross-origin referrer policy. Centralized categories, pillars, on-demand local search, breadcrumbs, structured data, sitemap dates, and automated validation. Existing 18 guides and all public routes retained.
