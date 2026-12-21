@@ -1,13 +1,7 @@
-# Understand AV v0.1.0 | Release notes
+# Understand AV v0.2.0 | Privacy release
 
-December 21, 2026. Review build for understandav.com. Published byline is Understand AV. Kuraosity contact appears on public pages.
+Based on the original 28-file source archive. Added Privacy settings across the site, a conditional GA4 loader, a revised privacy notice, no-referrer policy, an interactive offline demo and browser tests. No Google ID, advertising or production indexing enabled in the default build.
 
-Includes 20 static pages, six original illustrated Markdown drafts, shared navigation and full-text guide filtering, local Inter with license, a compact adaptation of the supplied mark, social metadata, article and breadcrumb markup, sitemap and robots file. The offline preview uses hash navigation and a shared document head. Evaluate SEO on compiled pages.
+Verified both the default build and a production configuration using a dummy ID. All 20 pages passed the static checks. Chromium tests covered the offline demo, inactive controls and GPC across the site, rejection and reload, consent and mock tag loading, withdrawal across tabs, simulated cookie removal, expired and invalid choices and unavailable local storage. No live GA4, hosting, legal or AdSense certification testing.
 
-## Verification
-
-- Staging and production-mode builds both passed. Packaged output is staging. The checker covers required guide fields, duplicate IDs and slugs, draft exclusion, dates, local links and images, title uniqueness and indexing flags.
-- Chromium offline review at 375 and 1280 CSS pixels across 20 routes found no horizontal overflow or missing images. Search opened the PA guide.
-- Local HTTP test of compiled pages at 375 pixels checked image loading and width, exercised the mobile menu and search, and observed no external requests, cookies or local/session storage entries. This excludes clicks to external sources and the eventual hosting layer.
-- No live deployment, Lighthouse scoring, accessibility audit, legal clearance, AdSense review or hosted tracking verification yet. Source citations are editorial references. Confirm guidance before publication.
-- Future work includes a full logo suite, expanded category coverage, controlled ad placements and consent integration. There is no live ad switch or third-party tracking code.
+For the GitHub update archive, extract and upload all contents together from inside the extracted folder to the repository root on main. Confirm the src/pages and public paths. The existing six Markdown files and images remain untouched. After Netlify deploys check the footer and /privacy/ in a private window.
