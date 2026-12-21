@@ -32,3 +32,10 @@ At the farthest seat, read the smallest important text. If neither display makes
 Front projection needs a clear path between lens and screen. Rear projection uses space behind the screen. An LED wall needs space for its support system and service access. Have the provider show the entire footprint on the floor plan.
 
 **A useful comparison:** Send both vendors one detailed spreadsheet slide and one dark video clip. Ask to see both under the proposed lighting and compare installed cost, including labor and support equipment.
+
+
+## Give both suppliers the same rectangle
+
+For a sample 16-foot-wide picture in 16:9, the active image is nine feet tall. Put its lower edge four feet above the floor and its upper edge reaches thirteen feet. That calculation excludes all framing and support. A twelve-foot ceiling rules out this exact arrangement before either technology enters the discussion.
+
+Ask for revised drawings showing the active image and its elevation. If the available picture shrinks, try the densest chart again. A redesign that splits one chart across two [properly sized slides](/guides/slide-size/) may give a clearer result than squeezing the original into the remaining space.

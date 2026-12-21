@@ -34,3 +34,10 @@ The operator watches levels, follows the agenda and prepares the next source. If
 If another technician covers the next block, the outgoing operator should identify the active laptop, the current file, any unresolved issues and the next cue. A useful note might read, “Use the lectern laptop for session two. The updated deck is open. Slide seven has audio.”
 
 When booking support, ask whether the technician stays in your room throughout the session and who handles remote participants.
+
+
+## Leave a note the next operator can use
+
+“Room Cedar, 11:40. Slides on input 1. Guest laptop on input 2 passed picture and sound. The guest is taking it away at noon. Next host arrives at 12:10 with a new computer. Test the opening clip before seating begins at 12:25.”
+
+This example separates a verified result from the next task. Include who holds the remote and who to call if the schedule slips. When handing off [several breakout rooms](/guides/breakout-rooms/), sort the notes by next start time so a technician can spot two competing checks before leaving the desk.

@@ -35,3 +35,10 @@ The screen needs a plan too. Will the slides stay up during the discussion? If t
 When two proposals arrive, compare what each team will do during the transition. One quote might include an operator in every breakout room while another provides a technician shared across rooms. Ask who responds if two sessions start late at the same time.
 
 **Copy into your brief:** “At 10:15 the keynote becomes a panel with four occupied seats and live audience questions. Please describe the changeover, staffing, microphones and rehearsal time included.”
+
+
+## Put a deadline on each decision
+
+Work back from doors opening. In a sample 9 a.m. program, doors open at 8:30 and the moderator can arrive at 8:15. That gives you fifteen minutes with the moderator in an empty room. Reserve those minutes for the walk, microphone check and first question. Test playback and chair moves with stand-ins earlier.
+
+If the keynote runs long, decide in advance who can shorten the panel. Assign a timekeeper and agree on the signal for the final question. Add that decision to the [crew run of show](/guides/run-of-show/) and use the same schedule when you [compare quotes](/guides/compare-av-quotes/).

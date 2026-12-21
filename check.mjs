@@ -18,10 +18,10 @@ for(const file of files){
  const title=html.match(/<title>(.+?)<\/title>/)[1]
  assert(!titles.has(title));titles.add(title)
  assert(html.includes('name="description" content="')&&html.includes('<h1'))
- assert.equal(html.includes('content="noindex"'),file==='404.html'||process.env.PUBLIC_LAUNCH!=='yes')
+ assert.equal(html.includes('content="noindex"'),file==='404.html'||!(process.env.CONTEXT==='production' && process.env.PUBLIC_LAUNCH!=='no'))
  for(const [,url] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g))assert(fs.existsSync('dist'+url+(url.endsWith('/')?'index.html':'')),file+url)
  if(file!=='404.html')urls.push(html.match(/rel="canonical" href="([^"]+)"/)[1])
 }
 fs.writeFileSync('dist/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>')
-fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\n'+(process.env.PUBLIC_LAUNCH==='yes'?'Sitemap: https://understandav.com/sitemap.xml\n':''))
+fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\n'+(process.env.CONTEXT==='production' && process.env.PUBLIC_LAUNCH!=='no'?'Sitemap: https://understandav.com/sitemap.xml\n':''))
 console.log(files.length+' pages passed')

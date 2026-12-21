@@ -32,3 +32,10 @@ Put an actual slide on the screen during the lighting check. Look for stray ligh
 ## Record the cues
 
 Give each look a name tied to the agenda, such as “welcome,” “panel” or “video playback.” Write down who calls the change and what brings the speaker lighting back. Rehearse the end of the video so the next presenter walks into a lit area.
+
+
+## Check the transition with real furniture
+
+Set the chairs exactly where the panel will sit. Ask one person to lean forward, turn toward a neighbor and settle against the chair back. Watch for shadows from the lectern and differences in face brightness at the ends of the row.
+
+Now move from the keynote look to the panel look while someone carries a chair into position. Decide whether the change starts before or after the host invites guests on stage. Write down the trigger and preset name. If one chair looks warmer on camera, try the [two-chair white balance test](/guides/color-temperature/) before changing the entire stage.

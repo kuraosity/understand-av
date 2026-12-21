@@ -36,3 +36,10 @@ The first point where the expected signal disappears narrows the search. Meter l
 ## Test with speech
 
 Have someone read a sentence at presentation volume while a second person listens at the front, side and back. Ask them to repeat a name or number. Music can sound impressive even when listeners struggle to understand words.
+
+
+## Separate a coverage issue from a source issue
+
+Ask a colleague to repeat a sentence containing a date and a room number. Have listeners near the front, at the side and at the back write down what they heard. Repeat with a second microphone at the same position.
+
+If every listener misses the number on one microphone only, compare the two input channels. If one seating area misses both versions, mark that location on a floor plan for the system technician. Increasing the entire room level may make the front rows uncomfortable while leaving the problem unresolved. Check the [speaker’s route](/guides/feedback/) again after any change.

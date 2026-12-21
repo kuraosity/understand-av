@@ -32,3 +32,10 @@ A remote attendee is a separate destination. The camera may show the instructor 
 ## Try a one-minute rehearsal
 
 Show a title slide, play a short clip with dialogue and then ask the instructor to speak. Have one person in the room and one online describe what reached them. Write down any missing combination of source and destination. “Online viewers cannot hear the clip” is much easier to act on than “the AV is broken.”
+
+
+## Describe a problem without knowing the equipment
+
+Suppose a presenter says “the video is broken.” Ask what they can see on the laptop, what the audience sees and where anyone can hear sound. A useful report might read “The clip moves on both screens. Sound comes from the laptop only. The room microphone works.”
+
+That last sentence identifies a working part of the system. Give all three observations to the technician before restarting the laptop. Practice by sketching a [signal flow diagram](/guides/signal-flow/) for your own meeting, then match the boxes to the [terms on the proposal](/guides/av-glossary/).

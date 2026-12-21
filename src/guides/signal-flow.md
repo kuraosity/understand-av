@@ -1,0 +1,39 @@
+---
+id: AV008
+cat: fundamentals
+label: Fundamentals
+slug: signal-flow
+title: "How to draw an AV signal flow diagram"
+desc: "Map a laptop, two displays and a sound system so a technician can isolate a fault during rehearsal."
+source: "Yamaha, Basic audio signal flow"
+url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
+author: Understand AV
+date: "2026-12-21"
+draft: false
+featured: false
+related: [what-is-av, pa-system, slide-size]
+credit: Understand AV
+ads: false
+flow: Source / Route / Output
+---
+Take a blank sheet and draw a box for each place a person expects to hear or see something. For a training session that might be the wall display, the instructor’s desk monitor and the room speakers. Working backwards from those boxes exposes missing connections faster than listing every cable in the equipment case.
+
+## Draw two paths from one laptop
+
+Suppose a teacher runs a video with spoken instructions. In this example a switcher sends picture to both displays and separates the audio for a mixer. Check that the actual model supports those outputs.
+
+- Picture travels from laptop to switcher input 1, then from outputs A and B to wall and desk.
+- Sound travels from the same input to the switcher audio output, mixer channels 5 and 6, main mix and powered speakers.
+- The teacher’s microphone enters mixer channel 1. It shares only the final part of the sound path with the laptop.
+
+Write a short test beside each destination. “Video visible” is incomplete for the desk if the teacher also needs a countdown.
+
+## Use the first working point
+
+The wall picture is good but the desk is blank. The laptop has produced a usable image on one path. Check the desk input selection and the assignment of output B before changing laptop settings. A global change could interrupt the working picture.
+
+Now imagine both screens work and the teacher is audible, but the video is silent. Play a known spoken clip. Does the laptop send sound to the connected device? Does the mixer show activity on channels 5 and 6? Compare that observation to the [PA signal path](/guides/pa-system/).
+
+## Keep the drawing useful
+
+When a backup laptop moves to input 3, mark that change while everyone is still in the room. Write the time and the initials of the person who checked each destination. A replacement operator should be able to point to the last working route without unplugging anything.
