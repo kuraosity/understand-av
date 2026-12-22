@@ -9,6 +9,7 @@ source: "Lewis & Clark, Planning a major or complex event"
 url: "https://www.lclark.edu/offices/conferences_and_events/plan-your-event/major-complex-events/planning-a-major-or-complex-event/"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [av-technician, conference-av, imag]
@@ -38,3 +39,20 @@ What happens if the host skips the phrase? Agree that the caller waits for a pau
 ## Control revisions
 
 Put a timestamp and owner on the shared copy. When a sponsor greeting is inserted after Q02, call it Q02B to preserve existing references. Read the change back to each affected [technician](/guides/av-technician/) and replace printed copies at the desk. Highlight the next unchanged cue where everyone rejoins the original sequence.
+
+## Stop recording before the panel
+
+The moderator is also the keynote speaker. The organizer wants the 9:00 keynote recorded and the 9:45 panel kept out of the recording. The speaker stays on stage, so watching for an exit will not work.
+
+| Cue and trigger | Owner | Action |
+| --- | --- | --- |
+| Q20. Closing slide appears | Caller | Ask graphics and recording to stand by. |
+| Q21. Final keynote line ends | Caller | Call the holding slide and recording stop. |
+| Q22. All agreed recording feeds have stopped | Recording lead | Confirm the stop to the caller. |
+| Q23. Caller hears confirmation | Stage lead | On the caller’s go, release the panelists. |
+
+**Rehearse a missing confirmation.** Keep the holding slide up and the panelists offstage. The moderator pauses. The caller contacts the recording lead directly. If the room and a remote platform each make a recording, name an operator for each and wait for both replies.
+
+Write the actual stop time beside Q22. Give it to the person receiving the file so they can check the ending before distribution. At 10:15 the panel ends and the audience moves to the breakout rooms.
+
+Prepare the [microphone assignments](/guides/microphone-choice/) before this sequence. If the room also uses [live camera pictures](/guides/imag/), confirm the audience screens still show the intended picture when recording stops. The [ETSU event handbook](https://www.etsu.edu/events/documents/events-handbook-accessible.pdf#page=30) offers a broader event schedule reference.

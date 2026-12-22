@@ -9,6 +9,7 @@ source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [conference-av, compare-av-quotes, stage-lighting]
@@ -37,3 +38,27 @@ Check the far corner, the closest side seat and accessible seating positions. Ph
 ## Close the loop
 
 Send one annotated plan with dated questions. For example, “Venue to confirm elevator access by Tuesday. Production to revise rehearsal timing by Wednesday if access remains at 7:45.” Each open issue should have an owner and a date before the final room order goes out.
+
+## One elevator, two deliveries
+
+The ballroom rehearsal starts at 8:00. The venue says the dock opens at 7:00, but catering has reserved the only freight elevator until 7:30. The production lead estimates 15 minutes to move the cases upstairs and 35 minutes to set up and test the room.
+
+| Task | Earliest start | Finish |
+| --- | --- | --- |
+| Take cases to the ballroom | 7:30 | 7:45 |
+| Set up and test | 7:45 | 8:20 |
+
+The room will be **20 minutes late**. Working backward from 8:00 gives a latest elevator start of 7:10, with no allowance for a delayed truck or a second trip. Ask for an earlier window with a buffer. If it is unavailable, price a setup the previous evening and ask who secures the equipment overnight.
+
+**Leave the walkthrough with a decision log**
+
+| Location | Who confirms | Evidence to request |
+| --- | --- | --- |
+| Dock | Venue coordinator | Written truck slot and check-in instructions |
+| Freight elevator | Building manager | Exclusive window and usable door opening |
+| Ballroom | Production lead | Revised crew call and test completion time |
+| Foyer | Banquet manager | Approved fixture locations clear of guest routes |
+
+Coordinate the access window with the larger event schedule. [Georgetown’s planner checklist](https://eventmanagement.georgetown.edu/useful-tools/event-planning-101/planner-checklist/) covers load-in and load-out coordination alongside equipment requests.
+
+In the ballroom, photograph the lectern position with permission for the [stage lighting check](/guides/stage-lighting/). Mark the unobstructed foyer walls separately for the [reception uplighting plan](/guides/uplighting/).

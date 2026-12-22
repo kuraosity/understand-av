@@ -15,3 +15,44 @@ article .flow{margin-bottom:36px}.heading h1{flex:1 1 60%}article{overflow-wrap:
 
 .home-title{font-size:clamp(23px,2.4vw,34px);line-height:1.18;letter-spacing:-.035em;margin:30px 0 0}.home-title+.hero{margin-top:20px}
 .analytics-choice{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:16px;width:min(400px,calc(100% - 32px));max-height:70vh;overflow:auto;z-index:8;display:block;background:white;box-shadow:0 8px 32px #081b3626;margin:0;border-radius:14px}.analytics-actions{margin-top:12px}.analytics-actions button{flex:1;justify-content:center;align-items:center}.analytics-actions button[hidden]{display:none}.dismiss{float:right;padding:3px 10px;font-size:20px}.hero{margin:30px 0 22px}.also,.recent{display:flex;justify-content:space-between;gap:16px;font-weight:650;padding:16px 0;flex-wrap:wrap}.also{font-size:16px;color:#0548af;margin-bottom:16px}.more{margin-top:42px}.more .paths{margin-top:18px}.recent{border-bottom:1px solid #dce3ec}.recent time{font-weight:400;color:#485b72;font-size:14px}.contents{display:block;margin:20px 0}.contents summary{border-radius:8px;padding:14px;font:600 16px Inter,Arial}.contents a{font-size:16px}article h2{scroll-margin-top:20px}article blockquote{margin:22px 0;padding:1px 18px;border-left:3px solid #065adf;background:#eff5fc}article pre{overflow:auto;white-space:pre-wrap;background:#081b36;color:white;padding:18px;border-radius:10px;font-size:15px;line-height:1.6}article table{width:100%;border-collapse:collapse;font-size:15px}article td,article th{text-align:left;padding:9px;border-bottom:1px solid #dce3ec;vertical-align:top}article th{background:#eef5ff}@media(max-width:650px){.analytics-choice{bottom:62px;padding:14px}.hero h2{font-size:34px}.also{font-size:15px}.recent{gap:6px;flex-direction:column}article td,article th{font-size:13px;padding:6px}}
+
+/* Guide discovery */
+.tasks,.catalog,.series>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tasks section{border-top:3px solid var(--blue);padding-top:18px}
+.tasks h2{font-size:24px;margin-bottom:8px}
+.tasks a,.catalog a,.rail a,.guideRow{display:block;padding:14px 0;border-bottom:1px solid #dae3ee;font-weight:600;line-height:1.5}
+.catalog .topic{display:flex;align-items:center;gap:14px;font-size:20px;letter-spacing:-.03em}
+.topic img{border-radius:6px}
+.series{margin:52px 0;padding:clamp(20px,4vw,48px);background:#081f40;color:white;border-radius:16px}
+.series h2{margin-top:12px;font-size:clamp(28px,3vw,40px)}
+.series p{color:#c4d8ee;max-width:620px}
+.series b,.series small{color:#8ccaff}
+.series>div{row-gap:0;margin-top:24px}
+.series a{display:flex;gap:14px;line-height:1.5;padding:18px 0;border-top:1px solid #47607f;font-weight:600}
+.series a:hover{color:#a5d4ff;text-decoration:underline}
+.series b{font-variant-numeric:tabular-nums}
+.guideRow p{font-weight:400;margin:6px 0}
+.reading{display:grid;grid-template-columns:minmax(0,720px) minmax(220px,285px);gap:6%;justify-content:center;align-items:start}
+.reading article{margin:36px 0;overflow-wrap:anywhere;min-width:0}
+.rail{position:sticky;top:32px;margin-top:58px;border-top:3px solid var(--blue);padding-top:20px}
+.exercise{border-top:3px solid var(--blue);padding-top:22px;margin-top:42px;scroll-margin-top:16px}
+.exercise h2{margin-top:12px}
+.exercise th{background:#e9f3ff;color:#0d386b}
+.continue,.jump{display:block;background:#eff6ff;padding:16px;border-radius:8px;line-height:1.5;margin:20px 0}
+header details nav{z-index:10}
+@media(max-width:950px){
+ .reading{display:block}.reading article,.rail{max-width:720px;margin:30px auto}.rail{position:static}
+ .tasks,.catalog,.series>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .tasks,.catalog,.series>div{grid-template-columns:1fr}
+ .series{margin:32px 0}
+ article table{font-size:14px}article td,article th{padding:8px 5px}
+ .bar{gap:6px}.brand{font-size:20px}.brand img{width:30px;height:auto}
+}
+.clockPlan{margin:24px 0;padding:16px;background:#edf5ff;border-radius:10px;color:#08234a;font-size:clamp(12px,2vw,15px)}
+.clockPlan figcaption{font-weight:700}
+.clockPlan div{display:flex;justify-content:space-between;margin:16px 0 8px;font-variant-numeric:tabular-nums;font-size:.9em}
+.clockPlan strong{display:block;width:75%;padding:10px 6px;background:linear-gradient(90deg,#103e72 66.666%,#934516 66.666%);color:white;border-radius:4px}
+.clockPlan strong+strong{margin:4px 0 0 50%;width:50%;background:linear-gradient(90deg,#934516 50%,#0554be 50%)}
+@media(min-width:951px){.hero{margin-bottom:46px}}

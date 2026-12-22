@@ -1,3 +1,7 @@
+# 1.3.0 | Code Batch 7 | December 22, 2026
+
+Six linked conference examples, task navigation, topic libraries and contextual reading links. Existing URLs and consent configuration retained.
+
 # 1.2.0 | Code Batch 6 | December 21, 2026
 
 Removed the header analytics prompt. Added consent status checks, compact fallback controls, revised privacy disclosures, guide navigation, six expanded guides and a simplified homepage. Tested with intercepted Google services. Verify real consent and ad delivery separately in production.

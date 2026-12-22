@@ -9,6 +9,7 @@ source: "Clarity Experiences, Breakout session design and AV"
 url: "https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [av-technician, compare-av-quotes, run-of-show]
@@ -37,3 +38,25 @@ For this schedule, put a dedicated operator in C and a roaming technician in A a
 “Room B, front table. Slides are visible, video is silent, microphone works. Presenter is continuing with the next slide.” That tells the responder where to go, what still works and how urgent the interruption is. See the [signal flow guide](/guides/signal-flow/) for the next test.
 
 Repeat the map for the next changeover. A schedule that works at opening may break at lunch when all three rooms swap laptops and one operator needs a break. Put relief coverage and file deadlines into the staffing request.
+
+## Who answers the 10:12 call?
+
+At 10:12 the host in Room D reports that the remote stopped advancing slides. One technician is testing software in Room B. The call operator is speaking with a remote guest in C. The panel in Ballroom A runs until 10:15.
+
+| Time | Location | Who is available? |
+| --- | --- | --- |
+| 9:55 to 10:03 | D | Floater tests deck and briefs host. |
+| 10:03 to 10:07 | D to B | Floater walks to B. |
+| 10:05 to 10:30 | C | Call operator checks the guest and stays for the interview. |
+| 10:10 to 10:20 | B | Floater tests the demo with the instructor. |
+| 10:12 | D | Host has the room. Neither technician can leave. |
+
+**Have the host try the keyboard.** If the deck advances, the host can finish the check and report the remote fault. If the keyboard fails too, the host switches to a printed exercise and the support desk records the interruption.
+
+The floater can leave B at 10:20. A four-minute return puts the earliest hands-on response in D at 10:24, twelve minutes after the call and six minutes before attendees start. If the B check runs seven minutes over, the technician arrives at 10:31.
+
+Ask the planner which outcome is acceptable. If D must receive immediate help, request a staffed position there during the overlap. [Crew Point’s role descriptions](https://www.crewpointgroup.com/audio-visual-technicians/) distinguish shared breakout coverage from a dedicated operator. Ask each bidder to put the actual assignment and hours in writing.
+
+**Copy this into the crew request**
+
+> Cover B and D through their 10:30 starts. Keep the call operator with C throughout the interview. Quote a separate option for immediate in-room support in D during the B test. Name the person who takes calls if the test runs late.

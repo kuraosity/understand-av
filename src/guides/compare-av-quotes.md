@@ -9,6 +9,7 @@ source: "PCMA, AV labor and event budgets"
 url: "https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [conference-av, venue-walkthrough, breakout-rooms]
@@ -39,3 +40,25 @@ Give both teams the same scenario. “Our dinner runs 45 minutes over and teardo
 ## Make the decision traceable
 
 Attach the [room brief](/guides/conference-av/) and its revision date to the selected proposal. Save the response that confirms who pays the venue. If the program changes, you can identify the exact rows that need repricing without reopening every equipment decision.
+
+## When the lower bid costs more
+
+For the 300-person conference, compare **first-morning breakout support only**. Both suppliers include an operator dedicated to the interview in Room C and a floater shared between B and D. Supplier B also includes a second technician in D while the floater tests B.
+
+At 10:12, the host in D reports a failed remote. If immediate help is essential, the original offers cover different jobs. Ask A to match B’s staffed hours in D.
+
+| Fictional cost | Bid A | Bid B |
+| --- | ---: | ---: |
+| Original morning support | $1,200 | $1,450 |
+| Additional coverage in D | $340 | Included |
+| Comparable subtotal | $1,540 | $1,450 |
+
+With immediate coverage, **B costs $90 less**. If the host can use a keyboard and wait for the floater, A meets the lower requirement and costs $250 less than B’s original offer. Ask whether B would also reduce its price if you remove that second position.
+
+The break-even add-on for A is $250. Below that figure, A remains cheaper for equivalent work. If A has not confirmed the extra charge, keep the decision pending. The example excludes venue fees and tax and does not estimate market rates.
+
+**Send both bidders the same question**
+
+> Can you confirm who is physically present in D from 10:10 through the 10:30 opening? Include the full billable call, any minimum and the price if the instructor in B needs an additional 15 minutes.
+
+Use [AVIXA’s guide to a statement of work](https://www.avixa.org/explore/articles/statement-of-work) to document the chosen responsibilities and assumptions. Carry the [venue’s confirmed access window](/guides/venue-walkthrough/) into that document so both quotes allow the same setup time.

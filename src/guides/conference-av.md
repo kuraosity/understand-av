@@ -9,6 +9,7 @@ source: "Shure, Audio Systems Guide for Meetings and Conferences"
 url: "https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: true
 related: [pa-system, what-is-av]
@@ -34,7 +35,7 @@ The screen needs a plan too. Will the slides stay up during the discussion? If t
 
 When two proposals arrive, compare what each team will do during the transition. One quote might include an operator in every breakout room while another provides a technician shared across rooms. Ask who responds if two sessions start late at the same time.
 
-**Copy into your brief:** “At 10:15 the keynote becomes a panel with four occupied seats and live audience questions. Please describe the changeover, staffing, microphones and rehearsal time included.”
+**Copy into your brief:** “At 9:45 the keynote becomes a panel with four occupied seats and live audience questions. Please describe the changeover, staffing, microphones and rehearsal time included.”
 
 
 ## Put a deadline on each decision
@@ -45,9 +46,9 @@ If the keynote runs long, decide in advance who can shorten the panel. Assign a 
 
 ## Build the schedule around the busiest fifteen minutes
 
-At a fictional one-day conference, 180 people attend a keynote in Hall A. At 10:30 they split into two workshops. Room B seats 100 for a software demonstration. Room C seats 80 for a discussion with a remote guest. The keynote panel ends at 10:15. The organizer wants to move its laptop to B and its microphones to C during the break.
+Consider a fictional two-day conference for 300 attendees. On the first morning the ballroom panel ends at 10:15. At 10:30 the audience splits into three sessions. Room B seats 100 for a software demonstration, C seats 80 for a remote interview and D seats 120 for a workshop.
 
-Count backwards. Room B needs the laptop at 10:10 for a demonstration with the instructor. Room C needs sound at 10:05 so the remote guest can rehearse. Neither transfer works, even if the audience leaves exactly on time. A rental list organized by session start time hides those conflicts.
+The fifteen minutes between sessions belong to attendees. The presenters need working rooms before the audience arrives. Ask the remote guest to join early and the instructor to name a time for a full demonstration check.
 
 Start the room schedule at the first technical check and finish at the last use. Include setup, transport, speaker fitting and time to confirm that the next system works. Have the provider identify any item it expects to move. A credible transfer plan names the person carrying the item and the time the receiving operator can test it.
 
@@ -60,6 +61,7 @@ These are functional requirements for the example above. Speaker coverage, displ
 | A, 8:00 | Presentation laptop, backup deck, screen, room sound, four panel microphones and one audience handheld | Show lead with moderator |
 | B, 10:10 | Instructor computer, matching display connection, readable software interface and speech reinforcement | Workshop host with room technician |
 | C, 10:05 | Call computer, camera, display, local microphones, room speakers and a separate audio feed to the guest | Call operator with remote guest |
+| D, 9:55 | Workshop slides on a room computer, working remote and keyboard backup | Workshop host with a shared technician |
 
 Room C needs a decision about audience participation. If attendees can ask questions directly, the guest needs to hear them. A handheld passed to the audience must reach the call as well as the room speakers. If the moderator will repeat every question, write that into the host instructions. Otherwise the first audience question becomes the first test.
 
@@ -96,3 +98,24 @@ Time each recovery once. If a two-minute backup procedure needs a host to fill t
 Freeze the technical schedule with a timestamp. Each room lead should be able to name the first file, the first person speaking, the first cue and the person to contact for help. When a change arrives, update the affected room and the master schedule together.
 
 Before releasing the crew, collect the recorded files, confirm any outstanding delivery dates and log equipment or staffing changes that could affect the invoice. For the next event, the most useful note may be that Room C needed a dedicated operator twenty-five minutes before the published session start.
+
+## When a laptop can’t be shared
+
+At this 300-person conference, the keynote speaker moderates a panel in Ballroom A from 9:45 to 10:15. The speaker needs the laptop to display audience questions through the last minute. Room B needs it for a software check from 10:10 to 10:20. Can the crew move it during the break?
+
+<figure class="clockPlan">
+<figcaption>One computer, two rooms. Brown shows the overlap.</figcaption>
+<div aria-hidden="true"><b>10:00</b><b>10:05</b><b>10:10</b><b>10:15</b><b>10:20</b></div>
+<strong>Ballroom A until 10:15</strong>
+<strong>B from 10:10</strong>
+</figure>
+
+**The laptop is already double-booked for five minutes.** Even if the rooms shared a door, the instructor could not run the 10:10 check. Put a second computer in B and have the instructor confirm the license, login and files during rehearsal.
+
+If the instructor offers to check at 10:20 instead, time the transfer from the last audience question to a working demonstration. Five minutes must cover the disconnect, walk, reconnection and login. An untested transfer is a risk worth pricing separately.
+
+**Copy into the room brief**
+
+> Please quote a dedicated demo computer for Room B from 10:10. Identify who supplies the software and who will verify the sample file. Keep the ballroom laptop in place until the moderator releases it.
+
+Use [Shure’s meeting audio guide](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31) when deciding how the panel and remote interview will use microphones. Include each room’s first sound check in the same schedule.
