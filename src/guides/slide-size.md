@@ -9,6 +9,7 @@ source: "Microsoft Support, Change the size of PowerPoint slides"
 url: "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [led-vs-projection, imag, signal-flow]
@@ -35,3 +36,15 @@ If there is time to rebuild, duplicate the file and use PowerPoint’s Design me
 Use a test slide with a circle and labels in all four corners. Run the slide show through the same switcher and display planned for the event. Check the back row with the densest real slide. If labels disappear only on the venue display, have the technician check scaling along the [video path](/guides/signal-flow/).
 
 Save the approved version with a clear filename. Tell the operator which decks intentionally have bars so nobody tries a last-minute correction during the introduction.
+
+## A decision for the last deck of the day
+
+A guest arrives with 28 slides in 4:3. Two contain dense tables. The session starts in twelve minutes. Run those two slides first, with the complete frame visible. Ask someone in the last row to read the column headings and the smallest number you’ll discuss.
+
+| What the audience sees | What to do next |
+| --- | --- |
+| All values readable, black bars on both sides | Keep the original deck. Save the tested display setting. |
+| Headings visible, values unreadable | Ask the presenter to approve a close-up of the relevant rows. Keep the full table as a reference. |
+| Bottom row missing | Compare the laptop and room picture. Restore the complete frame before editing the file. |
+
+A presenter might need a close-up for the room but the complete table in the audience handout. Keep those versions separate. Give the operator a cue such as “Show the detail after I say third quarter.”

@@ -1,4 +1,4 @@
-# Understand AV 1.2.0
+# Understand AV 1.4.0
 
 Independent Kuraosity publication for event planners and technicians. Node 24, Astro, Netlify. Run npm ci, npm run build and npm test. Netlify publishes dist. Run node preview.mjs after a local nonproduction build to create a single-file offline edition. Keep preview.html out of Git.
 
@@ -11,6 +11,9 @@ Run npm test for simulated consent and local search tests following a build. Run
 ## Publishing
 src/lib/topics.ts owns the public topic routes and pillar guide assignments. src/lib/content.ts validates guide metadata and composes category and related lists. Search fetches one local JSON index only when opened. No search query is sent to a search service.
 
-Copy a Markdown file under src/guides. Use a unique ID and slug, quoted ISO publication date, stable category and label, descriptive title and summary, source URL, two or more relevant related slugs (where useful), and explicit draft/featured/ads flags. Set draft=true until reviewed. An optional quoted updated date should reflect a substantive revision. Exactly one published guide is featured. Optional flow uses three short terms separated by spaced slashes. Do not publish empty category pages, fabricated dates, or unverified sources.
+Copy a Markdown file under src/guides. Use a unique ID and slug, quoted ISO publication date, stable category and label, descriptive title and summary, source URL, two or more relevant related slugs (where useful), and explicit draft/featured/ads flags. Set draft=true until reviewed. An optional quoted updated date should reflect a substantive revision. Exactly one published guide is featured. Provide a unique 1280 by 720 WebP at public/SLUG-cover.webp before publishing. Do not publish empty category pages, fabricated dates, or unverified sources.
 
 Preserve existing article URLs. When adding many pages, implement pagination with crawlable links before lists become unwieldy. Future tools and venue resources should have dedicated routes and published, useful content, with stable IDs separate from the article collection.
+
+## Cover artwork
+All 18 initial article covers are original vector compositions authored for Understand AV with code assistance in covers.mjs, rendered with sharp. No stock images, venue photographs or third-party product artwork are included in the covers. Files use the guide slug plus -cover.webp. The committed WebP files are used directly by Astro. Node and sharp are needed only to regenerate the artwork with node covers.mjs. Review new illustrations at thumbnail and full size.

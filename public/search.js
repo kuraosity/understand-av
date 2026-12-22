@@ -35,9 +35,12 @@
        const link=document.createElement('a')
        link.href=(window.UAV_PREVIEW_INDEX?'#':'')+p.href
        link.textContent=p.title
+       const summary=document.createElement("span")
+       summary.textContent=p.desc
+       link.append?.(summary)
        list.append(link)
      }
-     status.textContent=matches.length?(matches.length===20?'Showing up to 20 matching guides.':matches.length+' matching guides.'):'No matching guides. Try another term.'
+     status.textContent=matches.length?(matches.length===20?'Showing up to 20 matching guides.':matches.length+' matching guides.'):'No matching guides. Try a shorter term such as mic or slides, or browse all guides below.'
    }catch{
      if(current!==sequence)return
      list.replaceChildren()

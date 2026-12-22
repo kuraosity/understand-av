@@ -9,6 +9,7 @@ source: "Yamaha, Basic audio signal flow"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [what-is-av, pa-system, slide-size]
@@ -37,3 +38,14 @@ Now imagine both screens work and the teacher is audible, but the video is silen
 ## Keep the drawing useful
 
 When a backup laptop moves to input 3, mark that change while everyone is still in the room. Write the time and the initials of the person who checked each destination. A replacement operator should be able to point to the last working route without unplugging anything.
+
+## Mark the split before you start troubleshooting
+
+Use this sketch for the two-display example above. Each branch names the output you can ask a colleague to check.
+
+<figure class="route"><figcaption>Laptop → switcher input 1</figcaption>
+<ul><li>Output A → wall display</li><li>Output B → desk display</li><li>Audio out → mixer 5/6 → main mix → speakers</li></ul></figure>
+
+Suppose the instructor sees a countdown at the desk but expects the slide. That screen has power and receives a picture. Ask the operator which source is assigned to output B. Check the agreed destination list before changing anything. A countdown might be exactly what the next speaker requested.
+
+Write the intended picture beside each output and update it when the room changes sessions. “B to desk” identifies the cable. “B to desk, slides for workshop, countdown for keynote” also tells the next operator what success looks like.

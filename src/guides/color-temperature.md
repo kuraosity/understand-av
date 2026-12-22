@@ -9,6 +9,7 @@ source: "ARRI, Lighting Handbook"
 url: "https://www.arri.com/resource/blob/83996/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf#page=10"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [stage-lighting, imag, uplighting]
@@ -37,3 +38,16 @@ Place a neutral reference card at face height in the first chair. Ask the camera
 For a late-afternoon session, compare the stage with the blinds open and closed. Agree with the venue on a repeatable setting. Record it beside the lighting preset and camera reference. If a presenter walks into the audience, check that area as a separate look.
 
 Finally, watch the [live screen image](/guides/imag/) while the sponsor graphic is displayed behind the panel. A bright colored background may spill onto people even when the speaking light itself has stayed constant.
+
+## Write a lighting note the next shift can use
+
+A note that says “warm stage” leaves the evening crew guessing. Try recording what the camera saw and the room conditions that produced it.
+
+| Check | Sample rehearsal note |
+| --- | --- |
+| Room | West blinds closed, house lights at dinner preset |
+| Stage | Both chairs on tape marks, front wash preset 4 |
+| Camera | Camera 1 set from reference card at chair A, chair B checked on the same monitor |
+| Change | Blue cast appeared on chair B when the sponsor backdrop came on |
+
+In this example, repeat the backdrop cue while keeping the camera fixed. If the cast comes and goes with the graphic, try moving the chair forward and compare again. Check the new chair position in the [stage wash](/guides/stage-lighting/) before moving the tape mark. Keep the approved look available for the evening handoff.

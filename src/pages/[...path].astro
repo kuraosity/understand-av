@@ -4,15 +4,15 @@ import {topics} from '../lib/topics'
 import {posts, categoryPosts, relatedPosts} from '../lib/content'
 export function getStaticPaths(){
  const info={
- about:['About Understand AV','Understand AV is an independent educational project from Kuraosity. We write for people planning events and the technicians making them happen. Our guides start with a task you can try in a real room. Kuraosity publishes this site independently. Our examples cover the handoffs between planners, venues and operators. A planner can use the sample schedules to ask for a clearer proposal. A technician can use the rehearsal checks to document what worked.'],
- contact:['Contact us','Email Kuraosity@gmail.com with a subject of Guide correction, Topic suggestion or Privacy request. For troubleshooting questions, include the signal path and the last successful test. For corrections, include the guide title and a link to supporting documentation. Please leave out private event files and client information.'],
- 'editorial-standards':['Editorial standards','Understand AV is our publication byline. We use AI to assist with writing, illustration and site development. We distinguish equipment principles from suggested workflows. Our examples use invented schedules and budgets to illustrate decisions. Check the linked references and confirm equipment details with your provider. We link source material so readers can check technical claims. Scenarios are illustrative. Send corrections to Kuraosity@gmail.com with the guide URL, the passage in question and a source. We check reports against the relevant documentation and mark substantial revisions with an updated date. No guide in this edition is sponsored or contains affiliate links.'],
+ about:['About Understand AV','Understand AV is an independent Kuraosity publication for the people who plan events and the technicians who run them.'],
+ contact:['Contact Understand AV','Send a question, suggest a topic or flag a correction. Include the guide title and the part you want us to check. Please leave out private event files and client information.'],
+ 'editorial-standards':['Editorial standards','Understand AV takes responsibility for what we publish. We explain where our information comes from, how we use examples and how to report a correction.'],
  privacy:['Privacy and cookies','Understand AV is an independent Kuraosity project. This notice explains how we handle information and your choices.'],
  cookies:['Cookie policy','Cookies and browser storage may support website delivery, privacy choices and, when advertising is activated, advertising services.'], 
  terms:['Terms of use','Our guides provide general education. Confirm site-specific decisions with the venue and qualified professionals. Follow equipment documentation and venue requirements. Illustrations are conceptual. Links to other sites are provided for reference. Contact us about reuse of our content.'],
  '404':['Page not found','This address does not match a published page. Browse the guide library to find another article.']
  }
- const pages:any[]=[['','AV guides for event planners and technicians'],['articles','All guides'],...Object.entries(info).map(([key,[title,...copy]])=>[key,title,{copy}]),...posts.map(p=>['guides/'+p.slug,p.title,{p}]),...topics.map(t=>[t.key,t.label+' guides',{category:t.key}])]
+ const pages:any[]=[['','Event planning and audiovisual guides'],['articles','All guides'],...Object.entries(info).map(([key,[title,...copy]])=>[key,title,{copy}]),...posts.map(p=>['guides/'+p.slug,p.title,{p}]),...topics.map(t=>[t.key,t.label+' guides',{category:t.key}])]
  return pages.map(([path,title,data])=>({params:{path:path||undefined},props:{title,...data}}))
 }
 const {title,p,category,copy}=Astro.props as any
@@ -46,14 +46,16 @@ const root=Astro.site!.href
 const absolute=(path:string)=>new URL(path,root).href
 const errorPage=Astro.params.path==='404'
 const isIndexable=live&&!errorPage
-const pageImage=absolute('/'+(p?.cat||category||hero.cat)+'.webp')
+const cover=(g:any)=>'/'+g.slug+'-cover.webp'
+const pageImage=absolute(p?cover(p):category?cover(list[0]):cover(hero))
+const revised=posts.filter(g=>g!==hero).sort((x,y)=>(y.updated||y.date).localeCompare(x.updated||x.date)).slice(0,3)
 const org={'@type':'Organization','@id':root+'#publisher',name:'Understand AV',url:absolute('/about/'),logo:{'@type':'ImageObject',url:absolute('/icon.png')}}
 const breadcrumbs=p?[['Home','/'],[p.label,'/'+p.cat+'/'],[title,url]]:category?[['Home','/'],[title,url]]:[['Home','/'],[title,url]]
 const schema={'@context':'https://schema.org','@graph':[
  org,{'@type':'WebSite','@id':root+'#website',name:'Understand AV',url:root,publisher:{'@id':root+'#publisher'},inLanguage:'en'},
  ...(!errorPage?[{'@type':'WebPage','@id':url+'#page',url,name:title,description:desc,isPartOf:{'@id':root+'#website'},inLanguage:'en',...(p?{mainEntity:{'@id':url+'#article'}}:{})}]:[]),
  ...(!home&&!errorPage?[{'@type':'BreadcrumbList',itemListElement:breadcrumbs.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(path)}))}]:[]),
- ...(p?[{'@type':'Article','@id':url+'#article',headline:title,description:p.desc,mainEntityOfPage:{'@id':url+'#page'},datePublished:p.date,...(p.updated?{dateModified:p.updated}:{}),author:{'@id':root+'#publisher'},publisher:{'@id':root+'#publisher'},articleSection:p.label,...(!p.flow?{image:pageImage}:{}),inLanguage:'en'}]:[])
+ ...(p?[{'@type':'Article','@id':url+'#article',headline:title,description:p.desc,mainEntityOfPage:{'@id':url+'#page'},datePublished:p.date,...(p.updated?{dateModified:p.updated}:{}),author:{'@id':root+'#publisher'},publisher:{'@id':root+'#publisher'},articleSection:p.label,image:{'@type':'ImageObject',url:pageImage,width:1280,height:720},inLanguage:'en'}]:[])
  ]}
 
 ---
@@ -64,24 +66,44 @@ const schema={'@context':'https://schema.org','@graph':[
 <meta name="google-adsense-account" content={publisher}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/>
 <script is:inline src="/choices.js" data-analytics={analytics&&!errorPage?'enabled':'disabled'} data-cmp={cmp&&!errorPage?'enabled':'disabled'}></script>
 <script is:inline src="/search.js" defer></script></head>
-<body><header><div class="wrap bar"><a class="brand" href="/"><img src="/icon.png" width="40" height="40" alt=""/>Understand <span>AV</span></a>
-<nav>{cats.map(([k,v])=><a href={'/'+k+'/'}>{v}</a>)}</nav>
+<body><a class="skip" href="#main-content">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/icon.png" width="40" height="40" alt=""/>Understand <span>AV</span></a>
+<nav>{cats.map(([k,v])=><a aria-current={category===k?"page":undefined} class:list={{active:p?.cat===k}} href={'/'+k+'/'}>{v}</a>)}</nav>
 <button aria-label="Search guides" data-search-open><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></button>
-<details><summary>Menu</summary><nav><a href="/articles/">All guides</a>{cats.map(([k,v])=><a href={'/'+k+'/'}>{v}</a>)}</nav></details></div></header>
+<details><summary>Menu</summary><nav><a href="/articles/">All guides</a>{cats.map(([k,v])=><a aria-current={category===k?"page":undefined} class:list={{active:p?.cat===k}} href={'/'+k+'/'}>{v}</a>)}</nav></details></div></header>
 <dialog data-guide-search aria-labelledby="search-title"><form method="dialog"><button aria-label="Close search">Close</button></form><h2 id="search-title">Search guides</h2><input type="search" aria-label="Search guides" autofocus placeholder="Try microphones or lighting"/><p data-search-status role="status">Search our guides.</p><div data-search-results></div><a href="/articles/">Browse all guides →</a></dialog>
-<main class="wrap" id="main-content">
+<main tabindex="-1" class="wrap" id="main-content">
 
-{title==='About Understand AV'&&<p class="paths"><a href="/guides/conference-av/">Plan an event →</a> <a href="/guides/signal-flow/">Trace a signal →</a></p>}
-{home&&<><h1 class="sr">{title}</h1><a class="hero" href={hero.href}><img src={'/'+hero.cat+'.webp'} alt="Conference stage with a lectern, projection screen and two loudspeakers" width="800" height="450" fetchpriority="high"/><div><small>Featured guide</small><h2>{hero.title}</h2><p>{hero.desc}</p><b>Read the guide　→</b></div></a>
+
+{home&&<><div class="mast"><h1>Audiovisual production, explained.</h1><p>Event planning guides and technical references for the people behind the show.</p></div><a class="hero" href={hero.href}><img src={cover(hero)} alt="Illustrated conference stage with a presenter, screen and loudspeakers" width="800" height="450" fetchpriority="high"/><div><small>Featured guide</small><h2>{hero.title}</h2><p>{hero.desc}</p><b>Read the guide　→</b></div></a>
 <div class="tasks">{paths.map(([label,...links])=><section><h2>{label}</h2>{links.map(guide).map(g=><a href={g.href}>{g.title}</a>)}</section>)}</div>
-<section class="series"><small>Worked examples</small><h2>One conference, six decisions</h2>
+<div class="heading"><h2>Recently updated</h2><a href="/articles/">All guides →</a></div>
+<div class="grid">{revised.map(g=><a href={g.href}><img src={cover(g)} width="400" height="225" alt="" loading="lazy"/><small>{g.label}</small><h3>{g.title}</h3><p>{g.desc}</p></a>)}</div><section class="series"><small>Worked examples</small><h2>One conference, six decisions</h2>
 <p>Follow a fictional two-day event for 300 people. Start with a scheduling conflict or pick the decision you face today.</p>
 <div>{cases.map((g,i)=><a href={g.href+'#exercise'}><b>0{i+1}</b>{labels[i]}</a>)}</div></section></>}
 {!home&&!errorPage&&<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{breadcrumbs.map(([name,path],i)=><li>{i===breadcrumbs.length-1?<span aria-current="page">{name}</span>:<a href={path}>{name}</a>}</li>)}</ol></nav>}
-{p&&<div class="reading"><article><h1>{title}</h1><p class="intro">{p.desc}</p><div class="by">By <a href="/editorial-standards/">{p.author}</a> · <time datetime={p.date}>{p.date}</time>{p.updated&&<> · Updated <time datetime={p.updated}>{p.updated}</time></>} · {Math.ceil(p.body.split(/\s+/).length/200)} min read</div>{index>=0?<a class="jump" href="#exercise">Jump to the conference example ↓</a>:p.flow?<div aria-hidden="true" class={'flow '+p.cat}><div>{p.flow.split(' / ').map((v:string)=><b>{v}</b>)}</div></div>:<img src={'/'+p.cat+'.webp'} width="800" height="450" alt=""/>}{sections.length>0&&<details class="contents"><summary>In this guide</summary><ol>{sections.map(m=><li><a href={'#'+m[1]}>{m[2]}</a></li>)}</ol></details>}<section set:html={body}/>
-{index>=0&&<a class="continue" href={cases[next].href+'#exercise'}>{next?'Next decision':'Return to the first decision'} · {labels[next]} →</a>}<hr/><h2>Further reading</h2><a href={p.url}>{p.source} ↗</a></article>
+{p&&<div class="reading"><article><h1>{title}</h1><p class="intro">{p.desc}</p><div class="by">By <a href="/editorial-standards/">{p.author}</a> · <time datetime={p.date}>{p.date}</time>{p.updated&&<> · Updated <time datetime={p.updated}>{p.updated}</time></>} · {Math.ceil(p.body.split(/\s+/).length/200)} min read</div><img src={cover(p)} width="1280" height="720" alt="" fetchpriority="high"/>{index>=0&&<a class="jump" href="#exercise">Jump to the conference example ↓</a>}{sections.length>0&&<details class="contents"><summary>In this guide</summary><ol>{sections.map(m=><li><a href={'#'+m[1]}>{m[2]}</a></li>)}</ol></details>}<section set:html={body}/>
+{index>=0&&<a class="continue" href={cases[next].href+'#exercise'}>{next?'Next decision':'Return to the first decision'} · {labels[next]} →</a>}<hr/><h2>Further reading</h2><a href={p.url}>{p.source} ↗</a><p><a href="/contact/">Suggest a correction</a></p></article>
 <section class="rail"><small>Keep reading</small>{list.map(g=><a href={g.href}>{g.title}</a>)}<a href="/articles/">All guides →</a></section></div>}
 {copy?<article><h1>{title}</h1>{copy.map((x:string)=><p>{x}</p>)}
+{title==='About Understand AV'&&<>
+<h2>Why we publish</h2>
+<p>A proposal says “two wireless microphones.” Will that cover a moderator, two panelists and questions from the floor? The answer depends on who needs to speak at the same time and who can pass a microphone.</p>
+<p>We started Understand AV to help people ask those questions while there’s still time to change the plan.</p>
+<h2>What you’ll find here</h2>
+<p>Planning a meeting? Start with the <a href="/guides/venue-walkthrough/">venue walkthrough</a>, then use the <a href="/guides/compare-av-quotes/">quote comparison</a> to check what each provider includes.</p>
+<p>Working in the room? Follow a <a href="/guides/signal-flow/">signal from laptop to screen</a> or use the <a href="/guides/run-of-show/">crew cue sheet</a> to rehearse a changeover.</p>
+<p>Read our <a href="/editorial-standards/">editorial standards</a> or get in touch.</p></>}
+{title==='Editorial standards'&&<>
+<h2>How we choose sources</h2>
+<p>We curate material from manufacturer manuals, industry organizations, educational institutions and production professionals. For a question about a particular piece of equipment, start with the manual for that model. For a venue rule, check with the venue directly.</p>
+<p>We link to references so you can check a detail yourself. A manufacturer’s description of a fixture tells you what it can do. Whether it suits your room depends on the surfaces, ambient light and the effect you want.</p>
+<h2>What our examples mean</h2>
+<p>Our sample schedules and budgets are fictional. The prices in a worked example help compare two scopes of work. They aren’t market rates or quotes from a supplier. Illustrations explain a concept and don’t represent a surveyed venue or an installation plan.</p>
+<h2>Who makes editorial decisions</h2>
+<p>Understand AV is our publication byline. The publisher decides what appears here and is responsible for corrections. We use AI tools to assist with drafts and illustrations. Advertising does not determine our recommendations.</p>
+<h2>Corrections</h2>
+<p>Send the guide link, the passage in question and any supporting documentation to the address below. We check reported errors against the relevant sources and date substantial revisions.</p></>}
+
 {title==='Privacy and cookies'&&<section>
 <p>Last updated December 21, 2026. Contact: Kuraosity@gmail.com.</p>
 <h2>Reading and searching</h2>
@@ -106,15 +128,15 @@ const schema={'@context':'https://schema.org','@graph':[
 <p>Use the Google privacy and cookie settings or opt-out link when displayed. You may also clear browsing data or manage cookies in your browser. For further choices and contact details, visit our <a href="/privacy/">privacy notice</a>.</p>
 </section>}<a href="mailto:Kuraosity@gmail.com">Kuraosity@gmail.com</a><p><a href="/articles/">Browse all guides →</a></p></article>:<>
 {category&&<><h1>{title}</h1><p class="intro">{desc}</p>
-<a class="hero" href={list[0].href}><img src={'/'+category+'.webp'} alt="" width="800" height="450"/><div><small>Start here</small><h2>{list[0].title}</h2><p>{list[0].desc}</p><b>Read the guide →</b></div></a>
-{list.slice(1).map(g=><a class="guideRow" href={g.href}><h2>{g.title}</h2><p>{g.desc}</p></a>)}</>}
+<a class="hero" href={list[0].href}><img src={cover(list[0])} alt="" width="800" height="450"/><div><small>Start here</small><h2>{list[0].title}</h2><p>{list[0].desc}</p><b>Read the guide →</b></div></a>
+{list.slice(1).map(g=><a class="guideRow" href={g.href}><img src={cover(g)} alt="" width="200" height="113" loading="lazy"/><div><h2>{g.title}</h2><p>{g.desc}</p></div></a>)}</>}
 {!category&&!p&&<>
 {home?<div class="heading"><h2>Explore by topic</h2><a href="/articles/">All guides →</a></div>:<h1>{title}</h1>}
-<div class="catalog">{topics.map(t=><section><a class="topic" href={'/'+t.key+'/'}><img src={'/'+t.key+'.webp'} width="80" height="45" loading="lazy" alt=""/>{t.label} →</a>{categoryPosts(t.key).map(g=><a href={g.href}>{g.title}</a>)}</section>)}</div></>}
+<div class="catalog">{topics.map(t=><section><a class="topic" href={'/'+t.key+'/'}><img src={'/'+t.key+'-thumb.webp'} width="80" height="45" loading="lazy" alt=""/>{t.label} →</a>{categoryPosts(t.key).map(g=><a class="entry" href={g.href}>{!home&&<img src={cover(g)} width="96" height="54" alt="" loading="lazy"/>}{g.title}</a>)}</section>)}</div></>}
 
 
 
-{home&&<aside><div><h2>About Understand AV</h2><p>Independent guides from Kuraosity for event planners and AV technicians.</p></div><a href="/editorial-standards/">How we write our guides →</a></aside>}</>}
+{home&&<aside><div><h2>About Understand AV</h2><p>We curate technical resources and turn common production questions into practical guides for planners and crews.</p></div><a href="/about/">About the publication →</a></aside>}</>}
 </main>
 <footer><div class="wrap"><strong>Understand AV</strong><p>Audiovisual production, explained. <a href="mailto:Kuraosity@gmail.com">Send a correction</a></p><div>{['articles','about','contact','editorial-standards','privacy','cookies','terms'].map(k=><a href={'/'+k+'/'}>{k==='articles'?'All guides':k.replace('-',' ')}</a>)}</div><button class="privacy-link" data-analytics-open hidden type="button">Analytics choices</button><p>© 2026 Understand AV · A Kuraosity project</p></div></footer><section id="analytics-choices" class="analytics-choice" data-analytics-panel hidden aria-label="Analytics choices">
 <div><button type="button" class="dismiss" data-analytics-close aria-label="Close analytics choices">×</button><strong>Optional analytics</strong><p>We use Google Analytics cookies to learn which guides people read. Change your choice in the footer. <a href="/privacy/">Privacy policy</a></p><p data-analytics-status role="status">Analytics off until you allow it.</p></div>

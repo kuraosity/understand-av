@@ -77,3 +77,14 @@ assert.equal(read('dist/ads.txt').trim(),'google.com, pub-4028590679673254, DIRE
 fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(({url,lastmod})=>'<url><loc>'+esc(url)+'</loc>'+(lastmod?'<lastmod>'+esc(lastmod)+'</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n')
 fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\n'+(production?'Sitemap: '+site+'/sitemap.xml\n':''))
 console.log(files.length+' HTML pages, '+urls.length+' public canonical URLs, '+published.size+' guides and '+search.length+' search records passed')
+const covers=new Set()
+for(const path of published.keys()){
+ const html=read('dist'+path+'index.html')
+ const image=html.match(/property="og:image" content="([^"]+)"/)?.[1]
+ const slug=path.split('/')[2]
+ assert.equal(image,site+'/'+slug+'-cover.webp')
+ assert(html.includes('src="/'+slug+'-cover.webp"'))
+ assert(!covers.has(image))
+ covers.add(image)
+}
+console.log(covers.size+' article covers matched')

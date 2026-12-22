@@ -9,6 +9,7 @@ source: "Shure, How do I fix my feedback problem?"
 url: "https://service.shure.com/articles/en_US/Knowledge/how-do-i-fix-my-feedback-problem"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [pa-system, microphone-choice, stage-lighting]
@@ -39,3 +40,11 @@ Record findings in plain language.
 - Revised route, presenter stays on stage and a runner brings the audience microphone down the center aisle.
 
 Repeat the revised handoff at normal speaking level. If the problem persists, give the operator the location, open channels and action that preceded it. A [signal drawing](/guides/signal-flow/) helps separate room sound from an unintended electronic return.
+
+## What to tell the sound desk during a session
+
+“Mic problem” gives the operator little to work with. A useful report names the microphone, the place and what changed. For example, “Blue handheld, front aisle, high ring when the host turned toward the stage. It stopped when the channel was muted.”
+
+If you’re the room host, agree on a fallback with the operator before doors open. During a panel, the moderator might repeat questions through a working microphone while the operator checks the audience channel. Tell the moderator who will signal that the handheld is ready again.
+
+Save detailed troubleshooting for a break. Start from the last position that worked and change one condition at a time. A different microphone, a new position and a level change in the same test make it difficult to know which change helped. Record the result in the [technician’s handoff](/guides/av-technician/).

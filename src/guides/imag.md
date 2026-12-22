@@ -9,6 +9,7 @@ source: "SeeItLive, Live event IMAG"
 url: "https://seeitlive.eu/live-event/"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [led-vs-projection, stage-lighting, run-of-show]
@@ -39,3 +40,15 @@ With two independent outputs you might keep the chart on one side and the camera
 Check camera positions against seating, ask who calls the cuts and review lighting on the camera feed. Watch a speaker’s lips while listening to the room sound for distracting delay. Ask separately about recording, permissions and delivery. A live image in the room alone gives you no saved program.
 
 Add the three picture changes to your [run of show](/guides/run-of-show/) so camera and graphics operators can rehearse together.
+
+## Rehearse a handoff between slides and camera
+
+A presenter walks through a chart, points to a small figure, then turns to interview a guest. At the switcher, the temptation is to follow the person as soon as they move. Listen for the last reference to the chart.
+
+| Spoken cue | Room screens | Camera operator |
+| --- | --- | --- |
+| “Look at the last column” | Hold the chart | Frame the guest |
+| “How did your team do it?” | Take the guest once framed | Hold through the opening answer |
+| “Let’s go back to that number” | Return to the chart | Prepare the two-person shot |
+
+Decide what stays on screen if the camera is still moving when the question starts. A prepared title slide can cover the transition. Give the caller the slide number and rehearse that fallback once. Check the result from an outside seat where the nearest screen and the stage are in different directions.

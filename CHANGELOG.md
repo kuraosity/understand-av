@@ -1,3 +1,7 @@
+# 1.4.0 | Code Batch 8 | December 22, 2026
+
+Original guide covers, improved navigation, editorial standards, accessible diagrams and seven expanded guides. Includes Batch 7.
+
 # 1.3.0 | Code Batch 7 | December 22, 2026
 
 Six linked conference examples, task navigation, topic libraries and contextual reading links. Existing URLs and consent configuration retained.
