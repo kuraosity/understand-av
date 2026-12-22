@@ -3,7 +3,7 @@ id: AV006
 cat: production
 label: Production
 slug: av-technician
-title: "What does an AV technician do?"
+title: "What Does an AV Technician Do?"
 desc: "Follow a breakout room technician through setup, rehearsal, show time and handoff."
 source: "U.S. Bureau of Labor Statistics, Broadcast, Sound, and Video Technicians"
 url: "https://www.bls.gov/ooh/Media-and-Communication/Broadcast-and-sound-engineering-technicians.htm"

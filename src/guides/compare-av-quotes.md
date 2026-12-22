@@ -3,7 +3,7 @@ id: AV009
 cat: event-planning
 label: Event Planning
 slug: compare-av-quotes
-title: "How to compare two event AV quotes"
+title: "How to Compare Two Event AV Quotes"
 desc: "Work through a sample budget and uncover differences in staffing, venue charges and rehearsal coverage."
 source: "PCMA, AV labor and event budgets"
 url: "https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: false
-related: [conference-av, venue-walkthrough, breakout-rooms]
+related: [event-av-cost, conference-av, venue-walkthrough, breakout-rooms]
 credit: Understand AV
 ads: false
 flow: Scope / Extras / Total

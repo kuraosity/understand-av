@@ -3,7 +3,7 @@ id: AV015
 cat: lighting
 label: Lighting
 slug: uplighting
-title: "How to plan uplighting for a reception"
+title: "How to Plan Uplighting for a Reception"
 desc: "Test a section of wall before committing to a room full of fixtures and a color that may look different on site."
 source: "CHAUVET Professional, WELL Fit fixture specifications"
 url: "https://chauvetprofessional.com/product/well-fit/"

@@ -1,4 +1,4 @@
-# Understand AV 1.4.0
+# Understand AV 1.5.0
 
 Independent Kuraosity publication for event planners and technicians. Node 24, Astro, Netlify. Run npm ci, npm run build and npm test. Netlify publishes dist. Run node preview.mjs after a local nonproduction build to create a single-file offline edition. Keep preview.html out of Git.
 
@@ -16,4 +16,7 @@ Copy a Markdown file under src/guides. Use a unique ID and slug, quoted ISO publ
 Preserve existing article URLs. When adding many pages, implement pagination with crawlable links before lists become unwieldy. Future tools and venue resources should have dedicated routes and published, useful content, with stable IDs separate from the article collection.
 
 ## Cover artwork
-All 18 initial article covers are original vector compositions authored for Understand AV with code assistance in covers.mjs, rendered with sharp. No stock images, venue photographs or third-party product artwork are included in the covers. Files use the guide slug plus -cover.webp. The committed WebP files are used directly by Astro. Node and sharp are needed only to regenerate the artwork with node covers.mjs. Review new illustrations at thumbnail and full size.
+All 30 article covers are original vector compositions authored for Understand AV with code assistance in covers.mjs, rendered with sharp. No stock images, venue photographs or third-party product artwork are included in the covers. Files use the guide slug plus -cover.webp. The committed WebP files are used directly by Astro. Node and sharp are needed only to regenerate the artwork with node covers.mjs. Review new illustrations at thumbnail and full size.
+
+## Headline style
+Use publication title case for guide titles. Capitalize the first and last words, nouns, pronouns, adjectives, verbs (including Is and Do), adverbs and major words in hyphenated compounds. Lowercase articles, coordinating conjunctions, short prepositions, infinitive to and vs. in the middle. Preserve technical spelling and acronyms. Use sentence case for instructional subheadings. Set the title once in the guide metadata. Keep published slugs stable.

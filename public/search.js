@@ -19,7 +19,7 @@
        score+=weight
      }
      return {p,i,score}
-   }).filter(Boolean).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,20).map(x=>x.p)
+   }).filter(Boolean).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.p)
  }
  let sequence=0
  async function render(dialog){
@@ -40,7 +40,7 @@
        link.append?.(summary)
        list.append(link)
      }
-     status.textContent=matches.length?(matches.length===20?'Showing up to 20 matching guides.':matches.length+' matching guides.'):'No matching guides. Try a shorter term such as mic or slides, or browse all guides below.'
+     status.textContent=matches.length?(matches.length+' matching guides.'):'No matching guides. Try a shorter term such as mic or slides, or browse all guides below.'
    }catch{
      if(current!==sequence)return
      list.replaceChildren()
@@ -59,3 +59,26 @@
    if(e.target.matches('[data-guide-search] input[type=search]'))render(e.target.closest('[data-guide-search]'))
  })
 })()
+
+function refreshLibrary(){
+ const panel=document.querySelector('.library .sorters')
+ if(!panel)return
+ panel.hidden=false
+ const topic=panel.querySelector('#filter-topic').value
+ const alpha=panel.querySelector('#sort-guides').value==='alpha'
+ const list=document.querySelector('#guide-list')
+ const rows=Array.from(list.children)
+ rows.sort((a,b)=>(alpha?0:b.dataset.date.localeCompare(a.dataset.date))||
+  a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent,'en'))
+ let count=0
+ for(const row of rows){
+  row.hidden=!!topic&&row.dataset.topic!==topic
+  if(!row.hidden)count++
+  list.append(row)
+ }
+ panel.querySelector('[role=status]').textContent=count+(count===1?' guide':' guides')
+}
+document.addEventListener('change',e=>{
+ if(e.target.closest('.sorters'))refreshLibrary()
+})
+document.addEventListener('DOMContentLoaded',refreshLibrary)

@@ -3,7 +3,7 @@ id: AV003
 cat: video
 label: Video
 slug: led-vs-projection
-title: "LED walls vs. projection for events"
+title: "LED Walls vs. Projection for Events"
 desc: "Compare room light, viewing distance and stage space using the same slide on both displays."
 source: "Barco, Comparing video wall technologies"
 url: "https://www.barco.com/it/news/news-insights/2021-03-04-video-wall-in-corporate-lobby"
@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-21"
 draft: false
 featured: false
-related: [what-is-av, av-technician]
+related: [projection-screen-size, what-is-av, av-technician]
 credit: Understand AV
 ads: false
 ---

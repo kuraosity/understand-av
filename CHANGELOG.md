@@ -1,3 +1,7 @@
+# 1.5.0 | Code Batch 9 | December 22, 2026
+
+Twelve new illustrated guides, three planning downloads, guide title case, topic filters, archive sorting, print styles and full search results. No change to consent or advertising configuration.
+
 # 1.4.0 | Code Batch 8 | December 22, 2026
 
 Original guide covers, improved navigation, editorial standards, accessible diagrams and seven expanded guides. Includes Batch 7.

@@ -12,7 +12,7 @@ export function getStaticPaths(){
  terms:['Terms of use','Our guides provide general education. Confirm site-specific decisions with the venue and qualified professionals. Follow equipment documentation and venue requirements. Illustrations are conceptual. Links to other sites are provided for reference. Contact us about reuse of our content.'],
  '404':['Page not found','This address does not match a published page. Browse the guide library to find another article.']
  }
- const pages:any[]=[['','Event planning and audiovisual guides'],['articles','All guides'],...Object.entries(info).map(([key,[title,...copy]])=>[key,title,{copy}]),...posts.map(p=>['guides/'+p.slug,p.title,{p}]),...topics.map(t=>[t.key,t.label+' guides',{category:t.key}])]
+ const pages:any[]=[['','Event Planning and Audiovisual Guides'],['articles','All Guides'],...Object.entries(info).map(([key,[title,...copy]])=>[key,title,{copy}]),...posts.map(p=>['guides/'+p.slug,p.title,{p}]),...topics.map(t=>[t.key,t.label+' Guides',{category:t.key}])]
  return pages.map(([path,title,data])=>({params:{path:path||undefined},props:{title,...data}}))
 }
 const {title,p,category,copy}=Astro.props as any
@@ -48,7 +48,8 @@ const errorPage=Astro.params.path==='404'
 const isIndexable=live&&!errorPage
 const cover=(g:any)=>'/'+g.slug+'-cover.webp'
 const pageImage=absolute(p?cover(p):category?cover(list[0]):cover(hero))
-const revised=posts.filter(g=>g!==hero).sort((x,y)=>(y.updated||y.date).localeCompare(x.updated||x.date)).slice(0,3)
+const archive=[...posts].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'en'))
+const revised=archive.filter(g=>g!==hero&&!['event-av-cost','av-rfp','conference-av-equipment-checklist'].includes(g.slug)).slice(0,3)
 const org={'@type':'Organization','@id':root+'#publisher',name:'Understand AV',url:absolute('/about/'),logo:{'@type':'ImageObject',url:absolute('/icon.png')}}
 const breadcrumbs=p?[['Home','/'],[p.label,'/'+p.cat+'/'],[title,url]]:category?[['Home','/'],[title,url]]:[['Home','/'],[title,url]]
 const schema={'@context':'https://schema.org','@graph':[
@@ -76,8 +77,10 @@ const schema={'@context':'https://schema.org','@graph':[
 
 {home&&<><div class="mast"><h1>Audiovisual production, explained.</h1><p>Event planning guides and technical references for the people behind the show.</p></div><a class="hero" href={hero.href}><img src={cover(hero)} alt="Illustrated conference stage with a presenter, screen and loudspeakers" width="800" height="450" fetchpriority="high"/><div><small>Featured guide</small><h2>{hero.title}</h2><p>{hero.desc}</p><b>Read the guide　→</b></div></a>
 <div class="tasks">{paths.map(([label,...links])=><section><h2>{label}</h2>{links.map(guide).map(g=><a href={g.href}>{g.title}</a>)}</section>)}</div>
-<div class="heading"><h2>Recently updated</h2><a href="/articles/">All guides →</a></div>
-<div class="grid">{revised.map(g=><a href={g.href}><img src={cover(g)} width="400" height="225" alt="" loading="lazy"/><small>{g.label}</small><h3>{g.title}</h3><p>{g.desc}</p></a>)}</div><section class="series"><small>Worked examples</small><h2>One conference, six decisions</h2>
+<section class="kit"><small>Planning resources</small><h2>Conference AV Downloads</h2>
+<div>{[['event-av-cost','Budget Worksheet','Excel'],['av-rfp','AV Request for Proposal','Word'],['conference-av-equipment-checklist','Room Checklist','PDF']].map(([slug,name,format])=><a href={guide(slug).href}><strong>{name} →</strong><span>Guide + {format} download</span></a>)}</div></section>
+<div class="heading"><h2>Latest Guides</h2><a href="/articles/">All guides →</a></div>
+<div class="grid">{revised.map(g=><a href={g.href}><img src={cover(g)} width="400" height="225" alt="" loading="lazy"/><small>{g.label}</small><h3>{g.title}</h3><p>{g.desc}</p></a>)}</div><section class="series"><small>Worked examples</small><h2>One Conference, Six Decisions</h2>
 <p>Follow a fictional two-day event for 300 people. Start with a scheduling conflict or pick the decision you face today.</p>
 <div>{cases.map((g,i)=><a href={g.href+'#exercise'}><b>0{i+1}</b>{labels[i]}</a>)}</div></section></>}
 {!home&&!errorPage&&<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{breadcrumbs.map(([name,path],i)=><li>{i===breadcrumbs.length-1?<span aria-current="page">{name}</span>:<a href={path}>{name}</a>}</li>)}</ol></nav>}
@@ -131,14 +134,19 @@ const schema={'@context':'https://schema.org','@graph':[
 <a class="hero" href={list[0].href}><img src={cover(list[0])} alt="" width="800" height="450"/><div><small>Start here</small><h2>{list[0].title}</h2><p>{list[0].desc}</p><b>Read the guide →</b></div></a>
 {list.slice(1).map(g=><a class="guideRow" href={g.href}><img src={cover(g)} alt="" width="200" height="113" loading="lazy"/><div><h2>{g.title}</h2><p>{g.desc}</p></div></a>)}</>}
 {!category&&!p&&<>
-{home?<div class="heading"><h2>Explore by topic</h2><a href="/articles/">All guides →</a></div>:<h1>{title}</h1>}
-<div class="catalog">{topics.map(t=><section><a class="topic" href={'/'+t.key+'/'}><img src={'/'+t.key+'-thumb.webp'} width="80" height="45" loading="lazy" alt=""/>{t.label} →</a>{categoryPosts(t.key).map(g=><a class="entry" href={g.href}>{!home&&<img src={cover(g)} width="96" height="54" alt="" loading="lazy"/>}{g.title}</a>)}</section>)}</div></>}
+{home?<div class="heading"><h2>Explore by Topic</h2><a href="/articles/">All guides →</a></div>:<h1>{title}</h1>}
+{home?<div class="catalog">{topics.map(t=><section><a class="topic" href={'/'+t.key+'/'}><img src={'/'+t.key+'-thumb.webp'} width="80" height="45" loading="lazy" alt=""/>{t.label} →</a>{categoryPosts(t.key).map(g=><a class="entry" href={g.href}>{!home&&<img src={cover(g)} width="96" height="54" alt="" loading="lazy"/>}{g.title}</a>)}</section>)}</div>:<section class="catalog library" aria-label="Guide library">
+<div class="sorters" hidden>
+<label>Topic<select id="filter-topic"><option value="">All topics</option>{topics.map(t=><option value={t.key}>{t.label}</option>)}</select></label>
+<label>Sort by<select id="sort-guides"><option value="recent">Newest first</option><option value="alpha">Title A to Z</option></select></label>
+<span role="status">{archive.length} guides</span></div>
+<div id="guide-list">{archive.map(g=><a class="guideRow" data-topic={g.cat} data-date={g.date} href={g.href}><img src={cover(g)} width="200" height="113" loading="lazy" alt=""/><div><small>{g.label}</small><h2>{g.title}</h2><p>{g.desc}</p></div></a>)}</div></section>}</>}
 
 
 
 {home&&<aside><div><h2>About Understand AV</h2><p>We curate technical resources and turn common production questions into practical guides for planners and crews.</p></div><a href="/about/">About the publication →</a></aside>}</>}
 </main>
-<footer><div class="wrap"><strong>Understand AV</strong><p>Audiovisual production, explained. <a href="mailto:Kuraosity@gmail.com">Send a correction</a></p><div>{['articles','about','contact','editorial-standards','privacy','cookies','terms'].map(k=><a href={'/'+k+'/'}>{k==='articles'?'All guides':k.replace('-',' ')}</a>)}</div><button class="privacy-link" data-analytics-open hidden type="button">Analytics choices</button><p>© 2026 Understand AV · A Kuraosity project</p></div></footer><section id="analytics-choices" class="analytics-choice" data-analytics-panel hidden aria-label="Analytics choices">
+<footer><div class="wrap"><strong>Understand AV</strong><p>Audiovisual production, explained. <a href="mailto:Kuraosity@gmail.com">Send a correction</a></p><div>{['articles','about','contact','editorial-standards','privacy','cookies','terms'].map(k=><a href={'/'+k+'/'}>{k==='articles'?'All Guides':k.replace('-',' ')}</a>)}</div><button class="privacy-link" data-analytics-open hidden type="button">Analytics choices</button><p>© 2026 Understand AV · A Kuraosity project</p></div></footer><section id="analytics-choices" class="analytics-choice" data-analytics-panel hidden aria-label="Analytics choices">
 <div><button type="button" class="dismiss" data-analytics-close aria-label="Close analytics choices">×</button><strong>Optional analytics</strong><p>We use Google Analytics cookies to learn which guides people read. Change your choice in the footer. <a href="/privacy/">Privacy policy</a></p><p data-analytics-status role="status">Analytics off until you allow it.</p></div>
 <div class="analytics-actions"><button type="button" data-analytics-no aria-pressed="false">Decline analytics</button><button type="button" data-analytics-yes aria-pressed="false">Allow analytics</button></div>
 </section></body></html>

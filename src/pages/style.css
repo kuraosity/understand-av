@@ -103,3 +103,19 @@ pre span{color:inherit}
 .route ul{padding:0 0 0 16px;list-style:none;margin:12px 0 0}
 .route li{padding:7px 0 7px 20px;border-left:2px solid #065adf;position:relative}
 .route li:before{content:"";position:absolute;left:0;top:1.25em;width:14px;border-top:2px solid #065adf}
+
+.kit{margin:2rem 0;background:#eff7ff;border:1px solid #cfdef0;padding:clamp(16px,3vw,32px);border-radius:16px}
+.kit h2{margin:.4em 0 .8em}
+.kit>div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kit a{padding:16px;background:white;border-radius:10px;color:#084da6;text-decoration:none;border:1px solid #ccddef}
+.kit a:hover strong{text-decoration:underline}
+.kit span{display:block;color:#405268;font-size:.88rem;margin-top:5px}
+.catalog.library{display:block;margin-top:1rem}
+.library [hidden]{display:none!important}
+.sorters{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;background:#eff7ff;padding:1rem;border-radius:10px}
+.sorters label{font-weight:650;font-size:.94rem}
+.sorters select{font:inherit;font-size:1rem;background:white;color:#122f54;padding:10px;border:1px solid #60758e;border-radius:6px;margin:0 0 0 10px;min-height:44px}
+.sorters span{margin-left:auto;color:#354b68}
+@media(max-width:740px){.kit>div{grid-template-columns:1fr}.sorters label{display:grid;width:100%;gap:5px}.sorters select{margin:0;width:100%}}
+@media print{header,footer,nav,.rail,.sorters,aside,.continue,.contents,dialog,.jump,article>img{display:none!important}.reading,article{display:block!important;max-width:none!important}h2,h3{break-after:avoid}a{color:inherit}}
+@media(min-width:741px){.library a.guideRow{display:flex;gap:24px;padding:22px 0}}

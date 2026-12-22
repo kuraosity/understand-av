@@ -3,7 +3,7 @@ id: AV001
 cat: event-planning
 label: Event Planning
 slug: conference-av
-title: "How to plan AV for a conference"
+title: "How to Plan AV for a Conference"
 desc: "Turn a program into a room-by-room AV brief, from the opening keynote to the last audience question."
 source: "Shure, Audio Systems Guide for Meetings and Conferences"
 url: "https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: true
-related: [pa-system, what-is-av]
+related: [av-rfp, pa-system, what-is-av]
 credit: Understand AV
 ads: false
 ---

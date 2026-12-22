@@ -3,7 +3,7 @@ id: AV007
 cat: fundamentals
 label: Fundamentals
 slug: av-glossary
-title: "AV terms on a conference proposal"
+title: "AV Terms on a Conference Proposal"
 desc: "Decode six common line items by asking who uses each one and what you should expect to see in the room."
 source: "Cornell University, Location features glossary"
 url: "https://scheduling.cornell.edu/event-scheduling/location-features-glossary"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: false
-related: [what-is-av, compare-av-quotes, imag]
+related: [hdmi-vs-sdi, what-is-av, compare-av-quotes, imag]
 credit: Understand AV
 ads: false
 flow: Room / Stage / Control

@@ -3,7 +3,7 @@ id: AV010
 cat: event-planning
 label: Event Planning
 slug: venue-walkthrough
-title: "An AV checklist for your venue walkthrough"
+title: "An AV Checklist for Your Venue Walkthrough"
 desc: "Walk three routes through a venue and come away with measurements, photos and a list of decisions."
 source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: false
-related: [conference-av, compare-av-quotes, stage-lighting]
+related: [in-house-av, conference-av, compare-av-quotes, stage-lighting]
 credit: Understand AV
 ads: false
 flow: Dock / Stage / Seats

@@ -3,7 +3,7 @@ id: AV014
 cat: video
 label: Video
 slug: imag
-title: "When does a conference need IMAG?"
+title: "When Does a Conference Need IMAG?"
 desc: "Decide when a live camera view belongs on the room screens and when a slide deserves the space."
 source: "SeeItLive, Live event IMAG"
 url: "https://seeitlive.eu/live-event/"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: false
-related: [led-vs-projection, stage-lighting, run-of-show]
+related: [confidence-monitor, led-vs-projection, stage-lighting, run-of-show]
 credit: Understand AV
 ads: false
 flow: Camera / Mix / Screen

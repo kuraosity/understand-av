@@ -3,7 +3,7 @@ id: AV016
 cat: lighting
 label: Lighting
 slug: color-temperature
-title: "Color temperature and white balance on stage"
+title: "Color Temperature and White Balance on Stage"
 desc: "Compare two lighting looks on camera and spot mixed light before a panel begins."
 source: "ARRI, Lighting Handbook"
 url: "https://www.arri.com/resource/blob/83996/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf#page=10"

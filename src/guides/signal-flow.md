@@ -3,7 +3,7 @@ id: AV008
 cat: fundamentals
 label: Fundamentals
 slug: signal-flow
-title: "How to draw an AV signal flow diagram"
+title: "How to Draw an AV Signal Flow Diagram"
 desc: "Map a laptop, two displays and a sound system so a technician can isolate a fault during rehearsal."
 source: "Yamaha, Basic audio signal flow"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: false
-related: [what-is-av, pa-system, slide-size]
+related: [di-box, what-is-av, pa-system, slide-size]
 credit: Understand AV
 ads: false
 flow: Source / Route / Output

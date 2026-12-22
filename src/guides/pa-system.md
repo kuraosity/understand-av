@@ -3,7 +3,7 @@ id: AV002
 cat: audio
 label: Audio
 slug: pa-system
-title: "How does a PA system work?"
+title: "How Does a PA System Work?"
 desc: "Follow a voice from the microphone to the back row and learn where to look when the room goes quiet."
 source: "Yamaha, PA Beginners Guide: Speakers"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/equipments/speaker.html"
@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-21"
 draft: false
 featured: false
-related: [led-vs-projection, stage-lighting]
+related: [audio-mixers, led-vs-projection, stage-lighting]
 credit: Understand AV
 ads: false
 ---

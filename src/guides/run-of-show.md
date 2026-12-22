@@ -3,7 +3,7 @@ id: AV017
 cat: production
 label: Production
 slug: run-of-show
-title: "How to write a run of show for an AV crew"
+title: "How to Write a Run of Show for an AV Crew"
 desc: "Turn a vague agenda entry into timed cues for the host, audio operator, graphics desk and stage team."
 source: "Lewis & Clark, Planning a major or complex event"
 url: "https://www.lclark.edu/offices/conferences_and_events/plan-your-event/major-complex-events/planning-a-major-or-complex-event/"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: false
-related: [av-technician, conference-av, imag]
+related: [stage-plot, av-technician, conference-av, imag]
 credit: Understand AV
 ads: false
 flow: Standby / Go / Clear

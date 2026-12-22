@@ -3,7 +3,7 @@ id: AV012
 cat: audio
 label: Audio
 slug: feedback
-title: "Why microphones squeal and how to prevent feedback"
+title: "Why Microphones Squeal and How to Prevent Feedback"
 desc: "Use a walk test to find out where a presenter can speak clearly without triggering a feedback loop."
 source: "Shure, How do I fix my feedback problem?"
 url: "https://service.shure.com/articles/en_US/Knowledge/how-do-i-fix-my-feedback-problem"

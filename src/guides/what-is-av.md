@@ -3,7 +3,7 @@ id: AV004
 cat: fundamentals
 label: Fundamentals
 slug: what-is-av
-title: "What is AV?"
+title: "What Is AV?"
 desc: "Learn the three parts of an audiovisual system through a familiar example, a laptop presentation."
 source: "AVIXA, AV/IT Infrastructure Guidelines for Higher Education"
 url: "https://www.avixa.org/docs/default-source/default-document-library/avit-higher-ed-guidelines-2021.pdf#page=6"

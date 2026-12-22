@@ -3,7 +3,7 @@ id: AV005
 cat: lighting
 label: Lighting
 slug: stage-lighting
-title: "Stage lighting for speakers and panels"
+title: "Stage Lighting for Speakers and Panels"
 desc: "Plan a stage wash that keeps faces visible at the lectern, in a chair and between the two."
 source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-21"
 draft: false
 featured: false
-related: [av-technician, pa-system]
+related: [dmx-lighting, av-technician, pa-system]
 credit: Understand AV
 ads: false
 ---

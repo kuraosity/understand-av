@@ -54,7 +54,7 @@ def run(browser, enabled):
             assert not page.locator("[data-analytics-panel]").is_visible()
         page.get_by_role("button",name="Search guides").click()
         page.get_by_role("searchbox").fill("240-pixel")
-        page.locator("dialog").get_by_role("link",name="How to fit 4:3 slides on a 16:9 event screen").click()
+        page.locator("dialog").get_by_role("link",name="How to Fit 4:3 Slides on a 16:9 Event Screen").click()
         assert "/guides/slide-size/" in page.url
         assert not errors,errors
         context.close()

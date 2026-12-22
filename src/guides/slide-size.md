@@ -3,7 +3,7 @@ id: AV013
 cat: video
 label: Video
 slug: slide-size
-title: "How to fit 4:3 slides on a 16:9 event screen"
+title: "How to Fit 4:3 Slides on a 16:9 Event Screen"
 desc: "Calculate the space a legacy deck will occupy and choose between side bars and a slide redesign."
 source: "Microsoft Support, Change the size of PowerPoint slides"
 url: "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: false
-related: [led-vs-projection, imag, signal-flow]
+related: [led-pixel-pitch, led-vs-projection, imag, signal-flow]
 credit: Understand AV
 ads: false
 flow: 4:3 / Fit / 16:9

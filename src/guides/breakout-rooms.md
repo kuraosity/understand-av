@@ -3,7 +3,7 @@ id: AV018
 cat: production
 label: Production
 slug: breakout-rooms
-title: "How to staff simultaneous breakout rooms"
+title: "How to Staff Simultaneous Breakout Rooms"
 desc: "Map competing session starts and decide where a dedicated technician or a shared support person makes sense."
 source: "Clarity Experiences, Breakout session design and AV"
 url: "https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences"
@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
 featured: false
-related: [av-technician, compare-av-quotes, run-of-show]
+related: [conference-av-equipment-checklist, av-technician, compare-av-quotes, run-of-show]
 credit: Understand AV
 ads: false
 flow: Room A / Room B / Room C
