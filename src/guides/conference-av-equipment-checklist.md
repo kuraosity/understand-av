@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: conference-av-equipment-checklist
 title: "Conference AV Equipment Checklist"
-desc: "Print a one-page room check for microphones, slides, accessibility, recording, and handoff before doors open."
+desc: "A one-page checklist for the last walk through the room before the audience arrives."
 source: "ATALM, event specification worksheet"
 url: "https://www.atalm.org/wp-content/uploads/2025/05/Event-Specification-Worksheet.pdf#page=16"
 author: Understand AV

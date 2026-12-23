@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: av-rfp
 title: "How to Write an AV Request for Proposal"
-desc: "Give bidders the same room schedule, responsibilities, and acceptance checks with an editable two-page AV RFP."
+desc: "Bidders need to know when the room is available as much as what goes in it. Here’s a two-page AV request for proposal you can edit."
 source: "Chiefs of Ontario, conference AV request for proposals"
 url: "https://chiefs-of-ontario.org/wp-content/uploads/2025/04/FNCWC-RFP-AV-Final.pdf"
 author: Understand AV

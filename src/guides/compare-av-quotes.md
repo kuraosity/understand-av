@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: compare-av-quotes
 title: "How to Compare Two Event AV Quotes"
-desc: "Work through a sample budget and uncover differences in staffing, venue charges, and rehearsal coverage."
+desc: "Two companies quoted the same conference. Did both include the rehearsal? Here’s where to look for differences in the fine print."
 source: "PCMA, AV labor and event budgets"
 url: "https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/"
 author: Understand AV

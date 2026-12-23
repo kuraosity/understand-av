@@ -12,17 +12,92 @@ export function getStaticPaths(){
  terms:['Terms of Use','Our guides provide general education. Confirm site-specific decisions with the venue and qualified professionals. Follow equipment documentation and venue requirements. Illustrations are conceptual. Links to other sites are provided for reference. Contact us about reuse of our content.'],
  '404':['Page Not Found','This address does not match a published page. Browse the guide library to find another article.']
  }
- const pages:any[]=[['','Event Planning and Audiovisual Guides'],['articles','All Guides'],...Object.entries(info).map(([key,[title,...copy]])=>[key,title,{copy}]),...posts.map(p=>['guides/'+p.slug,p.title,{p}]),...topics.map(t=>[t.key,t.label+' Guides',{category:t.key}])]
+ const pages:any[]=[['','AV Guides and Interactive Tools'],['tools','AV Tools and Calculators'],['articles','All Guides'],...Object.entries(info).map(([key,[title,...copy]])=>[key,title,{copy}]),...posts.map(p=>['guides/'+p.slug,p.title,{p}]),...topics.map(t=>[t.key,t.label+' Guides',{category:t.key}])]
  return pages.map(([path,title,data])=>({params:{path:path||undefined},props:{title,...data}}))
 }
 const {title,p,category,copy}=Astro.props as any
 const home=Astro.url.pathname==='/'
 const guide=(slug:string)=>posts.find(g=>g.slug===slug)!
-const paths=[
- ['Plan an Event','venue-walkthrough','compare-av-quotes','breakout-rooms'],
- ['Solve a Problem','signal-flow','feedback','slide-size'],
- ['Learn the Basics','what-is-av','av-glossary','pa-system']
-]
+const tools:Record<string,string>={
+  "audio-mixers": "Mixer channels and routing",
+  "av-glossary": "Search AV terms",
+  "av-rfp": "AV request for proposal",
+  "av-technician": "Crew handoff",
+  "breakout-rooms": "Breakout timing",
+  "color-temperature": "White balance",
+  "compare-av-quotes": "Compare AV quotes",
+  "conference-av-equipment-checklist": "Equipment checklist",
+  "conference-av": "Conference planning checklist",
+  "confidence-monitor": "Presenter monitor routing",
+  "di-box": "DI box selection",
+  "dmx-lighting": "DMX address calculator",
+  "event-av-cost": "AV budget calculator",
+  "feedback": "Audio feedback check",
+  "hdmi-vs-sdi": "HDMI and SDI compatibility",
+  "imag": "Camera delay",
+  "in-house-av": "Venue responsibilities",
+  "led-pixel-pitch": "LED wall resolution",
+  "led-vs-projection": "Projector throw distance",
+  "microphone-choice": "Microphone selection",
+  "pa-system": "Speaker coverage",
+  "projection-screen-size": "Screen dimensions",
+  "run-of-show": "Rehearse a cue",
+  "signal-flow": "Trace a signal",
+  "slide-size": "Slide aspect ratio",
+  "stage-lighting": "Stage lighting coverage",
+  "stage-plot": "Stage layout",
+  "uplighting": "Uplight spacing",
+  "venue-walkthrough": "Load-in timing",
+  "what-is-av": "Follow a presentation"
+}
+const shortcuts:Record<string,string[]>={
+  "audio": [
+    "audio-mixers",
+    "di-box",
+    "feedback",
+    "microphone-choice",
+    "pa-system"
+  ],
+  "video": [
+    "hdmi-vs-sdi",
+    "confidence-monitor",
+    "imag",
+    "projection-screen-size",
+    "slide-size",
+    "led-vs-projection",
+    "led-pixel-pitch"
+  ],
+  "production": [
+    "stage-plot",
+    "av-technician",
+    "run-of-show"
+  ],
+  "lighting": [
+    "color-temperature",
+    "stage-lighting",
+    "uplighting",
+    "dmx-lighting"
+  ],
+  "fundamentals": [
+    "what-is-av",
+    "av-glossary",
+    "signal-flow"
+  ],
+  "event-planning": [
+    "event-av-cost",
+    "compare-av-quotes",
+    "av-rfp",
+    "breakout-rooms",
+    "conference-av-equipment-checklist",
+    "in-house-av",
+    "venue-walkthrough",
+    "conference-av"
+  ]
+}
+const directory=Astro.url.pathname==='/tools/'
+
+
+
 const cases=['conference-av','venue-walkthrough','breakout-rooms','compare-av-quotes','run-of-show','av-glossary'].map(guide)
 const index=cases.findIndex(g=>g.slug===p?.slug)
 const labels=['When a Laptop Can’t Be Shared','One Elevator, Two Deliveries','Who Answers the 10:12 Call?','When the Lower Bid Costs More','Stop Recording before the Panel','Which Screen Faces the Speaker?']
@@ -47,7 +122,7 @@ const hero=posts[0],cats=topics.map(t=>[t.key,t.label])
 const list=p?relatedPosts(p):category?categoryPosts(category):[]
 
 const url=new URL(Astro.url.pathname,Astro.site).href
-const desc=(category&&topics.find(t=>t.key===category)?.intro)||p?.desc||copy?.[0]||(home?'Practical audiovisual guides for event planners and technicians. Learn AV planning, sound systems, displays, lighting, and production.':'Browse practical audiovisual guides by topic from Understand AV.')
+const desc=directory?'Free AV calculators, interactive diagrams, and practice exercises grouped by topic. Jump straight to a tool inside its guide.':(category&&topics.find(t=>t.key===category)?.intro)||p?.desc||copy?.[0]||(home?'Free AV guides and interactive tools for live events. Size a screen, trace a signal, or plan the sound for a conference.':'Browse practical audiovisual guides by topic from Understand AV.')
 const publisher='ca-pub-4028590679673254'
 const live=process.env.CONTEXT==='production' && process.env.PUBLIC_LAUNCH!=='no'
 const cmp=live && process.env.UAV_GOOGLE_CMP==='enabled'
@@ -59,7 +134,7 @@ const isIndexable=live&&!errorPage
 const cover=(g:any)=>'/'+g.slug+'-cover.webp'
 const pageImage=absolute(p?cover(p):category?cover(list[0]):cover(hero))
 const archive=[...posts].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'en'))
-const revised=archive.filter(g=>g!==hero&&!['event-av-cost','av-rfp','conference-av-equipment-checklist'].includes(g.slug)).slice(0,3)
+
 const org={'@type':'Organization','@id':root+'#publisher',name:'Understand AV',url:absolute('/about/'),logo:{'@type':'ImageObject',url:absolute('/icon.png')}}
 const breadcrumbs=p?[['Home','/'],[p.label,'/'+p.cat+'/'],[title,url]]:category?[['Home','/'],[title,url]]:[['Home','/'],[title,url]]
 const schema={'@context':'https://schema.org','@graph':[
@@ -70,7 +145,7 @@ const schema={'@context':'https://schema.org','@graph':[
  ]}
 
 ---
-<!doctype html><html lang="en"><head><meta name="uav-release" content="github-11-final"/><meta name="referrer" content="strict-origin-when-cross-origin"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<!doctype html><html lang="en"><head><meta name="uav-release" content="github-12"/><meta name="referrer" content="strict-origin-when-cross-origin"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title} | Understand AV</title><meta name="description" content={desc.slice(0,175)}/><link rel="canonical" href={url}/>
 {!isIndexable&&<meta name="robots" content="noindex"/>}
 <link rel="icon" href="/icon.png"/><meta property="og:title" content={title}/><meta property="og:url" content={url}/><meta property="og:type" content={p?'article':'website'}/><meta property="og:description" content={desc}/><meta property="og:image" content={pageImage}/><meta property="og:site_name" content="Understand AV"/><meta property="og:locale" content="en_US"/><meta name="twitter:title" content={title}/><meta name="twitter:image" content={pageImage}/><meta name="twitter:description" content={desc}/><meta name="twitter:card" content="summary_large_image"/>
@@ -78,35 +153,48 @@ const schema={'@context':'https://schema.org','@graph':[
 <script is:inline src="/choices.js" data-analytics={analytics&&!errorPage?'enabled':'disabled'} data-cmp={cmp&&!errorPage?'enabled':'disabled'}></script>
 <script is:inline src="/reader.js" defer></script><script is:inline src="/search.js" defer></script>{audioLab&&<script is:inline defer src="/audio-lab.js"></script>}{videoLab&&<script is:inline defer src="/video-lab.js"></script>}{stageLab&&<script is:inline defer src="/stage-lab.js"></script>}{planningLab&&<script is:inline defer src="/planning-lab.js"></script>}{basicsLab&&<script is:inline defer src="/basics-lab.js"></script>}{workshop&&!basicsLab&&!audioLab&&!videoLab&&!stageLab&&!planningLab&&<script is:inline defer src="/guide-tools.js"></script>}</head>
 <body><a class="skip" href="#main-content">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/icon.png" width="40" height="40" alt=""/>Understand <span>AV</span></a>
-<nav><a href="/articles/">All Guides</a>{cats.map(([k,v])=><a aria-current={category===k?"page":undefined} class:list={{active:p?.cat===k}} href={'/'+k+'/'}>{v}</a>)}</nav>
+<nav aria-label="Main"><a href="/articles/">All Guides</a><a href="/tools/">Tools</a><a href="/#topics">Topics</a><a href="/#downloads">Downloads</a><a href="/guides/av-glossary/">Glossary</a></nav>
 <button aria-label="Search guides" data-search-open><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></button>
-<details><summary>Menu</summary><nav><a href="/#tools">Workshops</a><a href="/#downloads">Downloads</a><a href="/articles/">All Guides</a>{cats.map(([k,v])=><a aria-current={category===k?"page":undefined} class:list={{active:p?.cat===k}} href={'/'+k+'/'}>{v}</a>)}</nav></details></div></header>
+<details><summary>Menu</summary><nav><a href="/tools/">Tools</a><a href="/#downloads">Downloads</a><a href="/guides/av-glossary/">Glossary</a><a href="/articles/">All Guides</a>{cats.map(([k,v])=><a aria-current={category===k?"page":undefined} class:list={{active:p?.cat===k}} href={'/'+k+'/'}>{v}</a>)}</nav></details></div></header>
 <dialog data-guide-search aria-labelledby="search-title"><form method="dialog"><button aria-label="Close search">Close</button></form><h2 id="search-title">Search Guides</h2><input type="search" aria-label="Search guides" autofocus placeholder="Try microphones or lighting"/><p data-search-status role="status">Search our guides.</p><div data-search-results></div><a href="/articles/">Browse all guides →</a></dialog>
 <main tabindex="-1" class="wrap" id="main-content">
 
 
-{category==='audio'&&<section class="kit"><small>Audio workshop</small><h2>Practice a Sound Check</h2><div>{[['audio-mixers','Move a Fader'],['di-box','Choose a DI'],['feedback','Trace Feedback'],['microphone-choice','Choose a Microphone'],['pa-system','Check Coverage']].map(([slug,name])=><a href={guide(slug).href+'#workshop'}><strong>{name} →</strong><span>Open exercise</span></a>)}</div></section>}
-{category==='video'&&<section class="kit"><small>Video workshop</small><h2>Plan a Video Setup</h2><div>{[['hdmi-vs-sdi', 'Signal Compatibility'], ['confidence-monitor', 'Presenter Routing'], ['imag', 'Frame Delay'], ['projection-screen-size', 'Screen Dimensions'], ['slide-size', 'Aspect Ratio Preview'], ['led-vs-projection', 'Lens Distance']].map(([slug,name])=><a href={guide(slug).href+'#workshop'}><strong>{name} →</strong><span>Open exercise</span></a>)}</div></section>}
-{category==='production'&&<section class="kit"><small>Production workshop</small><h2>Prepare the Next Cue</h2><div>{[['stage-plot', 'Stage Layout'], ['av-technician', 'Shift Handoff'], ['run-of-show', 'Cue Practice']].map(([slug,name])=><a href={guide(slug).href+'#workshop'}><strong>{name} →</strong><span>Open exercise</span></a>)}</div></section>}
-{category==='lighting'&&<section class="kit"><small>Lighting workshop</small><h2>Rehearse a Lighting Setup</h2><div>{[['color-temperature', 'White Balance'], ['stage-lighting', 'Stage Coverage'], ['uplighting', 'Fixture Spacing'], ['dmx-lighting', 'DMX Patch']].map(([slug,name])=><a href={guide(slug).href+'#workshop'}><strong>{name} →</strong><span>Open exercise</span></a>)}</div></section>}
-{category==='fundamentals'&&<section class="kit"><small>Fundamentals</small><h2>Start with a Real Room</h2><div>{[['what-is-av','Trace a Presentation'],['av-glossary','Search the Glossary']].map(([slug,name])=><a href={guide(slug).href+'#workshop'}><strong>{name} →</strong><span>Open exercise</span></a>)}</div></section>}
-{category==='event-planning'&&<section class="kit"><small>Planning workshop</small><h2>Build a Conference Plan</h2><div>{[['event-av-cost', 'Budget Calculator'], ['compare-av-quotes', 'Bid Comparison'], ['av-rfp', 'Room Scope Builder'], ['breakout-rooms', 'Room Transition Timing'], ['conference-av-equipment-checklist', 'Room Readiness'], ['in-house-av', 'Venue Responsibility Review'], ['venue-walkthrough', 'Access Window Check'], ['conference-av', 'Room Brief']].map(([slug,name])=><a href={guide(slug).href+'#workshop'}><strong>{name} →</strong><span>Open exercise</span></a>)}</div></section>}
-{home&&<><div class="mast"><h1>Audiovisual Production, Explained.</h1><p>Plan a conference, trace a signal, or troubleshoot a live show. Explore practical guides and interactive tools for event planners and AV crews.</p><div class="quick" role="navigation" aria-label="Resources"><a href="#tools">Workshops</a><a href="#scenarios">Scenarios</a><a href="#downloads">Downloads</a><a href="/guides/av-glossary/">AV Glossary</a></div></div><a class="hero" href={hero.href}><img src={cover(hero)} alt="Illustrated conference stage with a presenter, screen, and loudspeakers" width="800" height="450" fetchpriority="high"/><div><small>Featured Guide</small><h2>{hero.title}</h2><p>{hero.desc}</p><b>Read the guide　→</b></div></a>
-<div class="tasks">{paths.map(([label,...links],i)=><section><h2>{label}</h2><p>{['Prepare for a venue visit, compare quotes, and plan crew coverage.','Find the fault in a sound system, video path, or slide deck.','Get familiar with AV terms and follow sound through a PA.'][i]}</p>{links.map(guide).map(g=><a href={g.href}>{g.title}</a>)}</section>)}</div>
-<section class="kit" id="tools"><small>Production workshop</small><h2>Interactive AV Workshops</h2><div>{[['led-pixel-pitch','LED Canvas'],['dmx-lighting','DMX Addresses'],['signal-flow','Trace a Signal'],['run-of-show','Practice a Cue'],['conference-av','Room Brief'],['projection-screen-size','Screen Dimensions']].map(([slug,name])=><a href={guide(slug).href+'#workshop'}><strong>{name} →</strong><span>{['Calculate wall resolution','Check a fixture patch','Find a missing recording','Rehearse a playback cue','Track six room checks','Measure the active image'][['led-pixel-pitch','dmx-lighting','signal-flow','run-of-show','conference-av','projection-screen-size'].indexOf(slug)]}</span></a>)}</div></section>
-<section class="kit" id="downloads"><small>Planning resources</small><h2>Conference AV Downloads</h2>
-<div>{[['event-av-cost','Budget Worksheet','Excel'],['av-rfp','AV Request for Proposal','Word'],['conference-av-equipment-checklist','Room Checklist','PDF']].map(([slug,name,format])=><a href={guide(slug).href}><strong>{name} →</strong><span>Guide + {format} download</span></a>)}</div></section>
-<div class="heading"><h2>Latest Guides</h2><a href="/articles/">All Guides →</a></div>
-<div class="grid">{revised.map(g=><a href={g.href}><img src={cover(g)} width="400" height="225" alt="" loading="lazy"/><small>{g.label}</small><h3>{g.title}</h3><p>{g.desc}</p></a>)}</div><section class="series" id="scenarios"><small>Worked examples</small><h2>One Conference, Six Decisions</h2>
-<p>Follow a fictional two-day event for 300 people. Start with a scheduling conflict or pick the decision you face today.</p>
-<div>{cases.map((g,i)=><a href={g.href+'#exercise'}><b>0{i+1}</b>{labels[i]}</a>)}</div></section></>}
+
+
+
+
+
+
+{home&&<div class="front">
+<section class="opening"><div><h1>The World of AV, <em>Explained.</em></h1>
+<p>Can the back row hear the speaker and read the slides? Find out with free guides and tools for live events.</p>
+<div class="actions"><a href="/tools/">Explore tools →</a><a href="/articles/">Browse guides</a></div></div>
+<a class="scene" href="/guides/conference-av/"><img src="/conference-av-cover.webp" alt="" width="800" height="450" fetchpriority="high"/><strong>Plan AV for a conference →</strong></a></section>
+<section id="tools"><div class="lineup"><h2>Try It Yourself</h2><a href="/tools/">All tools →</a></div>
+<div class="featured">{[['projection-screen-size','Size a screen'],['pa-system','Check speaker coverage'],['led-pixel-pitch','Calculate LED resolution'],['signal-flow','Trace a signal']].map(([slug,label])=><a href={guide(slug).href+'#workshop'}><img src={cover(guide(slug))} width="400" height="225" alt=""/>{label} →</a>)}</div></section>
+<section id="topics"><h2>Explore by Topic</h2><div class="shelf">{topics.map(t=><a href={'/'+t.key+'/'}><img src={'/'+t.key+'.webp'} alt="" width="160" height="90" loading="lazy"/>{t.label} →</a>)}</div></section>
+<section id="scenarios"><small>Behind the show</small><h2>One Conference, Six Decisions</h2><p>Rehearsal starts at 8. Catering has the freight elevator until 7:30. Your crew needs 50 minutes. What would you change?</p><a href={cases[1].href+'#exercise'}>Work through the scenario →</a></section>
+<section id="downloads"><h2>Free Planning Resources</h2><div class="shelf">{[['event-av-cost','Budget worksheet','Excel'],['av-rfp','AV proposal request','Word'],['conference-av-equipment-checklist','Room checklist','PDF']].map(([slug,label,ext])=><a href={guide(slug).href}><div>{label} →<small>Guide + {ext}</small></div></a>)}</div></section>
+</div>}
+{directory&&<section class="directory"><h1>AV Tools and Calculators</h1><p>Each tool opens inside its guide. Try an example, then scroll up for the explanation.</p>
+<div class="actions">{topics.map(t=><a href={'#'+t.key}>{t.label}</a>)}</div>
+{topics.map(t=><section id={t.key}><h2>{t.label}</h2><div class="shelf">{categoryPosts(t.key).map(g=><a href={g.href+'#workshop'}><img alt="" src={cover(g)} width="160" height="90" loading="lazy"/>{tools[g.slug]} →</a>)}</div></section>)}</section>}
+
+
+
+
+
+
+
+
 {!home&&!errorPage&&<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{breadcrumbs.map(([name,path],i)=><li>{i===breadcrumbs.length-1?<span aria-current="page">{name}</span>:<a href={path}>{name}</a>}</li>)}</ol></nav>}
-{p&&<div class="reading"><article><h1>{title}</h1><p class="intro">{p.desc}</p><div class="by">By <a href="/editorial-standards/">{p.author}</a> · <time datetime={p.date}>{p.date}</time>{p.updated&&<> · Updated <time datetime={p.updated}>{p.updated}</time></>} · {Math.ceil(p.body.split(/\s+/).length/200)} min read</div><img src={cover(p)} width="1280" height="720" alt="" fetchpriority="high"/><div class="guide-nav">{workshop&&<a href="#workshop">Workshop ↓</a>}{index>=0&&<a href="#exercise">Conference Example ↓</a>}{sections.length>0&&<details class="contents"><summary>In This Guide</summary><ol>{sections.map(m=><li><a href={'#'+m[1]}>{m[2]}</a></li>)}</ol></details>}</div><section set:html={body}/><a class="jump" href="#main-content">Back to Top ↑</a>
+{p&&<div class="reading"><article><h1>{title}</h1><p class="intro">{p.desc}</p><div class="by">By <a href="/editorial-standards/">{p.author}</a> · <time datetime={p.date}>{p.date}</time>{p.updated&&<> · Updated <time datetime={p.updated}>{p.updated}</time></>} · {Math.ceil(p.body.split(/\s+/).length/200)} min read</div><img src={cover(p)} width="1280" height="720" alt="" fetchpriority="high"/><div class="guide-nav">{workshop&&<a href="#workshop">{tools[p.slug]} ↓</a>}{index>=0&&<a href="#exercise">Conference Example ↓</a>}{sections.length>0&&<details class="contents"><summary>In This Guide</summary><ol>{sections.map(m=><li><a href={'#'+m[1]}>{m[2]}</a></li>)}</ol></details>}</div><section set:html={body}/><a class="jump" href="#main-content">Back to Top ↑</a>
 {index>=0&&<a class="continue" href={cases[next].href+'#exercise'}>{next?'Next decision':'Return to the first decision'} · {labels[next]} →</a>}<hr/><h2>Further Reading</h2><a href={p.url}>{p.source} ↗</a><p><a href="/contact/">Suggest a correction</a></p></article>
 <section class="rail"><small>Keep Reading</small>{list.map(g=><a href={g.href}>{g.title}</a>)}<a href="/articles/">All Guides →</a></section></div>}
 {copy?<article><h1>{title}</h1>{copy.map((x:string)=><p>{x}</p>)}
 {title==='About Understand AV'&&<>
-<h2>Why We Publish</h2>
+<h2>Why We Publish</h2><p>AV is easier to understand when you can see what changes. Move a seat on a diagram, swap a lens, or give a panelist a microphone and see what that means for the rest of the room.</p>
 <p>A proposal says “two wireless microphones.” Will that cover a moderator, two panelists, and questions from the floor? The answer depends on who needs to speak at the same time and who can pass a microphone.</p>
 <p>We started Understand AV to help people ask those questions while there’s still time to change the plan.</p>
 <h2>What You’ll Find Here</h2>
@@ -158,21 +246,23 @@ const schema={'@context':'https://schema.org','@graph':[
 </section>}<a href="mailto:Kuraosity@gmail.com">Kuraosity@gmail.com</a><p><a href="/articles/">Browse all guides →</a></p></article>:<>
 {category&&<><h1>{title}</h1><p class="intro">{desc}</p>
 <a class="hero" href={list[0].href}><img src={cover(list[0])} alt="" width="800" height="450"/><div><small>Start here</small><h2>{list[0].title}</h2><p>{list[0].desc}</p><b>Read the guide →</b></div></a>
+<div class="actions" aria-label="Related tools" role="group">{shortcuts[category].map(slug=><a href={guide(slug).href+"#workshop"}>{tools[slug]} →</a>)}</div>
 {list.slice(1).map(g=><a class="guideRow" href={g.href}><img src={cover(g)} alt="" width="200" height="113" loading="lazy"/><div><h2>{g.title}</h2><p>{g.desc}</p></div></a>)}</>}
-{!category&&!p&&<>
-{home?<div class="heading"><h2>Explore by Topic</h2><a href="/articles/">All Guides →</a></div>:<h1>{title}</h1>}
-{home?<div class="catalog">{topics.map(t=><section><a class="topic" href={'/'+t.key+'/'}><img src={'/'+t.key+'-thumb.webp'} width="80" height="45" loading="lazy" alt=""/>{t.label} →</a>{categoryPosts(t.key).slice(0,3).map(g=><a class="entry" href={g.href}>{!home&&<img src={cover(g)} width="96" height="54" alt="" loading="lazy"/>}{g.title}</a>)}<a class="more" href={'/'+t.key+'/'}>View All {t.label} Guides →</a></section>)}</div>:<section class="catalog library" aria-label="Guide library">
+
+{!category&&!p&&!home&&!directory&&<>
+<h1>{title}</h1>
+<section class="catalog library" aria-label="Guide library">
 <div class="sorters" hidden>
 <label>Topic<select id="filter-topic"><option value="">All topics</option>{topics.map(t=><option value={t.key}>{t.label}</option>)}</select></label>
 <label>Sort by<select id="sort-guides"><option value="recent">Newest first</option><option value="alpha">Title A to Z</option></select></label>
 <span role="status">{archive.length} guides</span></div>
-<div id="guide-list">{archive.map(g=><a class="guideRow" data-topic={g.cat} data-date={g.date} href={g.href}><img src={cover(g)} width="200" height="113" loading="lazy" alt=""/><div><small>{g.label}</small><h2>{g.title}</h2><p>{g.desc}</p></div></a>)}</div></section>}</>}
+<div id="guide-list">{archive.map(g=><a class="guideRow" data-topic={g.cat} data-date={g.date} href={g.href}><img src={cover(g)} width="200" height="113" loading="lazy" alt=""/><div><small>{g.label}</small><h2>{g.title}</h2><p>{g.desc}</p></div></a>)}</div></section></>}
 
 
 
-{home&&<aside><div><h2>About Understand AV</h2><p>We curate technical resources and turn common production questions into practical guides for planners and crews.</p></div><a href="/about/">About the publication →</a></aside>}</>}
+</>}
 </main>
-<footer><div class="wrap"><strong>Understand AV</strong><p>Audiovisual Production, Explained. <a href="mailto:Kuraosity@gmail.com">Send a Correction</a></p><div>{['articles','about','contact','editorial-standards','privacy','cookies','terms'].map(k=><a href={'/'+k+'/'}>{k==='articles'?'All Guides':k.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}</a>)}</div><a class="privacy-link" href="/cookies/#preferences">Privacy Choices</a> <button class="privacy-link" data-analytics-open hidden type="button">Analytics choices</button><p>© 2026 Understand AV · A Kuraosity project</p></div></footer><section id="analytics-choices" class="analytics-choice" data-analytics-panel hidden aria-label="Analytics choices">
+<footer><div class="wrap"><strong>Understand AV</strong><p>The World of AV, Explained. <a href="mailto:Kuraosity@gmail.com">Send a Correction</a></p><div>{['articles','about','contact','editorial-standards','privacy','cookies','terms'].map(k=><a href={'/'+k+'/'}>{k==='articles'?'All Guides':k.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}</a>)}</div><a class="privacy-link" href="/cookies/#preferences">Privacy Choices</a> <button class="privacy-link" data-analytics-open hidden type="button">Analytics choices</button><p>© 2026 Understand AV · A Kuraosity project</p></div></footer><section id="analytics-choices" class="analytics-choice" data-analytics-panel hidden aria-label="Analytics choices">
 <div><button type="button" class="dismiss" data-analytics-close aria-label="Close analytics choices">×</button><strong>Optional analytics</strong><p>We use Google Analytics cookies to learn which guides people read. Change your choice in the footer. <a href="/privacy/">Privacy policy</a></p><p data-analytics-status role="status">Analytics off until you allow it.</p></div>
 <div class="analytics-actions"><button type="button" data-analytics-no aria-pressed="false">Decline analytics</button><button type="button" data-analytics-yes aria-pressed="false">Allow analytics</button></div>
 </section></body></html>

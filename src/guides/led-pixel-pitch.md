@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: led-pixel-pitch
 title: "LED Wall Pixel Pitch Explained"
-desc: "Estimate the pixel grid of an LED wall and see what a smaller pitch changes for slide layouts and video."
+desc: "Two LED walls can be the same size and show different amounts of detail. Pixel pitch helps explain why."
 source: "Planar, pixel pitch and viewing distance"
 url: "https://www.planar.com/blog/2025/what-is-pixel-pitch-and-why-does-it-matter/"
 author: Understand AV

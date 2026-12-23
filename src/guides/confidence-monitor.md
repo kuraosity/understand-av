@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: confidence-monitor
 title: "What Is a Confidence Monitor?"
-desc: "Choose what the speaker sees at their feet and rehearse the difference between notes, slides, and a countdown."
+desc: "The audience sees the slides. What should the presenter see when they look down?"
 source: "Craft Productions, confidence monitors for presenters"
 url: "https://craft.productions/blog/audio-visual-equipment/what-is-a-confidence-monitor/"
 author: Understand AV

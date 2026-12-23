@@ -4,7 +4,7 @@ cat: fundamentals
 label: Fundamentals
 slug: hdmi-vs-sdi
 title: "HDMI vs. SDI for Live Events"
-desc: "Map the path from a presentation laptop to a video switcher and check conversion direction, format, and sound."
+desc: "Your laptop has HDMI and the switcher takes SDI. Which way does the converter need to work?"
 source: "Blackmagic Design, Micro Converter HDMI to SDI 3G technical specifications"
 url: "https://www.blackmagicdesign.com/products/microconverters/techspecs/W-CONU-11"
 author: Understand AV

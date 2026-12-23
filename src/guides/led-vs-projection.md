@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: led-vs-projection
 title: "LED Walls vs. Projection for Events"
-desc: "Compare room light, viewing distance, and stage space using the same slide on both displays."
+desc: "Is there enough distance between the lens and the screen? Compare lens placement and room light before choosing between projection and LED."
 source: "Barco, Comparing video wall technologies"
 url: "https://www.barco.com/it/news/news-insights/2021-03-04-video-wall-in-corporate-lobby"
 author: Understand AV

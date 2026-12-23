@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: feedback
 title: "Why Microphones Squeal and How to Prevent Feedback"
-desc: "Use a walk test to find out where a presenter can speak clearly without triggering a feedback loop."
+desc: "The mic only rings when the presenter leaves the lectern. Where they’re standing is a clue."
 source: "Shure, Audio Systems Guide for Music Educators"
 url: "https://www.shure.com/en-US/docs/education/audio-systems-guide-for-music-educators"
 author: Understand AV

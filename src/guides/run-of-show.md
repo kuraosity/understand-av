@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: run-of-show
 title: "How to Write a Run of Show for an AV Crew"
-desc: "Turn a vague agenda entry into timed cues for the host, audio operator, graphics desk, and stage team."
+desc: "“Play video” sounds simple until someone has to call the cue. Here’s how the crew knows exactly when to roll."
 source: "Lewis & Clark, Planning a major or complex event"
 url: "https://www.lclark.edu/offices/conferences_and_events/plan-your-event/major-complex-events/planning-a-major-or-complex-event/"
 author: Understand AV

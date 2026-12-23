@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: slide-size
 title: "How to Fit 4:3 Slides on a 16:9 Event Screen"
-desc: "Calculate the space a legacy deck will occupy and choose between side bars and a slide redesign."
+desc: "What happens when you put a 4:3 presentation on a widescreen display? Preview the side bars or see what cropping would cut off."
 source: "Microsoft Support, Change the size of PowerPoint slides"
 url: "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides"
 author: Understand AV

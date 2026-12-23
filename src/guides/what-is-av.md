@@ -4,7 +4,7 @@ cat: fundamentals
 label: Fundamentals
 slug: what-is-av
 title: "What Is AV? How Sound and Video Work at Live Events"
-desc: "Learn the three parts of an audiovisual system through a familiar example, a laptop presentation."
+desc: "You’ve plugged a laptop into a screen. Where does the sound go? That small setup contains the basics of an AV system."
 source: "Yamaha, PA beginners guide to a simple system"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/setting/simple-pa.html"
 author: Understand AV

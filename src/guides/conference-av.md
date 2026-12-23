@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: conference-av
 title: "How to Plan AV for a Conference"
-desc: "Turn a program into a room-by-room AV brief, from the opening keynote to the last audience question."
+desc: "Your agenda says “panel discussion.” Your AV crew needs to know how many people will speak and where the questions will come from."
 source: "Shure, Audio Systems Guide for Meetings and Conferences"
 url: "https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31"
 author: Understand AV

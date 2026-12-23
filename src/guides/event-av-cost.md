@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: event-av-cost
 title: "How Much Does Event AV Cost?"
-desc: "Price a conference room by room, separate labor from equipment and test a change in scope with an editable budget."
+desc: "An extra hour of rehearsal can change the cost of an entire crew. Try it in a sample conference budget."
 source: "Thomas Jefferson University, classroom AV pricing example"
 url: "https://academiccommons.jefferson.edu/av-pricing.cfm"
 author: Understand AV

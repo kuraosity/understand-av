@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: venue-walkthrough
 title: "An AV Checklist for Your Venue Walkthrough"
-desc: "Walk three routes through a venue and come away with measurements, photos, and a list of decisions."
+desc: "How long does it take to get a cart from the loading dock to the ballroom? Time the trip during your next venue visit."
 source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
 author: Understand AV

@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: audio-mixers
 title: "Digital vs. Analog Audio Mixers"
-desc: "Choose a console by tracing a panel discussion, a separate recording mix, and the changeover between operators."
+desc: "A panel sounds fine in the room, but one voice is missing from the recording. Which mixer controls would you check?"
 source: "Yamaha, Aux Sends and Returns"
 url: "https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/"
 author: Understand AV

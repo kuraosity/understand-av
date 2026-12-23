@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: projection-screen-size
 title: "How to Choose a Projection Screen Size"
-desc: "Calculate the image height, check the ceiling, and test the smallest detail from the most difficult seat."
+desc: "A screen can fit under the ceiling and still be too small for the chart on slide 12. Start with the view from the back row."
 source: "AVIXA, display image size calculators for different viewing tasks"
 url: "https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations"
 author: Understand AV

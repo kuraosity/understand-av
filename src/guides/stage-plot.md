@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: stage-plot
 title: "How to Create a Stage Plot"
-desc: "Draw a stage from the audience viewpoint, label connections, and plan a keynote-to-panel changeover."
+desc: "A good stage plot tells the crew where to put the equipment and where each connection needs to go."
 source: "Musicians Institute, live concert planning and stage plots"
 url: "https://www.mi.edu/in-the-know/plan-live-concert-beginners-guide-show-advance-stage-plots-load/"
 author: Understand AV

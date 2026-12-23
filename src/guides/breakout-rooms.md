@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: breakout-rooms
 title: "How to Staff Simultaneous Breakout Rooms"
-desc: "Map competing session starts and decide where a dedicated technician or a shared support person makes sense."
+desc: "Two rooms need help at once. Can one technician cover both? The answer often lies in the gaps between sessions."
 source: "Clarity Experiences, Breakout session design and AV"
 url: "https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences"
 author: Understand AV

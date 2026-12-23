@@ -4,7 +4,7 @@ cat: fundamentals
 label: Fundamentals
 slug: av-glossary
 title: "AV Glossary for Live Events and Conferences"
-desc: "Look up live event terminology, decode a conference AV quote, and find out which questions to ask the production team."
+desc: "Someone asked for a confidence monitor. Is that the screen the audience sees? Look up the terms on your quote or cue sheet."
 source: "Cornell University, Location features glossary"
 url: "https://scheduling.cornell.edu/event-scheduling/location-features-glossary"
 author: Understand AV

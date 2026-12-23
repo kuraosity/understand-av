@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: imag
 title: "When Does a Conference Need IMAG?"
-desc: "Decide when a live camera view belongs on the room screens and when a slide deserves the space."
+desc: "When does a close-up of the speaker help the back row more than another view of the slides?"
 source: "Ross Video, Mosaic video processing for IMAG"
 url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV

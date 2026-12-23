@@ -4,7 +4,7 @@ cat: lighting
 label: Lighting
 slug: stage-lighting
 title: "Stage Lighting for Speakers and Panels"
-desc: "Plan a stage wash that keeps faces visible at the lectern, in a chair, and between the two."
+desc: "The lectern looks great. Will the speaker still be visible when they sit down for the interview?"
 source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
 author: Understand AV
