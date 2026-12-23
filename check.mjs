@@ -102,7 +102,7 @@ for(const file of files){
   checked++
  }
  assert(html.includes('href="/cookies/#preferences"')&&html.includes('href="/privacy/"'),file+' missing privacy links')
- assert(html.includes('name="uav-release" content="github-12"'),file+' release marker')
+ assert(html.includes('name="uav-release" content="github-12.1"'),file+' release marker')
  for(const [,href] of html.matchAll(/href="(\/[^"#]*#[^"]+|#[^"]+)"/g)){
   const [path,id]=href.split('#')
   const target=path?read('dist'+path+'index.html'):html
@@ -110,3 +110,14 @@ for(const file of files){
  }
 }
 console.log(checked+' headings checked, section links and privacy entry points verified')
+// Both menus must land on the resource page, with three real download targets.
+for (const file of files) {
+ const header=read('dist/'+file).split('</header>')[0]
+ assert.equal(header.match(/href="\/downloads\/"/g)?.length,2,file+' Downloads navigation')
+}
+for(const file of ['av-budget.xlsx','av-rfp.docx','av-checklist.pdf']){
+ assert(fs.statSync('dist/'+file).size>0)
+ for(const page of ['index.html','downloads/index.html']){
+  assert([...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"')),page+' download '+file)
+ }
+}
