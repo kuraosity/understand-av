@@ -10,9 +10,9 @@ customElements.define('planning-lab',class extends HTMLElement{
  return [pending.length+' open · '+values.filter(x=>x==='Out of scope').length+' out of scope',pending.length?'Follow up on '+pending.join(', '):'Review exclusions and confirm the record with the room lead.']
  }]
  const labs={
- 'event-av-cost':['Estimate a Conference Subtotal',sample+' Crew hours use a flat rate.',[['Main room',3200],['Breakout rooms',2,1],['Per room',550],['Crew members',4,1],['Hours each',8,0.01],['Hourly rate',75],['Venue services',600],['Travel',300]],([main,n,room,crew,hours,rate,v,t])=>{
+ 'event-av-cost':['Estimate a Conference Subtotal',sample+' Crew hours use a flat rate.',[['Main room ($)',3200],['Breakout rooms',2,1],['Per breakout ($)',550],['Crew members',4,1],['Hours each',8,0.01],['Hourly rate ($)',75],['Venue services ($)',600],['Travel ($)',300]],([main,n,room,crew,hours,rate,v,t])=>{
  const labor=crew*hours*rate
- return [money(main+n*room+labor+v+t)+' subtotal','Breakouts '+money(n*room)+' · Crew '+money(labor)+' · Other lines '+money(main+v+t)]
+ return [money(main+n*room+labor+v+t)+' subtotal','Includes '+(crew*hours).toLocaleString('en-US',{maximumFractionDigits:2})+' crew hours at '+money(rate)+' per hour. Excludes tax and any costs outside these lines.']
  }],
  'compare-av-quotes':['Compare Equivalent Scope',sample+' Add only costs excluded from the base bids.',[['A · Base',4800],['B · Base',5400],['A · Rehearsal',350],['B · Rehearsal',0],['A · Operator',450],['B · Operator',0],['Venue cost per option',300]],([a,b,r,s,o,p,v])=>{
  const x=Math.round((a+r+o+v)*100),y=Math.round((b+s+p+v)*100)
@@ -28,7 +28,7 @@ customElements.define('planning-lab',class extends HTMLElement{
  this.innerHTML='<small>Planning workshop</small><h2>'+title+'</h2><p>'+hint+'</p><div class="labgrid">'+fields.map(([label,value,step])=>'<label>'+label+(Array.isArray(value)?'<select>'+value.map(x=>'<option>'+x+'</option>').join('')+'</select>':typeof value==='string'?'<input autocomplete="off" maxlength="120" placeholder="'+value+'">':'<input type="number" min="0" max="'+(step?10000:10000000)+'" step="'+(step||0.01)+'" value="'+value+'">')+'</label>').join('')+'</div><output aria-live="polite"></output><button type="button">Reset</button>'
  const controls=[...this.querySelectorAll('input, select')],out=this.querySelector('output')
  const update=()=>{
- const invalid=controls.findIndex(x=>!x.validity.valid)
+ const invalid=controls.findIndex(x=>!x.validity.valid&& (x.value!==''||x.validity.badInput))
  const empty=controls.findIndex(x=>x.type==='number'&&!x.value)
  const [title,body]=invalid>=0?['Check '+fields[invalid][0],'Use a value between 0 and '+controls[invalid].max+' in increments of '+controls[invalid].step+'.']:empty>=0?['Pending',fields[empty][0]+' is missing. No total calculated.']:calc(controls.map(x=>x.type==='number'?x.valueAsNumber:x.value.trim()||'To confirm'))
  const strong=document.createElement('strong');strong.textContent=title;out.replaceChildren(strong,body)

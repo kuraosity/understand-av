@@ -32,6 +32,6 @@ customElements.define('basics-lab',class extends HTMLElement{
  const [,a,b,c,note]=paths[select.selectedIndex]
  this.querySelector('output').innerHTML='<div class="pathsteps">'+[a,b,c].map((v,i)=>'<div><small>'+['Source','Route','Destination'][i]+'</small><strong>'+v+'</strong></div>').join('')+'</div>'+note
  }
- this.onchange=draw;draw()
+ const reset=document.createElement('button');reset.type='button';reset.textContent='Reset';reset.onclick=()=>{select.selectedIndex=0;draw()};this.append(reset);this.onchange=draw;draw()
  }
 })

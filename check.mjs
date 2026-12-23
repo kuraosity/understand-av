@@ -102,7 +102,7 @@ for(const file of files){
   checked++
  }
  assert(html.includes('href="/cookies/#preferences"')&&html.includes('href="/privacy/"'),file+' missing privacy links')
- assert(html.includes('name="uav-release" content="github-10"'),file+' release marker')
+ assert(html.includes('name="uav-release" content="github-11-final"'),file+' release marker')
  for(const [,href] of html.matchAll(/href="(\/[^"#]*#[^"]+|#[^"]+)"/g)){
   const [path,id]=href.split('#')
   const target=path?read('dist'+path+'index.html'):html
