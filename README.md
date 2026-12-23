@@ -20,3 +20,24 @@ All 30 article covers are original vector compositions authored for Understand A
 
 ## Headline style
 Use publication title case for guide titles. Capitalize the first and last words, nouns, pronouns, adjectives, verbs (including Is and Do), adverbs and major words in hyphenated compounds. Lowercase articles, coordinating conjunctions, short prepositions, infinitive to and vs. in the middle. Preserve technical spelling and acronyms. Use sentence case for instructional subheadings. Set the title once in the guide metadata. Keep published slugs stable.
+
+## Editorial release 08
+
+Use the Oxford comma throughout site copy. Cite technical claims near the relevant passage using the original source. Clearly distinguish worked examples from equipment specifications and venue requirements. Recheck claims when hardware, firmware, or regional rules change.
+
+Build with Node 24 and npm ci, npm run build, npm test, and node preview.mjs. Run workshop-test.py with Python Playwright and CHROME set to Chromium. The five workshops are local exercises. They do not save inputs.
+
+## Release 09
+Open the Audio category to access the five new exercises. The silent fader model assumes unity sends, a fixed input, and no additional processing. The seat model calculates a horizontal angle only. The other three exercises use fictional rehearsal situations. All five work locally and save no answers. Run audio-test.py and workshop-test.py after regenerating preview.html. The standalone preview excludes live advertising and analytics.
+
+## Release 10
+The Video category links to six new local workshops. Verify the example signal formats and lens limits against the selected hardware before use. The aspect ratio preview uses a centered fit or fill on a 1920 × 1080 canvas. The delay tool uses the recording capture rate. Run video-test.py alongside audio-test.py and workshop-test.py after rebuilding the offline preview.
+
+## Release 11
+Lighting and Production link to five new workshops. The swatches, wall drawing, and stage layout are illustrative. Fixture spacing is a preliminary estimate. The shift handoff uses page memory only. Run stage-test.py along with audio-test.py, video-test.py, and workshop-test.py after building the preview. Set CHROME to the path of a local Chromium executable.
+
+## Release 12
+The Event Planning category links to seven planning worksheets plus the existing conference brief. Examples use fictional USD amounts with a flat labor rate. The worksheets do not save or send inputs. Test with planning-test.py after generating the preview, then run stage-test.py, audio-test.py, video-test.py, and workshop-test.py with CHROME set to the local browser executable.
+
+## Release 13
+See RELEASE-13.md for editorial findings and live checks. After generating the preview, run fundamentals-test.py with the existing workshop tests. The searchable glossary enhances a static list, so keep the first unordered list in av-glossary.md reserved for terms.
