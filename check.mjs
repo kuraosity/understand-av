@@ -88,3 +88,25 @@ for(const path of published.keys()){
  covers.add(image)
 }
 console.log(covers.size+' article covers matched')
+
+// Editorial and privacy regression checks run at build time.
+const exceptions=new Set('a an the of in at as by on for or and to vs with from into through without before after between over'.split(' '))
+let checked=0
+for(const file of files){
+ const html=read('dist/'+file)
+ for(const [,text] of html.matchAll(/<h[1-6]\b[^>]*>(.*?)<\/h[1-6]>/gs)){
+  const words=text.replace(/<[^>]+>/g,'').trim().split(/\s+/)
+  for(const [i,w] of words.entries()){
+   if(/^[a-z]/.test(w))assert(i>0&&i<words.length-1&&exceptions.has(w.replace(/[.,]$/,'')),file+' check heading '+text)
+  }
+  checked++
+ }
+ assert(html.includes('href="/cookies/#preferences"')&&html.includes('href="/privacy/"'),file+' missing privacy links')
+ assert(html.includes('name="uav-release" content="github-10"'),file+' release marker')
+ for(const [,href] of html.matchAll(/href="(\/[^"#]*#[^"]+|#[^"]+)"/g)){
+  const [path,id]=href.split('#')
+  const target=path?read('dist'+path+'index.html'):html
+  assert(target.includes('id="'+id+'"'),file+' missing target '+href)
+ }
+}
+console.log(checked+' headings checked, section links and privacy entry points verified')

@@ -5,8 +5,8 @@ label: Video
 slug: imag
 title: "When Does a Conference Need IMAG?"
 desc: "Decide when a live camera view belongs on the room screens and when a slide deserves the space."
-source: "SeeItLive, Live event IMAG"
-url: "https://seeitlive.eu/live-event/"
+source: "Ross Video, Mosaic video processing for IMAG"
+url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV
 date: "2026-12-21"
 updated: "2026-12-22"
@@ -17,15 +17,25 @@ credit: Understand AV
 ads: false
 flow: Camera / Mix / Screen
 ---
-Image magnification, often shortened to IMAG, shows a live camera picture on a display for people in the room. Start with a specific visual detail. Does the last row need to see the presenter’s facial expression, a small object in their hands or the figures in a spreadsheet?
+Image magnification, often shortened to IMAG, shows a live camera picture on a display for people in the room. Start with a specific visual detail. Does the last row need to see the presenter’s facial expression, a small object in their hands, or the figures in a spreadsheet?
 
-## Run a back-row test
+## Read a Delay Measurement in Context
+
+The camera sees a presenter tap the lectern. The audience sees the tap on the wall a moment later. To compare those moments, record a short test with the physical action and its screen image in the same shot. Step through the recording and count the frames between them. Use the test recording’s actual capture rate for the calculation.
+
+For example, six frames at 120 frames per second represent about 50 milliseconds. Six frames at 30 frames per second represent 200 milliseconds. A report that says only “six frames late” leaves the production lead guessing.
+
+[Ross Video discusses processing latency in IMAG systems](https://www.rossvideo.com/products/production-switchers/mosaic/). A processor specification covers only part of the route. Repeat the test through the actual camera, switcher, processor, and display. If an alternate path changes the result, record what changed alongside the measurement.
+
+Treat this as a rehearsal estimate. Recording cadence and screen refresh can shift the apparent first frame. It measures picture delay relative to the stage action. To assess lip sync, listen to the room audio while watching the presenter from an audience seat.
+
+## Run a Back-Row Test
 
 Have someone stand in the planned speaking area and demonstrate a typical gesture. Sit at the rear and then at the outer edge of the seating. Write down which information is lost. A wide shot that shows the whole stage may add little if attendees already see the stage clearly.
 
 For a product demonstration, try a close view of the presenter’s hands. If the important detail is a software menu, send the laptop output directly. A camera aimed at the laptop screen introduces an extra step and may make small labels harder to read.
 
-## Plan three moments on one screen
+## Plan Three Moments on One Screen
 
 Suppose you have one central screen and a presenter introducing a new device.
 
@@ -35,13 +45,13 @@ Suppose you have one central screen and a presenter introducing a new device.
 
 With two independent outputs you might keep the chart on one side and the camera on the other. Test both seating extremes before relying on that split. Two screens carrying the same output cannot show independent views without a routing change.
 
-## Ask what else is included
+## Ask What Else Is Included
 
-Check camera positions against seating, ask who calls the cuts and review lighting on the camera feed. Watch a speaker’s lips while listening to the room sound for distracting delay. Ask separately about recording, permissions and delivery. A live image in the room alone gives you no saved program.
+Check camera positions against seating, ask who calls the cuts and review lighting on the camera feed. Watch a speaker’s lips while listening to the room sound for distracting delay. Ask separately about recording, permissions, and delivery. A live image in the room alone gives you no saved program.
 
 Add the three picture changes to your [run of show](/guides/run-of-show/) so camera and graphics operators can rehearse together.
 
-## Rehearse a handoff between slides and camera
+## Rehearse a Handoff between Slides and Camera
 
 A presenter walks through a chart, points to a small figure, then turns to interview a guest. At the switcher, the temptation is to follow the person as soon as they move. Listen for the last reference to the chart.
 

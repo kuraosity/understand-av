@@ -10,11 +10,13 @@
   let mode=preview?'local':'unknown', dismissed=false, stopped=false, ready=false
   function googleMode(){
     if(preview)return 'local'
-    if(!ready)return 'unknown'
+    if(!cmp)return 'unconfigured'
     try{
       const fc=window.googlefc, status=fc.getGoogleConsentModeValues().analyticsStoragePurposeConsentStatus
       if(typeof status!=='number')return 'unknown'
       const e=fc.ConsentModePurposeStatusEnum
+      if(status===e.CONSENT_MODE_PURPOSE_STATUS_NOT_CONFIGURED)return 'unconfigured'
+      if(!ready)return 'unknown'
       if(status===e.CONSENT_MODE_PURPOSE_STATUS_GRANTED)return 'grant'
       if(status===e.CONSENT_MODE_PURPOSE_STATUS_DENIED)return 'deny'
       if(status===e.CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE)return 'local'
@@ -23,14 +25,17 @@
   }
   let choice=null,loaded=false,expanded=false,failure='',expiryTimer
   const gpc=()=>navigator.globalPrivacyControl===true
+  function blockedSession(){
+    try{return window.sessionStorage?.getItem(failedKey)==='1'}catch{return false}
+  }
   function record(){
     try{
-      try{if(sessionStorage.getItem(failedKey)==='1')return null}catch{}
+      if(blockedSession())return null
       const p=JSON.parse(localStorage.getItem(key))
-      return p&&['yes','no'].includes(p.value)&&Number.isFinite(p.until)&&Date.now()<p.until?p:null
+      return p&&['yes','no'].includes(p.value)&&Number.isFinite(p.until)&&Date.now()<p.until&&p.until<=Date.now()+ttl?p:null
     }catch{return null}
   }
-  function read(){return record()?.value||null}
+  function read(){return blockedSession()?'no':record()?.value||null}
   function save(v){
     if(preview)return true
     try{
@@ -81,6 +86,7 @@
     })
     const s=document.createElement('script')
     s.async=true
+    s.onerror=()=>{failure='Analytics allowed, but measurement could not load. Reload to retry.';paint()}
     s.src='https://www.googletagmanager.com/gtag/js?id='+id
     document.head.appendChild(s)
   }
@@ -88,7 +94,7 @@
     document.querySelectorAll('[data-analytics-open]').forEach(b=>b.hidden=!(production||preview))
     document.querySelectorAll('[data-analytics-panel]').forEach(p=>{
       p.hidden=!(production||preview)||(!expanded&&(dismissed||mode!=='local'||choice!==null||gpc()))
-      const status=gpc()?'Analytics is off (Global Privacy Control).':mode==='unknown'?'Analytics is off. Google has not provided a usable consent status.':mode==='deny'?'Analytics is off. Use Google’s privacy and cookie settings to change consent.':choice==='yes'?'Analytics allowed.':'Analytics is off.'
+      const status=gpc()?'Analytics is off (Global Privacy Control).':mode==='unconfigured'?'Analytics is off. Google has no analytics consent setting for this site.':mode==='unknown'?(failure||'Analytics is off while we wait for Google’s consent status. Reopen these choices to check again.'):mode==='deny'?'Analytics is off. Use Google’s privacy and cookie settings to change consent.':choice==='yes'?'Analytics allowed.':'Analytics is off.'
       p.querySelector('[data-analytics-status]').textContent=failure||status
       const yes=p.querySelector('[data-analytics-yes]')
       yes.disabled=gpc()||!['grant','local'].includes(mode)
@@ -110,11 +116,12 @@
     if(!production)return
     mode=googleMode()
     const local=read()
+    if(blockedSession())failure='Analytics is off. This browser could not save a previous choice. Choose again to retry.'
     const allowed=!stopped&&!gpc()&&local!=='no'&&(mode==='grant'||(mode==='local'&&local==='yes'))
     choice=allowed?'yes':(mode==='local'&&!local&&!gpc()?null:'no')
     if(allowed)start()
     else if(loaded)retire(true)
-    else if(mode!=='unknown'||ready)clearAnalytics()
+    else if(mode==='deny'||mode==='local'||local==='no'||gpc())clearAnalytics()
     if(expiryTimer)clearTimeout(expiryTimer)
     const until=record()?.until
     if(until)expiryTimer=setTimeout(recheck,Math.max(1,Math.min(until-Date.now(),86400000)))
@@ -130,7 +137,7 @@
     if(!production&&!preview)return
     if(v==='yes'&&(gpc()||!['grant','local'].includes(googleMode())))return
     failure=''
-    if(!save(v)){
+    if(!save(v)||blockedSession()){
       stopped=true
       choice='no'
       failure='Analytics off. Your browser could not save this choice.'
@@ -151,6 +158,7 @@
     else if(e.target.closest('[data-analytics-close]'))close()
     else if(e.target.closest('[data-analytics-open]')){
       expanded=true
+      recheck()
       paint()
       document.querySelector('[data-analytics-no]')?.focus?.({preventScroll:true})
     }
@@ -163,9 +171,11 @@
   window.addEventListener('pageshow',recheck)
   window.addEventListener('hashchange',()=>setTimeout(paint,0))
   if(cmp&&production){
+    // Re-read the documented API after slow initialization. Only a ready callback can authorize measurement.
+    for(const ms of [1000,3500,10000])setTimeout(()=>{if(mode==='unknown'&&ready)recheck()},ms)
     const fc=window.googlefc=window.googlefc||{}
     fc.callbackQueue=fc.callbackQueue||[]
-    fc.callbackQueue.push({CONSENT_MODE_DATA_READY:()=>{ready=true;recheck()}})
+    fc.callbackQueue.push({CONSENT_MODE_DATA_READY:()=>{ready=true;failure='';recheck()}})
     fc.callbackQueue.push({CONSENT_API_READY:()=>{
       if(typeof window.__tcfapi==='function')window.__tcfapi('addEventListener',2,(data,ok)=>{
         if(ok&&data?.eventStatus==='useractioncomplete'){
@@ -176,15 +186,16 @@
     }})
   }
   // Use the official publisher script URL, placed in the page head. This requests
-  // Google's certified CMP on the primary domain; Auto ads stay off in AdSense.
+  // Google's certified CMP on the primary domain; Auto ads are managed in AdSense.
   if(cmp){
     const s=document.createElement('script')
     s.async=true
+    s.onerror=()=>{if(!ready){failure='Analytics is off. The consent service could not load. Reload to retry.';paint()}}
     s.crossOrigin='anonymous'
     s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028590679673254'
     document.head.appendChild(s)
   }
-  if(canonical&&(!production||gpc()||read()==='no'))clearAnalytics()
+  if(canonical&&(gpc()||read()==='no'))clearAnalytics()
   recheck()
   // The script runs in <head>, so initialize the interface after the document parses.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint,{once:true})

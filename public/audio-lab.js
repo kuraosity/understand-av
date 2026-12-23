@@ -1,0 +1,38 @@
+customElements.define('audio-lab',class extends HTMLElement{
+ connectedCallback(){
+ const topic=this.dataset.topic
+ const cases={
+ 'di-box':['Choose the Signal Path','A guitarist brings a passive piezo pickup. The input specification is missing from the advance. What do you verify first?',[
+ ['Pickup load','Check the recommended impedance against the DI or preamp input. Then audition the actual instrument.'],
+ ['Channel fader','A level adjustment downstream cannot change the load seen by the pickup.'],
+ ['Cable length alone','Cable length is useful for planning the patch. You still need the input specification.']],0],
+ 'feedback':['Find the Remaining Loop','The house mix is down. A stage wedge is still ringing when a panel mic opens. What should the crew address immediately?',[
+ ['Raise the main mix','Adding room level may make the problem worse. Keep the main mix down.'],
+ ['Change the recorder input','The recorder has no return to the wedge in this example. Follow the monitor path.'],
+ ['Reduce the monitor send','Ask the monitor operator to reduce the affected feed. Then inspect the send point and microphone position at low level.']],2],
+ 'microphone-choice':['Choose for the Movement','A trainer uses both hands, turns repeatedly, and agrees to a fitting. A jacket rubs against the lavalier. Which option would you test next?',[
+ ['Handheld','A handheld needs a free hand or stand. Try an option that follows the trainer during the demonstration.'],
+ ['Fitted headset','The capsule moves with the head. Check comfort, placement, and speech during the turn.'],
+ ['Lavalier under the lapel','Fabric movement can still reach the capsule. Find a clear position or try a headset.']],1]}
+ const mixer=topic==='audio-mixers',quiz=cases[topic]
+ const slider=(title,min,max,val,step=1)=>'<label>'+title+' <b></b><input aria-label="'+title+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>'
+ const title=mixer?'Follow the Channel Fader':quiz?quiz[0]:'Check an Outer Seat'
+ const hint=mixer?'Move a single fader. Both sends start at unity. This silent model shows relative level changes in dB with input gain fixed.':quiz?quiz[1]:'Set the distances in metres or feet, using the same unit for both. This top view assumes a symmetrical pattern.'
+ this.innerHTML='<small>Audio workshop</small><h2>'+title+'</h2><p>'+hint+'</p>'+(quiz?'<div class="picks">'+quiz[2].map(a=>'<button aria-pressed="false">'+a[0]+'</button>').join('')+'</div>':mixer?slider('Channel fader',-60,0,-12)+['Pre-fader send','Post-fader send','Room mix'].map(x=>'<div class="track">'+x+'<b></b><div><i></i></div></div>').join(''):slider('Forward distance',1,50,5)+slider('Side offset',0,50,3)+slider('Horizontal coverage',30,120,60,5))+'<output aria-live="polite"></output><button class="resetlab">Reset</button>'
+ const sliders=[...this.querySelectorAll('input')],buttons=[...this.querySelectorAll('.picks button')],out=this.querySelector('output')
+ const refresh=()=>{
+ if(quiz){out.textContent='Select an action to see the reasoning.';return}
+ const [a,b,c]=sliders.map((x,i)=>{x.previousElementSibling.textContent=x.value+(mixer?' dB':i===2?'°':'');return +x.value})
+ if(mixer){
+ this.querySelectorAll('.track').forEach((row,i)=>{const v=i?a:0;row.querySelector('b').textContent=v+' dB';row.querySelector('i').style.width=(v+60)/60*100+'%'})
+ out.textContent=a===0?'At unity, both sends pass the same relative level. Move the fader down to see the difference.':'The post-fader send and room mix fall by '+(-a)+' dB. The pre-fader send stays at unity. Bars span −60 to 0 dB.'
+ }else{
+ const angle=Math.atan2(b,a)*180/Math.PI
+ out.textContent=angle.toFixed(1)+'° off axis · '+(Math.abs(angle-c/2)<0.05?'At':angle<c/2?'Inside':'Outside')+' the nominal '+(c/2)+'° half-angle. Listen at this seat to check intelligibility.'
+ }}
+ buttons.forEach((btn,i)=>btn.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(btn===x)));out.textContent=(i===quiz[3]?'Recommended. ':'Consider another option. ')+quiz[2][i][1]})
+ this.oninput=refresh
+ this.querySelector('.resetlab').onclick=()=>{sliders.forEach(x=>x.value=x.defaultValue);buttons.forEach(x=>x.setAttribute('aria-pressed','false'));refresh()}
+ refresh()
+ }
+})

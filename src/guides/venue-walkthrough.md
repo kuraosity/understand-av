@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: venue-walkthrough
 title: "An AV Checklist for Your Venue Walkthrough"
-desc: "Walk three routes through a venue and come away with measurements, photos and a list of decisions."
+desc: "Walk three routes through a venue and come away with measurements, photos, and a list of decisions."
 source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
 author: Understand AV
@@ -17,29 +17,37 @@ credit: Understand AV
 ads: false
 flow: Dock / Stage / Seats
 ---
-Bring the proposed seating plan, an example slide and the latest agenda. Ask the venue to join you for the walk. A room in its empty afternoon state can hide problems you will encounter once catering, registration and production all arrive.
+Bring the proposed seating plan, an example slide, and the latest agenda. Ask the venue to join you for the walk. A room in its empty afternoon state can hide problems you will encounter once catering, registration, and production all arrive.
 
-## Route one, from delivery to stage
+## Work Backward from the First Rehearsal
 
-Start where the truck checks in. Ask about dock reservations, building credentials, freight elevator bookings and the earliest possible room entry. Have venue staff confirm the smallest door opening and elevator dimensions against the vendor’s largest case. Document any waiting area or shared route.
+Use the first moment the presenter needs a working room as the deadline. A room that opens at 8:00 for a 9:00 rehearsal offers 60 minutes. If delivery takes 15 minutes, setup takes 35, and testing takes 20, the team needs 70 minutes when those activities happen in sequence.
+
+The [Sprout Fund site visit worksheet](https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1) includes questions about room setup and available equipment. For a production visit, add the person authorized to open each door and the earliest confirmed time the crew can use it.
+
+Ask the venue to walk the delivery path with the production lead. If the lift is shared, confirm the reservation and identify who handles a delayed delivery. Only count parallel work once the crew lead confirms that separate people can perform it without competing for the same equipment or access. Put the agreed access time in the [room brief](/guides/av-rfp/).
+
+## Route One, from Delivery to Stage
+
+Start where the truck checks in. Ask about dock reservations, building credentials, freight elevator bookings, and the earliest possible room entry. Have venue staff confirm the smallest door opening and elevator dimensions against the vendor’s largest case. Document any waiting area or shared route.
 
 Suppose access starts at 7 a.m. and the elevator is reserved by catering until 7:45. With rehearsal at 8:30, the crew has at most 45 minutes after the elevator becomes available, including transport upstairs. Ask the provider whether that is workable before signing off.
 
-## Route two, from stage to control
+## Route Two, from Stage to Control
 
-Stand where the speaker will stand. Can they see the timer? Can the operator see a raised hand from the lectern? Mark the preferred control position on the plan. Ask venue staff to identify approved power, network and cable routes and who may perform that work.
+Stand where the speaker will stand. Can they see the timer? Can the operator see a raised hand from the lectern? Mark the preferred control position on the plan. Ask venue staff to identify approved power, network, and cable routes and who may perform that work.
 
 Record who controls house lighting and whether screen-side lights can dim independently. A quick demonstration is more useful than a note that says “dimmable.”
 
-## Route three, through the seats
+## Route Three, through the Seats
 
-Check the far corner, the closest side seat and accessible seating positions. Photograph the view at seated height with permission. Mark pillars and low fixtures on a copy of the plan. Use the same slide when you later [compare displays](/guides/led-vs-projection/).
+Check the far corner, the closest side seat, and accessible seating positions. Photograph the view at seated height with permission. Mark pillars and low fixtures on a copy of the plan. Use the same slide when you later [compare displays](/guides/led-vs-projection/).
 
-## Close the loop
+## Close the Loop
 
 Send one annotated plan with dated questions. For example, “Venue to confirm elevator access by Tuesday. Production to revise rehearsal timing by Wednesday if access remains at 7:45.” Each open issue should have an owner and a date before the final room order goes out.
 
-## One elevator, two deliveries
+## One Elevator, Two Deliveries
 
 The ballroom rehearsal starts at 8:00. The venue says the dock opens at 7:00, but catering has reserved the only freight elevator until 7:30. The production lead estimates 15 minutes to move the cases upstairs and 35 minutes to set up and test the room.
 

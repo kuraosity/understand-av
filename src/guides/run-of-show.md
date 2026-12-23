@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: run-of-show
 title: "How to Write a Run of Show for an AV Crew"
-desc: "Turn a vague agenda entry into timed cues for the host, audio operator, graphics desk and stage team."
+desc: "Turn a vague agenda entry into timed cues for the host, audio operator, graphics desk, and stage team."
 source: "Lewis & Clark, Planning a major or complex event"
 url: "https://www.lclark.edu/offices/conferences_and_events/plan-your-event/major-complex-events/planning-a-major-or-complex-event/"
 author: Understand AV
@@ -17,13 +17,25 @@ credit: Understand AV
 ads: false
 flow: Standby / Go / Clear
 ---
-A printed agenda says “9:00 welcome.” The audio operator needs to know when to fade the music, the graphics operator needs a slide name and the host needs permission to walk. A run of show puts those decisions in one shared sequence.
+A printed agenda says “9:00 welcome.” The audio operator needs to know when to fade the music, the graphics operator needs a slide name, and the host needs permission to walk. A run of show puts those decisions in one shared sequence.
 
-## Give each cue a trigger
+## Write the Words the Caller Will Actually Say
 
-Use a cue number, planned time, observable trigger, action, owner and fallback. Give one person responsibility for calling cues. A standby asks the operator to prepare. A go tells them to act. Agree on those words before rehearsal.
+The [University of Alaska Fairbanks stage management handbook](https://www.uaf.edu/theatrefilm/stage-managers-handbook.php) explains how a stage manager prepares operators for cues. Agree on the exact terminology with your crew. The following example adapts that practice to a conference with a prerecorded introduction.
 
-## Example opening sequence
+| Moment | Caller | Expected response |
+| --- | --- | --- |
+| Host starts the final paragraph | “Stand by video 12 and audio 12.” | Both operators acknowledge readiness. |
+| Host finishes the agreed phrase | “Video 12 and audio 12, go.” | Playback starts and the audience hears the clip. |
+| Clip reaches its final frame | “Graphics 13, go.” | The holding slide appears. |
+
+Give the host a fallback line on the [confidence monitor](/guides/confidence-monitor/). If playback reports a problem before the cue, hold the slide and have the host introduce the guest directly. Rehearse which person tells the host to continue. A backup line has little value if nobody knows when to use it.
+
+## Give Each Cue a Trigger
+
+Use a cue number, planned time, observable trigger, action, owner, and fallback. Give one person responsibility for calling cues. A standby asks the operator to prepare. A go tells them to act. Agree on those words before rehearsal.
+
+## Example Opening Sequence
 
 - **Q01, 8:58.** Stage lead confirms the host is in position. Caller asks audio and graphics to stand by. Graphics checks Welcome_v3 and audio checks the host channel assignment.
 - **Q02, 9:00.** On the caller’s go, audio fades the playlist and graphics takes Welcome_v3. Stage lead releases the host after audio confirms the microphone is ready.
@@ -32,15 +44,15 @@ Use a cue number, planned time, observable trigger, action, owner and fallback. 
 
 Notice that the video starts on a phrase. If applause lasts twenty seconds longer than expected, the cue stays attached to the host’s words.
 
-## Rehearse a missed cue
+## Rehearse a Missed Cue
 
 What happens if the host skips the phrase? Agree that the caller waits for a pause and explicitly calls the video. If playback fails, the caller tells graphics to hold the welcome slide and signals the host to use a prepared introduction. Run that recovery once with the host present.
 
-## Control revisions
+## Control Revisions
 
 Put a timestamp and owner on the shared copy. When a sponsor greeting is inserted after Q02, call it Q02B to preserve existing references. Read the change back to each affected [technician](/guides/av-technician/) and replace printed copies at the desk. Highlight the next unchanged cue where everyone rejoins the original sequence.
 
-## Stop recording before the panel
+## Stop Recording before the Panel
 
 The moderator is also the keynote speaker. The organizer wants the 9:00 keynote recorded and the 9:45 panel kept out of the recording. The speaker stays on stage, so watching for an exit will not work.
 

@@ -8,7 +8,7 @@
    return recordsPromise
  }
  function rank(records,input){
-   const tokens=[...new Set(normalize(input).trim().split(/\s+/).filter(Boolean))]
+   const tokens=[...new Set(normalize(input).trim().replace(/\ba\/v\b/g,'av').replace(/\bmics?\b/g,'microphone').replace(/\bfoh\b/g,'front of house').replace(/\brfp\b/g,'request for proposal').replace(/\bprojectors?\b/g,'project').split(/\s+/).filter(Boolean))]
    return records.map((p,i)=>{
      const fields=[normalize(p.title),normalize(p.label),normalize(p.desc),normalize(p.body)]
      let score=0

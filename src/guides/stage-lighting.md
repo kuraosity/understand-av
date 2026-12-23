@@ -4,47 +4,56 @@ cat: lighting
 label: Lighting
 slug: stage-lighting
 title: "Stage Lighting for Speakers and Panels"
-desc: "Plan a stage wash that keeps faces visible at the lectern, in a chair and between the two."
+desc: "Plan a stage wash that keeps faces visible at the lectern, in a chair, and between the two."
 source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
 author: Understand AV
 date: "2026-12-21"
+updated: "2026-12-22"
 draft: false
 featured: false
 related: [dmx-lighting, av-technician, pa-system]
 credit: Understand AV
 ads: false
 ---
-For a conference, start by marking where people will stand, sit and walk. A stage wash is a broad area of light intended to cover those positions. A colorful backdrop can look finished while the moderator’s face is still in shadow.
+For a conference, start by marking where people will stand, sit, and walk. A stage wash is a broad area of light intended to cover those positions. A colorful backdrop can look finished while the moderator’s face is still in shadow.
 
-## Mark the speaking area
+## Mark the Speaking Area
 
-Sketch the lectern, panel chairs and any space a presenter might use to approach the audience. Include the outermost chairs. A seated panelist is lower than a standing presenter and may sit farther upstage.
+Sketch the lectern, panel chairs, and any space a presenter might use to approach the audience. Include the outermost chairs. A seated panelist is lower than a standing presenter and may sit farther upstage.
 
-## Look for changes across the stage
+## Look for Changes Across the Stage
 
 Ask someone to walk slowly from the lectern to each chair. Watch for sudden bright spots or dark gaps where lighting areas meet. Check the person facing forward and turning toward the moderator. Light coming from different front angles can help soften shadows when people turn.
 
-## Check the screen and camera
+## Check the Screen and Camera
 
 Put an actual slide on the screen during the lighting check. Look for stray light on the projected image. If the event is recorded, check the camera feed as well. A bright background can draw attention away from the face even when the room looks good in person.
 
-## Record the cues
+## Find a Gap between Speaking Positions
+
+Two presenters can look evenly lit at their marks and still pass through a dark strip when they trade places. [Theatrecrafts describes using a walker to check the overlap between beams](https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/). Give the walker a short, repeatable route. Have them face the room, turn toward a colleague, and sit in the outer panel chair.
+
+One person watches the stage from the audience. Another watches a fixed camera shot. Call out the location of the first change rather than a proposed fix. “The host’s eyes go dark at the second chair” lets the lighting operator reproduce the problem.
+
+For the next pass, keep the camera exposure and the walking pace consistent. If the stage looks even but the camera still shows a change, compare the framing and the background brightness. When the crew agrees on a correction, test the route in both directions. Save the approved cue and mark the tested positions on the [stage plot](/guides/stage-plot/).
+
+## Record the Cues
 
 Give each look a name tied to the agenda, such as “welcome,” “panel” or “video playback.” Write down who calls the change and what brings the speaker lighting back. Rehearse the end of the video so the next presenter walks into a lit area.
 
 
-## Check the transition with real furniture
+## Check the Transition with Real Furniture
 
-Set the chairs exactly where the panel will sit. Ask one person to lean forward, turn toward a neighbor and settle against the chair back. Watch for shadows from the lectern and differences in face brightness at the ends of the row.
+Set the chairs exactly where the panel will sit. Ask one person to lean forward, turn toward a neighbor, and settle against the chair back. Watch for shadows from the lectern and differences in face brightness at the ends of the row.
 
 Now move from the keynote look to the panel look while someone carries a chair into position. Decide whether the change starts before or after the host invites guests on stage. Write down the trigger and preset name. If one chair looks warmer on camera, try the [two-chair white balance test](/guides/color-temperature/) before changing the entire stage.
 
-## Plan three looks for one stage
+## Plan Three Looks for One Stage
 
-Consider a small ballroom stage with a screen at the rear, a lectern on the audience’s left and four panel chairs across the center. The host opens at the lectern, introduces a film and returns to moderate the panel. The crew has one short rehearsal with the host, so the lighting team needs to know where to concentrate the test.
+Consider a small ballroom stage with a screen at the rear, a lectern on the audience’s left, and four panel chairs across the center. The host opens at the lectern, introduces a film, and returns to moderate the panel. The crew has one short rehearsal with the host, so the lighting team needs to know where to concentrate the test.
 
-Draw the stage from the audience’s point of view. Label the lectern L, the chairs A through D and the host’s stopping point H. Use physical objects that will stay in place. If a lectern moves after lunch, a mark defined as “one step from the lectern” moves with it.
+Draw the stage from the audience’s point of view. Label the lectern L, the chairs A through D, and the host’s stopping point H. Use physical objects that will stay in place. If a lectern moves after lunch, a mark defined as “one step from the lectern” moves with it.
 
 ~~~text
               Screen
@@ -54,19 +63,19 @@ Draw the stage from the audience’s point of view. Label the lectern L, the cha
          Audience view
 ~~~
 
-The sketch is a map of people. A qualified lighting provider determines fixture positions, support and power with the venue. Give that provider the seating plan, the approved stage layout and the camera positions before discussing fixture quantities.
+The sketch is a map of people. A qualified lighting provider determines fixture positions, support, and power with the venue. Give that provider the seating plan, the approved stage layout, and the camera positions before discussing fixture quantities.
 
-## Compare a standing face and a seated face
+## Compare a Standing Face and a Seated Face
 
-At L, have a stand-in read from a printed page, look up and turn toward the screen. Check whether the lectern light leaves the eyes in deep shadow when the reader looks down. Move the same person to chair A and repeat a natural conversation with someone in chair D.
+At L, have a stand-in read from a printed page, look up, and turn toward the screen. Check whether the lectern light leaves the eyes in deep shadow when the reader looks down. Move the same person to chair A and repeat a natural conversation with someone in chair D.
 
 Have a second observer sit in the audience near the side aisle. A shadow that is difficult to see from the control desk may obscure a face from that angle. Ask the observer to describe the exact moment it happened. “The moderator goes dark when she turns to D” gives the lighting team a repeatable test.
 
 For each position, compare the face with the background. A bright wall directly behind one seat can make the person appear less prominent even if the amount of light on their face matches the others. Ask the team to try reducing the background first, then compare the result before requesting more front light.
 
-## Write a cue sheet the operator can follow
+## Write a Cue Sheet the Operator Can Follow
 
-A lighting cue needs a visible or audible trigger, the intended change and a person responsible for calling it. These example cues assume the chairs are already in position. If they must be moved during the film, add an agreed working look for the changeover and rehearse the move with venue staff.
+A lighting cue needs a visible or audible trigger, the intended change, and a person responsible for calling it. These example cues assume the chairs are already in position. If they must be moved during the film, add an agreed working look for the changeover and rehearse the move with venue staff.
 
 | Cue | Trigger | Result to verify |
 | --- | --- | --- |
@@ -78,20 +87,22 @@ A lighting cue needs a visible or audible trigger, the intended change and a per
 
 Check who controls the room lights. A venue wall panel might be outside the production lighting system. Assign a person to that control and include them in rehearsal. Give them the same cue names as the show caller. If one preset affects the entire room, agree on the best compromise with the venue in advance.
 
-## Check the camera and projection together
+## Check the Camera and Projection Together
 
-Ask the video team for a live view of the widest panel shot and a close view of each end seat. Use the same exposure settings during the first comparison. If the operator has to adjust exposure every time the camera changes seats, the crew needs to decide whether to change the lighting, the seating or the camera plan.
+Ask the video team for a live view of the widest panel shot and a close view of each end seat. Use the same exposure settings during the first comparison. If the operator has to adjust exposure every time the camera changes seats, the crew needs to decide whether to change the lighting, the seating, or the camera plan.
 
 Switch between a bright presentation slide and a dark photograph. Watch the projected image while the panel look is active. If the image loses contrast, ask the lighting operator to isolate the source of spill. A useful test is to compare one lighting area at a time while holding the room lighting constant.
 
 A camera can also reveal a color difference between two chairs. Compare a neutral reference under both positions using the [white balance walkthrough](/guides/color-temperature/). Record the chosen look with the camera operator present. Later, if a sponsor requests a new color on the wall, repeat the face check with the revised background.
 
-## Make a fallback for a missed cue
+## Make a Fallback for a Missed Cue
 
-Suppose the film finishes early and the host walks to H while the panel look is still waiting. Agree on a general speaking look the operator can recall immediately. It should cover L, H and all occupied chairs without depending on the next line of the script. Confirm the caller knows its name.
+Suppose the film finishes early and the host walks to H while the panel look is still waiting. Agree on a general speaking look the operator can recall immediately. It should cover L, H, and all occupied chairs without depending on the next line of the script. Confirm the caller knows its name.
 
 When a guest leaves the stage for audience questions, the camera operator may want more room light. Test that change with the moderator in position. Avoid surprising the audience with an abrupt change during a quiet question. Ask the venue to maintain required aisle and exit lighting throughout.
 
-## Leave a record for the next session
+## Leave a Record for the Next Session
 
 Photograph the approved stage layout with permission, record the lighting preset names and mark any chair that must stay in a specific spot. If the second panel has five guests, add the fifth chair during rehearsal and repeat the seated check. A saved lighting preset reproduces console settings, while the furniture and people determine what the audience sees.
+
+Record each fixture mode in the [DMX patch](/guides/dmx-lighting/).
