@@ -1,7 +1,7 @@
 // The AV Quiz: ten questions, one at a time. Missed questions come back before the end.
 import {shell,shuffle} from './play-kit.js'
 const KEY='uav.quiz.v1',LENGTH=10
-const TOPICS=[['audio','Audio'],['video','Video'],['lighting','Lighting'],['event-planning','Event Planning'],['production','Production'],['fundamentals','Fundamentals']]
+const TOPICS=[['fundamentals','Fundamentals'],['audio','Audio'],['video','Video'],['lighting','Lighting'],['production','Production'],['event-planning','Event Planning']]
 // The best score for each topic stays on this device. Nothing is written until a visitor finishes a round.
 const best={
  all(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}},
@@ -66,6 +66,8 @@ export function mount(host,data){
  const pool=data.flatMap(g=>g.list.map(([level,q,right,w1,w2,why,pic])=>({level,q,right,wrong:[w1,w2],why,pic,slug:g.slug,topic:g.topic,title:g.title})))
  const seen=new Set(),$=s=>card.querySelector(s)
  let topic='all',queue=[],done=0,first=0,row=0,top=0,missed=[],now=null,state='start'
+ // Guides link here with their topic, so the big button starts that one.
+ const asked=TOPICS.find(t=>t[0]===new URLSearchParams(location.search).get('topic'))?.[0]||'all'
  const name=k=>k==='all'?'All topics':TOPICS.find(t=>t[0]===k)[1]
  // Easy questions come first. Questions this visitor hasn't met yet are picked before repeats.
  const draw=()=>{
@@ -86,7 +88,7 @@ export function mount(host,data){
   state='start';play(false)
   const score=k=>{const n=best.get(k);return n===null?'':'<small class="has">Best '+n+'/'+LENGTH+'</small>'}
   const any=Object.keys(best.all()).length
-  card.innerHTML='<div class="start"><button type="button" class="big" data-k="all"><span><b>Start the quiz</b><small>'+LENGTH+' questions, all topics mixed'+(best.get('all')===null?'':'. Your best is '+best.get('all')+'.')+'</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button><h2 tabindex="-1">Or Pick One Topic</h2><div class="tiles">'+TOPICS.map(([k,n])=>'<button type="button" class="tile" data-k="'+k+'"><img src="/'+k+'-thumb.webp" alt="" width="640" height="360"><span>'+n+(score(k)||'<small>'+pool.filter(x=>x.topic===k).length+' questions</small>')+'</span></button>').join('')+'</div>'+(any?'<button type="button" class="wipe">Clear my scores</button>':'')+'</div>'
+  card.innerHTML='<div class="start"><button type="button" class="big" data-k="'+asked+'"><span><b>Start the '+(asked==='all'?'':name(asked)+' ')+'quiz</b><small>'+LENGTH+' questions, '+(asked==='all'?'all topics mixed':'easy ones first')+(best.get(asked)===null?'':'. Your best is '+best.get(asked)+'.')+'</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button><h2 tabindex="-1">Or Pick One Topic</h2><div class="tiles">'+TOPICS.map(t=>t[0]===asked?['all','All Topics']:t).map(([k,n])=>'<button type="button" class="tile" data-k="'+k+'"><img src="/'+(k==='all'?'home-phone':k+'-thumb')+'.webp" alt="" width="640" height="360"><span>'+n+(score(k)||'<small>'+(k==='all'?pool.length:pool.filter(x=>x.topic===k).length)+' questions</small>')+'</span></button>').join('')+'</div>'+(any?'<button type="button" class="wipe">Clear my scores</button>':'')+'</div>'
   card.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{topic=b.dataset.k;begin()})
   const w=$('.wipe');if(w)w.onclick=()=>{best.clear();start()}
   if(focus){view();$('.big').focus({preventScroll:true})}

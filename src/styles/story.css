@@ -77,3 +77,12 @@
 @keyframes st-pop{from{opacity:0;transform:scale(.6)}}
 @keyframes st-in{from{opacity:0;translate:0 8px}}
 @media print{.story li{display:block!important}.story-nav,.story-bar,.story-count{display:none}}
+/* Homepage row. Each picture is one scene from the story, made by art/story-cards.mjs. */
+#story{scroll-margin-top:90px}
+.hp-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+.hp-stories a{display:block;color:var(--ink);text-decoration:none!important}
+.hp-stories img{display:block;width:100%;height:auto;aspect-ratio:1.6;border-radius:14px;margin-bottom:14px;transition:box-shadow .16s}
+.hp-stories small{display:block;margin:0 0 4px;font-size:14px;color:var(--slate)}
+.front .hp-stories h3{margin:0;font-size:clamp(18px,1.4vw,22px);line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
+.hp-stories a:hover img{box-shadow:0 0 0 3px var(--beam)}.hp-stories a:hover h3{color:var(--signal)}
+@media(max-width:760px){.hp-stories{grid-template-columns:1fr 1fr;gap:26px 14px}.hp-stories img{border-radius:11px;margin-bottom:10px}.front .hp-stories h3{font-size:17px}}

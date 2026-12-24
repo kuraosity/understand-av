@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: feedback
 title: "How to Prevent Microphone Feedback"
-desc: "Identify likely sources of microphone feedback and test how microphone and speaker positions affect the sound."
+desc: "Why microphones squeal, and how to stop it. See how mic and speaker positions cause feedback, then find the problem in a quick picture quiz."
 source: "Shure, How to Control Feedback in a Sound System"
 url: "https://www.shure.com/en-US/insights/how-to-control-feedback-in-a-sound-system"
 author: Understand AV

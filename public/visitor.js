@@ -1,22 +1,17 @@
 // Contact stays offline in the single-file review and local builds.
 function initVisitor(){
  const preview=!!window.UAV_PREVIEW_INDEX
- const filters=document.querySelector('#filter13')
- if(filters){
-  filters.hidden=false
-  filters.onclick=e=>{
-   if(!e.target.matches('button'))return
-   const task=e.target.textContent
-   for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===e.target))
-   const dir=filters.parentElement
-   for(const link of dir.querySelectorAll('[data-task]'))link.hidden=task!=='All'&&task!==link.dataset.task
-   for(const group of dir.querySelectorAll('section[id]')){
-    group.hidden=!group.querySelector('[data-task]:not([hidden])')
-    const jump=dir.querySelector('.actions a[href$="#'+group.id+'"]')
-    if(jump)jump.hidden=group.hidden
-   }
-   filters.querySelector('small').textContent=dir.querySelectorAll('[data-task]:not([hidden])').length+' tools'
+ // Topic buttons on the Guides and Tools pages. Going back to the page keeps the choice.
+ const filter=document.querySelector('[data-filter]')
+ if(filter){
+  const groups=[...document.querySelectorAll('[data-group]')],keys=[...filter.querySelectorAll('button')],say=filter.querySelector('[role=status]')
+  const pick=(topic,said)=>{
+   keys.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)))
+   groups.forEach(g=>g.hidden=!!topic&&g.dataset.group!==topic)
+   if(said)say.textContent=groups.filter(g=>!g.hidden).reduce((n,g)=>n+g.querySelectorAll('.guideRow,[data-tool]').length,0)+' '+filter.dataset.filter
   }
+  filter.onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.topic,true);history.replaceState({...history.state,topic:b.dataset.topic},'')}
+  if(history.state?.topic)pick(history.state.topic)
  }
  const form=document.querySelector('#contact13')
  if(!form)return

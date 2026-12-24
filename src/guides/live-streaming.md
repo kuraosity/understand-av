@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: live-streaming
 title: "Live Streaming an Event"
-desc: "Plan an event live stream: check the venue’s upload speed, follow the signal from camera to viewer, and prepare a backup."
+desc: "How to live stream an event: follow the signal from camera to viewer, check the venue’s upload speed, and have a backup ready."
 source: "YouTube Help, live encoder settings, bitrates, and resolutions"
 url: "https://support.google.com/youtube/answer/2853702"
 author: Understand AV
@@ -31,7 +31,7 @@ Streaming uses **upload** speed, which is often much slower than the download sp
 
 Then leave room. Many crews want a tested upload speed of at least twice the total. A connection that only just fits will stutter when somebody else starts a large upload.
 
-<figure class="dia"><p class="dia-t">One 6 Mbps Stream on a 20 Mbps Line</p><ul class="reach"><li style="--w:30%"><b>Your stream <span>6 Mbps</span></b><i></i></li><li class="part" style="--w:10%"><b>Other traffic <span>2 Mbps</span></b><i></i></li><li style="--w:100%"><b>Tested upload speed <span>20 Mbps</span></b><i></i></li><li class="scale" aria-hidden="true"><span>0</span><span>10 Mbps</span><span>20 Mbps</span></li></ul><figcaption>The stream and other traffic use 8 of 20 Mbps. The rest is headroom for dips in speed.</figcaption></figure>
+<figure class="dia"><p class="dia-t">One 6 Mbps Stream on a 20 Mbps Line</p><ul class="reach"><li style="--w:30%"><b>Your stream <span>6 Mbps</span></b><i></i></li><li class="part" style="--w:10%"><b>Other traffic <span>2 Mbps</span></b><i></i></li><li style="--w:100%"><b>Tested upload speed <span>20 Mbps</span></b><i></i></li><li class="scale" aria-hidden="true"><span>0</span><span>10 Mbps</span><span>20 Mbps</span></li></ul><figcaption>This is an example. The stream and other traffic use 8 of 20 Mbps. The rest is headroom for dips in speed.</figcaption></figure>
 
 Platforms change their recommended bitrates, so look up the current figure for your resolution and frame rate. YouTube keeps a [table of encoder settings](https://support.google.com/youtube/answer/2853702) for this.
 

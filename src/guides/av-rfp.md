@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: av-rfp
 title: "How to Write an AV Request for Proposal"
-desc: "Write an AV request for proposal with room access times, equipment needs, and crew expectations. Download the editable Word template."
+desc: "What to put in an AV request for proposal: dates, access times, equipment, crew, and a page for each room. Includes a free Word template."
 source: "Chiefs of Ontario, conference AV request for proposals"
 url: "https://chiefs-of-ontario.org/wp-content/uploads/2025/04/FNCWC-RFP-AV-Final.pdf"
 author: Understand AV

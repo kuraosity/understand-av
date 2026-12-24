@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: hybrid-events
 title: "AV for Hybrid Events"
-desc: "See how sound and video travel in both directions at a hybrid event, and find out why remote guests hear an echo or nothing at all."
+desc: "Why remote guests hear an echo, or nothing at all. See how sound and video travel in both directions at a hybrid event, and what to test first."
 source: "Comrex, Mix-Minus and Eliminating Echo"
 url: "https://www.comrex.com/wp-content/uploads/2018/01/Mix-Minus-and-eliminating-Echo.pdf"
 author: Understand AV

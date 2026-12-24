@@ -1,0 +1,14 @@
+// The nine downloads, grouped the way the Downloads page shows them. Site search uses the same list.
+export const shelves:[string,string,any[]][]=[
+ ['Plan the Room','For the visit, the drawing, and the outlets.',[
+  {slug:'venue-walkthrough',title:'Venue Walkthrough Checklist',file:'av-venue-walkthrough.pdf',format:'PDF',size:'2 pages',note:'Three routes to walk, with space for each answer. Type in it or print it.'},
+  {slug:'stage-plot',title:'Stage Plot and Input List',file:'av-stage-plot.pdf',format:'PDF',size:'2 pages',note:'A grid for drawing your stage, symbols to use, and a list for every mic.'},
+  {slug:'event-power',title:'Event Power Worksheet',file:'av-power-worksheet.xlsx',format:'Excel',size:'2 tabs',note:'Add what plugs in and see how full each circuit gets.'}]],
+ ['Run the Show','For the people at the desk and backstage.',[
+  {slug:'run-of-show',title:'Run of Show',file:'av-run-of-show.xlsx',format:'Excel',size:'3 tabs',note:'Every cue in order. When one runs late, the times after it move too.'},
+  {slug:'av-technician',title:'Crew Call Sheet',file:'av-call-sheet.docx',format:'Word',size:'1 page',note:'Who needs to be where, and when, on a single page.'},
+  {slug:'conference-av-equipment-checklist',title:'Conference AV Checklist',file:'av-checklist.pdf',format:'PDF',size:'1 page',note:'The tests to finish before the doors open.'}]],
+ ['Understand the Paperwork','Sample numbers and wording, so you can see how each one works.',[
+  {slug:'event-av-cost',title:'AV Budget Worksheet',file:'av-budget.xlsx',format:'Excel',size:'4 tabs',note:'Change a room or an hour and watch the total move.'},
+  {slug:'compare-av-quotes',title:'Two Quotes, Side by Side',file:'av-quote-comparison.xlsx',format:'Excel',size:'2 tabs',note:'See what each quote includes, line by line.'},
+  {slug:'av-rfp',title:'AV Request for Proposal',file:'av-rfp.docx',format:'Word',size:'4 pages',note:'A sample request with blanks to fill in, plus a page for each room.'}]]]

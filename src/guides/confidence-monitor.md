@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: confidence-monitor
 title: "What Is a Confidence Monitor?"
-desc: "Route slides and presenter notes to a confidence monitor without sending private notes to the audience or recording."
+desc: "A confidence monitor is the screen that faces the speaker. See what goes on it, how to connect it, and how to keep private notes off the big screen."
 source: "Craft Productions, confidence monitors for presenters"
 url: "https://craft.productions/blog/audio-visual-equipment/what-is-a-confidence-monitor/"
 author: Understand AV
@@ -22,7 +22,7 @@ A confidence monitor is a screen facing the presenter. It lets them check a slid
 
 Pick one main job for each monitor. A crowded screen is hard to read in a quick glance.
 
-<figure class="dia"><p class="dia-t">Two Screens, Two Pictures</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Slide computer<small>Slides and notes</small></li><li class="wire">Video</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>Sends each picture</small></li><li class="wire">Slides</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Audience screen<small>Slides only</small></li><li class="wire hdmi">Notes</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Stage monitor<small>Only the speaker sees it</small></li></ol><figcaption>The switcher sends slides to the audience and notes to the speaker. Check both before doors open.</figcaption></figure>
+<figure class="dia"><p class="dia-t">Two Screens, Two Pictures</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Slide computer<small>Slides and notes</small></li><li class="wire">2 cables</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>Sends each picture</small></li><li class="wire">Slides</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Audience screen<small>Slides only</small></li><li class="wire hdmi">Notes</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Stage monitor<small>Only the speaker sees it</small></li></ol><figcaption>The computer sends two pictures, the slides and the notes, on two cables. The switcher sends each one to the right screen. Check both before doors open.</figcaption></figure>
 
 | Picture | Best for | Watch out for |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ A presenter asks for notes on stage. The producer wants a clean recording, and t
 | Presenter display | Slide 7 plus a fictional private prompt | Speaker at the lectern |
 | Recording | A short playback showing the blue circle alone | Recording operator |
 
-Keep presenter notes out of the test file. Disconnect and reconnect the show laptop during rehearsal. Check all three destinations again after the display arrangement changes. If the routes swap, hold a clean graphic on the public feed while the operator corrects the assignment. Put that graphic in the [run of show](/guides/run-of-show/) so the caller knows what to request.
+Keep the speaker’s own notes out of the test file. Disconnect and reconnect the show laptop during rehearsal. Check all three destinations again after the display arrangement changes. If the routes swap, hold a clean graphic on the public feed while the operator corrects the assignment. Put that graphic in the [run of show](/guides/run-of-show/) so the caller knows what to request.
 
 ## Ask the Speaker to Finish One Sentence
 

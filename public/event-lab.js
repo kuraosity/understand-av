@@ -89,22 +89,14 @@ customElements.define('event-lab',class extends HTMLElement{
  switcher(){
   const names=['Camera 1','Camera 2','Slides','Video']
   const row=(id,label)=>'<div class="sw-row" role="group" aria-label="'+label+'"><b>'+label+'</b>'+names.map(x=>'<button type="button" aria-pressed="false">'+x+'</button>').join('')+'</div>'
-  this.innerHTML='<small>3D practice tool</small><h2>Cut a Live Show</h2><p>Pick the next picture on preview, check it, then press Cut or Auto.</p><button type="button" aria-expanded="false">View in 3D</button><div class="sw-panel" hidden></div><div class="sw-task"><span>1 of 4</span><p></p></div><div class="sw-screens"><figure><canvas width="480" height="270" role="img"></canvas><figcaption>Preview</figcaption></figure><figure class="live"><canvas width="480" height="270" role="img"></canvas><figcaption>Program</figcaption></figure></div><div class="sw-desk">'+row('p','Preview')+'<div class="sw-take"><button type="button" class="sw-cut">Cut</button><button type="button" class="sw-auto">Auto</button></div></div><output aria-live="polite"></output><button type="button" class="sw-reset">Start the show again</button>'
+  this.innerHTML='<small>3D practice tool</small><h2>Run the Full Desk</h2><p>This is how the buttons look on a switcher. Pick the next picture on Preview, check it, then press Cut or Auto.</p><button type="button" aria-expanded="false">View in 3D</button><div class="sw-panel" hidden></div><div class="sw-task"><span>1 of 4</span><p></p></div><div class="sw-screens"><figure><canvas width="480" height="270" role="img"></canvas><figcaption>Preview</figcaption></figure><figure class="live"><canvas width="480" height="270" role="img"></canvas><figcaption>Program</figcaption></figure></div><div class="sw-desk">'+row('p','Preview')+'<div class="sw-take"><button type="button" class="sw-cut">Cut</button><button type="button" class="sw-auto">Auto</button></div></div><output aria-live="polite"></output><button type="button" class="sw-reset">Start the show again</button>'
   const q=s=>this.querySelector(s),[pre,pgm]=this.querySelectorAll('canvas'),keys=[...this.querySelectorAll('.sw-row button')],out=q('output'),task=q('.sw-task'),open=q('[aria-expanded]'),panel=q('.sw-panel')
-  const tasks=[['The speaker walks to the lectern. Show the whole stage.',0],['She starts to talk. Show her lectern up close.',1],['“As you can see on this chart…” Show the slides.',2],['“Let’s watch a short film.” Play the video.',3]]
+  const tasks=[['“Please welcome our speaker!” Show the whole stage.',0],['The speaker starts to talk. Get closer.',1],['“This chart says it all.” Show the slides.',2],['“Roll the film!” Play the video.',3]]
   let live=3,next=0,step=0,mix=1,from=3,view=null,frame=0,slips=0
   const say=(a,b)=>{const s=document.createElement('strong');s.textContent=a;out.replaceChildren(s,b)}
-  // Simple pictures for the four sources.
-  const art=(g,k,holding)=>{
-   const w=480,h=270,r=(c,...b)=>{g.fillStyle=c;g.fillRect(...b)}
-   if(holding){r('#1255a8',0,0,w,h);g.fillStyle='#fff';g.font='700 34px Inter,Arial';g.textAlign='center';g.fillText('Starting Soon',w/2,h/2+10);g.textAlign='left';return}
-   const lectern=(x,y,s)=>{r('#1255a8',x-26*s,y,52*s,70*s);r('#8fd0ff',x-14*s,y+20*s,28*s,28*s);r('#1b2430',x-33*s,y-9*s,66*s,10*s);g.strokeStyle='#1b2430';g.lineWidth=2.5*s;g.beginPath();g.moveTo(x-6*s,y-9*s);g.quadraticCurveTo(x-8*s,y-34*s,x+4*s,y-38*s);g.stroke();g.fillStyle='#1b2430';g.beginPath();g.arc(x+5*s,y-38*s,4*s,0,7);g.fill()}
-   if(k===0){r('#d8e3ee',0,0,w,h);r('#eff7ff',0,205,w,65);r('#1b2430',150,38,220,126);r('#1255a8',156,44,208,114);r('#8fd0ff',176,74,110,10);r('#ffffff',176,94,150,8);r('#7c8ea1',0,200,w,6);lectern(88,132,1)
-    for(let i=0;i<9;i++)r('#1255a8',14+i*52,244,36,26)}
-   else if(k===1){r('#d8e3ee',0,0,w,h);r('#1255a8',310,0,170,150);r('#8fd0ff',334,50,120,10);r('#ffffff',334,72,100,8);lectern(205,120,2.1)}
-   else if(k===2){r('#ffffff',0,0,w,h);r('#1255a8',0,0,w,8);g.fillStyle='#1b2430';g.font='700 28px Inter,Arial';g.fillText('Trees Planted',34,58);[52,78,96,146].forEach((v,i)=>{r(i===3?'#1255a8':'#8fd0ff',44+i*106,236-v,66,v)});r('#7c8ea1',34,236,412,2)}
-   else{const a=g.createLinearGradient(0,0,0,h);a.addColorStop(0,'#8fd0ff');a.addColorStop(1,'#eff7ff');g.fillStyle=a;g.fillRect(0,0,w,h);r('#1255a8',0,214,w,56);for(const [x,s] of [[90,1],[190,1.35],[310,1.1],[404,.85]]){r('#1b2430',x-4*s,214-46*s,8*s,46*s);g.fillStyle='#1255a8';g.beginPath();g.arc(x,214-66*s,31*s,0,7);g.fill()}}
-  }
+  // The same pictures as the game.
+  const shots=['wide','close','slides','film','soon'].map(k=>{const m=new Image();m.src='/shot-'+k+'.webp';m.onload=()=>paint();return m})
+  const art=(g,k,holding)=>{const m=shots[holding?4:k];if(m.complete&&m.naturalWidth)g.drawImage(m,0,0,480,270);else{g.fillStyle='#1255a8';g.fillRect(0,0,480,270)}}
   const paint=()=>{
    const g=pre.getContext('2d'),p=pgm.getContext('2d')
    art(g,next);p.globalAlpha=1;art(p,from,from===3&&!step&&live===3);p.globalAlpha=mix;if(mix<1||live!==from)art(p,live);p.globalAlpha=1
@@ -153,7 +145,7 @@ customElements.define('event-lab',class extends HTMLElement{
    open.setAttribute('aria-expanded',String(!panel.hidden));open.textContent=panel.hidden?'View in 3D':'Close 3D'
    view.show()
   }
-  const check=()=>{if(!window.UAV_PREVIEW_INDEX&&location.hash==='#workshop'&&open.getAttribute('aria-expanded')==='false')open.click()}
+  const check=()=>{if(!window.UAV_PREVIEW_INDEX&&location.hash==='#workshop'&&open.offsetParent&&open.getAttribute('aria-expanded')==='false')open.click()}
   document.addEventListener('DOMContentLoaded',check,{once:true});window.addEventListener('hashchange',check)
   start()
  }

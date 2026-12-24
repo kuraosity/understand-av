@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: event-av-cost
 title: "How to Build an Event AV Budget"
-desc: "See how a sample event AV budget adds up, change the crew hours to watch the total move, and download the Excel worksheet."
+desc: "See how an event AV budget adds up, line by line. Change the rooms and crew hours in a made-up example and watch the total move."
 source: "Thomas Jefferson University, classroom AV pricing example"
 url: "https://academiccommons.jefferson.edu/av-pricing.cfm"
 author: Understand AV
@@ -88,7 +88,7 @@ Late requests are normal on any show. Some planners keep a separate line for the
 
 ## What Changes at 50 or 1,000 Guests?
 
-For a 50-person workshop, test the installed display from the last seat and play a video through the room speakers. Ask for a price to support those systems during the meeting. The university rate sheet below illustrates how one institution prices AV services. Its rates apply to that setting.
+For a 50-person workshop, test the installed display from the last seat and play a video through the room speakers. Ask for a price to support those systems during the meeting. [Jefferson’s rate sheet](https://academiccommons.jefferson.edu/av-pricing.cfm) shows how one university lists its AV services. Its rates apply only there.
 
 For a 1,000-person plenary, ask for a seating drawing with screen positions and sound coverage. Price [live camera views](/guides/imag/) separately. A camera, operator, and switching position can change the estimate even when the agenda stays the same.
 

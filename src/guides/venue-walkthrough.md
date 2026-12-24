@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: venue-walkthrough
 title: "An AV Checklist for Your Venue Walkthrough"
-desc: "Plan an AV venue walkthrough and work backward from rehearsal to check dock access, elevator bookings, and load-in time."
+desc: "What to check on an AV venue walkthrough: the loading dock, the elevator, and the time to set up. Includes a free two-page PDF checklist."
 source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
 author: Understand AV
@@ -20,6 +20,34 @@ flow: Dock / Stage / Seats
 Bring the proposed seating plan, an example slide, and the latest agenda. Ask the venue to join you for the walk. A room in its empty afternoon state can hide problems you will encounter once catering, registration, and production all arrive.
 
 <a class="continue" download="av-venue-walkthrough.pdf" href="/av-venue-walkthrough.pdf">Download the venue walkthrough checklist (PDF)</a>
+
+## The Short Checklist
+
+Walk the same three routes in this order. Write a name next to anything nobody can answer yet.
+
+**From the truck to the stage**
+
+- The earliest time the crew can enter
+- Dock booking and check-in rules
+- Freight elevator size, booking, and who shares it
+- The smallest door on the way
+- Where empty cases wait during the show
+
+**From the stage to the control desk**
+
+- Stage size and ceiling height
+- Separate power circuits, and where they are
+- Who controls the room lights, and whether they dim
+- Wired internet for the show
+- A safe path for cables
+
+**Through the seats**
+
+- The farthest seat from the screen
+- Columns, chandeliers, or low lights in the way
+- Windows, and whether they can be covered
+- Wheelchair seating with a clear view
+- Noise from next door, the kitchen, or the air system
 
 ## Work Backward from the First Rehearsal
 

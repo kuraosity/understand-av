@@ -4,7 +4,7 @@ cat: lighting
 label: Lighting
 slug: dmx-lighting
 title: "What Is DMX Lighting and How Does It Work?"
-desc: "Calculate DMX start addresses, check fixture footprints, and find where a lighting patch exceeds one universe."
+desc: "DMX lets one desk control many lights. Learn how channels, addresses, and universes work, then set the address on a dark light and turn it on."
 source: "ETC, DMX512 information"
 url: "https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/DMX512-Info"
 author: Understand AV

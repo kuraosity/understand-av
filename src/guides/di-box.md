@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: di-box
 title: "What Is a DI Box and When Do You Need One?"
-desc: "Choose a DI box for a live event and trace the signal from a keyboard or laptop to the mixer."
+desc: "A DI box connects a guitar, keyboard, or laptop to the mixer without the buzz. Learn when you need one, and trace the signal step by step."
 source: "Radial Engineering, JDI questions and answers"
 url: "https://www.radialeng.com/product/jdi/faq"
 author: Understand AV

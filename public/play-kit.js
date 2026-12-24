@@ -1,4 +1,5 @@
 // Shared parts for the hands-on tools: layout, progress, and the moment you solve one.
+import {arcs,dot,weight,white} from './logo.js'
 export const calm=matchMedia('(prefers-reduced-motion:reduce)')
 export const TOTAL=36
 const KEY='uav.crew.v1'
@@ -60,7 +61,7 @@ label{display:block;font-size:15px;font-weight:600}label b{float:right;color:var
 @media(max-width:560px){.row button{flex:1 1 auto}.say{display:block}.say .next{width:100%;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*,.won *{animation:none!important;transition:none!important}.won .ring{opacity:.5}}
 @media print{:host{display:none}}`
-const mark='<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="34"/><circle class="ring" cx="32" cy="32" r="34"/><g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"><path class="arc" d="M8.5 8v24.5a23.5 23.5 0 0 0 47 0V15"/><path class="arc" d="M20 20v12.5a12 12 0 0 0 24 0V25"/></g><circle class="dot" cx="32" cy="32.5" r="4.5" fill="#ffffff"/></svg>'
+const mark='<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="34"/><circle class="ring" cx="32" cy="32" r="34"/><g fill="none" stroke="'+white+'" stroke-width="'+weight+'" stroke-linecap="round">'+arcs.map(d=>'<path class="arc" d="'+d+'"/>').join('')+'</g><circle class="dot" cx="'+dot[0]+'" cy="'+dot[1]+'" r="'+dot[2]+'" fill="'+white+'"/></svg>'
 let base
 export function shell(host,extra=''){
  const root=host.shadowRoot||host.attachShadow({mode:'open'})

@@ -4,7 +4,7 @@ cat: lighting
 label: Lighting
 slug: stage-lighting
 title: "Stage Lighting for Speakers and Panels"
-desc: "Check stage lighting at the lectern, across the stage, and in panel seats before the presenter arrives."
+desc: "Front, side, and back light each do a different job. See what every one adds in 3D, and check the light at the lectern and the panel seats."
 source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
 author: Understand AV

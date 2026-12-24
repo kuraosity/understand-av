@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: microphone-choice
 title: "Choosing a Microphone for a Speaker"
-desc: "Compare handheld, lavalier, and headset microphones for presentations, panel discussions, and audience questions."
+desc: "Handheld, lavalier, or headset? See which microphone suits a speech, a panel, or audience questions, and what to test before the event."
 source: "Shure, Audio Systems Guide for Video and Film Production"
 url: "https://content-files.shure.com/Pubs/audio-systems-guide-for-video-and-film-production/audio-systems-guide-for-video-and-film-production-english.pdf#page=13"
 author: Understand AV

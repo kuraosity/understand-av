@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: led-vs-projection
 title: "LED Walls vs. Projection for Events"
-desc: "Compare LED walls and projection for a venue. Check the projector throw ratio and lens position against room dimensions."
+desc: "LED walls stay bright in a lit room. Projectors need a darker room and a clear path. Compare them, then test a projector’s position in 3D."
 source: "Digital Projection, choosing a lens (page 101)"
 url: "https://www.projectorcentral.com/pdf/projector_manual_12108.pdf#page=101"
 author: Understand AV
@@ -24,7 +24,7 @@ Projector brightness is measured in lumens. The larger the screen, the more that
 
 <figure class="dia"><p class="dia-t">Two Ways to Make a Picture</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Source<small>Slides or camera</small></li><li class="wire">Video</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>Projector<small>Sends light</small></li><li class="wire hdmi">Open air</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Screen<small>Reflects it back</small></li></ol><figcaption>A projector needs a clear path to its screen. An LED wall makes its own light, so nothing can block the beam.</figcaption></figure>
 
-A 12 ft wide 16:9 image covers 81 square feet, so the first estimate is about 8,100 lumens. A dark room needs less. A bright room may need more than any projector you can rent, and that’s when LED makes sense.
+A 12 ft wide 16:9 image covers 81 square feet, so the first estimate is about 8,100 lumens. A dark room needs less. A bright room may need a much brighter projector, or two stacked together. An LED wall is often easier to see there.
 
 LED brightness is measured in nits. Most walls are far brighter than an indoor event needs, so operators turn them down. Ask how the picture looks at a low setting, because some walls lose smooth color there.
 
@@ -110,7 +110,7 @@ Here is a fictional comparison for one room, excluding taxes. The point is to ex
 | Labor and delivery | $1,200 | $1,650 |
 | Total | $4,700 | $6,800 |
 
-The $2,100 difference needs a reason. Suppose the projection plan requires removal of a seating section. Ask the planner whether those seats are needed and whether another layout would work. If the room has spare capacity and the slide passes the reading test, the less expensive option may be the stronger choice. If the layout would displace confirmed attendees, request a feasible alternative before comparing prices again.
+The $2,100 difference needs a reason. Suppose the projection plan requires removal of a seating section. Ask the planner whether those seats are needed and whether another layout would work. If the layout would push out people who already have a seat, ask for one that doesn’t. Then compare what each option needs from the room: light, distance, depth, and setup time.
 
 ## Make the Decision by Event Type
 

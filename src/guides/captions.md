@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: captions
 title: "Captions and Hearing Assistance"
-desc: "Plan live captions and assistive listening for an event. See how each works, what to book early, and how many receivers a room may need."
+desc: "How live captions and assistive listening work at an event, what to book early, and how many receivers a room may need."
 source: "U.S. Access Board, ADA Standards, Chapter 2, Assistive Listening Systems"
 url: "https://www.access-board.gov/ada/chapter/ch02/"
 author: Understand AV

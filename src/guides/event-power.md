@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: event-power
 title: "Power for Events"
-desc: "Learn how watts, volts, and amps relate, add up an equipment list, and know what to ask the venue about power before an event."
+desc: "Watts, volts, and amps in plain English. Add up what’s plugged in, see how full a circuit gets, and learn what to ask the venue."
 source: "OSHA, Controlling Electrical Hazards"
 url: "https://www.osha.gov/Publications/osha3075.pdf"
 author: Understand AV

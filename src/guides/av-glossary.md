@@ -4,7 +4,7 @@ cat: fundamentals
 label: Fundamentals
 slug: av-glossary
 title: "AV Glossary for Live Events and Conferences"
-desc: "Look up more than 130 AV terms from quotes, equipment lists, and cue sheets. Search for an abbreviation, jump to a letter, or filter by department."
+desc: "Plain-English meanings for more than 130 AV terms, from FOH and DSM to lavalier. Search a word, jump to a letter, or pick a department."
 source: "Cornell University, Location features glossary"
 url: "https://scheduling.cornell.edu/event-scheduling/location-features-glossary"
 author: Understand AV
@@ -38,7 +38,7 @@ These definitions describe common live event usage. Follow each term to a practi
 - [**Breakout room**](/guides/breakout-rooms/) · Production — A smaller room for sessions that run at the same time as others. Give each one its own equipment list.
 - [**Cable ramp**](/guides/venue-walkthrough/) · Production — A low cover that protects a cable where people walk. Plan the route so nobody has to cross it at an exit.
 - [**Call time**](/guides/av-technician/) · Production — When someone must report for work. Confirm access to the room at that time.
-- [**Cardioid**](/guides/microphone-choice/) · Audio — A pickup pattern that hears the front well and the back poorly. Keep loudspeakers behind the microphone.
+- [**Cardioid**](/guides/microphone-choice/) · Audio — A pickup pattern that hears the front well and the back poorly. Point the back of the microphone at the loudspeaker.
 - [**CART captioning**](/guides/captions/) · Production — Live captions typed by a trained captioner. Send names and slides ahead of time.
 - [**Certificate of insurance (COI)**](/guides/in-house-av/) · Production — A document that shows a vendor is insured. Many venues ask for one before load-in.
 - [**Change order**](/guides/compare-av-quotes/) · Production — A written change to something you already approved. Agree on the price before the work starts.

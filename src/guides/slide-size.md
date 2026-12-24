@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: slide-size
 title: "How to Fit 4:3 Slides on a 16:9 Event Screen"
-desc: "Preview a 4:3 slide on a 16:9 screen. Compare side bars with cropping and check which content stays visible."
+desc: "What happens when a 4:3 slide meets a 16:9 screen? Preview the side bars, cropping, and stretching, and see which content stays visible."
 source: "Microsoft Support, Change the size of PowerPoint slides"
 url: "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides"
 author: Understand AV

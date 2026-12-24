@@ -52,7 +52,7 @@ def run(browser, enabled):
             assert page.get_by_text("Analytics is off.",exact=True).is_visible()
         else:
             assert not page.locator("[data-analytics-panel]").is_visible()
-        page.get_by_role("button",name="Search guides").click()
+        page.get_by_role("button",name="Search the site").click()
         page.get_by_role("searchbox").fill("240-pixel")
         page.locator("dialog").get_by_role("link",name="How to Fit 4:3 Slides on a 16:9 Event Screen").click()
         assert "/guides/slide-size/" in page.url

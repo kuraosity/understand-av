@@ -4,7 +4,7 @@ cat: lighting
 label: Lighting
 slug: color-temperature
 title: "Color Temperature and White Balance on Stage"
-desc: "Compare stage lighting and camera white balance to see why a presenter can look different at the lectern and on stage."
+desc: "Why people look fine in the room but orange or blue on camera. Learn what kelvin means and how to match the lights and the camera."
 source: "ARRI, Lighting Handbook"
 url: "https://www.arri.com/resource/blob/83996/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf#page=10"
 author: Understand AV

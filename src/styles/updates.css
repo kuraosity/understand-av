@@ -23,7 +23,7 @@
 
 /* 3D rooms open above the calculator fields */
 #workshop.room-active .screen-fit{display:none}
-#workshop :is(video-lab,audio-lab) button[aria-expanded],:is(video-lab,audio-lab)#workshop button[aria-expanded]{display:block;margin:14px 0}
+#workshop :is(video-lab,audio-lab) button[aria-expanded]:not(.deeper),:is(video-lab,audio-lab)#workshop button[aria-expanded]:not(.deeper){display:block;margin:14px 0}
 #workshop .projection-room{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 
 /* Tools directory */
@@ -47,4 +47,4 @@ body:has(.analytics-choice:not([hidden])) footer{padding-bottom:150px}
 #workshop .pa-compare button[aria-pressed=true] span{color:inherit}
 #workshop .projection-room h3{font-size:20px;margin:0 0 8px}
 .analytics-actions button{white-space:nowrap}
-:is(.fitlab-views,.chips13) button{align-items:center}
+.fitlab-views button{align-items:center}

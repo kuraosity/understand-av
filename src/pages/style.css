@@ -112,12 +112,8 @@ pre span{color:inherit}
 .kit span{display:block;color:var(--slate);font-size:.88rem;margin-top:5px}
 .catalog.library{display:block;margin-top:1rem}
 .library [hidden]{display:none!important}
-.sorters{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;background:var(--mist);padding:1rem;border-radius:8px}
-.sorters label{font-weight:650;font-size:.94rem}
-.sorters select{font:inherit;font-size:1rem;background:var(--white);color:var(--ink);padding:10px;border:1px solid var(--signal);border-radius:8px;margin:0 0 0 10px;min-height:44px}
-.sorters span{margin-left:auto;color:var(--slate)}
-@media(max-width:740px){.kit>div{grid-template-columns:1fr}.sorters label{display:grid;width:100%;gap:5px}.sorters select{margin:0;width:100%}}
-@media print{header,footer,nav,.rail,.sorters,aside,.continue,.contents,dialog,.jump,article>img{display:none!important}.reading,article{display:block!important;max-width:none!important}h2,h3{break-after:avoid}a{color:inherit}}
+@media(max-width:740px){.kit>div{grid-template-columns:1fr}}
+@media print{header,footer,nav,.rail,aside,.continue,.contents,dialog,.jump,article>img{display:none!important}.reading,article{display:block!important;max-width:none!important}h2,h3{break-after:avoid}a{color:inherit}}
 @media(min-width:741px){.library a.guideRow{display:flex;gap:24px;padding:22px 0}}
 guide-tool:empty{display:none}guide-tool{display:block;border-radius:14px;background:var(--mist);border:1px solid var(--line);padding:clamp(16px,3vw,30px);margin:28px 0;font:16px/1.5 Inter,Arial,sans-serif;color:var(--ink)}guide-tool small{font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:13px}article guide-tool h2{margin:6px 0;font-size:24px}article guide-tool p{font:inherit;margin:8px 0 20px}.labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.labgrid label{display:block;font-size:14px;font-weight:600}.labgrid input[type=number],guide-tool button{font:inherit;padding:10px;border-radius:8px;color:var(--signal);background:var(--white);border:1px solid var(--beam)}.labgrid input[type=number]{display:block;width:100%;margin-top:5px;font-size:18px}.labgrid input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px;accent-color:var(--signal)}guide-tool button{cursor:pointer;font-size:14px;font-weight:650}guide-tool button[aria-pressed=true],guide-tool button:hover{background:var(--signal);color:var(--white)}guide-tool output{display:block;background:var(--signal);color:var(--white);border-radius:14px;margin:16px 0;padding:17px;font-size:14px}guide-tool output strong{display:block;font-size:20px;color:var(--white);margin-bottom:4px}guide-tool .restart{padding:6px 14px}@media print{guide-tool .restart{display:none}guide-tool output,guide-tool output strong{color:var(--ink);background:var(--white)}}
 audio-lab:empty{display:none}audio-lab{display:block;scroll-margin-top:90px;margin:28px 0;border:1px solid var(--line);background:var(--white);border-radius:14px;padding:clamp(16px,3vw,30px);font:16px/1.55 Inter,Arial,sans-serif;color:var(--ink)}audio-lab small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:750}article audio-lab h2{margin:6px 0;font-size:24px}article audio-lab p{font:inherit;margin:8px 0 18px}audio-lab label,audio-lab .track{display:block;margin:10px 0;font-size:14px;font-weight:600}audio-lab b{float:right;font-variant-numeric:tabular-nums}audio-lab input{width:100%;accent-color:var(--signal);height:28px;display:block;margin:0}audio-lab .track div{background:var(--line);border-radius:8px;overflow:hidden;margin:5px 0 12px}audio-lab i{display:block;background:var(--signal);height:9px}audio-lab .track:first-of-type i{background:var(--signal)}audio-lab button{border:1px solid var(--beam);background:var(--white);border-radius:8px;padding:12px 15px;color:var(--ink);font:600 14px Inter,Arial,sans-serif;cursor:pointer}audio-lab .picks{display:flex;flex-wrap:wrap;gap:8px}audio-lab button[aria-pressed=true],audio-lab button:hover{background:var(--signal);color:var(--white)}audio-lab output{display:block;background:var(--signal);color:var(--white);padding:17px;margin:16px 0;font-size:15px;border-radius:14px}
@@ -329,14 +325,11 @@ article .clockPlan strong{color:var(--white);background-color:var(--signal);line
 #contact13{display:grid;gap:1rem;padding:clamp(16px,4vw,30px);background:var(--white);border:1px solid var(--line);border-radius:14px;margin:24px 0;grid-template-columns:minmax(0,1fr)}
 #contact13 label{font-size:15px;font-weight:650}
 #contact13 :is(input,textarea,select){display:block;box-sizing:border-box;width:100%;padding:12px;margin-top:6px;line-height:1.45;font-family:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--edge);border-radius:8px}
-#contact13 button,.chips13 button{border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:9px 16px;background:var(--white);color:var(--signal);font:inherit;font-size:15px;font-weight:650;cursor:pointer}
-#contact13 button,.chips13 [aria-pressed=true]{background:var(--signal);color:var(--white);border-color:var(--signal)}
+#contact13 button{border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:9px 16px;background:var(--white);color:var(--signal);font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+#contact13 button{background:var(--signal);color:var(--white);border-color:var(--signal)}
 #contact13 small,#contact13 [role=status]{font-size:14px;line-height:1.55}
-.chips13,.quick13,.next13{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
-#filter13 small{display:block;margin:10px 0}
-.next13,.quick13{margin:24px 0;background:var(--white);border-radius:14px;padding:18px;gap:12px 22px;font-size:15px}
-.next13 small,.quick13 strong{font-weight:700;color:var(--slate)}
-.next13 a:last-child{font-size:14px;margin-left:auto}
+.quick13{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.quick13{margin:24px 0;background:var(--white);border-radius:14px;padding:18px;gap:12px 22px;font-size:15px}
 .quick13 a{color:var(--signal);font-weight:630}
 .compact13 .opening{margin:20px 0;grid-template-columns:1.6fr 1fr}
 .compact13 .opening h1{font-size:clamp(30px,3.6vw,47px)}
@@ -344,7 +337,7 @@ article .clockPlan strong{color:var(--white);background-color:var(--signal);line
 .compact13 .opening p{font-size:17px}
 .compact13 .quick13{margin:18px 0}
 .directory [hidden],#contact13 [hidden]{display:none!important}
-@media(max-width:620px){.quick13,.next13{align-items:start;flex-direction:column}.next13 a:last-child{margin:0}}
+@media(max-width:620px){.quick13{align-items:start;flex-direction:column}}
 
 #workshop .room13{margin:20px 0 8px}
 #workshop .room13 small{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--slate)}
@@ -519,9 +512,9 @@ h1,h2,h3,.brand,footer .wrap>strong{font-family:Inter,Arial,sans-serif;font-weig
  .front:not(.compact13) .opening em{color:var(--blue)}
  .front:not(.compact13) .scene{box-shadow:0 14px 36px -18px #1255a845;border-radius:14px;overflow:hidden}
  .front:not(.compact13) .scene img{border-radius:0}
- .front:not(.compact13) .opening .actions a,.file-links a[download],.chips13 button,.directory .actions a{border-radius:100px;font-weight:590}
+ .front:not(.compact13) .opening .actions a,.file-links a[download],.directory .actions a{border-radius:100px;font-weight:590}
  .front:not(.compact13) .opening .actions a{border:1px solid var(--line);background:#ffffffb8;color:var(--signal)}
- .front:not(.compact13) .opening .actions a:first-child,.file-links a[download],.chips13 button[aria-pressed=true]{background:var(--signal);color:var(--white);box-shadow:none;border-color:transparent}
+ .front:not(.compact13) .opening .actions a:first-child,.file-links a[download]{background:var(--signal);color:var(--white);box-shadow:none;border-color:transparent}
  .homePicks a,.homePicks a+a,.front:not(.compact13) .featured a,.front:not(.compact13) #topics a,.directory .shelf a{background:var(--white);border-radius:14px;box-shadow:0 1px 3px #1255a80a,inset 0 0 0 1px #1255a810}
  .front .homePicks img{border-radius:14px 14px 0 0}
  .front .homePicks p{max-width:52ch}

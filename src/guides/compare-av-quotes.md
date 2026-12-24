@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: compare-av-quotes
 title: "How to Compare Two Event AV Quotes"
-desc: "Compare two AV quotes by room, rehearsal time, and labor coverage. Calculate the difference after accounting for excluded services."
+desc: "Two AV quotes rarely cover the same work. See how rooms, rehearsal, and labor change the totals, with a made-up example and a free worksheet."
 source: "PCMA, AV labor and event budgets"
 url: "https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/"
 author: Understand AV

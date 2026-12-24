@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: imag
 title: "When Does a Conference Need IMAG?"
-desc: "Estimate IMAG delay from a video recording and decide when a live camera feed helps an audience see the stage."
+desc: "IMAG shows live video of the speaker on the big screens. Learn when a conference needs it, and why the picture can run behind the voice."
 source: "Ross Video, Mosaic video processing for IMAG"
 url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV

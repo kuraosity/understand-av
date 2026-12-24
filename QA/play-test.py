@@ -80,6 +80,39 @@ def solve(p,slug):
             if slug=='av-glossary' and g.locator('.q').inner_text() not in known:
                 rows=p.locator('.term-list li').evaluate_all("l=>l.map(x=>[x.querySelector('strong').textContent.trim(),x.textContent])")
                 q=g.locator('.q').inner_text();known[q]=next(n for n,t in rows if q.strip('“”') in t)
+    elif slug=='video-switchers':
+        quote=g.locator('.host strong');tile=lambda k:g.locator('.tiles [data-k=%s]'%k)
+        heard=lambda q:quote.filter(has_text=q).wait_for()
+        # Round one, with one wrong picture first.
+        tile('film').click();assert 'Now the crowd sees the film' in say.inner_text()
+        for q,k in (('Please welcome','wide'),('that face','close'),('chart says','slides'),('Roll the film','film')): heard(q);tile(k).click()
+        b('Start round two').click();heard('Back to the stage');tile('wide').click();b('Cut').click()
+        heard('that chart again');tile('slides').click();b('Cut').click();assert 'Not yet' in say.inner_text()
+        g.get_by_text('It’s gone').wait_for();b('Cut').click()
+        heard('one more time');tile('close').click();b('Cut').click()
+        b('Start round three').click();heard('sit back');b('Cut').click();assert 'sudden' in say.inner_text();b('Fade').click()
+        heard('As I was saying');b('Fade').click();assert 'Too slow' in say.inner_text();b('Cut').click()
+        heard('Good night');b('Fade').click()
+    elif slug=='projection-screen-size':
+        w=g.locator('input');b('Hang this screen').click();assert 'bigger' in say.inner_text()
+        for top in (10,16,12.5):
+            w.fill(w.get_attribute('max'));b('Hang this screen').click();assert 'won’t fit' in say.inner_text()
+            for _ in range(80):
+                w.press('ArrowLeft')
+                if 'to spare' in w.get_attribute('aria-valuetext'): break
+            b('Hang this screen').click()
+            if top!=12.5: b('Next room').click()
+    elif slug=='led-vs-projection':
+        # Drag with the mouse in the first round, then use the arrow keys.
+        grab=g.locator('.grab');q=grab.locator('.halo').bounding_box();x,y=q['x']+q['width']/2,q['y']+q['height']/2
+        p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+30,y,steps=4);p.mouse.up();assert 'Still a shadow' in say.inner_text()
+        q=grab.locator('.halo').bounding_box();x,y=q['x']+q['width']/2,q['y']+q['height']/2
+        p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+190,y,steps=6);p.mouse.up();b('Next').click()
+        for key in ('ArrowUp','ArrowDown'):
+            for _ in range(30):
+                if not grab.count(): break
+                grab.press(key)
+            if key=='ArrowUp': b('Next').click()
     elif slug=='av-rfp':
         for i in range(5): f(i,'Hall B test')
     elif slug=='av-technician':
@@ -101,17 +134,10 @@ def solve(p,slug):
         # Wide screens open the room when it scrolls into view.
         box=p.locator('#workshop');box.locator('.r3-host canvas').first.wait_for(timeout=30000)
         r=box.locator('.projection-room')
-        if slug=='projection-screen-size':
-            w=r.locator('input[type=range]').first
-            w.focus()
-            for _ in range(200):
-                if p.locator('av-goal .won').is_visible(): break
-                w.press('ArrowRight')
-        elif slug=='pa-system':
+        if slug=='pa-system':
             r.get_by_role('button',name='Add a second speaker').click()
             r.locator('.pa-compare button').nth(1).click()
             r.get_by_role('button',name='Aim for the most seats').click()
-        elif slug=='led-vs-projection': r.get_by_role('button',name='Raise the projector until it clears').click()
         elif slug=='stage-lighting': r.locator('.challenge button').first.click()
         elif slug=='uplighting':
             r.get_by_role('button',name='Show an even wall').click()
@@ -126,11 +152,14 @@ def solve(p,slug):
                 name=re.search(r'which mark is (.+)\?',ask.inner_text(),re.I)[1]
                 r.get_by_role('button',name='Mark %d'%where.get(name,k%4+1),exact=True).click()
                 m=re.search(r'Mark (\d) is (.+)\.',said.inner_text());where[m[2]]=int(m[1])
-        elif slug=='video-switchers':
-            for i,n in enumerate(('Camera 1','Camera 2','Slides','Video')):
-                if i: box.locator('.sw-row button',has_text=n).click()
-                box.locator('.sw-cut').click()
     p.locator('av-play .won, av-goal .won').first.wait_for(timeout=8000)
+    more=p.locator('#workshop>.deeper')
+    if more.count():
+        # The second tool stays out of the way until someone asks for it.
+        assert not p.locator('#workshop>h2').is_visible(),'second tool shows too early'
+        more.click();p.locator('#workshop>h2').wait_for();assert p.locator('#workshop>output').count()
+        if slug in ('video-switchers','projection-screen-size','led-vs-projection'): p.locator('#workshop .r3-host canvas').first.wait_for(timeout=30000)
+        more.click();assert not p.locator('#workshop>h2').is_visible()
 
 def main():
     slugs=sys.argv[1:] or [d for d in sorted(os.listdir('dist/guides')) if os.path.isfile('dist/guides/%s/index.html'%d)]

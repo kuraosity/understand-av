@@ -91,8 +91,8 @@ export const workshops:Record<string,[string,string,string]>={
   "slide-size"
  ],
  "led-vs-projection": [
-  "Projector throw in 3D",
-  "Calculate",
+  "Get out of the light",
+  "Play",
   "projection-screen-size"
  ],
  "microphone-choice": [
@@ -106,8 +106,8 @@ export const workshops:Record<string,[string,string,string]>={
   "feedback"
  ],
  "projection-screen-size": [
-  "Screen dimensions in 3D",
-  "Calculate",
+  "How big can you go?",
+  "Play",
   "led-vs-projection"
  ],
  "run-of-show": [
@@ -153,7 +153,7 @@ export const workshops:Record<string,[string,string,string]>={
  "live-streaming": ["Upload speed check", "Calculate", "hybrid-events"],
  "hybrid-events": ["Who hears whom", "Connect", "live-streaming"],
  "event-power": ["Circuit load check", "Calculate", "venue-walkthrough"],
- "video-switchers": ["Live show switcher", "Explore", "show-calling"],
+ "video-switchers": ["Run the big screen", "Play", "show-calling"],
  "show-calling": ["Call a cue", "Explore", "video-switchers"],
  "captions": ["Receiver count", "Calculate", "conference-av-equipment-checklist"]
 }
@@ -178,10 +178,10 @@ export const questions:Record<string,string>={
  "imag": "How far does the screen lag the stage?",
  "in-house-av": "What does the venue handle, and what is yours?",
  "led-pixel-pitch": "How many pixels is the wall, and do slides fit?",
- "led-vs-projection": "Will a camera block the projector?",
+ "led-vs-projection": "Can you get the camera out of the light?",
  "microphone-choice": "Which microphone suits a moving presenter?",
  "pa-system": "Is a seat inside the speaker’s angle?",
- "projection-screen-size": "Will the screen fit under the ceiling?",
+ "projection-screen-size": "How big a screen fits under the ceiling?",
  "run-of-show": "Do you call the cue or hold?",
  "signal-flow": "Why is the laptop missing from the recording?",
  "slide-size": "What gets cropped when you fill the screen?",
@@ -193,7 +193,7 @@ export const questions:Record<string,string>={
  "live-streaming": "Is the upload speed enough for the stream?",
  "hybrid-events": "Can the room and the remote guest hear each other?",
  "event-power": "Will this equipment overload the circuit?",
- "video-switchers": "Can you follow a live show without a mistake?",
+ "video-switchers": "What should the crowd see next?",
  "show-calling": "Can you call the cue at the right moment?",
  "captions": "How many listening receivers does the room need?",
 }

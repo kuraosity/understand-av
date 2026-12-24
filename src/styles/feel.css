@@ -14,7 +14,7 @@
  .g4 .toc li a{transition:color var(--quick) var(--ease),border-color .28s var(--ease)}
  .skip{z-index:30}
 
- /* Topics menu */
+ /* Guides menu. What's inside it is in nav.css. */
  .bar .pick{display:block;position:relative}
  .bar .pick summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0;background:none;color:inherit;font:inherit;font-weight:560;cursor:pointer;list-style:none;border-radius:0}
  .bar .pick summary::-webkit-details-marker{display:none}
@@ -47,8 +47,8 @@
 
 /* Buttons: one main style, one quiet style */
 @media screen{
- main :is(button,.show-go a,.hp-buttons a,.file-links a,.next13 a,.actions a,.guide-nav>a),dialog button,.bar :is(button,summary){transition:color var(--quick) var(--ease),background-color var(--quick) var(--ease),border-color var(--quick) var(--ease),box-shadow var(--quick) var(--ease),scale .1s var(--ease)}
- main :is(button:enabled,.show-go a,.hp-buttons a,.file-links [data-secondary],.next13 [data-secondary],.actions a,.guide-nav>a):active{scale:.98;filter:none}
+ main :is(button,.show-go a,.hp-buttons a,.file-links a,.actions a,.guide-nav>a),dialog button,.bar :is(button,summary){transition:color var(--quick) var(--ease),background-color var(--quick) var(--ease),border-color var(--quick) var(--ease),box-shadow var(--quick) var(--ease),scale .1s var(--ease)}
+ main :is(button:enabled,.show-go a,.hp-buttons a,.file-links [data-secondary],.actions a,.guide-nav>a):active{scale:.98;filter:none}
  .result-tools .done{opacity:1!important;background:var(--mist)!important;border-color:var(--beam)!important;color:var(--signal)!important}
 
  #contact13 button[type=submit],.sent button{border-radius:100px!important}
@@ -63,10 +63,10 @@
 }
 @media screen and (hover:hover) and (pointer:fine){
  /* Main buttons deepen */
- main :is(.show-go a:first-child,.file-links a[download],.next13 [data-primary],#contact13 button,.sent button,.challenge button:first-child,.result-tools button:first-child:not(.done),.sw-desk .sw-cut,.guide-nav>a:first-child):hover,
+ main :is(.show-go a:first-child,.file-links a[download],#contact13 button,.sent button,.challenge button:first-child,.result-tools button:first-child:not(.done),.sw-desk .sw-cut,.guide-nav>a:first-child):hover,
  main button[aria-pressed=true]:enabled:hover{background:var(--deep)!important;border-color:var(--deep)!important;color:var(--white)!important;box-shadow:none!important}
  /* Quiet buttons take a light tint */
- main :is(.show-go a+a,.file-links [data-primary],.next13 [data-secondary],.actions a,.guide-nav>a:not(:first-child),.challenge button:not(:first-child),.result-tools button:not(:first-child)):hover,
+ main :is(.show-go a+a,.file-links [data-primary],.actions a,.guide-nav>a:not(:first-child),.challenge button:not(:first-child),.result-tools button:not(:first-child)):hover,
  main button[aria-pressed=false]:enabled:hover{background:var(--mist)!important;border-color:var(--beam)!important;color:var(--signal)!important;box-shadow:none!important;text-decoration:none!important}
  .hp-case .hp-buttons a:first-child:hover{background:var(--mist)!important;text-decoration:none!important}
  main .hp-files>a:hover{border-color:var(--line)!important;box-shadow:none!important}
@@ -78,13 +78,13 @@
  main :is(.hp-tools>a,.shelf a,.rooms3 a,.toc-tool):hover,main .file-row:has([data-primary]:hover){translate:none!important;border-color:var(--beam)!important;box-shadow:var(--card-ring)!important}
  .directory .shelf a:hover{background:var(--white)!important}
  /* Cards without a frame show the same line around their picture */
- main :is(.hp-lead,.hp-list>a,.more a,#guide-list a,.hero,.guideRow):hover{translate:none!important;box-shadow:none!important;background:none!important;text-decoration:none!important}
- main :is(.hp-lead,.hp-list>a,.more a,#guide-list a,.hero,.guideRow) img{transition:box-shadow var(--quick) var(--ease)}
- main :is(.hp-lead,.hp-list>a,.more a,#guide-list a,.hero,.guideRow):hover img{box-shadow:var(--card-ring)}
+ main :is(.hp-lead,.hp-list>a,.more a,.hero,.guideRow):hover{translate:none!important;box-shadow:none!important;background:none!important;text-decoration:none!important}
+ main :is(.hp-lead,.hp-list>a,.more a,.hero,.guideRow) img{transition:box-shadow var(--quick) var(--ease)}
+ main :is(.hp-lead,.hp-list>a,.more a,.hero,.guideRow):hover img{box-shadow:var(--card-ring)}
  main .hp-topics a:hover{border-color:var(--beam)!important;box-shadow:var(--card-ring)!important}
  .front .hp .hp-topics a:hover img{scale:none}
- main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.hp-topics,.shelf,.rooms3,.more,#guide-list) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2{text-decoration:none!important}
- main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.shelf,#guide-list) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2,main .more a:hover{color:var(--signal)!important;text-decoration:none!important}
+ main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.hp-topics,.shelf,.rooms3,.more) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2{text-decoration:none!important}
+ main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.shelf) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2,main .more a:hover{color:var(--signal)!important;text-decoration:none!important}
 
  :is(input:not([type=range],[type=checkbox]),select,textarea):enabled:hover:not(:focus){border-color:var(--signal)!important}
  input[type=range]:enabled:hover::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--signal),0 0 0 7px #1255a821!important}
@@ -103,8 +103,4 @@
 }
 @media screen{
  .tool-from span{color:var(--slate)}
- /* Phone menu: pages first, then topics */
- .bar details:not(.pick) nav a:is(.active,[aria-current]){box-shadow:none;background:var(--mist);color:var(--signal)}
- .bar details:not(.pick) nav a:nth-child(5){position:relative;margin-top:17px}
- .bar details:not(.pick) nav a:nth-child(5)::before{content:"";position:absolute;left:0;right:0;top:-9px;height:1px;background:var(--line)}
 }

@@ -74,10 +74,16 @@ while(queue.length){
  for(const next of graph.get(r)||[])if(!visited.has(next))queue.push(next)
 }
 for(const url of urls)assert(visited.has(url.url.slice(site.length)),url.url+' orphan page')
-const search=JSON.parse(read('dist/search-index.json'))
-assert.equal(search.length,published.size,'search index count')
-assert.equal(new Set(search.map(p=>p.href)).size,published.size,'duplicate search records')
-for(const p of search)assert(published.has(p.href)&&p.title&&p.body&&p.desc,'invalid/draft search record')
+const search=JSON.parse(read('dist/search-index.json')),searchKind=k=>search.filter(p=>p.k===k)
+assert.equal(new Set(search.map(p=>p.href)).size,search.length,'duplicate search records')
+for(const k of ['guide','tool'])assert.equal(searchKind(k).length,published.size,'search index '+k+' count')
+for(const p of searchKind('guide'))assert(published.has(p.href)&&p.body,'invalid/draft search record')
+assert(searchKind('file').length===9&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
+// Every result must open a page, a section on it, or a file.
+for(const p of search){
+ const [path,id]=p.href.split('#'),local='dist'+path+(path.endsWith('/')?'index.html':'')
+ assert(p.title&&p.desc&&p.label&&fs.existsSync(local)&&(!id||read(local).includes('id="'+id+'"')),'search result goes nowhere: '+p.href)
+}
 assert.equal(read('dist/ads.txt').trim(),'google.com, pub-4028590679673254, DIRECT, f08c47fec0942fa0','publisher record changed')
 fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+urls.map(({url,lastmod,image})=>'<url><loc>'+esc(url)+'</loc>'+(lastmod?'<lastmod>'+esc(lastmod)+'</lastmod>':'')+(image?'<image:image><image:loc>'+esc(image)+'</image:loc></image:image>':'')+'</url>').join('\n')+'\n</urlset>\n')
 fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\n'+(production?'Sitemap: '+site+'/sitemap.xml\n':''))
@@ -124,7 +130,9 @@ console.log(checked+' headings checked, section links and privacy entry points v
 // Both menus must land on the resource page, with real download targets.
 for (const file of files) {
  const header=read('dist/'+file).split('</header>')[0]
- assert.equal(header.match(/href="\/downloads\/"/g)?.length,2,file+' Downloads navigation')
+ for(const page of ['tools','quiz','downloads','articles'])assert.equal(header.match(new RegExp('href="/'+page+'/"','g'))?.length,2,file+' '+page+' navigation')
+ // At most one place is marked as the current page in each menu.
+ assert((header.match(/aria-current="page"/g)||[]).length<=2,file+' marks two current pages')
 }
 const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx']
 const saved14=(page,file)=>[...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"'))
@@ -137,13 +145,18 @@ for(const file of downloads14){
 }
 assert.equal(downloads14.filter(f=>saved14('index.html',f)).length,3,'Homepage shows three downloads')
 
+// Following "Next guide" from any guide visits all of them once.
+const nextOf=r=>read('dist'+r+'index.html').match(/<a class="next-card" href="([^"]+)"/)?.[1],walked=new Set()
+for(let r=[...published.keys()][0];!walked.has(r);r=nextOf(r)){assert(published.has(r),'Next guide leads nowhere: '+r);walked.add(r)}
+assert.equal(walked.size,published.size,'Next guide skips some guides')
+
 // Batch 13 • keep each workshop reachable by task, with a working next step.
 const directory13=read('dist/tools/index.html')
-assert.equal((directory13.match(/data-task="/g)||[]).length,published.size)
+assert.equal((directory13.match(/data-tool="/g)||[]).length,published.size)
 for(const route13 of published.keys()){
  const markup=read('dist'+route13+'index.html')
  assert(directory13.includes('href="'+route13+'#workshop"'),route13+' absent from workshop directory')
- assert(markup.includes('class="next13"')&&markup.includes('/contact/?topic=issue'),route13+' missing workshop links')
+ assert(markup.includes('class="next-up"')&&markup.includes('/contact/?topic=issue')&&/href="\/quiz\/\?topic=[a-z-]+"/.test(markup),route13+' missing a next step')
  assert(!/\b(?:real|human)\b/i.test(markup.replace(/<[^>]+>/g,'')),route13+' review editorial wording')
 }
 const contact13=read('dist/contact/index.html')
@@ -158,6 +171,28 @@ for(const f of styled)for(const [,hex] of read(f).matchAll(/#([0-9a-fA-F]{8}|[0-
  assert(palette.has(c)||natural.has(c),f+' uses '+c+', which is not a brand color. See src/styles/brand.css')
 }
 console.log(styled.length+' style and drawing files use brand colors')
+
+// One logo. Every copy is drawn from public/logo.js, and LOGO.md lists where it shows.
+{
+ const {arcs}=await import('./public/logo.js'),{drawings,lock}=await import('./art/logo.mjs'),register=read('LOGO.md')
+ for(const [f,text] of Object.entries(drawings))assert.equal(read(f).trim(),text,f+' is not the current logo. Run "npm run logo"')
+ assert.deepEqual(JSON.parse(read('art/logo.lock.json')),lock(),'A logo picture is out of date. Run "npm run logo"')
+ const code=fs.readdirSync('src',{recursive:true}).map(f=>'src/'+f.replaceAll('\\','/')).concat(fs.readdirSync('public').map(f=>'public/'+f)).filter(f=>/\.(astro|css|js|mjs|ts|md|svg)$/.test(f)&&f!=='public/logo.js'&&!(f in drawings))
+ const pieces=[...arcs.join(' ').matchAll(/a[\d.]+ [\d.]+ 0 0 0 [\d.]+ 0/g)].map(m=>m[0]).concat('a21 21 0 0 0 42 0')
+ for(const f of code){
+  const text=read(f)
+  assert(!pieces.some(p=>text.includes(p)),f+' has its own copy of the logo. Use public/logo.js or /logo.svg')
+  if(/(?:logo|logo-white|favicon)\.svg|logo\.js/.test(text))assert(register.includes('`'+f+'`'),f+' shows the logo. Add it to LOGO.md')
+ }
+ for(const [,f] of register.matchAll(/`((?:public|src|art)\/[^`]+)`/g))assert(fs.existsSync(f),'LOGO.md lists a missing file: '+f)
+ console.log('One logo in every place listed in LOGO.md')
+}
+{// The homepage story pictures match the stories.
+ const {picks,lock}=await import('./art/story-cards.mjs'),{stories}=await import('./src/lib/stories.js')
+ assert.deepEqual(Object.keys(picks).sort(),Object.keys(stories).sort(),'Every picture story needs a homepage picture in art/story-cards.mjs')
+ for(const s in picks)assert(fs.existsSync(`public/story-${s}.webp`),'Missing homepage picture for the '+s+' story')
+ assert.deepEqual(JSON.parse(fs.readFileSync('art/story-cards.lock.json','utf8')),lock(),'A homepage story picture is out of date. Run "node art/story-cards.mjs"')
+}
 // The bear is an Easter egg: the page-not-found screen and a perfect quiz score, always at one size.
 for(const f of files){
  const bears=[...read('dist/'+f).matchAll(/<img[^>]*bear\.svg[^>]*>/g)].map(m=>m[0])

@@ -14,9 +14,9 @@ audio:[
 ['How Do You Connect a Laptop to a Mixer?','A stereo DI box or a USB audio interface is the usual route. A DI box converts the headphone output to a balanced signal that suits a long cable run. <a href="/guides/di-box/">Find out when you need a DI box</a>.']],
 video:[
 ['What Upload Speed Does a Live Stream Need?','Aim for a tested upload speed of at least twice what the stream uses. <a href="/guides/live-streaming/">Check your numbers</a> before you pay for the venue’s internet.'],
-['What Does a Video Switcher Do?','It takes in cameras and computers and sends one picture to the screen. <a href="/guides/video-switchers/">Try running one in 3D</a>.'],
-['Should You Use an LED Wall or a Projector?','LED walls stay bright in a room with the lights up. Projection often costs less for a large image but needs a controlled room and a clear beam path. <a href="/guides/led-vs-projection/">Compare both for your event</a>.'],
-['How Big Should the Screen Be?','Work back from the last row. The farther people sit, the taller the image must be for them to read it, and the ceiling sets the limit. <a href="/guides/projection-screen-size/">Try your room in 3D</a>.'],
+['What Does a Video Switcher Do?','It takes in cameras and computers and sends one picture to the screen. <a href="/guides/video-switchers/">Try running one yourself</a>.'],
+['Should You Use an LED Wall or a Projector?','LED walls stay bright in a room with the lights up. A projector needs a darker room and a clear path to the screen. <a href="/guides/led-vs-projection/">Compare both for your event</a>.'],
+['How Big Should the Screen Be?','Work back from the last row. The farther people sit, the taller the image must be for them to read it, and the ceiling sets the limit. <a href="/guides/projection-screen-size/">See how big you can go</a>.'],
 ['What Pixel Pitch Do You Need?','Pixel pitch is the distance between the centers of neighboring pixels. The closer your front row sits, the smaller the pitch should be. <a href="/guides/led-pixel-pitch/">See how pitch and resolution relate</a>.'],
 ['Why Do Slides Show Black Bars?','The slides and the screen have different shapes. A 4:3 deck on a 16:9 screen leaves empty space on both sides unless you redesign it. <a href="/guides/slide-size/">Fix slide size before the event</a>.']],
 fundamentals:[

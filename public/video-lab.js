@@ -2,7 +2,7 @@
 // The offline preview cannot load modules, so it stays closed there.
 function openFromLink(toggle){
  if(window.UAV_PREVIEW_INDEX)return
- const check=()=>{if(toggle.isConnected&&location.hash==='#workshop'&&toggle.getAttribute('aria-expanded')==='false')toggle.click()}
+ const check=()=>{if(toggle.isConnected&&location.hash==='#workshop'&&toggle.offsetParent&&toggle.getAttribute('aria-expanded')==='false')toggle.click()}
  if(document.readyState==='complete')check()
  else document.addEventListener('DOMContentLoaded',check,{once:true})
  window.addEventListener('hashchange',check)

@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: show-calling
 title: "Crew Headsets and Show Calling"
-desc: "Learn what a show caller says on headset, how standby and go work, and the simple rules that keep a crew together during a live event."
+desc: "What a show caller says on headset, why “go” always comes last, and how a crew hits every cue together. Then try calling a show yourself."
 source: "Clear-Com, The Miss Manners of Intercom"
 url: "https://clearcom.com/Admin/Resources/the-miss-manners-of-intercom"
 author: Understand AV

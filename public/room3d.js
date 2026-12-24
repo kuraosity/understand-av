@@ -1,6 +1,7 @@
 // Shared 3D room for the guides and the homepage. Units are feet.
 // The screen wall is at z=0 and the audience faces it from +z.
 import * as T from '/three.js'
+import {draw as logo} from '/logo.js'
 export {T}
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
 export const EYE=4
@@ -293,15 +294,6 @@ export function toolbar(host,room){
 }
 // A sample slide with small text, so the view from the back row means something.
 // Our logo as a small sign: one per room, on something that belongs there.
-const logo=(g,x,y,s,ground=true)=>{
- const k=s/64
- if(ground){g.fillStyle='#1255a8';g.fillRect(x,y,s,s)}
- // Same drawing as logo.svg. On blue it shrinks to leave a margin.
- const z=ground?k*.68:k,ox=x+(ground?10.2*k:0),oy=y+(ground?10*k:0)
- g.strokeStyle=g.fillStyle='#ffffff';g.lineWidth=7*z;g.lineCap='round'
- for(const [r,left,right] of [[23.5,8,15],[12,20,25]]){g.beginPath();g.moveTo(ox+(32-r)*z,oy+left*z);g.lineTo(ox+(32-r)*z,oy+32.5*z);g.arc(ox+32*z,oy+32.5*z,r*z,Math.PI,0,true);g.lineTo(ox+(32+r)*z,oy+right*z);g.stroke()}
- g.beginPath();g.arc(ox+32*z,oy+32.5*z,4.5*z,0,7);g.fill()
-}
 export function sign(size){
  const c=document.createElement('canvas');c.width=c.height=256
  logo(c.getContext('2d'),0,0,256)

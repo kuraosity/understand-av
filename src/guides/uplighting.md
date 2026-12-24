@@ -4,7 +4,7 @@ cat: lighting
 label: Lighting
 slug: uplighting
 title: "How to Plan Uplighting for a Reception"
-desc: "Calculate uplight spacing along a wall and test how the surface affects color and coverage."
+desc: "How many uplights does a wall need? Work out the spacing, see how the surface changes the color, and try it in 3D."
 source: "CHAUVET Professional, WELL Fit fixture specifications"
 url: "https://chauvetprofessional.com/product/well-fit/"
 author: Understand AV

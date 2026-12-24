@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: in-house-av
 title: "In-House AV vs. Outside AV Providers"
-desc: "Compare venue AV services with an outside provider and clarify who handles labor, access, and equipment."
+desc: "Venue AV team or outside company? See how they differ on labor, access, and equipment, and what to ask before the event."
 source: "Pinnacle Live, Westchester Marriott outside AV terms"
 url: "https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/westchester-marriott/PinnacleLive-Outside-AV-TC-Marriott-Westchester-020725.pdf"
 author: Understand AV
@@ -32,7 +32,7 @@ Ask the venue for its current outside AV terms in writing, and ask before you si
 
 - **Exclusive** means only the house team may do that job. Power and rigging are common examples.
 - **Preferred** usually means you may bring your own company, but extra fees or rules can apply.
-- **Right of first refusal** means the house team gets a chance to bid before you choose someone else.
+- **Right of first refusal** usually means the house team gets a chance to match another company’s offer. Read the exact wording.
 
 ## Fees to Ask About
 

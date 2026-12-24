@@ -4,7 +4,7 @@ const PITCH=[1.5,2.5,3.9,6],JOBS=[25,40,60]
 const WALL=4 // meters across
 export function mount(host){
  const ui=game(host,{title:'Walk Up to the Wall',
-  intro:'Finer walls cost more. For each front row, choose the biggest pixel pitch that still looks smooth from there.',
+  intro:'From far away, eyes can’t see the difference in a finer wall. For each front row, choose the biggest pixel pitch that still looks smooth.',
   style:`.set{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:16px;align-items:end}.pitch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.pitch button{padding:8px 2px;min-height:48px}.lab{font-size:15px;font-weight:600}.badge{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:9px;background:var(--white);color:var(--signal);font-size:14px;font-weight:650}@media(max-width:620px){.set{grid-template-columns:1fr}}`,
   html:'<div class="board night"><canvas role="img"></canvas><span class="badge"></span></div><div class="set"><label>Your distance <b></b><input type="range" min="2" max="60" step="1" value="6"></label><div><span class="lab">Pixel pitch</span><div class="pitch" role="group" aria-label="Pixel pitch">'+PITCH.map(p=>'<button type="button" aria-pressed="false">'+p+' mm</button>').join('')+'</div></div></div><div class="row"><button type="button" class="main lock">Choose this wall</button><div class="steps"></div></div>'})
  const {$,$$,say}=ui,canvas=$('canvas'),far=$('input'),keys=$$('.pitch button')
@@ -41,9 +41,9 @@ export function mount(host){
  $('.lock').onclick=()=>{
   if(marks.length===3){marks=[];at=0;return ask()}
   const best=PITCH.filter(p=>p*10<=JOBS[at]+.001).at(-1)
-  if(pitch!==best){slip=true;return say(pitch>best?'The front row would see dots':'That works, but you’d overspend',pitch>best?'A '+pitch+' mm wall looks smooth from about '+pitch*10+' ft. This row is closer than that.':'It looks smooth from '+pitch*10+' ft. A bigger pitch would do the job for less.',true)}
+  if(pitch!==best){slip=true;return say(pitch>best?'The front row would see dots':'Smooth, but finer than eyes can see from there',pitch>best?'A '+pitch+' mm wall looks smooth from about '+pitch*10+' ft. This row is closer than that.':'It looks smooth from '+pitch*10+' ft. A bigger pitch still looks smooth from this row.',true)}
   marks.push(slip?'miss':'ok');far.value=JOBS[at];paint();steps($('.steps'),marks,3)
-  if(marks.length===3){say('Three walls chosen well','The shortcut: pitch in millimeters × 10 is about the distance in feet where it looks smooth.');ui.win('Good eye for a wall.','You matched the pitch to the seats, not to the price list.');$('.lock').textContent='Try again';return}
+  if(marks.length===3){say('Three walls chosen well','The shortcut: pitch in millimeters × 10 is about the distance in feet where it looks smooth.');ui.win('Good eye for a wall.','You matched each wall to where people sit.');$('.lock').textContent='Try again';return}
   const was=JOBS[at];at++;slip=false;say('Right for '+was+' ft. Now the front row is '+JOBS[at]+' ft away','Which wall would you choose here?')
  }
  new ResizeObserver(paint).observe($('.board'));document.fonts?.ready.then(paint)

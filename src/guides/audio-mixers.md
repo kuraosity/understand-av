@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: audio-mixers
 title: "Digital vs. Analog Audio Mixers"
-desc: "Trace a missing voice from the room mix to the recording. Move a mixer fader and compare pre-fader and post-fader sends."
+desc: "An analog mixer shows every knob at once. A digital one saves your whole setup. See how each works, then find the control that fixes the sound."
 source: "Yamaha, Aux Sends and Returns"
 url: "https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/"
 author: Understand AV

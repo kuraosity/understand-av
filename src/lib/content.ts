@@ -49,11 +49,16 @@ for(const p of posts){
 for(const t of topics){
  if(bySlug.get(t.pillar)?.cat!==t.key)throw Error('Published category pillar is missing: '+t.key)
 }
-export function categoryPosts(key:string){
- const pillar=topics.find(t=>t.key===key)?.pillar
- return posts.filter(p=>p.cat===key).sort((a,b)=>Number(b.slug===pillar)-Number(a.slug===pillar))
+// The reading order must hold every published guide exactly once.
+for(const t of topics){
+ const have=posts.filter(p=>p.cat===t.key).map(p=>p.slug).sort().join(),want=[...t.path].sort().join()
+ if(t.path[0]!==t.pillar||have!==want)throw Error('Reading order does not match the guides in '+t.key)
 }
+const trail=topics.flatMap(t=>t.path).map(s=>bySlug.get(s)!)
+export const categoryPosts=(key:string)=>topics.find(t=>t.key===key)!.path.map(s=>bySlug.get(s)!)
+// The guide to read next. The last one in a topic leads into the next topic, and the very last starts over.
+export const nextGuide=(p:Guide)=>trail[(trail.indexOf(p)+1)%trail.length]
 export function relatedPosts(p:Guide){
  const slugs=[...new Set([...p.related,topics.find(t=>t.key===p.cat)!.pillar,...categoryPosts(p.cat).map(g=>g.slug)])]
- return slugs.filter(s=>s!==p.slug).slice(0,4).map(s=>bySlug.get(s)!).filter(Boolean)
+ return slugs.filter(s=>s!==p.slug&&s!==nextGuide(p).slug).map(s=>bySlug.get(s)!).filter(Boolean)
 }

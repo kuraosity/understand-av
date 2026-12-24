@@ -4,7 +4,7 @@ cat: fundamentals
 label: Fundamentals
 slug: what-is-av
 title: "What Is AV? Sound and Video at Live Events"
-desc: "Follow a laptop presentation through a live event AV system and identify what sends sound and pictures to the audience."
+desc: "AV means audiovisual: the sound, video, and lighting at an event. Follow one laptop presentation through the system and see how it all works."
 source: "Yamaha, PA beginners guide to a simple system"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/setting/simple-pa.html"
 author: Understand AV
@@ -81,6 +81,8 @@ Read down one column at a time. The private notes should stay at the desk. The a
 **Video switcher.** The operator selects which picture goes on screen. Switching between a title slide and a demonstration is a common use. Some models support several different outputs. A list that says “switcher” alone does not tell you whether the instructor can receive a separate notes display.
 
 **Display and loudspeaker.** These are the destinations the audience experiences directly. A display specification describes the device. A reader in the last row cares whether they can distinguish the two numbers on the chart. Write both the technical request and the practical test.
+
+**Lighting desk.** The operator sets how bright each light is and when it changes. Light on the lectern helps people see a speaker’s face, and it helps the camera too. Keep that light off the screen, or the picture will look washed out. Our guide to [stage lighting](/guides/stage-lighting/) shows what each light does.
 
 **Recorder.** The recorder captures the selected picture and sound. What it receives depends on the route. A room camera can record a beautiful image of a speaker while the file contains only distant room noise. Play a sample back through headphones before trusting the record indicator.
 

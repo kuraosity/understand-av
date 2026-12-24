@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: pa-system
 title: "How Does a PA System Work?"
-desc: "Check speaker coverage against the seating plan and follow the sound from a microphone through a PA system."
+desc: "Follow a voice from the microphone to the back row. Learn what each part of a PA system does, then aim a speaker in 3D to cover the seats."
 source: "Yamaha, PA Beginners Guide: Speakers"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/equipments/speaker.html"
 author: Understand AV
@@ -67,7 +67,7 @@ Have someone read a sentence at presentation volume while a second person listen
 
 Ask a colleague to repeat a sentence containing a date and a room number. Have listeners near the front, at the side, and at the back write down what they heard. Repeat with a second microphone at the same position.
 
-If every listener misses the number on one microphone only, compare the two input channels. If one seating area misses both versions, mark that location on a floor plan for the system technician. Increasing the entire room level may make the front rows uncomfortable while leaving the problem unresolved. Check the [speaker’s route](/guides/feedback/) again after any change.
+If every listener misses the number on one microphone only, compare the two input channels. If one seating area misses both versions, mark that location on a floor plan for the system technician. Increasing the entire room level may make the front rows uncomfortable while leaving the problem unresolved. Check the [signal path](/guides/signal-flow/) again after any change.
 
 ## Map a Small Meeting System
 

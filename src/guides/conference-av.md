@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: conference-av
 title: "How to Plan AV for a Conference"
-desc: "Turn a conference agenda into a room-by-room AV plan covering microphones, presentations, staffing, and rehearsal."
+desc: "Turn a conference agenda into an AV plan, room by room. Covers microphones, presentations, crew, and rehearsal, with an example to follow."
 source: "Shure, Audio Systems Guide for Meetings and Conferences"
 url: "https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31"
 author: Understand AV

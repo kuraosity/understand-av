@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: led-pixel-pitch
 title: "LED Wall Pixel Pitch Explained"
-desc: "Calculate LED wall resolution from the cabinet layout and learn how pixel pitch affects detail."
+desc: "Why you can see dots on an LED wall, and how far back the picture looks smooth. Learn pixel pitch with a short cartoon and a hands-on tool."
 source: "Planar, pixel pitch and viewing distance"
 url: "https://www.planar.com/blog/2025/what-is-pixel-pitch-and-why-does-it-matter/"
 author: Understand AV

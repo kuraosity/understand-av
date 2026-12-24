@@ -4,7 +4,7 @@ cat: fundamentals
 label: Fundamentals
 slug: hdmi-vs-sdi
 title: "HDMI vs. SDI for Live Events"
-desc: "Check an HDMI-to-SDI signal path for converter direction and compatible video formats before connecting the display."
+desc: "HDMI suits short cables. SDI locks in place and reaches much farther. Compare the two for live events and learn which converter goes where."
 source: "Blackmagic Design, Micro Converter HDMI to SDI 3G technical specifications"
 url: "https://www.blackmagicdesign.com/products/microconverters/techspecs/W-CONU-11"
 author: Understand AV

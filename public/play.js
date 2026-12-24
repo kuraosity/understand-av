@@ -1,7 +1,7 @@
 // Adds the hands-on tool, or a challenge, to the top of each guide's tool.
 import {shell,solved,crew,slug} from './play-kit.js'
 const box=document.getElementById('workshop')
-const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','av-glossary':'rounds'}
+const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds'}
 const $=i=>box.querySelector('#workshop-field-'+i),v=i=>$(i)?.type==='checkbox'?$(i).checked:$(i)?.type==='number'?$(i).valueAsNumber:$(i)?.value.trim()
 const head=()=>box.querySelector('output strong')?.textContent||''
 const room=()=>box.querySelector('.projection-room [role=status]')?.textContent||''
@@ -14,20 +14,17 @@ const GOALS={
  'breakout-rooms':['Keep the 2-minute walk and still finish with 2 minutes to spare.',()=>v(2)>=2&&v(0)-v(1)-v(2)-v(3)>=2,'That’s a workable gap.','Two spare minutes cover one slow elevator or one question.'],
  captions:['Find the largest room that needs only 10 receivers.',()=>v(0)===250&&!v(1),'250 seats it is.','One more seat adds an eleventh receiver.'],
  'compare-av-quotes':['Quote B left out rehearsal and the operator. Add the same $350 and $450. What happens to the totals?',()=>v(3)===350&&v(5)===450,'The totals traded places.','Now both quotes cover the same work, and A’s total is $600 lower.'],
- 'conference-av':['Get a name beside all six decisions.',()=>all(6,x=>x),'Every decision has an owner.','Print the page and take it on your room walk.'],
+ 'conference-av':['Check off all six decisions.',()=>all(6,x=>x),'Every decision has an owner.','Print the page and take it on your room walk.'],
  'conference-av-equipment-checklist':['Clear all six tests, with at least four passed.',()=>all(6,x=>x==='Passed'||x==='Out of scope')&&[0,1,2,3,4,5].filter(i=>v(i)==='Passed').length>3,'Doors can open.','Nothing on the list is still a guess.'],
  'confidence-monitor':['Give the speaker private notes and keep them off both public feeds.',()=>v(1)==='Presenter notes'&&v(0)==='Slides'&&v(2)==='Slides','The notes stay private.','Always check the recorder too. It’s the feed people forget.'],
  'event-av-cost':['Bring it to $6,500 or less. Keep both rooms, the rates, and at least two crew for 8 hours.',()=>v(0)>=3200&&v(1)>=2&&v(2)>=550&&v(3)>=2&&v(4)>=8&&v(5)>=75&&+head().replace(/[^\d.]/g,'')<=6500,'On budget.','Crew hours moved the total the most, because each person is multiplied by every hour.'],
  'hybrid-events':['Something is wrong. Fix it so everyone hears the right thing.',()=>v(0)&&v(1)&&v(2)&&!v(3),'Everyone can hear.','Sending the guest everything except their own voice is called a mix-minus.'],
  'in-house-av':['Give all six items one clear owner.',()=>all(6,x=>x!=='Open'&&x!=='Shared'),'No gray areas left.','Get the split in writing before you compare prices.'],
  'live-streaming':['This venue tests at only 12 Mbps. Keep a 6 Mbps stream and still have room to spare.',()=>v(0)===12&&v(1)>=6&&/room to spare/.test(head()),'Ready to go live.','Clearing other uploads off the line made the room you needed.'],
- 'projection-screen-size':['Get the top of the screen within 6 inches of the ceiling without touching it.',()=>{const m=room().match(/screen fits, with (?:([\d.]+) (ft|m|cm|in))/),n=m&&+m[1]*{ft:12,m:39.4,cm:.394,in:1}[m[2]];return !!m&&n<=6},'Snug fit.','Leave a little space for the frame and the mounting hardware.'],
  'pa-system':['Reach at least 9 of every 10 seats.',()=>{const m=room().match(/^(\d+) of (\d+) seats/);return !!m&&m[1]/m[2]>=.9},'The room is covered.','Aim first, then add speakers. More volume can’t fix a seat outside the pattern.'],
- 'led-vs-projection':['Get the camera’s shadow out of the picture.',()=>/^No shadow/.test(room()),'Clean picture.','You can raise the projector or move the camera. One is usually easier in your room.'],
  'stage-lighting':['Light the lectern so the front is clear and the edges stand out.',()=>/^The front is clear, and/.test(room()),'That’s camera ready.','Front light shows the speaker. Back light separates them from the curtain.'],
  'stage-plot':['Find three marks in a row.',()=>seen.size>2,'You know your stage left.','Directions always belong to the performer, not to the audience.'],
  uplighting:['Get a smooth wash with no dark gaps.',()=>/smooth wash/.test(room()),'Even from end to end.','Spacing matters more than brightness.'],
- 'video-switchers':['Run the whole show with no wrong pictures.',()=>/no wrong pictures/i.test(box.querySelector('.sw-task p')?.textContent),'Clean cut.','You checked preview before every take. That’s the whole job.'],
  'slide-size':['Fill the whole screen without cropping anything.',()=>/Exact fit/.test(box.querySelector('output')?.textContent),'Edge to edge.','Set your slides to the shape of the screen before you design them.'],
  'venue-walkthrough':['The truck needs 15 minutes and testing keeps its 20. Finish 10 minutes early.',()=>v(1)>=15&&v(3)>=20&&v(0)-v(1)-v(2)-v(3)>=10,'Time for a coffee.','Ask for more access time first. Cutting the setup is the risky way to win.'],
  'what-is-av':['Visit all four destinations.',()=>seen.size>3,'You’ve followed every path.','One laptop, four different routes. That’s why a sound check in the room isn’t enough.']
@@ -78,9 +75,19 @@ function challenge([text,test,title,note]){
  const visit=()=>slug==='what-is-av'&&seen.add(box.querySelector('select').value)
  const later=()=>{touched=true;visit();requestAnimationFrame(look)}
  for(const e of ['input','change','click'])box.addEventListener(e,e=>{if(!el.contains(e.target))later()})
- // 3D rooms and the switcher report through status lines.
- new MutationObserver(m=>{if(m.some(x=>x.target.parentElement?.closest('[role=status],output,.sw-task')||x.target.closest?.('[role=status],output,.sw-task')))requestAnimationFrame(look)}).observe(box,{subtree:true,childList:true,characterData:true})
+ // 3D rooms report through status lines.
+ new MutationObserver(m=>{if(m.some(x=>x.target.parentElement?.closest('[role=status],output')||x.target.closest?.('[role=status],output')))requestAnimationFrame(look)}).observe(box,{subtree:true,childList:true,characterData:true})
  visit();look()
+}
+// One tool at a time. The calculator or 3D room under a game waits behind a button.
+const MORE={'video-switchers':'Try the full desk in 3D','projection-screen-size':'Measure your own room in 3D','led-vs-projection':'Set up a projector in 3D'}
+function tuck(el){
+ const b=document.createElement('button'),name=MORE[slug]||box.querySelector(':scope>h2')?.textContent
+ b.type='button';b.className='deeper';b.setAttribute('aria-expanded','false')
+ b.innerHTML='<span class="deeper-text"><em>Go deeper</em><b></b></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>'
+ b.querySelector('b').textContent=name
+ el.after(b);box.classList.add('tucked')
+ b.onclick=()=>b.setAttribute('aria-expanded',String(box.classList.toggle('deep')))
 }
 function start(){
  const file=GAMES[slug]
@@ -90,7 +97,8 @@ function start(){
   el.dataset.game=file
   if(slug==='av-glossary')document.querySelector('.term-list')?.after(el);else box.prepend(el)
   box.classList.add('has-play')
-  import('./play-'+file+'.js').then(m=>{m.mount(el,box,slug);el.dataset.ready='yes'}).catch(()=>{el.remove();box.classList.remove('has-play')})
+  if(slug!=='av-glossary')tuck(el)
+  import('./play-'+file+'.js').then(m=>{m.mount(el,box,slug);el.dataset.ready='yes';if(box.classList.contains('tucked'))box.setAttribute('aria-label',el.shadowRoot.querySelector('h3').textContent)}).catch(()=>{el.remove();box.classList.remove('has-play','tucked')})
  }else if(GOALS[slug])challenge(GOALS[slug])
  steppers()
 }

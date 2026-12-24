@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: run-of-show
 title: "How to Write a Run of Show for an AV Crew"
-desc: "Write an AV run of show with cue numbers, operators, and confirmations. Practice a recording handoff before a panel."
+desc: "A run of show lists every cue, who runs it, and when. Learn how to write one for an AV crew, and download the free Excel template."
 source: "Lewis & Clark, Planning a major or complex event"
 url: "https://www.lclark.edu/offices/conferences_and_events/plan-your-event/major-complex-events/planning-a-major-or-complex-event/"
 author: Understand AV
@@ -31,6 +31,7 @@ The [University of Alaska Fairbanks stage management handbook](https://www.uaf.e
 | --- | --- | --- |
 | Host starts the final paragraph | “Stand by video 12 and audio 12.” | Both operators acknowledge readiness. |
 | Host finishes the agreed phrase | “Video 12 and audio 12, go.” | Playback starts and the audience hears the clip. |
+| Clip has ten seconds left | “Stand by graphics 13.” | The graphics operator says ready. |
 | Clip reaches its final frame | “Graphics 13, go.” | The holding slide appears. |
 
 Give the host a fallback line on the [confidence monitor](/guides/confidence-monitor/). If playback reports a problem before the cue, hold the slide and have the host introduce the guest directly. Rehearse which person tells the host to continue. A backup line has little value if nobody knows when to use it.

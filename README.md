@@ -60,14 +60,25 @@ Every guide needs a one-sentence picture description in src/lib/covers.ts. The b
 
 On screens at least 1100 pixels wide, public/stage-live.js draws moving beams and sound meters over public/home-still.webp on the homepage. The four home pictures show the whole stage with nothing cropped. They come from art/scene.py view=home and art/stage.py, and scene.py prints the light and meter positions that stage-live.js uses. The stage-show and stage-house pictures belong to the show-calling tool. It never loads on phones, with reduced motion, or with data saver on. It stops when the stage is out of view, and visitors can pause it.
 
-Hover, press, menu, and header behavior live in src/styles/feel.css, which loads last. Add new cards and buttons to its lists instead of writing separate hover rules. The header height is the --bar value there, and section links use it so they land below the header. The small scripts for the header and gliding links are at the end of public/reader.js. Motion is off for visitors who ask for less.
+Hover, press, and header behavior live in src/styles/feel.css. Add new cards and buttons to its lists instead of writing separate hover rules. The header height is the --bar value there, and section links use it so they land below the header. The small scripts for the header and gliding links are at the end of public/reader.js. Motion is off for visitors who ask for less.
 
 Hands-on tools. public/play.js runs on every guide with a tool. It adds either a hands-on tool (public/play-*.js) or a challenge, and never changes the original tool below it. Shared parts and the crew ranks are in public/play-kit.js. Nothing on the site plays sound, and the build stops if a script tries to. To add a hands-on tool, write public/play-name.js with a mount function, add it to GAMES in public/play.js, and add the same line to playFile in src/pages/[...path].astro. Keep ads away from these tools, and never reward an ad view or click.
 
-Downloads. The nine files are built by three scripts in art/downloads: sheets.py (Excel), words.cjs (Word), and sheets_pdf.py (fillable PDF). previews.py makes the pictures on the Downloads page from PDF copies of each file. After changing an Excel file, open and save it, or recalculate it, so previews show the totals. List a new file in shelves in src/pages/[...path].astro and in downloads14 in check.mjs, and link to it from one guide.
+Downloads. The nine files are built by three scripts in art/downloads: sheets.py (Excel), words.cjs (Word), and sheets_pdf.py (fillable PDF). previews.py makes the pictures on the Downloads page from PDF copies of each file. After changing an Excel file, open and save it, or recalculate it, so previews show the totals. List a new file in src/lib/downloads.ts and in downloads14 in check.mjs, and link to it from one guide.
 
 Money pages. Event AV Cost, Compare AV Quotes, AV RFP, and In-House AV explain how pricing and proposals work. They don't tell anyone what to spend, buy, or sign. Keep sample figures labeled as made up, describe what each choice changes, and leave the choice to the reader.
 
 The AV Quiz. Questions live in src/lib/quiz.ts. The build checks the answers, reasons, and guide links. python QA/quiz-test.py plays it on a laptop and a phone.
 
 After changing a tool, run npm run build, CHROME=/path/to/chromium python QA/tool-heights.py, and npm run build again so pages hold the right space. Then run python QA/play-test.py, which plays every tool to the end.
+
+## Release 19
+Code Batch 6A. The logo has one source, public/logo.js. LOGO.md explains how to change it and lists every place it shows. The build stops if a copy is out of date or a new place isn't on the list.
+
+Cartoons. Six guides have one, and the homepage row called Ever Wonder Why? links to each. Its pictures come from art/story-cards.mjs. Run "node art/story-cards.mjs" after changing a scene listed there, or the build stops.
+
+One tool at a time. When a guide has a game, public/play.js hides the calculator or 3D room behind a Go deeper button. The three new games are play-switch.js, play-size.js, and play-beam.js. Their pictures (public/shot-*.webp and cast-*.svg) come from art/story-cards.mjs too.
+
+Navigation. The header, both menus, and the search box are in src/components/SiteHeader.astro, and their look is in src/styles/nav.css, which loads last. Topics live in src/lib/topics.ts. The path in each topic is the reading order. It sets the order of every list and the Next guide card at the end of each guide, which leads through all of them once. A new guide must be added to a path, or the build stops.
+
+Search. src/pages/search-index.json.ts lists every guide, tool, download, glossary term, and main page. src/lib/words.ts holds plain words people may type that a guide doesn't use, plus the title each guide shows in Google. Add both for a new guide. Page headings don't change when a Google title does. npm test runs everyday searches against the built index.

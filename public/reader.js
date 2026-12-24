@@ -34,7 +34,7 @@
     'live-streaming':'Add a second backup stream at the same bitrate. Is there still room to spare?',
     'hybrid-events':'Fix the setup, then break one path on purpose. Who would notice first?',
     'event-power':'Add one coffee urn. How many lights would you have to remove to make room for it?',
-    'video-switchers':'Run the show once with Cut and once with Auto. Which one suits a live talk?',
+    'video-switchers':'Think of the last event you watched on a screen. Did the picture cut or fade, and why?',
     'show-calling':'Call the standby on the very first line, then try it one line before the cue. Which is easier for the crew?',
     'captions':'Try 200 seats, then 500, then 1,000. Does the number of receivers grow at the same rate?',
     'breakout-rooms':'Add two minutes to the walk. Does the operator run out of time while walking or while setting up?',
@@ -49,10 +49,10 @@
     'terms':'Search by abbreviation or select a department. Clear restores the full list.',
     'conference-av':'Use the list during your room walk. Print the page before leaving to retain your checks.',
     'run-of-show':'Compare the calls. Decide what the audience should see while the crew confirms readiness.',
-    'led-vs-projection':'Clear the shadow by raising the projector. Reset, then clear it by moving the camera. Which would be easier in your room?',
+    'led-vs-projection':'You cleared the shadow three ways. Which would be easiest in your room?',
     'dmx-lighting':'Start at 25 with 40 fixtures. Change each fixture from 12 to 14 channels. Which fixture is the first that cannot fit entirely in this universe?',
     'led-pixel-pitch':'For square cabinets, compare 8 columns by 4 rows with 8 by 5. Watch the empty space move from the sides to the top and bottom.',
-    'projection-screen-size':'Lower the ceiling to 10 ft and find the largest screen that fits. What happens to the back row?',
+    'projection-screen-size':'Look up in the next room you visit. What’s the lowest thing a screen would have to miss?',
     'slide-size':'Switch from Fit to Fill. Which edges would lose a sponsor logo?',
     'signal-flow':'After choosing a response, name the first point where you would listen to the recording feed.',
     'feedback':'Before resetting, identify which speaker can still feed sound back to the microphone.'
@@ -67,7 +67,7 @@
  }
  document.addEventListener('keydown',e=>{
   const menu=document.querySelector('header details[open]')
-  if(menu&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
+  if(menu&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus({preventScroll:true})}
  })
  document.addEventListener('click',e=>{
   const menu=document.querySelector('header details[open]')
@@ -122,7 +122,7 @@
 
 // The 3D room is the main view. Wide screens open it on approach. Phones tap the picture.
 function addPoster(box){
- const open=box.querySelector(':scope>button[aria-expanded]')
+ const open=box.querySelector(':scope>button[aria-expanded]:not(.deeper)')
  const [src,text]={'projection-screen-size':['/screen-room.webp','Open the 3D room'],'pa-system':['/pa-room.webp','Open the 3D room'],'led-vs-projection':['/throw-room.webp','Open the 3D room'],'video-switchers':['/switch-room.webp','Open the 3D room'],'stage-lighting':['/light-room.webp','Open the 3D stage'],uplighting:['/uplight-room.webp','Open the 3D wall'],'stage-plot':['/plot-room.webp','Open the 3D stage']}[box.dataset.topic]||[]
  if(!open||!src||window.UAV_PREVIEW_INDEX)return
  const img=new Image(800,450)
@@ -139,7 +139,7 @@ function addPoster(box){
   near.disconnect()
   if(open.getAttribute('aria-expanded')==='false'&&!open.disabled)open.click()
  },{rootMargin:'150px'})
- near.observe(box)
+ near.observe(poster)
 }
 // Draw from the same inputs as the tool. No remote calls or persistent storage.
 function addWorkshopView(box,fields,out){
@@ -294,12 +294,26 @@ function addWorkshopView(box,fields,out){
  }
 }
 
-// Mark the current section in the contents rail.
+// Contents. Wide screens keep the list beside the guide. Smaller ones get a slim row under the header.
 {
+ const rail=document.querySelector('.toc'),bar=document.querySelector('body>header')
  const links=[...document.querySelectorAll('.toc li a')],heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))))
- if(links.length&&heads.every(Boolean)){
-  let wait=0
-  const mark=()=>{wait=0;const at=heads.findLastIndex(h=>h.getBoundingClientRect().top<innerHeight*.35);links.forEach((a,i)=>i===at?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
+ if(rail&&bar&&links.length&&heads.every(Boolean)){
+  const root=document.documentElement,row=document.createElement('details'),now=document.createElement('b'),done=document.createElement('i'),label=document.createElement('span'),top=document.createElement('summary'),panel=document.createElement('nav')
+  row.className='here';label.textContent='In this guide';panel.setAttribute('aria-label','Jump to a section')
+  panel.append(...[...rail.children].filter(n=>!n.matches('small')).map(n=>n.cloneNode(true)))
+  top.append(label,now);row.append(top,panel,done);bar.append(row)
+  const copies=[...panel.querySelectorAll('li a')],article=document.querySelector('.reading article')
+  let wait=0,last=-2
+  const mark=()=>{
+   wait=0
+   const at=heads.findLastIndex(h=>h.getBoundingClientRect().top<innerHeight*.35),box=article.getBoundingClientRect()
+   root.classList.toggle('reading-now',at>=0&&box.bottom>innerHeight*.3)
+   done.style.scale=Math.max(0,Math.min(1,(innerHeight*.35-box.top)/Math.max(1,box.height-innerHeight*.65)))+' 1'
+   if(at===last)return
+   last=at;now.textContent=at<0?'':heads[at].textContent
+   for(const set of [links,copies])set.forEach((a,i)=>i===at?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+  }
   addEventListener('scroll',()=>{wait||=requestAnimationFrame(mark)},{passive:true});mark()
  }
 }

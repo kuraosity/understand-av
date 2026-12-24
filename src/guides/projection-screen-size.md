@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: projection-screen-size
 title: "How to Choose a Projection Screen Size"
-desc: "Calculate projection screen height, diagonal, and top edge from image width and aspect ratio. Check the view from the back row."
+desc: "How big should the screen be? Start with the back row and the ceiling height, then see the view from the seats in a 3D room."
 source: "AVIXA, display image size calculators for different viewing tasks"
 url: "https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations"
 author: Understand AV
@@ -56,7 +56,7 @@ If the bottom of the 12-foot image is 4 feet above the floor, its top lands at *
 
 A 4:3 slide fitted without cropping inside that 12-foot-wide picture uses only 9 feet of width. A chart designed for the whole screen may now be difficult to read. Check [how older slides fit](/guides/slide-size/) before changing the screen order.
 
-Use the AVIXA calculator below with the actual viewing distance and a task that matches the presentation. Then try the densest slide from the back row and outer seats. Ask a second person to read a particular cell without prompting them with the answer.
+Use the [AVIXA calculator](https://www.avixa.org/standards/discas-calculators/discas) with the actual viewing distance and a task that matches the presentation. Then try the densest slide from the back row and outer seats. Ask a second person to read a particular cell without prompting them with the answer.
 
 ## Working Backward from a Height Limit
 

@@ -55,8 +55,8 @@
 #workshop.room-active>h2+p{display:none}
 #workshop.room-active :is(input,select){scroll-margin-top:300px}
 /* Basics first. Exact fields and drawings stay hidden until More settings opens. */
-#workshop.simple.room-active:not(.more-open)>:not(h2,av-goal,.projection-room,.result-tools,.lesson-notice){display:none}
-#workshop.simple.room-active>[aria-expanded]{display:none}
+#workshop.simple.room-active:not(.more-open)>:not(h2,av-goal,av-play,.deeper,.projection-room,.result-tools,.lesson-notice){display:none}
+#workshop.simple.room-active>[aria-expanded]:not(.deeper){display:none}
 #workshop.simple.room-active:not(.more-open) .result-tools button:first-child{display:none}
 #workshop.simple:not(.more-open) .r3-tools button:is(:nth-child(3),:nth-child(4)){display:none}
 #workshop.simple.room-active:not(.more-open) .r3-host:not(:fullscreen){position:relative;top:0;box-shadow:none}
@@ -144,9 +144,10 @@ event-lab .sw-row b{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--
 #workshop .sw-take button{min-width:84px;border-color:var(--signal);background:var(--signal);color:var(--white)}
 #workshop .sw-take .sw-auto{background:var(--white);color:var(--signal)}
 @media(max-width:640px){event-lab .sw-desk{grid-template-columns:1fr}#workshop .sw-take button{flex:1}#workshop .sw-row button{font-size:14px;padding:0 4px}event-lab .ev-script{min-height:270px}}
+event-lab.room-active .sw-screens{display:none}
 #workshop.room-active .sw-panel .r3-host:not(:fullscreen){position:relative;top:0;box-shadow:none}
 event-lab#workshop.room-active>h2+p{display:block}
-event-lab#workshop.room-active>[aria-expanded]{display:none}
+event-lab#workshop.room-active>[aria-expanded]:not(.deeper){display:none}
 #workshop .ev-calls button{align-items:center;justify-content:center;margin:0}
 event-lab .ev-list b{flex:none}
 @media(max-width:640px){event-lab .sw-row{grid-template-columns:1fr 1fr}}
@@ -155,13 +156,20 @@ event-lab .ev-list b{flex:none}
 .reading .term-list+av-play{margin:36px 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
 #workshop.room-active av-goal{margin-top:14px}
 #workshop.has-play>h2{font-size:23px;line-height:1.25}
+#workshop.tucked av-play{margin-bottom:0;padding-bottom:22px;border-bottom:0}
+#workshop.tucked:not(.deep)>:not(av-play,.deeper,.lesson-notice){display:none!important}
+#workshop>.deeper{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;margin:0!important;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);text-align:left;cursor:pointer}
+#workshop>.deeper em{all:unset;display:block;font-size:14px;line-height:1.5;font-weight:500;color:var(--slate)}
+#workshop>.deeper b{all:unset;display:block;line-height:1.4;color:var(--ink);font-size:17px;font-weight:620;letter-spacing:-.015em}
+#workshop>.deeper svg{flex:none;color:var(--signal);transition:rotate .2s}
+#workshop.deep>.deeper{margin-bottom:24px!important}#workshop.deep>.deeper svg{rotate:180deg}
+@media(hover:hover){#workshop>.deeper:hover{border-color:var(--mid);background:var(--mist)}}
 #workshop .labgrid label.has-step{position:relative;align-content:end}
 #workshop .labgrid .has-step input[type=number]{appearance:textfield;-moz-appearance:textfield;padding-right:92px}
 #workshop .labgrid .has-step input[type=number]::-webkit-inner-spin-button{display:none}
 /* Crew pass on the tools page. Filled in by play-pass.js. */
 .directory .crew{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 26px;align-items:center;margin:26px 0 48px;padding:22px 26px;border:1px solid #b9dcf8;border-radius:14px;background:var(--mist)}
-.crew-badge svg{display:block;width:76px;height:76px;fill:none;stroke:var(--signal);stroke-width:2}
-.crew-badge path{stroke-width:7;stroke-linecap:round}
+.crew-badge img{display:block;width:76px;height:76px}
 .directory .crew h2{margin:0;font-size:15px;line-height:1.4;font-weight:600;letter-spacing:-.005em;color:var(--slate)}
 .directory .crew p{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:0;font-size:16px;color:var(--slate)}
 .crew p b{font-size:25px;line-height:1.3;letter-spacing:-.03em;font-weight:680;color:var(--ink)}
@@ -177,7 +185,7 @@ event-lab .ev-list b{flex:none}
 .directory .tick{position:absolute;left:10px;top:10px;display:inline-flex;gap:6px;align-items:center;padding:5px 11px 5px 8px;border-radius:100px;background:var(--signal);color:var(--white);font:620 13px/1.2 Inter,Arial,sans-serif;letter-spacing:0}
 .directory .tick svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:980px){.directory .rooms3.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:700px){.directory .crew{grid-template-columns:auto minmax(0,1fr);padding:18px}.crew-badge svg{width:58px;height:58px}.crew-go{grid-column:1/-1;justify-items:stretch}.directory .crew-go a{justify-content:center}}
+@media(max-width:700px){.directory .crew{grid-template-columns:auto minmax(0,1fr);padding:18px}.crew-badge img{width:58px;height:58px}.crew-go{grid-column:1/-1;justify-items:stretch}.directory .crew-go a{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.crew-bar i{transition:none}}
 .directory .rooms3.four a:first-child{display:block;grid-column:auto}
 .directory .rooms3.four a:first-child img{height:auto}

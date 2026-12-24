@@ -1,5 +1,6 @@
 // Stage lighting room. Shows direction and shadow, not measured light levels.
 import {createRoom,line,toolbar,moreSettings,T} from '/room3d.js'
+import {arcs,dot,weight,follow} from '/logo.js'
 const deg=Math.PI/180
 // Beams fade out toward the stage.
 function fade(){
@@ -58,17 +59,15 @@ export function mount(root,refresh){
   const lip=box(3,.1,.1,'#4f5d6d',0,4.28,1.2);lip.rotation.x=.2
   // Raised logo
   const K=.0285,at=m(metal,{roughness:.6}),LY=3.5
-  for(const [rad,left,right] of [[23.5,8,15],[12,20,25]]){
-   // A straight rod, bent into the U: down the left arm, round the bottom, up the right arm.
-   const a=32.5-left,c=32.5-right,turn=Math.PI*rad,len=a+turn+c,g=new T.CapsuleGeometry(3.5,len,5,12,48),v=g.attributes.position
-   for(let i=0;i<v.count;i++){
-    const t=v.getY(i)+len/2,x=v.getX(i),th=Math.min(Math.max((t-a)/rad,0),Math.PI),past=t<a?t-a:t>a+turn?t-a-turn:0,R=rad+x
-    v.setXY(i,-Math.cos(th)*R,-Math.sin(th)*R-(t<a?past:-past))
-   }
+  const place=(g,x,y)=>r.add(g,at,X+(x-32)*K,LY-y*K+.02,Z+.6)
+  for(const d of arcs){
+   // A straight rod, bent to follow the line.
+   const {length,at:along}=follow(d),g=new T.CapsuleGeometry(weight/2,length,5,12,64),v=g.attributes.position
+   for(let i=0;i<v.count;i++){const p=along(length/2-v.getY(i)),x=v.getX(i);v.setXY(i,p.x-32+p.dy*x,-(p.y-p.dx*x))}
    g.computeVertexNormals();g.scale(K,K,K)
-   r.add(g,at,X,LY-32.5*K+.02,Z+.6)
+   place(g,32,0)
   }
-  r.add(new T.SphereGeometry(4.5*K,20,14),at,X,LY-32.5*K+.02,Z+.6)
+  place(new T.SphereGeometry(dot[2]*K,20,14),dot[0],dot[1])
   // Gooseneck microphone and a small screen on the reading surface
   const stem=(a,b,rad)=>{const p=new T.Vector3(...a),v=new T.Vector3(...b).sub(p),o=r.add(new T.CylinderGeometry(rad,rad,v.length(),12),m('#7c8ea1'),X+p.x+v.x/2,p.y+v.y/2,Z+p.z+v.z/2);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}
   stem([.85,4.5,.2],[.8,5.4,.05],.035);stem([.8,5.4,.05],[.62,5.75,-.3],.03)
@@ -76,7 +75,7 @@ export function mount(root,refresh){
   const pad=box(1.1,.75,.06,'#1b2430',-.5,4.95,-.35);pad.rotation.x=-.35
   // Floor monitor and cable
   const wedge=box(2.1,1.1,1.2,'#4f5d6d',3.6,1.55,1.2);wedge.rotation.x=-.55;wedge.rotation.y=-.35
-  const cone=r.add(new T.CylinderGeometry(.38,.38,.05,28),m('#4f5d6d'),X+3.45,1.98,Z+1.58);cone.rotation.set(1.02,0,.18)
+  const cone=r.add(new T.CylinderGeometry(.4,.4,.06,36),m('#1b2430'),0,0,.6);cone.rotation.x=Math.PI/2;wedge.add(cone)
   // Fixtures and soft beams, drawn only for lights that are on.
   if(mode){
    groups.forEach((g,i)=>g.forEach(l=>{

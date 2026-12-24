@@ -4,7 +4,7 @@ cat: fundamentals
 label: Fundamentals
 slug: signal-flow
 title: "How to Draw an AV Signal Flow Diagram"
-desc: "Trace an AV signal from a laptop to screens and a recorder to locate the first missing picture."
+desc: "Draw the path from each source to every screen and speaker. A simple signal flow diagram helps you find a missing picture or sound fast."
 source: "Yamaha, Basic audio signal flow"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
 author: Understand AV

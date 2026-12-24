@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: breakout-rooms
 title: "How to Staff Simultaneous Breakout Rooms"
-desc: "Compare breakout room schedules to see when a shared AV technician can cover both sessions and where you need extra support."
+desc: "Can one AV technician cover two breakout rooms? See how start times and walking distance decide it, then test your own schedule."
 source: "Clarity Experiences, Breakout session design and AV"
 url: "https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences"
 author: Understand AV

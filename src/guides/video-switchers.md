@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: video-switchers
 title: "Video Switchers Explained"
-desc: "Learn how a video switcher works: program and preview, cuts and fades, and how one person follows a live show without mistakes."
+desc: "A video switcher picks what the audience sees. Learn program, preview, cuts, and fades, then switch a live show yourself in 3D."
 source: "Blackmagic Design, Getting Started with ATEM Mini"
 url: "https://www.blackmagicdesign.com/products/atemmini/gettingstarted"
 author: Understand AV
@@ -19,9 +19,9 @@ A video switcher takes in several pictures, such as two cameras and a slide comp
 
 ## Program and Preview
 
-<figure class="dia"><p class="dia-t">Many Pictures In, One Picture Out</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="m15.5 11 6-3v8l-6-3"/></svg>Cameras<small>One or more</small></li><li class="wire">SDI</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>You choose here</small></li><li class="wire">Program</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Screen<small>What people see</small></li></ol><figcaption>Every source goes into the switcher. Only the program picture reaches the screen, the stream, and the recorder.</figcaption></figure>
+<figure class="dia"><p class="dia-t">Many Pictures In, One Picture Out</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="m15.5 11 6-3v8l-6-3"/></svg>Cameras<small>One or more</small></li><li class="wire">SDI</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>You choose here</small></li><li class="wire">Program</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Screen<small>What people see</small></li></ol><figcaption>Every source goes into the switcher. In this basic setup, the program picture goes to the screen, the stream, and the recorder.</figcaption></figure>
 
-**Program** is the picture the audience sees right now. Its button lights red. **Preview** is the picture you’re getting ready. On many switchers its button lights green. In the tool here, preview is blue.
+**Program** is the picture the audience sees right now. Its button lights red. **Preview** is the picture you’re getting ready. On many switchers its button lights green. In the tool here, preview is blue and says Next.
 
 The safe habit is always the same:
 
@@ -70,4 +70,4 @@ Then check three things:
 
 ## Practice without Any Equipment
 
-The 3D tool above gives you two cameras, a slide, and a video. Follow the four prompts and watch the room screen change. Try to do the whole sequence without putting the wrong picture on the screen.
+In the [tool on this page](#workshop), a host talks and you choose the picture. First you tap and it goes live. Then you get the next picture ready before anyone sees it. Last, you decide between a cut and a fade. Open the full desk under it when you want to see how the buttons look on a switcher.

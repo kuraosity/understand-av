@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: stage-plot
 title: "How to Create a Stage Plot"
-desc: "Create a stage plot with presenter positions, equipment, inputs, and a clear orientation for the crew."
+desc: "A stage plot shows the crew where everything goes. Learn stage left from stage right, see what to include, and download a free template."
 source: "Musicians Institute, live concert planning and stage plots"
 url: "https://www.mi.edu/in-the-know/plan-live-concert-beginners-guide-show-advance-stage-plots-load/"
 author: Understand AV

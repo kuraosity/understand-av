@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: conference-av-equipment-checklist
 title: "Conference AV Equipment Checklist"
-desc: "Use the conference AV equipment checklist to verify sound, screens, presentation files, and backup plans before doors open."
+desc: "A free AV checklist for conference rooms. Test the sound, screens, slides, and backups before doors open. Type in the PDF or print it."
 source: "ATALM, event specification worksheet"
 url: "https://www.atalm.org/wp-content/uploads/2025/05/Event-Specification-Worksheet.pdf#page=16"
 author: Understand AV
@@ -28,7 +28,7 @@ Use these lists as a starting point for a talk with slides. Your program matters
 | --- | --- | --- | --- |
 | Picture | One large display | Projector and screen, or two displays | Two screens or an LED wall |
 | Sound | Room speakers for video clips | Two speakers on stands | A speaker system planned for the room |
-| Microphones | Often none, unless you record or stream | One for the speaker, one for questions | One for each person talking, plus questions and a spare |
+| Microphones | One, so everyone can hear and captions can work | One for the speaker, one for questions | One for each person talking, plus questions and a spare |
 | Mixer | Not usually needed | Small mixer | Digital mixer with an operator |
 | Light | Room lights | Room lights, dimmed near the screen | Stage lighting on every speaking position |
 | Speaker support | Laptop facing the presenter | Clicker and a timer | [Confidence monitor](/guides/confidence-monitor/), timer, and clicker |
