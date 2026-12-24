@@ -1,0 +1,139 @@
+/* Shared interaction styles. Use an <a data-card href> for one destination.
+   For a split card put data-card on its wrapper, data-primary on ONE link,
+   and data-secondary on each other action. Keep controls as siblings.
+   The primary link and its ancestors up to the card must stay static.
+   Never stretch an inline citation, form, or text input. */
+@media screen {
+  :root {
+    --hit-accent:#0754c4;
+    --hit-tint:#e5f0ff;
+    --hit-line:#9bbfed;
+    --hit-ring:3px solid var(--hit-accent);
+    --hit-shadow:0 5px 15px #123e7514;
+    --hit-speed:155ms;
+  }
+  [data-card], .term-list li:has(>a:only-of-type) {
+    position:relative;
+    isolation:isolate;
+  }
+  [data-card] [data-primary],.term-list li>a:only-of-type {position:static}
+  [data-card] [data-primary]::after,.term-list li>a:only-of-type::after {
+    content:""; position:absolute; inset:0; z-index:1; cursor:pointer;
+  }
+  [data-card] [data-secondary] {position:relative; z-index:2}
+  :where(a[href],button:enabled,summary,[data-card],.term-list li) {
+    transition-property:color,background-color,border-color,box-shadow,translate;
+    transition-duration:var(--hit-speed);
+    transition-timing-function:ease-out;
+    text-underline-offset:.2em;
+  }
+  :is(button:enabled,summary,a[href]):focus-visible {
+    outline:var(--hit-ring); outline-offset:3px;
+  }
+  footer :is(a,button):focus-visible,#scenarios a:focus-visible {
+    outline-color:#ffcc71;
+  }
+  [data-card]:has([data-primary]:focus-visible),.term-list li:has(>a:only-of-type:focus-visible) {
+    outline:var(--hit-ring);outline-offset:4px;
+  }
+  [data-primary]:focus-visible {text-decoration:underline}
+  :is(.featured,.shelf) a,.scene,.hero,.guideRow,.file-row {border-radius:12px}
+  .featured a {
+    display:block; padding:clamp(8px,1vw,14px);
+    background:#f5f8fd;box-shadow:inset 0 0 0 1px #dae5f1;
+  }
+  .front .featured img {border-radius:7px}
+  .file-row,.guideRow,.library a.guideRow,.hero,article .term-list li {
+    padding-inline:clamp(8px,1.2vw,16px);
+  }
+  .hero {padding-block:14px}
+  .file-row,.guideRow,article .term-list li {border-radius:0}
+  .file-links [data-primary] {background:#eff5ff}
+  .front #scenarios a,.next13 a,.quick13 a,.lineup a,#downloads .lineup a,
+  .guide-nav>a,.guide-nav .contents summary {
+    border-radius:9px; padding:10px 14px; min-height:44px;
+    display:inline-flex; align-items:center; line-height:1.45;
+    text-decoration:none; font-weight:650;
+  }
+  .front #scenarios a {margin:8px 8px 0 0}
+  .front #scenarios [data-primary] {background:#fff;color:#0b3568}
+  .front #scenarios [data-secondary] {color:#e0efff;border:1px solid #6384ad}
+  .lineup a,#downloads .lineup a,.quick13 a,.guide-nav>a,.guide-nav .contents summary {
+    background:#eff5ff;color:#094caa;
+  }
+  .guide-nav,.next13,.quick13 {gap:10px}
+  .guide-nav .contents summary {gap:.5em}
+  .next13 [data-primary] {padding-inline:4px;color:#064ba9}
+  .next13 [data-secondary] {background:#fff;color:#164471}
+  .next13 a,.quick13 a {max-width:100%}
+  .bar details nav {align-items:stretch;padding:10px;min-width:190px}
+  .bar details nav a,.rail a,dialog a:not([hidden]),.guide-nav .contents a {
+    display:block;border-radius:6px;padding:12px;min-height:44px;
+  }
+  .bar button,.bar summary,dialog button,.analytics-choice button {min-width:44px;min-height:44px;justify-content:center}
+  .guide-nav .contents li {margin-block:0}
+  footer .wrap a,footer .wrap button.privacy-link:not([hidden]) {
+    padding:12px 6px;min-height:44px;margin-block:0;line-height:20px;border-radius:6px;
+  }
+  article :is(p,li,td,dd) a:not(.continue) {text-decoration:underline;text-decoration-thickness:1px}
+  :is(button,a,summary):active:not(:disabled,[data-primary],.term-list a) {transition-duration:0s;filter:brightness(.93)}
+  :is(button:disabled,[aria-disabled=true]) {cursor:default}
+  @media (hover:hover) and (pointer:fine) {
+    :is(a[data-card],.featured a,.shelf a,.scene,.hero,.guideRow,.kit a):hover,
+    [data-card]:has([data-primary]:hover),.term-list li:has(>a:only-of-type:hover) {
+      box-shadow:0 0 0 2px var(--hit-line),var(--hit-shadow);
+    }
+    :is(a[data-card],.featured a,.shelf a,.scene,.hero,.kit a):hover {translate:0 -2px}
+    .front :is(.featured,.shelf) a:hover,.front .scene:hover,.actions a:hover,
+    .front .lineup a:hover,.front #scenarios a:hover,.file-links a:hover,
+    .guide-nav :is(a,summary):hover {text-decoration:none}
+    .front .scene:hover strong {background:#e6f2ff;color:#073d8e;text-decoration:none}
+    :is(.guideRow,.hero,.featured a,.shelf a):hover,
+    .file-row:has([data-primary]:hover),.term-list li:has(>a:only-of-type:hover) {background:#f0f6ff}
+    .rail a:hover,.bar details nav a:hover,.guide-nav :is(a,summary):hover,
+    dialog a:not([hidden]):hover,.lineup a:hover,.quick13 a:hover,.actions a:hover,
+    .jump:hover,.continue:hover,.next13:has([data-primary]:hover),
+    .file-links [data-primary]:hover,.front #scenarios [data-primary]:hover,
+    .bar button:hover,.bar summary:hover,dialog button:hover,.analytics-choice button:hover,
+    .chips13 button[aria-pressed=false]:hover {
+      color:#093f87;background:var(--hit-tint);box-shadow:inset 0 0 0 1px var(--hit-line);
+    }
+    .next13 [data-secondary]:hover,.opening .actions a:first-child:hover,
+    .file-links a[download]:hover,#contact13 button:enabled:hover,
+    .chips13 [aria-pressed=true]:hover {background:#053e9d;color:white;box-shadow:var(--hit-shadow)}
+    footer .wrap :is(button,a):hover,.front #scenarios [data-secondary]:hover {background:#ffffff21;color:white}
+    .bar>nav a:hover {box-shadow:inset 0 -3px currentColor}
+    article :is(p,li,td,dd) a:not(.continue):hover,.breadcrumbs a:hover {
+      color:#043d91;text-decoration:underline;text-decoration-thickness:2px;
+    }
+    #workshop button:enabled:hover {box-shadow:0 0 0 2px var(--hit-line)}
+  }
+  @media (max-width:620px) {
+    .next13 {align-items:stretch;padding:14px}
+    .next13 [data-primary] {padding:4px 0}
+    .next13 [data-secondary] {justify-content:center}
+    .front #scenarios a {margin-right:0}
+    .guide-nav>a,.guide-nav .contents summary {padding-inline:10px}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    :root {--hit-speed:0s}
+    :is(a[data-card],.featured a,.shelf a,.scene,.hero,.kit a):hover {translate:none}
+  }
+  @media (forced-colors:active) {
+    :root {--hit-ring:3px solid Highlight}
+    [data-card],.featured a,.shelf a,.actions a {outline:1px solid LinkText}
+  }
+}
+@media screen {
+  .shelf a,.featured a,.actions a {overflow-wrap:anywhere;text-wrap:pretty}
+  .guide-nav .contents summary::after {flex:none}
+  @media(max-width:480px) {
+    .front .scene strong {max-width:calc(100% - 16px)}
+  }
+}
+/* Filters or transforms on the primary link would shrink its hit area on press. */
+@media screen {
+  [data-card]:has([data-primary]:active),.term-list li:has(>a:only-of-type:active) {
+    box-shadow:inset 0 0 0 3px var(--hit-accent);
+  }
+}
