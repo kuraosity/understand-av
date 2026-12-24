@@ -1,6 +1,6 @@
 {
   "name": "understand-av",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "type": "module",
   "scripts": {
     "build": "astro build && node check.mjs",

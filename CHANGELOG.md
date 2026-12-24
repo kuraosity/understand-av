@@ -1,3 +1,7 @@
+# 1.8.0 | Release 16 | Code Batch 3A | December 24, 2026
+
+Two new 3D tools: uplighting and stage plot. Six short guides expanded with tables, worked examples, and wording to copy: In-House AV, Confidence Monitor, Equipment Checklist, Stage Plot, Request for Proposal, and AV Budget. New printable example stage plot. No change to page addresses, consent, or advertising.
+
 # 1.7.0 | Release 15 | December 24, 2026
 
 New homepage with a rendered stage and a lights switch. A short answer at the top of all 30 guides. Added explanations for HDMI and SDI, stage lighting angles, screen size, LED distance, projector brightness, DI boxes, wireless microphones, speaker types, feedback, DMX cabling, and mixers. 24 new glossary terms. New 3D artwork for every guide and topic. Updated look for the four 3D rooms. Simpler Tools and All Guides pages. Site photographs removed.
