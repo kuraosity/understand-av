@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: projection-screen-size
 title: "How to Choose a Projection Screen Size"
-desc: "A screen can fit under the ceiling and still be too small for the chart on slide 12. Start with the view from the back row."
+desc: "Calculate projection screen height, diagonal, and top edge from image width and aspect ratio. Check the view from the back row."
 source: "AVIXA, display image size calculators for different viewing tasks"
 url: "https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations"
 author: Understand AV
@@ -26,7 +26,7 @@ A 12 ft wide 16:9 image is 6.75 ft tall, or about 2.06 m. If the image starts 4 
 
 [AVIXA’s display image size calculators](https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations) distinguish basic viewing decisions from detailed analytical work. Decide what the farthest viewer must actually read. A spreadsheet exercise calls for a different test from a title slide.
 
-Ask for the smallest real worksheet label. Show it with the computer’s intended scaling, the final [slide format](/guides/slide-size/), and the room lights set for note-taking. Record the last row where someone can read it accurately. If the test fails, try a cropped detail view before committing to a larger screen.
+Ask for the smallest worksheet label. Show it with the computer’s intended scaling, the final [slide format](/guides/slide-size/), and the room lights set for note-taking. Record the last row where someone can read it accurately. If the test fails, try a cropped detail view before committing to a larger screen.
 
 ## Convert Width to Image Height
 

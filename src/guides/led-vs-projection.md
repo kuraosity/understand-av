@@ -4,12 +4,12 @@ cat: video
 label: Video
 slug: led-vs-projection
 title: "LED Walls vs. Projection for Events"
-desc: "Is there enough distance between the lens and the screen? Compare lens placement and room light before choosing between projection and LED."
-source: "Barco, Comparing video wall technologies"
-url: "https://www.barco.com/it/news/news-insights/2021-03-04-video-wall-in-corporate-lobby"
+desc: "Compare LED walls and projection for a venue. Check the projector throw ratio and lens position against room dimensions."
+source: "Digital Projection, choosing a lens (page 101)"
+url: "https://www.projectorcentral.com/pdf/projector_manual_12108.pdf#page=101"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-23"
 draft: false
 featured: false
 related: [projection-screen-size, what-is-av, av-technician]
@@ -43,7 +43,7 @@ Ask for revised drawings showing the active image and its elevation. If the avai
 
 ## Compare the Picture the Audience Will Actually Get
 
-Imagine a client sends a 1920 by 1080 slide deck and asks for a wall about five meters wide. A vendor proposes an LED display made of 500 mm square cabinets. For this example each cabinet contains 200 pixels across and 200 pixels vertically. Those figures are hypothetical. Ask for the real cabinet specification before creating final artwork.
+Imagine a client sends a 1920 by 1080 slide deck and asks for a wall about five meters wide. A vendor proposes an LED display made of 500 mm square cabinets. For this example each cabinet contains 200 pixels across and 200 pixels vertically. Those figures are hypothetical. Ask for the specified cabinet specification before creating final artwork.
 
 Ten cabinets across provide five meters of width and 2,000 horizontal pixels. Six cabinets high give three meters of height and 1,200 vertical pixels. Divide 500 mm by 200 and you get a nominal 2.5 mm pitch. The full picture is 2,000 by 1,200, a ratio of 5:3.
 
@@ -61,7 +61,7 @@ For rear projection, include the usable depth behind the surface. A room drawing
 
 ## Use a Consistent Viewing Test
 
-Prepare three files. The first is a real slide with the smallest necessary labels. The second is a photograph with dark detail and skin tones. The third is a short motion clip containing a slow camera move or scrolling text. Use the same playback source wherever possible.
+Prepare three files. The first is a program slide with the smallest necessary labels. The second is a photograph with dark detail and skin tones. The third is a short motion clip containing a slow camera move or scrolling text. Use the same playback source wherever possible.
 
 1. Turn on the room lighting planned for the session. Leave daylight conditions as close to the actual event time as possible.
 2. Ask a person at the rear to read two chart values and explain which line is higher. Record the answers.

@@ -3,8 +3,8 @@ id: AV004
 cat: fundamentals
 label: Fundamentals
 slug: what-is-av
-title: "What Is AV? How Sound and Video Work at Live Events"
-desc: "You’ve plugged a laptop into a screen. Where does the sound go? That small setup contains the basics of an AV system."
+title: "What Is AV? Sound and Video at Live Events"
+desc: "Follow a laptop presentation through a live event AV system and identify what sends sound and pictures to the audience."
 source: "Yamaha, PA beginners guide to a simple system"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/setting/simple-pa.html"
 author: Understand AV

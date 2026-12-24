@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: av-rfp
 title: "How to Write an AV Request for Proposal"
-desc: "Bidders need to know when the room is available as much as what goes in it. Here’s a two-page AV request for proposal you can edit."
+desc: "Write an AV request for proposal with room access times, equipment needs, and crew expectations. Download the editable Word template."
 source: "Chiefs of Ontario, conference AV request for proposals"
 url: "https://chiefs-of-ontario.org/wp-content/uploads/2025/04/FNCWC-RFP-AV-Final.pdf"
 author: Understand AV

@@ -3,8 +3,8 @@ id: AV011
 cat: audio
 label: Audio
 slug: microphone-choice
-title: "Handheld, Lavalier, or Headset for a Speaker?"
-desc: "A handheld works well for passing questions around. A presenter giving a hands-on demonstration has a different problem."
+title: "Choosing a Microphone for a Speaker"
+desc: "Compare handheld, lavalier, and headset microphones for presentations, panel discussions, and audience questions."
 source: "Shure, Audio Systems Guide for Video and Film Production"
 url: "https://content-files.shure.com/Pubs/audio-systems-guide-for-video-and-film-production/audio-systems-guide-for-video-and-film-production-english.pdf#page=13"
 author: Understand AV

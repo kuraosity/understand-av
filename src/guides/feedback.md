@@ -3,10 +3,10 @@ id: AV012
 cat: audio
 label: Audio
 slug: feedback
-title: "Why Microphones Squeal and How to Prevent Feedback"
-desc: "The mic only rings when the presenter leaves the lectern. Where they’re standing is a clue."
-source: "Shure, Audio Systems Guide for Music Educators"
-url: "https://www.shure.com/en-US/docs/education/audio-systems-guide-for-music-educators"
+title: "How to Prevent Microphone Feedback"
+desc: "Identify likely sources of microphone feedback and test how microphone and speaker positions affect the sound."
+source: "Shure, How to Control Feedback in a Sound System"
+url: "https://www.shure.com/en-US/insights/how-to-control-feedback-in-a-sound-system"
 author: Understand AV
 date: "2026-12-21"
 updated: "2026-12-23"
@@ -21,7 +21,7 @@ A presenter sounds clear at the lectern. Three steps toward the audience and a r
 
 ## Identify the Return Path
 
-A ring that begins only during questions gives you a useful clue. The handheld may have moved, another channel may have opened, or a monitor may now be feeding the mic. [Shure’s sound reinforcement guide](https://www.shure.com/en-US/docs/education/audio-systems-guide-for-music-educators) explains how open microphones and room acoustics affect feedback.
+A ring that begins only during questions gives you a useful clue. The handheld may have moved, another channel may have opened, or a monitor may now be feeding the mic. [Shure’s feedback guide](https://www.shure.com/en-US/insights/how-to-control-feedback-in-a-sound-system) explains how microphone placement affects feedback.
 
 Reduce the affected level first. During a quiet rehearsal, change one condition at a time at a comfortable level. Never deliberately drive a system into a sustained squeal.
 

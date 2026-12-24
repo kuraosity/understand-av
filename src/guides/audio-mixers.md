@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: audio-mixers
 title: "Digital vs. Analog Audio Mixers"
-desc: "A panel sounds fine in the room, but one voice is missing from the recording. Which mixer controls would you check?"
+desc: "Trace a missing voice from the room mix to the recording. Move a mixer fader and compare pre-fader and post-fader sends."
 source: "Yamaha, Aux Sends and Returns"
 url: "https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/"
 author: Understand AV

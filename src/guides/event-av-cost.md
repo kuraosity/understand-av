@@ -3,13 +3,13 @@ id: AV019
 cat: event-planning
 label: Event Planning
 slug: event-av-cost
-title: "How Much Does Event AV Cost?"
-desc: "An extra hour of rehearsal can change the cost of an entire crew. Try it in a sample conference budget."
+title: "How to Build an Event AV Budget"
+desc: "Build a sample event AV budget, change crew hours, and download an Excel worksheet to use with local quotes."
 source: "Thomas Jefferson University, classroom AV pricing example"
 url: "https://academiccommons.jefferson.edu/av-pricing.cfm"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-23"
 draft: false
 featured: false
 related: [compare-av-quotes, av-rfp, breakout-rooms]
@@ -22,7 +22,7 @@ Two events with 250 guests can have very different bills. Put everyone in one ba
 
 ## Build a Working Estimate for 250 People
 
-Here is a one-day example in US dollars. The rates are invented for the exercise. Replace them with local quotes before using the total for a decision.
+Here is a one-day example in US dollars. The worksheet uses sample rates to show how scheduling affects the total. They are not market prices. Replace them with local quotes before using the total for a decision.
 
 - **Main room, $3,200.** One screen, presentation switching, speech reinforcement, and a basic stage wash.
 - **Two breakout rooms, $1,100.** Each $550 package covers a display and speech system. Both rooms run together after lunch.

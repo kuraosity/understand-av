@@ -8,13 +8,13 @@
    return recordsPromise
  }
  function rank(records,input){
-   const tokens=[...new Set(normalize(input).trim().replace(/\ba\/v\b/g,'av').replace(/\bmics?\b/g,'microphone').replace(/\bfoh\b/g,'front of house').replace(/\brfp\b/g,'request for proposal').replace(/\bprojectors?\b/g,'project').split(/\s+/).filter(Boolean))]
+   const tokens=[...new Set(normalize(input).trim().replace(/\b(?:lavs?|lapels?|lavaliers?)\b/g,'lavalier').replace(/\bros\b/g,'run of show').replace(/\bp\.?a\.? system\b/g,'pa system').replace(/\bbeamers?\b/g,'projector').replace(/\bstreaming\b/g,'stream').replace(/\bvideo walls?\b/g,'led wall').replace(/\bspeakers\b/g,'speaker').replace(/\ba\/v\b/g,'av').replace(/\bmics?\b/g,'microphone').replace(/\bfoh\b/g,'front of house').replace(/\brfp\b/g,'request for proposal').replace(/\bprojectors?\b/g,'project').split(/\s+/).filter(Boolean))]
    return records.map((p,i)=>{
-     const fields=[normalize(p.title),normalize(p.label),normalize(p.desc),normalize(p.body)]
+     const fields=[normalize(p.title),normalize(p.label),normalize(p.desc),normalize(p.body),normalize(p.tool),normalize(p.task)]
      let score=0
      for(const t of tokens){
        let weight=0
-       fields.forEach((s,k)=>{if(s.includes(t))weight+= [8,4,3,1][k]})
+       fields.forEach((s,k)=>{if(s.includes(t))weight+= [8,4,3,1,7,2][k]})
        if(!weight)return null
        score+=weight
      }

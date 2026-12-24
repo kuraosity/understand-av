@@ -324,3 +324,28 @@ article .clockPlan strong{color:#fff;background-color:#103e72;line-height:1.45}
 #topics:target,#downloads:target{outline:2px solid #065adf;outline-offset:6px;border-radius:6px}
 @media(max-width:760px){.file-row{grid-template-columns:24% 1fr;gap:14px}.file-row>div:nth-child(2){display:contents}.file-row p,.file-links{grid-column:1/-1;margin:0}.file-links{grid-template-columns:1fr 1fr}.file-links a{font-size:15px;padding:6px;text-align:center}}
 @media(max-width:380px){.file-links{grid-template-columns:1fr}}
+
+/* Workshop paths and contact */
+#contact13{display:grid;gap:1rem;padding:clamp(16px,4vw,30px);background:#f3f7fd;border:1px solid #dae6f6;border-radius:16px;margin:24px 0;grid-template-columns:minmax(0,1fr)}
+#contact13 label{font-size:15px;font-weight:650}
+#contact13 :is(input,textarea,select){display:block;box-sizing:border-box;width:100%;padding:12px;margin-top:6px;line-height:1.45;font-family:inherit;font-size:16px;color:#102f59;background:white;border:1px solid #829ab9;border-radius:7px}
+#contact13 button,.chips13 button{border:1px solid #91adcf;border-radius:9px;min-height:44px;padding:9px 16px;background:white;color:#174881;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+#contact13 button,.chips13 [aria-pressed=true]{background:#0754ca;color:white;border-color:#0754ca}
+#contact13 small,#contact13 [role=status]{font-size:14px;line-height:1.55}
+.chips13,.quick13,.next13{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#filter13 small{display:block;margin:10px 0}
+.next13,.quick13{margin:24px 0;background:#eff5ff;border-radius:12px;padding:18px;gap:12px 22px;font-size:15px}
+.next13 small,.quick13 strong{font-weight:700;color:#334b6a}
+.next13 a:last-child{font-size:14px;margin-left:auto}
+.quick13 a{color:#064dbb;font-weight:630}
+.compact13 .opening{margin:20px 0;grid-template-columns:1.6fr 1fr}
+.compact13 .opening h1{font-size:clamp(30px,3.6vw,47px)}
+.compact13 .opening em{display:inline}
+.compact13 .opening p{font-size:17px}
+.compact13 .quick13{margin:18px 0}
+.directory [hidden],#contact13 [hidden]{display:none!important}
+@media(max-width:620px){.quick13,.next13{align-items:start;flex-direction:column}.next13 a:last-child{margin:0}}
+
+#workshop .room13{margin:20px 0 8px}
+#workshop .room13 small{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:#355578}
+#workshop .room13 p{margin:12px 0 5px}

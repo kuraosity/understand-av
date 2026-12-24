@@ -41,3 +41,12 @@ assert(c.status.textContent.includes('temporarily unavailable'))
 await c.search('audio')
 assert.equal(c.requests.length,2)
 console.log('Passed: deferred index, local search, ranking, full text, no matches, cache, offline preview and network-failure fallback')
+
+for(const [term,slug] of [['mic','microphone-choice'],['foh','av-glossary'],['rfp','av-rfp'],['projector','projection-screen-size'],['a/v','what-is-av']]){
+ await a.search(term)
+ assert(a.results.children.some(n=>n.href.includes(slug)),term)
+}
+for(const [term,slug] of [['lav','microphone-choice'],['lapel','microphone-choice'],['ROS','run-of-show'],['beamer','led-vs-projection'],['throw ratio','led-vs-projection'],['p.a. system','pa-system'],['video wall','led-pixel-pitch']]){
+ await a.search(term)
+ assert(a.results.children.some(n=>n.href.includes(slug)),term)
+}

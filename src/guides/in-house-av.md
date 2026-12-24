@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: in-house-av
 title: "In-House AV vs. Outside AV Providers"
-desc: "Before asking for outside AV quotes, find out which services the venue reserves for its own team."
+desc: "Compare venue AV services with an outside provider and clarify who handles labor, access, and equipment."
 source: "Pinnacle Live, Westchester Marriott outside AV terms"
 url: "https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/westchester-marriott/PinnacleLive-Outside-AV-TC-Marriott-Westchester-020725.pdf"
 author: Understand AV

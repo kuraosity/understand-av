@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: confidence-monitor
 title: "What Is a Confidence Monitor?"
-desc: "The audience sees the slides. What should the presenter see when they look down?"
+desc: "Route slides and presenter notes to a confidence monitor without sending private notes to the audience or recording."
 source: "Craft Productions, confidence monitors for presenters"
 url: "https://craft.productions/blog/audio-visual-equipment/what-is-a-confidence-monitor/"
 author: Understand AV
@@ -30,7 +30,7 @@ A presenter asks for notes on stage. The producer wants a clean recording, and t
 | Presenter display | Slide 7 plus a fictional private prompt | Speaker at the lectern |
 | Recording | A short playback showing the blue circle alone | Recording operator |
 
-Keep real notes out of the test file. Disconnect and reconnect the show laptop during rehearsal. Check all three destinations again after the display arrangement changes. If the routes swap, hold a clean graphic on the public feed while the operator corrects the assignment. Put that graphic in the [run of show](/guides/run-of-show/) so the caller knows what to request.
+Keep presenter notes out of the test file. Disconnect and reconnect the show laptop during rehearsal. Check all three destinations again after the display arrangement changes. If the routes swap, hold a clean graphic on the public feed while the operator corrects the assignment. Put that graphic in the [run of show](/guides/run-of-show/) so the caller knows what to request.
 
 ## Ask the Speaker to Finish One Sentence
 

@@ -4,12 +4,12 @@ cat: production
 label: Production
 slug: run-of-show
 title: "How to Write a Run of Show for an AV Crew"
-desc: "“Play video” sounds simple until someone has to call the cue. Here’s how the crew knows exactly when to roll."
+desc: "Write an AV run of show with cue numbers, operators, and confirmations. Practice a recording handoff before a panel."
 source: "Lewis & Clark, Planning a major or complex event"
 url: "https://www.lclark.edu/offices/conferences_and_events/plan-your-event/major-complex-events/planning-a-major-or-complex-event/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-23"
 draft: false
 featured: false
 related: [stage-plot, av-technician, conference-av, imag]
@@ -67,4 +67,4 @@ The moderator is also the keynote speaker. The organizer wants the 9:00 keynote 
 
 Write the actual stop time beside Q22. Give it to the person receiving the file so they can check the ending before distribution. At 10:15 the panel ends and the audience moves to the breakout rooms.
 
-Prepare the [microphone assignments](/guides/microphone-choice/) before this sequence. If the room also uses [live camera pictures](/guides/imag/), confirm the audience screens still show the intended picture when recording stops. The [ETSU event handbook](https://www.etsu.edu/events/documents/events-handbook-accessible.pdf#page=30) offers a broader event schedule reference.
+Prepare the [microphone assignments](/guides/microphone-choice/) before this sequence. If the room also uses [live camera pictures](/guides/imag/), confirm the audience screens still show the intended picture when recording stops. For remote sessions, list the person who can stop each recording and the backup contact if the host disconnects.

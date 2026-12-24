@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: pa-system
 title: "How Does a PA System Work?"
-desc: "Can everyone hear the presenter? See how a loudspeaker’s coverage angle relates to seats at the edges of the room."
+desc: "Check speaker coverage against the seating plan and follow the sound from a microphone through a PA system."
 source: "Yamaha, PA Beginners Guide: Speakers"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/equipments/speaker.html"
 author: Understand AV

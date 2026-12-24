@@ -4,7 +4,7 @@ cat: lighting
 label: Lighting
 slug: stage-lighting
 title: "Stage Lighting for Speakers and Panels"
-desc: "The lectern looks great. Will the speaker still be visible when they sit down for the interview?"
+desc: "Check stage lighting at the lectern, across the stage, and in panel seats before the presenter arrives."
 source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
 author: Understand AV
@@ -43,7 +43,7 @@ For the next pass, keep the camera exposure and the walking pace consistent. If 
 Give each look a name tied to the agenda, such as “welcome,” “panel” or “video playback.” Write down who calls the change and what brings the speaker lighting back. Rehearse the end of the video so the next presenter walks into a lit area.
 
 
-## Check the Transition with Real Furniture
+## Check the Transition with Stage Furniture
 
 Set the chairs exactly where the panel will sit. Ask one person to lean forward, turn toward a neighbor, and settle against the chair back. Watch for shadows from the lectern and differences in face brightness at the ends of the row.
 

@@ -102,7 +102,7 @@ for(const file of files){
   checked++
  }
  assert(html.includes('href="/cookies/#preferences"')&&html.includes('href="/privacy/"'),file+' missing privacy links')
- assert(html.includes('name="uav-release" content="github-12.1"'),file+' release marker')
+ assert(html.includes('name="uav-release" content="github-13"'),file+' release marker')
  for(const [,href] of html.matchAll(/href="(\/[^"#]*#[^"]+|#[^"]+)"/g)){
   const [path,id]=href.split('#')
   const target=path?read('dist'+path+'index.html'):html
@@ -121,3 +121,16 @@ for(const file of ['av-budget.xlsx','av-rfp.docx','av-checklist.pdf']){
   assert([...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"')),page+' download '+file)
  }
 }
+
+// Batch 13 • keep each workshop reachable by task, with a working next step.
+const directory13=read('dist/tools/index.html')
+assert.equal((directory13.match(/data-task="/g)||[]).length,published.size)
+for(const route13 of published.keys()){
+ const markup=read('dist'+route13+'index.html')
+ assert(directory13.includes('href="'+route13+'#workshop"'),route13+' absent from workshop directory')
+ assert(markup.includes('class="next13"')&&markup.includes('/contact/?topic=issue'),route13+' missing workshop links')
+ assert(!/\b(?:real|human)\b/i.test(markup.replace(/<[^>]+>/g,'')),route13+' review editorial wording')
+}
+const contact13=read('dist/contact/index.html')
+for(const s of ['name="email"','name="form-name"','name="message"','name="bot-field"','data-netlify="true"','data-live="'+(production?'yes':'no')+'"'])assert(contact13.includes(s),s)
+console.log('Workshop navigation, editorial vocabulary and form markup passed')

@@ -4,7 +4,7 @@ cat: audio
 label: Audio
 slug: di-box
 title: "What Is a DI Box and When Do You Need One?"
-desc: "A keyboard player needs to hear their amp while the sound crew needs a clean feed. A DI box can help with both."
+desc: "Choose a DI box for a live event and trace the signal from a keyboard or laptop to the mixer."
 source: "Radial Engineering, JDI questions and answers"
 url: "https://www.radialeng.com/product/jdi/faq"
 author: Understand AV

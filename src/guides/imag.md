@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: imag
 title: "When Does a Conference Need IMAG?"
-desc: "When does a close-up of the speaker help the back row more than another view of the slides?"
+desc: "Estimate IMAG delay from a video recording and decide when a live camera feed helps an audience see the stage."
 source: "Ross Video, Mosaic video processing for IMAG"
 url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV

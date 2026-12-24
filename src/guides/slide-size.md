@@ -4,7 +4,7 @@ cat: video
 label: Video
 slug: slide-size
 title: "How to Fit 4:3 Slides on a 16:9 Event Screen"
-desc: "What happens when you put a 4:3 presentation on a widescreen display? Preview the side bars or see what cropping would cut off."
+desc: "Preview a 4:3 slide on a 16:9 screen. Compare side bars with cropping and check which content stays visible."
 source: "Microsoft Support, Change the size of PowerPoint slides"
 url: "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides"
 author: Understand AV
@@ -43,7 +43,7 @@ If there is time to rebuild, duplicate the file and use PowerPoint’s Design me
 
 ## Check the Actual Show Output
 
-Use a test slide with a circle and labels in all four corners. Run the slide show through the same switcher and display planned for the event. Check the back row with the densest real slide. If labels disappear only on the venue display, have the technician check scaling along the [video path](/guides/signal-flow/).
+Use a test slide with a circle and labels in all four corners. Run the slide show through the same switcher and display planned for the event. Check the back row with the densest slide. If labels disappear only on the venue display, have the technician check scaling along the [video path](/guides/signal-flow/).
 
 Save the approved version with a clear filename. Tell the operator which decks intentionally have bars so nobody tries a last-minute correction during the introduction.
 

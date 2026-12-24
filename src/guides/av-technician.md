@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: av-technician
 title: "What Does an AV Technician Do?"
-desc: "What does an AV technician do between sessions? A shift in a breakout room offers a good introduction to the job."
+desc: "Follow an AV technician through a breakout session changeover and practice handing off a room to the next crew member."
 source: "U.S. Bureau of Labor Statistics, Broadcast, Sound, and Video Technicians"
 url: "https://www.bls.gov/ooh/Media-and-Communication/Broadcast-and-sound-engineering-technicians.htm"
 author: Understand AV

@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: conference-av-equipment-checklist
 title: "Conference AV Equipment Checklist"
-desc: "A one-page checklist for the last walk through the room before the audience arrives."
+desc: "Use the conference AV equipment checklist to verify sound, screens, presentation files, and backup plans before doors open."
 source: "ATALM, event specification worksheet"
 url: "https://www.atalm.org/wp-content/uploads/2025/05/Event-Specification-Worksheet.pdf#page=16"
 author: Understand AV

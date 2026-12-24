@@ -4,7 +4,7 @@ cat: lighting
 label: Lighting
 slug: color-temperature
 title: "Color Temperature and White Balance on Stage"
-desc: "A presenter walks from the stage to the lectern and suddenly looks orange on camera. The two areas may be lit at different color temperatures."
+desc: "Compare stage lighting and camera white balance to see why a presenter can look different at the lectern and on stage."
 source: "ARRI, Lighting Handbook"
 url: "https://www.arri.com/resource/blob/83996/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf#page=10"
 author: Understand AV

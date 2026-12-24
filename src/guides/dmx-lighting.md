@@ -4,7 +4,7 @@ cat: lighting
 label: Lighting
 slug: dmx-lighting
 title: "What Is DMX Lighting and How Does It Work?"
-desc: "One fader moves two lights. Check whether their DMX addresses overlap before you change the patch."
+desc: "Calculate DMX start addresses, check fixture footprints, and find where a lighting patch exceeds one universe."
 source: "ETC, DMX512 information"
 url: "https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/DMX512-Info"
 author: Understand AV

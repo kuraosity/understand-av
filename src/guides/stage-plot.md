@@ -4,7 +4,7 @@ cat: production
 label: Production
 slug: stage-plot
 title: "How to Create a Stage Plot"
-desc: "A good stage plot tells the crew where to put the equipment and where each connection needs to go."
+desc: "Create a stage plot with presenter positions, equipment, inputs, and a clear orientation for the crew."
 source: "Musicians Institute, live concert planning and stage plots"
 url: "https://www.mi.edu/in-the-know/plan-live-concert-beginners-guide-show-advance-stage-plots-load/"
 author: Understand AV
@@ -28,7 +28,7 @@ For a keynote, place a lectern on the audience’s left, a speaking mark at cent
 
 For the panel, show four chairs and a moderator position. Mark the five microphone assignments P1 through P5. If the lectern stays in place, check whether it blocks the outer chair from the nearest side seats. Show where the handheld for audience questions will start.
 
-## Match Every Symbol to a Real Input
+## Match Every Symbol to an Assigned Input
 
 The [Musicians Institute guide to show advances and stage plots](https://www.mi.edu/in-the-know/plan-live-concert-beginners-guide-show-advance-stage-plots-load/) pairs the drawing with an input list. The drawing tells the crew where to look. The list tells the sound operator which signal to expect. A shared identifier connects the two.
 
