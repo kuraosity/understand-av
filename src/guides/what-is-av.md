@@ -9,7 +9,7 @@ source: "Yamaha, PA beginners guide to a simple system"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/setting/simple-pa.html"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [stage-lighting, conference-av]
@@ -21,6 +21,8 @@ AV stands for audiovisual. At an event, the term covers the systems that let peo
 ## Follow One Moment from Three Seats
 
 A trainer plays a safety video and asks a remote guest to explain the final scene. A person at the back sees the picture, the speaker at the lectern hears the soundtrack, and the guest sees the slide but hears silence. All three people can describe the same system accurately.
+
+<figure class="dia"><p class="dia-t">Every AV System Has Three Parts</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Source<small>Microphone, laptop, or camera</small></li><li class="wire">Cable</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Control<small>Chooses and balances</small></li><li class="wire">Cable</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg>Destination<small>Speaker, screen, or stream</small></li></ol><figcaption>Name the source, the path, and the destination. Most problems become easier to find.</figcaption></figure>
 
 Start with the destination where the failure occurs. Ask the remote guest to confirm two separate sounds, the trainer’s voice and the video soundtrack. If speech arrives but the soundtrack does not, check whether the call includes computer audio. Then replay a short passage and ask the guest to repeat a phrase.
 

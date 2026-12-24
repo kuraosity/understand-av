@@ -49,7 +49,12 @@ for(const file of files){
    const url=html.match(/rel="canonical" href="([^"]+)"/)?.[1]
    assert.equal(url,site+r,file+' canonical mismatch')
    assert(!canonical.has(url),file+' duplicate canonical');canonical.add(url)
-   urls.push({url,lastmod:published.get(r)?.lastmod})
+   const image=html.match(/property="og:image" content="([^"]+)"/)?.[1]
+   if(published.has(r)){
+    const hero=html.match(/<img[^>]*fetchpriority="high"[^>]*>/)?.[0]||''
+    assert(/alt="[^"]{20,160}"/.test(hero),file+' cover needs a picture description')
+   }
+   urls.push({url,lastmod:published.get(r)?.lastmod,image:published.has(r)?image:undefined})
  }
  const links=new Set()
  for(const [,raw] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)){
@@ -74,7 +79,7 @@ assert.equal(search.length,published.size,'search index count')
 assert.equal(new Set(search.map(p=>p.href)).size,published.size,'duplicate search records')
 for(const p of search)assert(published.has(p.href)&&p.title&&p.body&&p.desc,'invalid/draft search record')
 assert.equal(read('dist/ads.txt').trim(),'google.com, pub-4028590679673254, DIRECT, f08c47fec0942fa0','publisher record changed')
-fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(({url,lastmod})=>'<url><loc>'+esc(url)+'</loc>'+(lastmod?'<lastmod>'+esc(lastmod)+'</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n')
+fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+urls.map(({url,lastmod,image})=>'<url><loc>'+esc(url)+'</loc>'+(lastmod?'<lastmod>'+esc(lastmod)+'</lastmod>':'')+(image?'<image:image><image:loc>'+esc(image)+'</image:loc></image:image>':'')+'</url>').join('\n')+'\n</urlset>\n')
 fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\n'+(production?'Sitemap: '+site+'/sitemap.xml\n':''))
 console.log(files.length+' HTML pages, '+urls.length+' public canonical URLs, '+published.size+' guides and '+search.length+' search records passed')
 const covers=new Set()
@@ -133,4 +138,14 @@ for(const route13 of published.keys()){
 }
 const contact13=read('dist/contact/index.html')
 for(const s of ['name="email"','name="form-name"','name="message"','name="bot-field"','data-netlify="true"','data-live="'+(production?'yes':'no')+'"'])assert(contact13.includes(s),s)
+// Brand colors live in src/styles/brand.css. 3D files may also use the few natural colors listed here, such as sunlight and sound meter lights.
+const palette=new Set([...read('src/styles/brand.css').matchAll(/#[0-9a-f]{6}\b/g)].map(m=>m[0]).concat('#b9dcf8'))
+const natural=new Set(['#3cd296','#ffbe50','#ff5a50','#fff1dc','#ffd27a','#fff4dc','#000000'])
+const wide=h=>(h.length<6?[...h].slice(0,3).map(c=>c+c).join(''):h.slice(0,6)).toLowerCase()
+const styled=['src/pages/style.css',...fs.readdirSync('src/styles').map(f=>'src/styles/'+f),...fs.readdirSync('public').filter(f=>f.endsWith('.js')&&f!=='three.js').map(f=>'public/'+f),'public/logo.svg','public/favicon.svg','public/stage-plot-example.svg']
+for(const f of styled)for(const [,hex] of read(f).matchAll(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g)){
+ const c='#'+wide(hex)
+ assert(palette.has(c)||natural.has(c),f+' uses '+c+', which is not a brand color. See src/styles/brand.css')
+}
+console.log(styled.length+' style and drawing files use brand colors')
 console.log('Workshop navigation, editorial vocabulary and form markup passed')

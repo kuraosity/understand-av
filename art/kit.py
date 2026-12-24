@@ -16,8 +16,8 @@ def mat(name,c,rough=.5,metal=0,emit=None,es=0,spec=.5):
 def hexc(h):
     f=lambda v:((v+.055)/1.055)**2.4 if v>.04045 else v/12.92
     return tuple(f(int(h[i:i+2],16)/255) for i in(0,2,4))
-black=mat('black',(.012,.013,.016),.45);satin=mat('satin',(.02,.022,.027),.32);metal=mat('metal',(.42,.44,.47),.32,1);dark=mat('dark',(.006,.006,.008),.7)
-grille=mat('grille',(.018,.019,.022),.6);fabric=mat('fabric',hexc('24385a'),.92,spec=.2);chrome=mat('chrome',(.5,.52,.56),.22,1)
+black=mat('black',(.022,.026,.034),.45);satin=mat('satin',(.034,.04,.052),.32);metal=mat('metal',(.42,.44,.47),.32,1);dark=mat('dark',(.006,.006,.008),.7)
+grille=mat('grille',(.018,.019,.022),.6);fabric=mat('fabric',hexc('1255a8'),.92,spec=.2);chrome=mat('chrome',(.5,.52,.56),.22,1)
 white=mat('white',(.75,.77,.8),.4)
 def link(o,m=None,parent=None):
     col.objects.link(o)
@@ -61,7 +61,7 @@ def lamp(kind,loc,target,power,color,**k):
     if target is not None:o.rotation_mode='QUATERNION';o.rotation_quaternion=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y')
     return o
 ON=True
-BLUE=hexc('2f7dff');CYAN=hexc('6fb4ff');AMBER=hexc('ffb25a');WARM=(1,.86,.7);SH=0
+BLUE=hexc('1255a8');CYAN=hexc('8fd0ff');AMBER=hexc('1255a8');WARM=(1,.86,.7);SH=0;WD=1;EX=0
 def carpet():
     m=mat('carpet',(.02,.024,.034),.95,spec=.15);n=m.node_tree;b=n.nodes['Principled BSDF']
     t=n.nodes.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=3;t.inputs['Detail'].default_value=8;r=n.nodes.new('ShaderNodeValToRGB')
@@ -142,14 +142,19 @@ def grp(loc=(0,0,0),rot=(0,0,0),s=1,parent=None):
     if parent:e.parent=parent
     return e
 def emis(c,e):return mat('em',(0,0,0),.4,emit=c,es=e)
-def studio(glow=BLUE,gp=260,key=215,rim=240,amber=70,floor=.22,back=5.5,gz=1.2):
-    f=mat('floor',(.012,.018,.032),floor);n=f.node_tree;t=n.nodes.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=2.2;r=n.nodes.new('ShaderNodeMapRange');r.inputs[3].default_value=floor*.7;r.inputs[4].default_value=floor*1.5
-    n.links.new(t.outputs[0],r.inputs[0]);n.links.new(r.outputs[0],n.nodes['Principled BSDF'].inputs['Roughness'])
-    panel(60,60,f,(0,0,0),(0,0,0));panel(60,30,mat('bk',(.022,.035,.075),.9,spec=.1),(0,back,10),(math.pi/2,0,0))
-    lamp('AREA',(0,back-1.2,gz-1.1),(0,back,gz),gp,glow,size=3.2)
-    lamp('AREA',(-3.2,-2.8,4.2),(0,0,.5),key,(.86,.93,1),size=2.4)
-    lamp('AREA',(4.0,3.2,3.0),(0,0,.5),rim,BLUE,size=1.6)
-    lamp('AREA',(-4.2,1.6,1.6),(0,0,.5),amber,AMBER,size=1.0)
+def studio(glow=None,gp=0,key=0,rim=0,amber=0,floor=.3,back=6,gz=0,dim=1):
+    global WD
+    WD=dim
+    # Brand studio: a white sweep with a pale blue fall-off and soft daylight.
+    m=mat('sweep',hexc('eaf4ff'),.62,spec=.25);R=2.2;B=back+1
+    def f(bm):
+        pr=[(-14,0)]+[(B-R+R*math.sin(a*math.pi/32),R-R*math.cos(a*math.pi/32)) for a in range(17)]+[(B,18)]
+        vs=[(bm.verts.new((-30,y,z)),bm.verts.new((30,y,z))) for y,z in pr]
+        for a,b in zip(vs,vs[1:]):bm.faces.new((a[0],a[1],b[1],b[0]))
+    mesh('sweep',f,m)
+    lamp('AREA',(-3.4,-2.6,4.6),(0,0,.4),235*dim,(1,.985,.96),size=3.0)
+    lamp('AREA',(3.8,-1.6,3.2),(0,0,.4),70*dim,hexc('cfe8ff'),size=3.4)
+    lamp('AREA',(1.5,3.6,3.8),(0,0,.4),120*dim,hexc('8fd0ff'),size=2.4)
 def tex(name,W,H,fn,strength=None,rough=.6):
     from PIL import Image,ImageDraw,ImageFont
     im=Image.new('RGB',(W,H),'white');d=ImageDraw.Draw(im);F=lambda s,w=700:ImageFont.truetype(f'inter{w}.ttf',s);fn(im,d,F);p=f'tx_{name}.png';im.save(p)
@@ -254,7 +259,7 @@ def projector(g):
     for s in(-1,1):box(.05,.3,.02,black,(s*.35,0,.03),parent=g)
     cyl(.15,.12,black,(.2,-.44,.21),(math.pi/2,0,0),parent=g,bev=.015,seg=64);torus(.13,.012,chrome,(.2,-.5,.21),(math.pi/2,0,0),g);cyl(.105,.01,emis((.75,.88,1),30),(.2,-.495,.21),(math.pi/2,0,0),parent=g,seg=48)
     for k in range(7):box(.28,.01,.012,black,(-.22,-.402,.12+k*.026),parent=g,bev=0)
-def rcase(g,w=1.0,d=.6,h=.7,c='0f2a52'):
+def rcase(g,w=1.0,d=.6,h=.7,c='1255a8'):
     al=mat('alu',(.55,.57,.6),.3,1);box(w,d,h,mat('ply',hexc(c),.5),(0,0,h/2+.12),parent=g,bev=.01)
     for x in(-1,1):
         for y in(-1,1):
@@ -291,14 +296,16 @@ def beamcone(a,b,r0,r1,color,strength):
     a,b=Vector(a),Vector(b);d=b-a;h=grp(a);h.rotation_mode='QUATERNION';h.rotation_quaternion=d.to_track_quat('-Z','Y');L=d.length
     o=mesh('beam',lambda bm:bmesh.ops.create_cone(bm,cap_ends=False,segments=64,radius1=r1,radius2=r0,depth=L),beam(color,strength));o.parent=h;o.location=(0,0,-L/2)
     for k in('visible_diffuse','visible_glossy','visible_transmission','visible_shadow'):setattr(o,k,False)
-def shoot(pos,at,lens=50,focus=None,f=2.8,ev=.6,bloom=.22):
+def shoot(pos,at,lens=50,focus=None,f=2.8,ev=.6,bloom=.22,level=False):
     cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);col.objects.link(co);sc.camera=co;co.location=pos;co.rotation_euler=(Vector(at)-Vector(pos)).to_track_quat('-Z','Y').to_euler();cam.lens=lens*.87;cam.sensor_width=36
+    if level:  # keep walls and doors upright: aim flat and shift the frame instead
+        v=Vector(at)-Vector(pos);h=math.hypot(v.x,v.y);co.rotation_euler=Vector((v.x,v.y,0)).to_track_quat('-Z','Y').to_euler();cam.shift_y=v.z/h*cam.lens/36
     cam.dof.use_dof=True;cam.dof.focus_distance=focus or (Vector(at)-Vector(pos)).length;cam.dof.aperture_fstop=f
-    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.03,.05,.1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.35
+    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.86,.93,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.56*WD
     sc.render.engine='CYCLES';c=sc.cycles;c.samples=SPP;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=5;c.diffuse_bounces=2;c.glossy_bounces=3;c.transparent_max_bounces=24;c.sample_clamp_indirect=4;c.caustics_reflective=False;c.use_adaptive_sampling=True;c.adaptive_threshold=.04
-    sc.render.resolution_x=RX;sc.render.resolution_y=RY;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=ev
+    sc.render.resolution_x=RX;sc.render.resolution_y=RY;sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=-.08+ev*0+EX
     sc.use_nodes=True;n=sc.node_tree;rl=n.nodes.get('Render Layers') or n.nodes.new('CompositorNodeRLayers');cp=n.nodes.get('Composite') or n.nodes.new('CompositorNodeComposite');g=n.nodes.new('CompositorNodeGlare');g.glare_type='BLOOM'
-    for k,v in(('Threshold',1.0),('Strength',bloom),('Size',.6),('Smoothness',.5)):
+    for k,v in(('Threshold',1.6),('Strength',.06),('Size',.6),('Smoothness',.5)):
         if k in g.inputs:g.inputs[k].default_value=v
     n.links.new(rl.outputs[0],g.inputs[0]);n.links.new(g.outputs[0],cp.inputs[0])
     sc.render.filepath=os.path.abspath(OUT);sc.render.image_settings.file_format='PNG';bpy.ops.render.render(write_still=True)

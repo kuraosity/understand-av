@@ -1,6 +1,6 @@
 # usage: covers.py name=SLUG out=... res=... spp=...
 exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'kit.py')).read())
-NAVY=(8,20,44);BL=(18,85,168);MUT=(112,128,150)
+NAVY=(27,36,48);BL=(18,85,168);MUT=(112,128,150)
 def pagelines(d,F,x,y,w,n,gap=44,c=(196,205,218)):
     for i in range(n):d.rounded_rectangle((x,y+i*gap,x+w*(1 if i%3 else .82),y+i*gap+12),6,fill=c)
 def drops(p0,p1,r=.03,m=None,sag=.0):pass
@@ -13,18 +13,18 @@ def _():
     studio();deskgear(grp((-.72,.05,0),(0,0,.16)),False,8,1.05);deskgear(grp((.66,.1,0),(0,0,-.14)),True,12,1.35);shoot((0,-2.25,1.75),(0,-.02,.16),40)
 @cover('av-glossary')
 def _():
-    studio(gp=320);w=mat('tx',(.82,.86,.92),.35);b=mat('tb',hexc('2f7dff'),.35);a=mat('ta',hexc('ffb25a'),.35)
+    studio();w=mat('tx',(.03,.036,.05),.35);b=mat('tb',hexc('1255a8'),.35);a=mat('ta',hexc('8fd0ff'),.35)
     for s,z,x,y,r,m,k in(('FOH',.3,-1.12,.1,.12,w,.74),('SDI',.3,1.16,.05,-.14,b,.74),('IMAG',.27,.06,.95,0,w,.66),('DMX',.21,-.12,-.5,.04,a,.5),('XLR',.17,1.05,-.85,-.1,w,.38)):text(s,k,m,(x,y,z),(math.pi/2,0,r),.09)
     shoot((.15,-3.7,1.35),(0,.05,.36),46)
 @cover('av-rfp')
 def _():
     studio();
     def f(im,d,F):
-        d.rectangle((0,0,900,150),fill=NAVY);d.text((60,48),'Request for Proposal',font=F(52),fill='white');y=205
+        d.rectangle((0,0,900,150),fill=BL);d.text((60,48),'Request for Proposal',font=F(52),fill='white');y=205
         for h in('Event and dates','Rooms','Schedule','Equipment','Crew'):d.text((60,y),h,font=F(36),fill=BL);pagelines(d,F,60,y+58,780,2);y+=182
     for i,(x,r) in enumerate(((.09,-.12),(-.05,.05))):paper(grp((x,.02,.03+i*.02),(0,0,r)),1.2,1.6,'blank%d'%i,lambda im,d,F:pagelines(d,F,60,80,780,20))
     paper(grp((0,0,.075),(0,0,-.04)),1.2,1.6,'rfp',f)
-    g=grp((.62,-.32,.13),(0,math.pi/2,.9));cyl(.028,.8,mat('pen',hexc('1b55b5'),.25,.3),(0,0,0),parent=g,bev=.006);cyl(.028,.1,chrome,(0,0,.45),r2=.006,parent=g);cyl(.03,.05,chrome,(0,0,-.2),parent=g);handheld(grp((-.98,.25,.14),(math.pi/2,0,.5)))
+    g=grp((.62,-.32,.13),(0,math.pi/2,.9));cyl(.028,.8,mat('pen',hexc('1255a8'),.25,.3),(0,0,0),parent=g,bev=.006);cyl(.028,.1,chrome,(0,0,.45),r2=.006,parent=g);cyl(.03,.05,chrome,(0,0,-.2),parent=g);handheld(grp((-.98,.25,.14),(math.pi/2,0,.5)))
     shoot((.1,-2.0,1.75),(0,-.02,.0),40)
 @cover('av-technician')
 def _():
@@ -32,19 +32,19 @@ def _():
     t=mat('gaff',(.03,.032,.037),.85);o=torus(.17,.07,t,(.45,-.62,.08));cyl(.24,.14,t,(.45,-.62,.07),bev=.01,seg=64);cyl(.13,.145,mat('core',(.35,.25,.15),.8),(.45,-.62,.071),seg=64);cyl(.12,.15,black,(.45,-.62,.072),seg=64)
     shoot((-.1,-2.7,1.2),(.02,0,.36),44,2.6)
 def room(g,m,rows=3,c=WARM):
-    wl=mat('rw',(.07,.1,.17),.7);box(1.3,1.5,.05,mat('rf',(.03,.045,.08),.6),(0,0,.025),parent=g,bev=.01);box(1.3,.05,.75,wl,(0,.75,.4),parent=g,bev=.008);box(.05,1.5,.75,wl,(-.65,0,.4),parent=g,bev=.008)
+    wl=mat('rw',hexc('ffffff'),.7);box(1.3,1.5,.05,mat('rf',hexc('dcebfa'),.6),(0,0,.025),parent=g,bev=.01);box(1.3,.05,.75,wl,(0,.75,.4),parent=g,bev=.008);box(.05,1.5,.75,wl,(-.65,0,.4),parent=g,bev=.008)
     panel(.8,.45,m,(.03,.715,.46),(math.pi/2,0,0),g)
     for r in range(rows):
         for k in range(4):x=-.38+k*.27;y=.25-r*.3;box(.15,.14,.035,fabric,(x,y,.13),parent=g,bev=.01);box(.15,.03,.15,fabric,(x,y-.07,.21),parent=g,bev=.01);rod((x,y,.05),(x,y,.12),.012,chrome,g)
     l=lamp('AREA',(0,0,1.6),None,16,c,size=.7);l.parent=g
 @cover('breakout-rooms')
 def _():
-    studio(key=70)
+    studio()
     for x,m in((-1.5,imgmat('r1','wall.png',2.4)),(0,imgmat('r2','eq.png',2.2)),(1.5,imgmat('r3','meters.png',2.2))):room(grp((x,0,.02)),m)
     shoot((1.9,-4.4,3.5),(.03,.02,.2),44)
 @cover('color-temperature')
 def _():
-    studio(gp=60,key=14,rim=60,amber=0);panel(9,6,mat('cyc',(.7,.7,.7),.8),(0,1.5,2),(math.pi/2,0,0))
+    studio(dim=.13);panel(9,6,mat('cyc',(.7,.7,.7),.8),(0,1.5,2),(math.pi/2,0,0))
     for s,c in((-1,(1,.45,.13)),(1,(.25,.52,1))):
         g=grp((s*1.0,-.15,.62),(0,0,-s*.42));cyl(.27,.5,satin,(0,-.08,0),(math.pi/2,0,0),parent=g,bev=.03,seg=64);cyl(.3,.06,black,(0,.2,0),(math.pi/2,0,0),parent=g,bev=.01,seg=64);cyl(.24,.02,emis(c,16),(0,.225,0),(math.pi/2,0,0),parent=g,seg=64)
         for a in range(6):box(.02,.36,.03,black,(.28*math.cos(a*math.pi/3),-.1,.28*math.sin(a*math.pi/3)),(0,-a*math.pi/3,0),parent=g,bev=.004)
@@ -62,7 +62,7 @@ def quote(name,tot,hi):
     return f
 @cover('compare-av-quotes')
 def _():
-    studio();paper(grp((-.66,0,.03),(0,0,.09)),1.2,1.25,'qa',quote('Bid A','$5,900',(18,85,168)));paper(grp((.66,.02,.03),(0,0,-.07)),1.2,1.25,'qb',quote('Bid B','$5,700',(196,112,20)))
+    studio();paper(grp((-.66,0,.03),(0,0,.09)),1.2,1.25,'qa',quote('Bid A','$5,900',(18,85,168)));paper(grp((.66,.02,.03),(0,0,-.07)),1.2,1.25,'qb',quote('Bid B','$5,700',(18,85,168)))
     g=grp((.3,-.38,.17),(.12,.06,-.75));torus(.3,.028,chrome,parent=g);cyl(.29,.012,mat('gl',(.85,.93,1),.05),(0,0,0),parent=g,seg=64);gm=bpy.data.materials['gl'].node_tree.nodes['Principled BSDF'];gm.inputs['Transmission Weight'].default_value=1;gm.inputs['IOR'].default_value=1.12;cyl(.045,.62,satin,(0,-.62,0),(math.pi/2,0,0),parent=g,bev=.015)
     shoot((0,-1.85,1.9),(0,-.03,0),36)
 def checkf(im,d,F):
@@ -72,14 +72,14 @@ def checkf(im,d,F):
         if i<4:d.line((86,y+36,102,y+52,126,y+20),fill='white',width=10,joint='curve')
 @cover('conference-av-equipment-checklist')
 def _():
-    studio();paper(grp((-.42,.05,.06),(0,0,.12)),1.15,1.4,'chk',checkf,True);handheld(grp((.52,.42,.14),(math.pi/2,0,2.55),1.15));g=grp((.98,-.12,.05),(0,0,-.35));box(.17,.52,.08,satin,(0,0,0),parent=g,bev=.035);cyl(.045,.02,mat('btnb',hexc('2f7dff'),.4),(0,.12,.045),parent=g);cyl(.035,.02,mat('btng',(.25,.27,.3),.4),(0,0,.045),parent=g)
+    studio();paper(grp((-.42,.05,.06),(0,0,.12)),1.15,1.4,'chk',checkf,True);handheld(grp((.52,.42,.14),(math.pi/2,0,2.55),1.15));g=grp((.98,-.12,.05),(0,0,-.35));box(.17,.52,.08,satin,(0,0,0),parent=g,bev=.035);cyl(.045,.02,mat('btnb',hexc('1255a8'),.4),(0,.12,.045),parent=g);cyl(.035,.02,mat('btng',(.25,.27,.3),.4),(0,0,.045),parent=g)
     shoot((.05,-2.1,1.95),(.08,-.02,0),40)
 def stage_bits():pass
 @cover('confidence-monitor')
 def _():
-    studio(gp=60,key=40,rim=120,amber=25,back=16);deck=mat('dk',(.012,.013,.016),.16);box(9,3.4,.1,deck,(0,-1.2,-.04));box(9,.03,.03,emis(hexc('4b9bff'),8),(0,.5,.0),bev=0)
+    studio();deck=mat('dk',hexc('dcebfa'),.3);box(9,3.4,.1,deck,(0,-1.2,-.04));box(9,.03,.03,emis(hexc('4b9bff'),8),(0,.5,.0),bev=0)
     def f(im,d,F):
-        d.rectangle((0,0,1280,720),fill=(6,14,30));d.rounded_rectangle((40,40,840,490),14,fill=(16,80,190));d.text((90,120),'Quarterly',font=F(104),fill='white');d.text((90,240),'Results',font=F(104),fill='white');d.text((900,60),'NEXT',font=F(40),fill=(120,170,235));d.rounded_rectangle((900,125,1240,316),10,fill=(30,60,110));d.text((40,535),'04:32',font=F(150),fill=(255,178,90));d.text((560,590),'Pause for applause',font=F(58,500),fill=(200,215,235))
+        d.rectangle((0,0,1280,720),fill=(239,247,255));d.rounded_rectangle((40,40,840,490),14,fill=BL);d.text((90,120),'Quarterly',font=F(104),fill='white');d.text((90,240),'Results',font=F(104),fill='white');d.text((900,60),'NEXT',font=F(40),fill=BL);d.rounded_rectangle((900,125,1240,316),10,fill=(143,208,255));d.text((40,535),'04:32',font=F(150),fill=(18,85,168));d.text((560,590),'Pause for applause',font=F(58,500),fill=NAVY)
     g=grp((0,-.35,.02),(0,0,0));t=grp((0,0,.42),(math.radians(-32),0,0),parent=g);box(1.75,.09,1.03,black,(0,.05,0),parent=t,bev=.02);panel(1.68,.945,tex('dsm',1280,720,f,2.1),(0,0,0),(math.pi/2,0,0),t)
     for r in range(5):
         for k in range(-7,8):
@@ -89,7 +89,7 @@ def _():
     shoot((.75,-3.1,1.55),(0,.15,.5),36,2.9)
 @cover('di-box')
 def _():
-    studio();g=grp((0,.1,.02),(0,0,-.36));m=mat('dibody',hexc('1b5fd0'),.38,.55);box(1.15,.8,.5,m,(0,0,.27),parent=g,bev=.03);
+    studio();g=grp((0,.1,.02),(0,0,-.36));m=mat('dibody',hexc('1255a8'),.38,.55);box(1.15,.8,.5,m,(0,0,.27),parent=g,bev=.03);
     for s in(-1,1):box(.03,.86,.56,satin,(s*.585,0,.28),parent=g,bev=.02)
     y=-.405
     for x in(-.32,.04):cyl(.1,.03,chrome,(x,y-.01,.27),(math.pi/2,0,0),parent=g,bev=.006,seg=6);cyl(.055,.036,black,(x,y-.012,.27),(math.pi/2,0,0),parent=g)
@@ -102,7 +102,7 @@ def _():
 def moving(g,s=3.2,d=(0,-1,-.3),color=BLUE):pass
 @cover('dmx-lighting')
 def _():
-    studio(gp=120,key=90,amber=60,back=9)
+    studio()
     truss((-4,.6,2.28),(4,.6,2.28))
     for x,t,c in((-1.25,(-2.6,-1.4,-1.2),BLUE),(0,(0,-1.7,-1.2),CYAN),(1.25,(2.6,-1.4,-1.2),BLUE)):
         n=len(bpy.data.objects);head((x,.6,2.1),t,c,120,3.6,.42,.7)
@@ -118,7 +118,7 @@ def _():
     def lcd(im,d,F):d.rectangle((0,0,740,220),fill=(9,26,48));d.text((700,110),'7,600',font=F(150),fill=(125,205,255),anchor='rm')
     panel(.72,.214,tex('lcd',740,220,lcd,1.5),(0,.42,.123),(0,0,0),g)
     for r in range(4):
-        for k in range(4):box(.14,.14,.05,mat('k%d%d'%(r,k),hexc('ffb25a') if k==3 else (.5,.53,.58),.45),(-.285+k*.19,.17-r*.19,.135),parent=g,bev=.02)
+        for k in range(4):box(.14,.14,.05,mat('k%d%d'%(r,k),hexc('8fd0ff') if k==3 else (.5,.53,.58),.45),(-.285+k*.19,.17-r*.19,.135),parent=g,bev=.02)
     shoot((.05,-2.0,1.95),(.08,-.03,.02),39)
 @cover('feedback')
 def _():
@@ -128,17 +128,17 @@ def _():
     shoot((-.05,-3.4,1.25),(0,0,.62),44)
 @cover('hdmi-vs-sdi')
 def _():
-    studio();a=grp((-.42,-.05,.16),(0,0,-1.18),1.35);hdmi(a);tube([(0,-.7,0),(0,-1.0,0),(-.1,-1.5,-.04),(.2,-2.3,-.05)],.05,black,a);b=grp((.46,-.05,.2),(0,0,1.18),1.35);bnc(b);tube([(0,-.46,0),(0,-.8,-.03),(.1,-1.4,-.08),(-.2,-2.3,-.08)],.05,mat('sdi',hexc('1b55b5'),.4),b)
-    lamp('AREA',(-1.2,-2.2,1.6),(-.3,0,.1),70,(1,.97,.92),size=1.2);lamp('AREA',(0,1.4,1.8),(0,0,.1),55,(.7,.85,1),size=1.4);shoot((0,-2.4,1.5),(0,-.05,.1),46)
+    studio();a=grp((-.42,-.05,.16),(0,0,-1.18),1.35);hdmi(a);tube([(0,-.7,0),(0,-1.0,0),(-.1,-1.5,-.04),(.2,-2.3,-.05)],.05,black,a);b=grp((.46,-.05,.2),(0,0,1.18),1.35);bnc(b);tube([(0,-.46,0),(0,-.8,-.03),(.1,-1.4,-.08),(-.2,-2.3,-.08)],.05,mat('sdi',hexc('1255a8'),.4),b)
+    shoot((0,-2.4,1.5),(0,-.05,.1),46)
 @cover('imag')
 def _():
-    studio(gp=80,key=60,back=7);
+    studio();
     def f(im,d,F):
         from PIL import Image
         im.paste(Image.open('lectern.png').convert('RGB').resize(im.size),(0,0))
-    screen(grp((.95,3.4,0)),3.6,2.025,tex('live',1280,720,f,1.6),True,1.65)
+    screen(grp((.95,3.4,0)),3.6,2.025,tex('live',1280,720,f,.8),True,1.65)
     g=grp((-.75,-.75,.0),(0,0,-.28));tripod3(g,1.05);c=grp((0,0,1.08),parent=g,s=.95);camera_gear(c)
-    v=grp((-.3,-.22,.36),parent=c);box(.44,.04,.29,black,(0,.02,0),parent=v,bev=.012);panel(.4,.235,tex('vf',1280,720,f,2.0),(0,-.004,0),(math.pi/2,0,0),v);box(.03,.03,.22,black,(.25,.02,-.02),parent=v)
+    v=grp((-.3,-.22,.36),parent=c);box(.44,.04,.29,black,(0,.02,0),parent=v,bev=.012);panel(.4,.235,tex('vf',1280,720,f,.9),(0,-.004,0),(math.pi/2,0,0),v);box(.03,.03,.22,black,(.25,.02,-.02),parent=v)
     rod((.17,-.2,.1),(.5,-.75,-.12),.018,satin,c)
     shoot((-.35,-3.2,1.75),(.1,.6,1.28),36,2.7)
 @cover('in-house-av')
@@ -147,11 +147,11 @@ def _():
     for i in range(7):
         z=.2+i*.225;box(.84,.03,.2,satin,(0,-.352,z),parent=g,bev=.006)
         if i%3==1:
-            for k in range(10):box(.04,.02,.04,emis(hexc('45e0a0' if k%4 else 'ffae48'),5),(-.33+k*.073,-.372,z),parent=g,bev=.004)
+            for k in range(10):box(.04,.02,.04,emis(hexc('8fd0ff' if k%4 else '8fd0ff'),5),(-.33+k*.073,-.372,z),parent=g,bev=.004)
         elif i%3==2:panel(.4,.13,imgmat('rk%d'%i,'meters.png',1.6),(-.15,-.37,z),(math.pi/2,0,0),g);cyl(.05,.04,chrome,(.28,-.38,z),(math.pi/2,0,0),parent=g)
         else:
             for k in range(8):cyl(.03,.03,black,(-.32+k*.09,-.375,z),(math.pi/2,0,0),parent=g);torus(.03,.005,chrome,(-.32+k*.09,-.392,z),(math.pi/2,0,0),g)
-    h=grp((.7,.1,0),(0,0,-.3));rcase(h,1.25,.75,.75);rcase(grp((-.12,.02,.87),(0,0,.1),parent=h),.95,.62,.45,'123f80')
+    h=grp((.7,.1,0),(0,0,-.3));rcase(h,1.25,.75,.75);rcase(grp((-.12,.02,.87),(0,0,.1),parent=h),.95,.62,.45,'8fd0ff')
     shoot((0,-3.9,1.5),(-.05,.1,.78),44)
 def ledpix(g,nx,ny,p,img='wall.png',es=6,x0=0.,x1=1.,y0=0.,y1=1.):
     from PIL import Image
@@ -164,12 +164,12 @@ def ledpix(g,nx,ny,p,img='wall.png',es=6,x0=0.,x1=1.,y0=0.,y1=1.):
 def c_lin(c):return tuple(((v/255+.055)/1.055)**2.4 if v>10 else v/255/12.92 for v in c)
 @cover('led-pixel-pitch')
 def _():
-    studio(gp=60,key=25,rim=80,amber=20);g=grp((0,0,.02),(0,0,.0));ledpix(g,116,52,.028,es=5,x0=.25,x1=1,y0=.1,y1=.95)
+    studio();g=grp((0,0,.02),(0,0,.0));ledpix(g,116,52,.028,es=5,x0=.25,x1=1,y0=.1,y1=.95)
     shoot((1.55,-1.0,.82),(.35,0,.72),32,1.45,1.1)
 @cover('led-vs-projection')
 def _():
-    studio(gp=60,key=50,rim=90);ledpix(grp((-1.05,.95,.12),(0,0,.24)),62,38,.03,es=4.5,x0=.2,x1=.85);sc2=grp((1.12,1.0,0),(0,0,-.24));screen(sc2,1.86,1.1,imgmat('pr','wall.png',.9),True,.72)
-    g=grp((.55,-1.15,.0),(0,0,math.pi-.3),.62);projector(g);beamcone((.62,-.8,.14),(1.1,.95,.72),.05,.62,CYAN,.35)
+    studio();ledpix(grp((-1.05,.95,.12),(0,0,.24)),62,38,.03,es=4.5,x0=.2,x1=.85);sc2=grp((1.12,1.0,0),(0,0,-.24));screen(sc2,1.86,1.1,imgmat('pr','wall.png',.9),True,.72)
+    g=grp((.42,-.75,.0),(0,0,math.pi-.3),.85);projector(g);beamcone((.62,-.8,.14),(1.1,.95,.72),.05,.62,CYAN,.35)
     shoot((-.1,-3.6,1.5),(.04,.1,.52),43)
 @cover('microphone-choice')
 def _():
@@ -186,10 +186,10 @@ def _():
     lamp('AREA',(.6,-3.2,2.4),(0,0,.8),90,(.9,.95,1),size=1.6);shoot((0,-4.3,1.35),(.02,.1,.98),42)
 @cover('projection-screen-size')
 def _():
-    studio(key=60);screen(grp((0,.6,0)),2.5,1.406,imgmat('ps','wall.png',1.6),True,1.12);am=emis(AMBER,5);y=.35
+    studio();screen(grp((0,.6,0)),2.5,1.406,imgmat('ps','wall.png',1.6),True,1.12);am=emis(AMBER,5);y=.35
     rod((-1.25,y,2.0),(1.25,y,2.0),.01,am);rod((-1.5,y,.42),(-1.5,y,1.82),.012,am)
     for s in(-1,1):rod((s*1.25,y,1.94),(s*1.25,y,2.06),.01,am);rod((-1.56,y,1.12+s*.7),(-1.44,y,1.12+s*.7),.012,am)
-    tw=emis((1,.62,.25),1.6);text('12 ft',.2,tw,(0,y,2.2),ext=.004);text('6.75 ft',.19,tw,(-1.98,y,1.12),ext=.004)
+    tw=emis((.006,.09,.39),1.6);text('12 ft',.2,tw,(0,y,2.2),ext=.004);text('6.75 ft',.19,tw,(-1.98,y,1.12),ext=.004)
     cm=chair()
     for k in(-1.5,-.9,-.3,.3,.9,1.5):o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(k,-.95,0);o.scale=(.95,)*3
     shoot((.35,-4.6,1.75),(-.28,.2,1.18),41,4.9)
@@ -200,7 +200,7 @@ def _():
         d.text((60,60),'Run of Show',font=F(76),fill=NAVY);rows=(('Q01','8:58','Stand by'),('Q02','9:00','Music fades'),('Q03','9:04','Video, go'),('Q04','9:06','Host mic on'),('Q05','9:45','Panel'))
         for i,(q,t,x) in enumerate(rows):
             y=200+i*128
-            if i==2:d.rounded_rectangle((36,y-26,864,y+86),16,fill=(255,226,184))
+            if i==2:d.rounded_rectangle((36,y-26,864,y+86),16,fill=(214,237,255))
             d.text((60,y),q,font=F(46),fill=BL);d.text((210,y),t,font=F(46,500),fill=MUT);d.text((390,y),x,font=F(46,500),fill=NAVY);d.line((60,y+92,840,y+92),fill=(224,229,236),width=3)
     paper(grp((-.42,0,.06),(0,0,.1)),1.2,1.2,'ros',f,True)
     g=grp((.72,.12,.0),(0,0,-.2));cyl(.36,.12,satin,(0,0,.06),parent=g,bev=.03,seg=96)
@@ -209,7 +209,7 @@ def _():
         for i in range(60):
             a=i*math.pi/30;r=330 if i%5 else 295;d.line((400+r*math.sin(a),400-r*math.cos(a),400+360*math.sin(a),400-360*math.cos(a)),fill=NAVY,width=10 if i%5==0 else 4)
         for i in range(12):a=i*math.pi/6;d.text((400+235*math.sin(a),400-235*math.cos(a)),str(i*5 or 60),font=F(52),fill=NAVY,anchor='mm')
-        d.line((400,460,400+260*math.sin(.8),400-260*math.cos(.8)),fill=(214,110,20),width=14);d.ellipse((370,370,430,430),fill=NAVY)
+        d.line((400,460,400+260*math.sin(.8),400-260*math.cos(.8)),fill=(18,85,168),width=14);d.ellipse((370,370,430,430),fill=NAVY)
     cyl(.325,.008,tex('sw',800,800,w),(0,0,.123),parent=g,seg=96)
     me=g.children[-1];uv=me.data.uv_layers.new()
     for lp in me.data.loops:c=me.data.vertices[lp.vertex_index].co;uv.data[lp.index].uv=(.5+c.x/.8*.98,.5+c.y/.8*.98)
@@ -217,15 +217,15 @@ def _():
     shoot((.05,-2.0,1.9),(.08,0,.0),40)
 @cover('signal-flow')
 def _():
-    studio(key=110);laptop(grp((-1.45,-.35,0),(0,0,.35),.95));g=grp((-.1,-.1,0),(0,0,.05));box(.95,.55,.16,satin,(0,0,.1),parent=g,bev=.02)
+    studio();laptop(grp((-1.45,-.35,0),(0,0,.35),.95));g=grp((-.1,-.1,0),(0,0,.05));box(.95,.55,.16,satin,(0,0,.1),parent=g,bev=.02)
     for r in range(2):
-        for k in range(8):box(.075,.075,.03,emis(hexc('ff5a4a') if (r,k)==(0,2) else hexc('45e0a0') if (r,k)==(1,3) else hexc('2f7dff'),4) if (r+k)%2==0 else mat('kk',(.35,.37,.41),.4),(-.36+k*.103,-.14+r*.14,.19),parent=g,bev=.01)
+        for k in range(8):box(.075,.075,.03,emis(hexc('ff5a4a') if (r,k)==(0,2) else hexc('8fd0ff') if (r,k)==(1,3) else hexc('1255a8'),4) if (r+k)%2==0 else mat('kk',(.35,.37,.41),.4),(-.36+k*.103,-.14+r*.14,.19),parent=g,bev=.01)
     screen(grp((1.25,.95,0),(0,0,-.2)),1.35,.76,imgmat('sf','wall.png',1.7),True,.68);speaker(grp((1.5,-.45,0),(0,0,-.35)),.42,.36,.72)
     b=emis(hexc('5aa8ff'),7);a=emis(AMBER,7);tube([(-1.02,-.2,.03),(-.85,-.1,.02),(-.7,-.05,.02),(-.57,-.08,.05)],.014,b);tube([(.38,.0,.05),(.6,.1,.02),(.75,.6,.02),(1.05,.9,.02),(1.22,1.02,.05),(1.24,1.03,.34)],.014,b);tube([(.38,-.16,.05),(.65,-.25,.02),(.95,-.5,.02),(1.3,-.42,.04)],.014,a)
     shoot((-.05,-3.95,2.0),(.05,.1,.34),40)
 @cover('slide-size')
 def _():
-    studio(key=70)
+    studio()
     def f(im,d,F):
         from PIL import Image
         d.rectangle((0,0,1920,1080),fill=(3,5,10));w=Image.open('wall.png').convert('RGB').resize((2300,1080)).crop((450,0,1890,1080));im.paste(w,(240,0));d.text((360,300),'4:3 slide',font=F(170),fill='white');d.text((364,520),'on a 16:9 screen',font=F(84,500),fill=(200,222,250))
@@ -235,11 +235,11 @@ def _():
             x=sx*(1440/1920*1.35);z=1.02+sz*.7;rod((x,.37,z),(x-sx*.22,.37,z),.012,a);rod((x,.37,z),(x,.37,z-sz*.22),.012,a)
     shoot((.55,-3.9,1.25),(0,.3,.95),44)
 def lectern(g,lit=.5):
-    lec=mat('lec',(.05,.06,.08),.35);box(.62,.42,1.0,lec,(0,0,.52),parent=g,bev=.015);box(.72,.52,.05,lec,(0,0,.03),parent=g);box(.8,.55,.045,lec,(0,.02,1.09),(.22,0,0),parent=g);box(.5,.012,.62,mat('lf',hexc('0f55ad'),.4,emit=hexc('2f7dff'),es=lit),(0,-.216,.56),parent=g,bev=.004)
+    lec=mat('lec',(.05,.06,.08),.35);box(.62,.42,1.0,lec,(0,0,.52),parent=g,bev=.015);box(.72,.52,.05,lec,(0,0,.03),parent=g);box(.8,.55,.045,lec,(0,.02,1.09),(.22,0,0),parent=g);box(.5,.012,.62,mat('lf',hexc('0f55ad'),.4,emit=hexc('1255a8'),es=lit),(0,-.216,.56),parent=g,bev=.004)
     for s in(-1,1):rod((s*.16,.12,1.1),(s*.1,.14,1.38),.008,satin,g);rod((s*.1,.14,1.38),(s*.05,.2,1.47),.008,satin,g);cyl(.02,.08,satin,(s*.04,.2,1.49),(-1.1,0,0),parent=g)
 @cover('stage-lighting')
 def _():
-    studio(gp=70,key=8,rim=20,amber=0,back=4.2);d=drape(14,5,mat('dr',(.05,.06,.09),.85),(0,3.6,0));lectern(grp((0,.3,0),(0,0,.0)),.35)
+    studio(dim=.75,back=4.2);d=drape(14,5,mat('dr',hexc('dcebfa'),.85),(0,3.6,0));lectern(grp((0,.3,0),(0,0,.0)),.35)
     for a,c,p in(((-1.9,-1.5,3.1),WARM,420),((1.9,-1.5,3.1),WARM,300),((0,2.6,3.3),CYAN,520)):lamp('SPOT',a,(0,.3,.8),p,c,spot_size=.42,spot_blend=.4,shadow_soft_size=.05)
     for x,y,c,s in((-1.75,.9,WARM,.5),(1.75,.9,WARM,.5),(0,2.4,CYAN,.55)):
         t=(0,.35,.15);p=Vector((x,y,2.75));v=(Vector(t)-p).normalized();h=grp(p);h.rotation_mode='QUATERNION';h.rotation_quaternion=v.to_track_quat('-Z','Y');cyl(.12,.36,black,(0,0,.2),parent=h,bev=.02);cyl(.1,.26,satin,(0,0,-.08),parent=h);cyl(.09,.01,emis(c,30),(0,0,-.215),parent=h);beamcone(p+v*.23,Vector(t)-v*.1,.09,.62,c,s)
@@ -247,14 +247,14 @@ def _():
     shoot((.35,-4.6,1.35),(0,.5,1.42),42,5)
 @cover('stage-plot')
 def _():
-    studio(key=140)
+    studio()
     def f(im,d,F):
-        d.rectangle((0,0,1600,1000),fill=(14,58,128))
-        for i in range(0,1600,50):d.line((i,0,i,1000),fill=(32,84,164),width=3 if i%200==0 else 1)
-        for i in range(0,1000,50):d.line((0,i,1600,i),fill=(32,84,164),width=3 if i%200==0 else 1)
-        d.rounded_rectangle((120,110,1480,770),10,outline=(214,232,255),width=8);d.text((800,900),'AUDIENCE',font=F(58),fill=(214,232,255),anchor='mm');d.text((150,800),'Stage right',font=F(40,500),fill=(170,205,250));d.text((1450,800),'Stage left',font=F(40,500),fill=(170,205,250),anchor='ra')
-        for i,x in enumerate((640,800,960,1120)):d.text((x,585),'P%d'%(i+1),font=F(44),fill=(255,194,112),anchor='mm')
-        d.text((330,640),'L1',font=F(44),fill=(255,194,112),anchor='mm')
+        d.rectangle((0,0,1600,1000),fill=(247,251,255))
+        for i in range(0,1600,50):d.line((i,0,i,1000),fill=(214,230,246),width=3 if i%200==0 else 1)
+        for i in range(0,1000,50):d.line((0,i,1600,i),fill=(214,230,246),width=3 if i%200==0 else 1)
+        d.rounded_rectangle((120,110,1480,770),10,outline=(18,85,168),width=8);d.text((800,900),'AUDIENCE',font=F(58),fill=(18,85,168),anchor='mm');d.text((150,800),'Stage right',font=F(40,500),fill=(170,205,250));d.text((1450,800),'Stage left',font=F(40,500),fill=(170,205,250),anchor='ra')
+        for i,x in enumerate((640,800,960,1120)):d.text((x,585),'P%d'%(i+1),font=F(44),fill=(18,85,168),anchor='mm')
+        d.text((330,640),'L1',font=F(44),fill=(18,85,168),anchor='mm')
     panel(3.2,2.0,tex('plot',1600,1000,f,rough=.7),(0,0,.012),(0,0,0));box(3.24,2.04,.02,white,(0,0,0),bev=.004);lectern(grp((-.94,-.1,.012),s=.36))
     for i,x in enumerate((-.32,0,.32,.64)):lounge(x,.1,0);e=[o for o in bpy.data.objects if o.name.startswith('e')][-1]
     for o in [o for o in bpy.data.objects if o.type=='EMPTY' and o.name.startswith('e')]:o.scale=(.36,)*3;o.location.z=.012
@@ -263,8 +263,8 @@ def _():
     shoot((.55,-2.7,2.0),(.0,-.03,.12),43)
 @cover('uplighting')
 def _():
-    studio(gp=0,key=16,rim=0,amber=0,back=3.2);drape(16,6,mat('dr',(.55,.56,.6),.85),(0,2.4,0),.1,.5)
-    for x,c in((-1.95,BLUE),(-.65,hexc('6a4dff')),(.65,BLUE),(1.95,hexc('6a4dff'))):
+    studio(dim=.16,back=3.2);drape(16,6,mat('dr',(.9,.93,.97),.85),(0,2.4,0),.1,.5)
+    for x,c in((-1.95,BLUE),(-.65,hexc('8fd0ff')),(.65,BLUE),(1.95,hexc('8fd0ff'))):
         g=grp((x,1.75,0),(-.18,0,0));cyl(.15,.24,satin,(0,0,.17),parent=g,bev=.02,seg=48);cyl(.12,.01,emis(c,16),(0,0,.292),parent=g,seg=48);box(.36,.05,.03,black,(0,0,.03),parent=g);lamp('SPOT',(x,1.75,.34),(x,2.35,2.9),420,c,spot_size=1.0,spot_blend=.8,shadow_soft_size=.06)
     t=grp((.0,-.3,0));cyl(.42,.03,white,(0,0,1.02),parent=t,bev=.01,seg=96);cyl(.03,1.0,chrome,(0,0,.5),parent=t);cyl(.26,.02,chrome,(0,0,.01),parent=t,seg=64)
     for x,y in((-.12,.05),(.14,-.04),(0,-.16)):cyl(.035,.09,mat('cand',(1,.8,.5),.5,emit=AMBER,es=5),(x,y,1.09),parent=t)
@@ -272,13 +272,13 @@ def _():
     shoot((.3,-4.6,1.45),(0,.6,1.18),42,4.9)
 @cover('venue-walkthrough')
 def _():
-    studio(gp=40,key=60,rim=60,back=6);w=mat('ew',(.09,.11,.15),.7);al=mat('dr2',(.45,.47,.5),.35,1)
+    studio();w=mat('ew',hexc('dcebfa'),.7);al=mat('dr2',(.45,.47,.5),.35,1)
     for s in(-1,1):box(3,.3,3.2,w,(s*2.75,1.9,1.6),bev=.01);box(.12,.36,2.7,al,(s*1.25,1.85,1.35),bev=.01);box(.55,.06,2.6,al,(s*.98,2.0,1.3),bev=.005)
     box(3,.3,.8,w,(0,1.9,3.0),bev=.01);box(2.6,.36,.12,al,(0,1.85,2.68),bev=.01);box(2.5,2.4,.04,al,(0,3.2,.02));box(2.5,.05,2.6,al,(0,4.3,1.3));
     for s in(-1,1):box(.05,2.4,2.6,al,(s*1.25,3.2,1.3))
     lamp('AREA',(0,3.1,2.55),(0,3.1,0),130,(1,.9,.76),size=1.6)
     for k in range(2):cyl(.05,.03,emis(AMBER,14) if k else black,(1.62,1.73,1.15+k*.16),(math.pi/2,0,0))
-    rcase(grp((-.35,2.9,.03),(0,0,.06)),1.1,.8,.9);g=grp((.55,.35,0),(0,0,-.3));rcase(g,1.25,.75,.8);rcase(grp((.05,0,.92),(0,0,.12),parent=g),.9,.6,.42,'123f80')
+    rcase(grp((-.35,2.9,.03),(0,0,.06)),1.1,.8,.9);g=grp((.55,.35,0),(0,0,-.3));rcase(g,1.25,.75,.8);rcase(grp((.05,0,.92),(0,0,.12),parent=g),.9,.6,.42,'8fd0ff')
     paper(grp((-1.15,-.2,.05),(.0,0,.3)),.85,.85,'walk',lambda im,d,F:(d.text((60,60),'Walkthrough',font=F(84),fill=NAVY),pagelines(d,F,60,230,780,10,66)),True)
     lamp('AREA',(-1.5,-3,3),(0,.3,.6),110,(.85,.92,1),size=2);shoot((-.25,-4.5,1.9),(-.05,.8,.95),37,4.9)
 @cover('what-is-av')
@@ -288,15 +288,104 @@ def _():
     shoot((0,-4.1,1.35),(.1,.05,.7),42,4.3)
 @cover('fundamentals')
 def _():
-    studio();x=grp((-.72,-.1,.13),(0,0,math.pi-.45),1.3);xlr(x);tube([(0,-.36,0),(0,-.8,-.05),(.2,-1.4,-.07),(.9,-2.2,-.07)],.036,black,x);h=grp((.02,-.05,.13),(0,0,math.pi),1.25);hdmi(h);tube([(0,-.7,0),(0,-1.0,-.04),(-.05,-1.6,-.07),(0,-2.6,-.07)],.05,black,h);b=grp((.76,-.1,.18),(0,0,math.pi+.45),1.3);bnc(b);tube([(0,-.46,0),(0,-.8,-.04),(-.2,-1.4,-.08),(-.9,-2.2,-.08)],.05,mat('sd',hexc('1b55b5'),.4),b)
-    lamp('AREA',(.4,-2.2,1.6),(0,-.1,.1),70,(1,.97,.92),size=1.3);shoot((0,-2.3,1.35),(0,-.02,.08),42)
+    studio();x=grp((-.72,-.1,.13),(0,0,math.pi-.45),1.3);xlr(x);tube([(0,-.36,0),(0,-.8,-.05),(.2,-1.4,-.07),(.9,-2.2,-.07)],.036,black,x);h=grp((.02,-.05,.13),(0,0,math.pi),1.25);hdmi(h);tube([(0,-.7,0),(0,-1.0,-.04),(-.05,-1.6,-.07),(0,-2.6,-.07)],.05,black,h);b=grp((.76,-.1,.18),(0,0,math.pi+.45),1.3);bnc(b);tube([(0,-.46,0),(0,-.8,-.04),(-.2,-1.4,-.08),(-.9,-2.2,-.08)],.05,mat('sd',hexc('1255a8'),.4),b)
+    shoot((0,-2.3,1.35),(0,-.02,.08),42)
 @cover('audio')
 def _():
     studio();openspk(grp((-.62,.1,0),(0,0,.34),1.05));openspk(grp((.72,.25,0),(0,0,-.2),1.05));lamp('AREA',(0,-3,2.2),(0,0,.7),90,(.9,.95,1),size=1.4);shoot((-.35,-2.7,1.05),(.05,.1,.72),42)
 @cover('video')
 def _():
-    studio(gp=60,key=25,rim=80,amber=20);g=grp((0,0,.02));ledpix(g,130,56,.028,es=5,x0=0,x1=.9,y0=.12,y1=.98);shoot((-1.7,-1.35,.7),(-.1,0,.8),30,1.7,1.4)
+    studio();g=grp((0,0,.02));ledpix(g,130,56,.028,es=5,x0=0,x1=.9,y0=.12,y1=.98);shoot((-1.7,-1.35,.7),(-.1,0,.8),30,1.7,1.4)
 @cover('lecternshot')
 def _():
-    studio(gp=200,key=60,back=4);lectern(grp((0,.3,0)),.5);lamp('SPOT',(-1.4,-2,2.6),(0,.3,1),380,WARM,spot_size=.6,spot_blend=.5);shoot((.2,-2.4,1.35),(0,.3,1.0),50)
+    studio();lectern(grp((0,.3,0)),.5);lamp('SPOT',(-1.4,-2,2.6),(0,.3,1),380,WARM,spot_size=.6,spot_blend=.5);shoot((.2,-2.4,1.35),(0,.3,1.0),50)
+
+def tiles(im,d,F):
+    d.rectangle((0,0,1280,720),fill=(239,247,255))
+    for i in range(6):
+        x=40+(i%3)*406;y=40+(i//3)*326;d.rounded_rectangle((x,y,x+388,y+308),18,fill=[(18,85,168),(143,208,255),(255,255,255)][(i+i//3)%3])
+        c=[(143,208,255),(18,85,168),(18,85,168)][(i+i//3)%3]
+        if i==0:
+            for k,h in enumerate((60,120,170,90,140,50)):d.rounded_rectangle((x+90+k*36,y+154-h//2,x+110+k*36,y+154+h//2),9,fill=c)
+        elif i%2:d.rounded_rectangle((x+110,y+90,x+278,y+200),12,outline=c,width=12);d.line((x+80,y+226,x+308,y+226),fill=c,width=12)
+        else:d.polygon([(x+150,y+90),(x+150,y+218),(x+262,y+154)],fill=c)
+@cover('live-streaming')
+def _():
+    studio()
+    def f(im,d,F):
+        from PIL import Image
+        im.paste(Image.open('wall.png').convert('RGB').resize((1280,720)),(0,0));d.rounded_rectangle((60,54,300,140),20,fill=(255,255,255));d.ellipse((88,80,122,114),fill=(180,64,31));d.text((140,70),'LIVE',font=F(52),fill=(27,36,48))
+    screen(grp((.95,1.0,0),(0,0,-.2)),1.9,1.07,tex('lv',1280,720,f,1.0),True,.95)
+    g=grp((-.85,-.1,0),(0,0,-.75));tripod3(g,1.05);camera_gear(grp((0,0,1.08),parent=g,s=.95))
+    shoot((0,-4.0,1.5),(.05,.2,.85),42,4.1)
+@cover('hybrid-events')
+def _():
+    studio();screen(grp((.15,.75,0)),2.3,1.29,tex('tl',1280,720,tiles,1.0),True,1.0);laptop(grp((-1.35,-.55,0),(0,0,.5),.95));handheld(grp((1.15,-.75,.1),(math.pi/2-.05,0,-1.0),1.05))
+    shoot((.05,-3.9,1.6),(.02,.1,.72),40,4.2)
+@cover('event-power')
+def _():
+    studio();g=grp((-.25,.1,0),(0,0,.26));box(1.45,.75,.72,mat('pd',hexc('1255a8'),.42),(0,0,.42),parent=g,bev=.04)
+    for s in(-1,1):box(.05,.82,.8,satin,(s*.74,0,.42),parent=g,bev=.02)
+    for i in range(6):
+        x=-.52+(i%3)*.34;z=.28+(i//3)*.29;cyl(.115,.03,satin,(x,-.385,z),(math.pi/2,0,0),parent=g,bev=.008,seg=48);cyl(.09,.034,black,(x,-.387,z),(math.pi/2,0,0),parent=g,seg=48)
+        for k in(-1,1):box(.016,.02,.05,chrome,(x+k*.032,-.405,z+.015),parent=g,bev=0)
+        cyl(.014,.02,chrome,(x,-.405,z-.04),(math.pi/2,0,0),parent=g)
+    for k in range(3):box(.1,.03,.15,black,(.55,-.385,.24+k*.2),parent=g,bev=.01);box(.05,.05,.07,white,(.55,-.41,.26+k*.2),parent=g,bev=.01)
+    p=grp((.95,-.72,.12),(0,0,.9));cyl(.12,.34,satin,(0,0,0),(math.pi/2,0,0),parent=p,bev=.03,seg=48);cyl(.1,.05,mat('pf',hexc('8fd0ff'),.4),(0,.19,0),(math.pi/2,0,0),parent=p,bev=.01,seg=48)
+    for k in(-1,1):box(.02,.16,.06,chrome,(k*.045,.28,.015),parent=p,bev=.004)
+    cyl(.018,.18,chrome,(0,.29,-.05),(math.pi/2,0,0),parent=p);tube([(0,-.16,0),(0,-.6,-.05),(.5,-1.1,-.07),(1.4,-1.0,-.07),(2.6,-.2,-.07)],.045,black,p)
+    shoot((.15,-3.0,1.55),(.06,-.08,.34),42)
+@cover('video-switchers')
+def _():
+    studio();g=grp((0,-.25,.02),(.16,0,.1));box(2.1,1.05,.14,satin,(0,0,.1),parent=g,bev=.04)
+    for r in range(2):
+        for k in range(8):
+            on=(r,k) in((0,2),(1,4));c=hexc('b4401f') if (r,k)==(0,2) else hexc('8fd0ff');box(.155,.155,.07,emis(c,1.0) if on else mat('ky',hexc('f4f9ff'),.4),(-.85+k*.19,.12-r*.24,.2),parent=g,bev=.02)
+    box(.05,.62,.02,black,(.84,-.02,.18),parent=g,bev=.005);box(.24,.09,.13,mat('tb',hexc('1255a8'),.35),(.84,.12,.24),parent=g,bev=.025)
+    screen(grp((-.62,.95,0),(0,0,.12)),1.05,.59,imgmat('m1','wall.png',1.0),True,.66);screen(grp((.62,.95,0),(0,0,-.12)),1.05,.59,tex('m2',1280,720,tiles,1.0),True,.66)
+    shoot((.1,-2.9,1.75),(.02,.05,.34),40)
+@cover('show-calling')
+def _():
+    studio();headset(grp((-.45,.0,.1),(-.28,0,.42),1.4));g=grp((.62,-.2,.06),(.0,0,-.3),1.35);box(.46,.62,.16,satin,(0,0,.06),parent=g,bev=.045)
+    for k,c in enumerate(('1255a8','8fd0ff')):box(.16,.13,.05,mat('bp'+c,hexc(c),.35),(-.1+k*.2,-.16,.15),parent=g,bev=.025)
+    cyl(.055,.08,black,(.12,.2,.17),parent=g,bev=.01);panel(.17,.11,tex('bpl',340,220,lambda im,d,F:(d.rectangle((0,0,340,220),fill=(239,247,255)),d.text((170,110),'A',font=F(150),fill=(18,85,168),anchor='mm')),1.0),(-.1,.13,.142),(0,0,0),g)
+    tube([(0,.31,.06),(0,.6,0),(-.3,.95,-.03),(-.9,.9,-.03),(-1.2,.5,-.03)],.018,black,g)
+    shoot((.05,-2.7,1.35),(.06,.02,.36),43)
+@cover('captions')
+def _():
+    studio()
+    def f(im,d,F):
+        from PIL import Image
+        im.paste(Image.open('wall.png').convert('RGB').resize((1280,720)),(0,0));d.rounded_rectangle((90,470,1190,670),18,fill=(27,36,48));d.text((640,525),'Welcome, everyone.',font=F(62),fill='white',anchor='mm');d.text((640,612),'Let’s get started.',font=F(62),fill='white',anchor='mm')
+    screen(grp((-.15,.7,0)),2.5,1.406,tex('cp',1280,720,f,1.0),True,1.05)
+    g=grp((1.18,-.75,.0),(-.2,0,-.35),1.25);box(.3,.12,.5,mat('rc',hexc('1255a8'),.35),(0,0,.27),parent=g,bev=.045);panel(.2,.12,tex('rs',400,240,lambda im,d,F:(d.rectangle((0,0,400,240),fill=(239,247,255)),d.text((200,120),'CH 1',font=F(110),fill=(18,85,168),anchor='mm')),1.0),(0,-.063,.38),(math.pi/2,0,0),g);cyl(.05,.03,black,(0,-.065,.2),(math.pi/2,0,0),parent=g,bev=.008)
+    tube([(.08,0,.52),(.12,0,.75),(-.05,.05,.95),(-.45,.05,.8),(-.6,0,.3),(-.62,-.05,.03),(-.75,-.2,.02)],.012,black,g);ball(.055,black,(-.79,-.24,.045),parent=g)
+    shoot((.1,-4.0,1.4),(.05,.1,.78),41,4.2)
+@cover('conference-av')
+def _():
+    studio();box(5.2,2.0,.16,mat('dk',hexc('dcebfa'),.5),(0,1.5,.08),bev=.02);screen(grp((.35,2.0,.16)),2.7,1.52,imgmat('cv','wall.png',1.0),True,1.25);lectern(grp((-1.55,1.35,.16)),.35);cm=chair()
+    for r in range(2):
+        for k in range(6):o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(-2.0+k*.8,-.55-r*.95,0);o.scale=(.95,)*3
+    shoot((.7,-5.6,2.3),(-.02,.4,1.0),42,6)
+@cover('event-planning')
+def _():
+    studio()
+    def f(im,d,F):
+        d.text((60,60),'Event Plan',font=F(84),fill=NAVY)
+        for i,(t,v) in enumerate((('Rooms','3'),('Rehearsal','8:00'),('Doors','8:30'),('Keynote','9:00'),('Load out','5:00'))):y=230+i*118;d.text((60,y),t,font=F(48,500),fill=NAVY);d.text((840,y),v,font=F(50),fill=BL,anchor='ra');d.line((60,y+84,840,y+84),fill=(216,227,238),width=3)
+    def pl(im,d,F):
+        d.rectangle((0,0,1000,1000),fill=(247,251,255));d.rectangle((60,60,940,940),outline=BL,width=10);d.rectangle((300,60,700,200),fill=BL)
+        for r in range(7):
+            for k in range(10):
+                if k not in(4,5):d.rounded_rectangle((130+k*76,290+r*84,178+k*76,338+r*84),8,fill=(143,208,255))
+    paper(grp((.62,.12,.03),(0,0,-.14)),1.25,1.25,'fp',pl);paper(grp((-.5,-.02,.06),(0,0,.1)),1.2,1.15,'ep',f,True);g=grp((.72,-.55,.05),(0,math.pi/2,.5));cyl(.028,.8,mat('pen',hexc('1255a8'),.25,.3),(0,0,0),parent=g,bev=.006);cyl(.028,.1,chrome,(0,0,.45),r2=.006,parent=g)
+    shoot((.05,-2.1,1.85),(.05,-.03,0),39)
+@cover('lighting')
+def _():
+    studio();truss((-4,.6,2.28),(4,.6,2.28))
+    for x,t in((-1.1,(-2.2,-1.4,-1.2)),(.35,(.5,-1.7,-1.2)),(1.7,(2.9,-1.4,-1.2))):head((x,.6,2.1),t,CYAN,40,3.6,.42,.5)
+    shoot((-.75,-2.7,1.2),(.1,.4,1.62),40,3.2)
+@cover('production')
+def _():
+    studio();deskgear(grp((.35,.25,0),(0,0,-.12)),True,12,1.7);headset(grp((-1.0,-.35,.1),(-.28,0,.5),1.15));shoot((-.2,-2.7,1.6),(0,0,.24),42)
 S[A['name']]()

@@ -24,6 +24,8 @@ Two events with 250 guests can have very different bills. Put everyone in one ba
 
 Here is a one-day example in US dollars. The worksheet uses sample rates to show how scheduling affects the total. They are not market prices. Replace them with local quotes before using the total for a decision.
 
+<figure class="dia"><p class="dia-t">Four Questions That Set the Price</p><ol class="steps"><li><b>Rooms</b>How many run at the same time?</li><li><b>Hours</b>How long from setup to load out?</li><li><b>People</b>Who runs each room?</li><li><b>Venue</b>What does the building charge for?</li></ol><figcaption>Answer these before asking for a quote. Each one changes the crew as well as the equipment.</figcaption></figure>
+
 - **Main room, $3,200.** One screen, presentation switching, speech reinforcement, and a basic stage wash.
 - **Two breakout rooms, $1,100.** Each $550 package covers a display and speech system. Both rooms run together after lunch.
 - **Crew, $2,400.** Four people for eight paid hours each at a flat $75 per person-hour. The example assumes setup and removal fit inside that call.

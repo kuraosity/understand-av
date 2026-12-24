@@ -1,37 +1,37 @@
 /* Homepage screen check */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.fitlab{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 36px -18px #122b5345,inset 0 0 0 1px #19233214}
-.fitlab-stage{aspect-ratio:16/9;background:#e9eef2}
+.fitlab{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 14px 36px -18px #1255a845,inset 0 0 0 1px #1255a814}
+.fitlab-stage{aspect-ratio:16/9;background:var(--mist)}
 .front .fitlab-stage :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
 .fitlab-stage [hidden]{display:none!important}
 .fitlab-body{padding:18px 22px 20px}
 .front:not(.compact13) .fitlab h2{font-size:20px;margin:0;letter-spacing:-.025em}
-.front:not(.compact13) .opening .fitlab .fitlab-result{margin:4px 0 12px;font-size:17px;font-weight:630;color:#135b51}
-.front:not(.compact13) .opening .fitlab .fitlab-result.over{color:#9d341e}
+.front:not(.compact13) .opening .fitlab .fitlab-result{margin:4px 0 12px;font-size:17px;font-weight:630;color:var(--ink)}
+.front:not(.compact13) .opening .fitlab .fitlab-result.over{color:var(--alert)}
 .fitlab fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
 .fitlab label{font-size:14px;font-weight:600}
-.fitlab label b{float:right;color:#145bb4}
-.fitlab input{display:block;width:100%;height:32px;margin:0;accent-color:#1255a8;cursor:pointer}
+.fitlab label b{float:right;color:var(--signal)}
+.fitlab input{display:block;width:100%;height:32px;margin:0;accent-color:var(--signal);cursor:pointer}
 .fitlab-views{display:flex;gap:8px;grid-column:1/-1}
-.fitlab-views button{min-height:44px;padding:9px 16px;border:1px solid #91adcf;border-radius:100px;background:#fff;color:#174881;font:590 14px Inter,Arial,sans-serif}
-.fitlab-views button[aria-pressed=true]{background:#1255a8;border-color:#1255a8;color:#fff}
-.fitlab a{display:inline-block;padding:12px 0;color:#094caa;font-size:15px;font-weight:620}
+.fitlab-views button{min-height:44px;padding:9px 16px;border:1px solid var(--edge);border-radius:100px;background:var(--white);color:var(--signal);font:590 14px Inter,Arial,sans-serif}
+.fitlab-views button[aria-pressed=true]{background:var(--signal);border-color:var(--signal);color:var(--white)}
+.fitlab a{display:inline-block;padding:12px 0;color:var(--signal);font-size:15px;font-weight:620}
 .fitlab a:hover{text-decoration:underline;text-underline-offset:4px}
-.fitlab :is(input,button):focus-visible{outline:3px solid #0859cf;outline-offset:3px}
-.fitlab small{display:block;color:#475566;font-size:13px;line-height:1.5;letter-spacing:0;text-transform:none;font-weight:450}
+.fitlab :is(input,button):focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.fitlab small{display:block;color:var(--slate);font-size:13px;line-height:1.5;letter-spacing:0;text-transform:none;font-weight:450}
 @media(max-width:740px){.fitlab-body{padding:16px}.fitlab fieldset{gap:10px 16px}}
 
 /* 3D rooms open above the calculator fields */
 #workshop.room-active .screen-fit{display:none}
 #workshop :is(video-lab,audio-lab) button[aria-expanded],:is(video-lab,audio-lab)#workshop button[aria-expanded]{display:block;margin:14px 0}
-#workshop .projection-room{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid #c7d4df}
+#workshop .projection-room{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 
 /* Tools directory */
 .directory .filter-label{font-size:16px;letter-spacing:-.01em;margin:20px 0 10px}
-.directory .shelf small{color:#475566;font-size:14px;line-height:1.45;font-weight:450;letter-spacing:0;text-transform:none}
+.directory .shelf small{color:var(--slate);font-size:14px;line-height:1.45;font-weight:450;letter-spacing:0;text-transform:none}
 
 /* Analytics choice as a slim bar. Both answers keep equal weight. */
-.analytics-choice{left:0;right:0;bottom:0;width:auto;max-height:50vh;border-width:1px 0 0;border-radius:0;box-shadow:0 -4px 18px #081b3617;
+.analytics-choice{left:0;right:0;bottom:0;width:auto;max-height:50vh;border-width:1px 0 0;border-radius:0;box-shadow:0 -4px 18px #1255a817;
  display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 24px;
  padding:10px max(5%,calc(50% - 595px)) max(10px,env(safe-area-inset-bottom))}
 .analytics-choice p{display:inline;margin:0 6px 0 0}

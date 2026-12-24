@@ -40,7 +40,7 @@
        link.append?.(summary)
        list.append(link)
      }
-     status.textContent=matches.length?(matches.length+' matching guides.'):'No matching guides. Try a shorter term such as mic or slides, or browse all guides below.'
+     status.textContent=!input.trim()?'All '+records.length+' guides':matches.length?(matches.length+' matching '+(matches.length===1?'guide.':'guides.')):'No matching guides. Try a shorter term such as mic or slides, or browse all guides below.'
    }catch{
      if(current!==sequence)return
      list.replaceChildren()

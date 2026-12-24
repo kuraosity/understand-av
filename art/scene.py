@@ -144,6 +144,8 @@ def head(loc,target,color,power,L=9,spread=.62,bs=.55):
     cyl(.135,.3,satin,(0,0,.02),parent=h,bev=.03);cyl(.115,.12,satin,(0,0,-.17),r2=.14,parent=h)
     cyl(.105,.01,mat('lens',(0,0,0),.1,emit=color,es=60 if ON else 0),(0,0,-.236),parent=h)
     if not ON:return
+    if A.get('beams')=='0':
+        lamp('SPOT',piv+d*.3,target,power,color,spot_size=2*math.atan(spread/L)*1.5,spot_blend=.6,shadow_soft_size=.08);return
     o=mesh('beam',lambda bm:bmesh.ops.create_cone(bm,cap_ends=False,segments=64,radius1=spread,radius2=.1,depth=L),beam(color,bs));o.parent=h;o.location=(0,0,-.25-L/2)
     for a in('visible_diffuse','visible_glossy','visible_transmission','visible_shadow'):setattr(o,a,False)
     lamp('SPOT',piv+d*.3,target,power,color,spot_size=2*math.atan(spread/L)*1.5,spot_blend=.6,shadow_soft_size=.08)
@@ -163,6 +165,7 @@ for x in(.6,2.6,4.4):leko(x,(x*.7,LY+.7,SH+.4),1500)
 lec=mat('lec',(.03,.035,.045),.35)
 box(.62,.42,1.0,lec,(LX,LY,SH+.52),bev=.015);box(.72,.52,.05,lec,(LX,LY,SH+.03));box(.8,.55,.045,lec,(LX,LY+.02,SH+1.09),(.22,0,0))
 box(.5,.012,.62,mat('lf',hexc('0f55ad'),.4,emit=hexc('2f7dff'),es=.6 if ON else 0),(LX,LY-.216,SH+.56),bev=.004)
+panel(.5,.62,imgmat('lm','lecmark.png',1.0 if ON else .5),(LX,LY-.2235,SH+.56),(math.pi/2,0,0))
 for s in(-1,1):rod((LX+s*.16,LY+.12,SH+1.1),(LX+s*.1,LY+.14,SH+1.38),.007,black);rod((LX+s*.1,LY+.14,SH+1.38),(LX+s*.05,LY+.24,SH+1.47),.007,black);cyl(.018,.07,black,(LX+s*.04,LY+.26,SH+1.49),(-1.1,0,0))
 # Lounge chairs and a small table for the panel, centre right
 seatm=mat('lounge',(.5,.5,.5),.8)
@@ -228,7 +231,8 @@ for i in range(24):
         cyl(.011,.02,knob,(x,.045+k*.042,.055),parent=sur,seg=20,bev=.003);cyl(.0145,.002,Lb if (i+k)%4 else La,(x,.045+k*.042,.046),parent=sur,seg=24)
 hood=bpy.data.objects.new('hood',None);col.objects.link(hood);hood.parent=sur;hood.location=(0,.3,.12);hood.rotation_euler=(1.0,0,0)
 box(1.7,.3,.05,satin,(0,0,-.03),parent=hood,bev=.015)
-for i,f in enumerate(('meters.png','eq.png','meters.png')):panel(.46,.245,imgmat('s%d'%i,f,1.5),((i-1)*.54,0,-.002),(0,0,0),hood)
+MT='blank.png' if A.get('beams')=='0' else 'meters.png'
+for i,f in enumerate((MT,'eq.png',MT)):panel(.46,.245,imgmat('s%d'%i,f,1.5),((i-1)*.54,0,-.002),(0,0,0),hood)
 # Headphones on the desk, gooseneck lamp
 rod((.72,.25,.05),(.72,.27,.42),.006,black,desk);rod((.72,.27,.42),(.66,.12,.5),.006,black,desk);cyl(.018,.05,black,(.65,.1,.49),(1.0,0,.4),parent=desk)
 lamp('SPOT',(DX+.64,DY+.08,DZ+.48),(DX+.45,DY-.12,DZ),9,(1,.75,.5),spot_size=1.5,spot_blend=1,shadow_soft_size=.02)
@@ -258,4 +262,12 @@ for k,v in(('Threshold',1.0),('Strength',.22),('Size',.6),('Smoothness',.5)):
     if k in g.inputs:g.inputs[k].default_value=v
 n.links.new(rl.outputs[0],g.inputs[0]);n.links.new(g.outputs[0],cp.inputs[0])
 sc.render.filepath=os.path.abspath(OUT);sc.render.image_settings.file_format='PNG'
+from bpy_extras.object_utils import world_to_camera_view as wc
+bpy.context.view_layer.update()
+def px(p):v=wc(sc,co,Vector(p));return round(v.x,4),round(1-v.y,4)
+for i,x in enumerate((-5.6,-3.7,-1.9,1.9,3.7,5.6)):
+    s_=1 if x>0 else -1;print('HEAD',px((x,Y1,TB-.6)),px((x+s_*(1.1+abs(x)*.62),Y1-5.5,-1.2)),'CYAN' if i%2 else 'BLUE')
+for x in(-6.6,6.6):print('HEAD',px((x,Y0,TF-.6)),px((x*.25,STAGE_Y+3.2,SH)),'BLUE')
+for i in(0,2):
+    q=hood.matrix_world;X=(i-1)*.54;print('METER',[px(q@Vector((X+a,b,0))) for a,b in((-.23,.1225),(.23,.1225),(.23,-.1225),(-.23,-.1225))])
 bpy.ops.render.render(write_still=True)

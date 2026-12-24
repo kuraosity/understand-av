@@ -9,7 +9,7 @@ source: "Lewis & Clark, Planning a major or complex event"
 url: "https://www.lclark.edu/offices/conferences_and_events/plan-your-event/major-complex-events/planning-a-major-or-complex-event/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [stage-plot, av-technician, conference-av, imag]
@@ -22,6 +22,8 @@ A printed agenda says “9:00 welcome.” The audio operator needs to know when 
 ## Write the Words the Caller Will Actually Say
 
 The [University of Alaska Fairbanks stage management handbook](https://www.uaf.edu/theatrefilm/stage-managers-handbook.php) explains how a stage manager prepares operators for cues. Agree on the exact terminology with your crew. The following example adapts that practice to a conference with a prerecorded introduction.
+
+<figure class="dia"><p class="dia-t">How One Cue Works</p><ol class="steps"><li><b>Standby</b>The caller warns the operator.</li><li><b>Ready</b>The operator answers.</li><li><b>Go</b>The change happens on this word.</li><li><b>Next</b>The caller looks ahead one line.</li></ol><figcaption>Put the standby in the document, not just the cue. The crew needs time to get ready.</figcaption></figure>
 
 | Moment | Caller | Expected response |
 | --- | --- | --- |

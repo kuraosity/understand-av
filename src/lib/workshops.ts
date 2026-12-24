@@ -149,7 +149,13 @@ export const workshops:Record<string,[string,string,string]>={
   "Follow a presentation",
   "Explore",
   "signal-flow"
- ]
+ ],
+ "live-streaming": ["Upload speed check", "Calculate", "hybrid-events"],
+ "hybrid-events": ["Who hears whom", "Connect", "live-streaming"],
+ "event-power": ["Circuit load check", "Calculate", "venue-walkthrough"],
+ "video-switchers": ["Live show switcher", "Explore", "show-calling"],
+ "show-calling": ["Call a cue", "Explore", "video-switchers"],
+ "captions": ["Receiver count", "Calculate", "conference-av-equipment-checklist"]
 }
 export const tools = Object.fromEntries(Object.entries(workshops).map(([slug,[label]])=>[slug,label]))
 // One plain question per workshop for the tools directory.
@@ -184,4 +190,10 @@ export const questions:Record<string,string>={
  "uplighting": "How many uplights does the wall need?",
  "venue-walkthrough": "Is there enough time before rehearsal?",
  "what-is-av": "Where does each signal go in the room?",
+ "live-streaming": "Is the upload speed enough for the stream?",
+ "hybrid-events": "Can the room and the remote guest hear each other?",
+ "event-power": "Will this equipment overload the circuit?",
+ "video-switchers": "Can you follow a live show without a mistake?",
+ "show-calling": "Can you call the cue at the right moment?",
+ "captions": "How many listening receivers does the room need?",
 }

@@ -28,7 +28,7 @@ with sync_playwright() as w:
     get('input').first.fill('10')
     assert {2:'83.33 ms',3:'5.63 ft',5:'Outside'}[i] in out(),out()
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   get('button').click();assert start in out()
+   get('button').last.click();assert start in out()
    p.go_back();p.wait_for_selector('a[href$="#workshop"]')
   assert not errors,errors
   print(width,'video passed')

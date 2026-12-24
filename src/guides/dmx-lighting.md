@@ -22,6 +22,8 @@ DMX512 carries lighting control values from a controller to devices such as stag
 
 DMX runs in one line. A cable goes from the controller to the first light, from that light to the second, and so on.
 
+<figure class="dia"><p class="dia-t">One Line, Light to Light</p><ol class="path"><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Controller<small>Sends the values</small></li><li class="wire">DMX</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l2 8H6zM12 12v3M7 20l5-5 5 5"/></svg>Light 1<small>Address 1</small></li><li class="wire">DMX</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l2 8H6zM12 12v3M7 20l5-5 5 5"/></svg>Light 2<small>Address 13</small></li><li class="wire">DMX</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l2 8H6zM12 12v3M7 20l5-5 5 5"/></svg>Light 3<small>Then a terminator</small></li></ol><figcaption>Connect each light to the next one. Finish the line with a terminator.</figcaption></figure>
+
 - **Use DMX cable.** The standard connector has five pins, though many smaller lights use three. A microphone cable may fit, but it isn’t made for this signal and can cause flicker.
 - **Stop at 32 devices** on one line. After that, add a splitter.
 - **Don’t split the line with a Y cable.** Use a powered splitter instead.

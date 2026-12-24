@@ -22,6 +22,8 @@ A public address system takes a sound, turns it into an electrical signal, adjus
 
 A quote may list several kinds of speakers. Each has its own job.
 
+<figure class="dia"><p class="dia-t">From a Voice to the Back Row</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Microphone<small>Picks up the voice</small></li><li class="wire">Small signal</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Mixer<small>Balances the sound</small></li><li class="wire">Line level</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>Amplifier<small>Adds power</small></li><li class="wire">Strong signal</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg>Speaker<small>Makes it loud</small></li></ol><figcaption>Many event speakers have the amplifier built in. The order stays the same.</figcaption></figure>
+
 - **Mains** cover most of the audience, usually from each side of the stage.
 - **Subwoofers** play only the lowest notes. Music and video need them. Speech usually doesn’t.
 - **Front fills** are small speakers on the stage edge for the first rows, which the mains may miss.

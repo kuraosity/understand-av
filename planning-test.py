@@ -16,7 +16,7 @@ with sync_playwright() as w:
    if i in [0,1,3,6]:
     x=get('input').first;x.fill('');assert 'Pending' in out()
     x.fill('-1');assert 'Check' in out()
-    get('button').click()
+    get('button').last.click()
     if i==0:
      get('input').nth(1).fill('1');get('input').nth(4).fill('10');assert '7,650' in out()
     if i==1:x.fill('4600');assert 'Equal' in out()
@@ -28,6 +28,6 @@ with sync_playwright() as w:
     for x in get('select').all():x.select_option(index=1)
     assert '0 open' in out()
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   get('button').click();assert start in out()
+   get('button').last.click();assert start in out()
   assert not errors,errors
   print(width,'planning passed')

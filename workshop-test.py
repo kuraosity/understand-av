@@ -8,7 +8,7 @@ with sync_playwright() as w:
   errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
   p.goto(Path('preview.html').resolve().as_uri())
   for i in range(5):
-   p.locator('a[href$="#workshop"]').nth(i).click()
+   p.goto(Path('preview.html').resolve().as_uri()+'#/guides/'+['led-pixel-pitch','dmx-lighting','signal-flow','run-of-show','conference-av'][i]+'/')
    p.wait_for_selector('guide-tool output')
    out=p.locator('output');ins=p.locator('guide-tool input')
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),i

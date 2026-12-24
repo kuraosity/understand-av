@@ -1,28 +1,28 @@
 .front > section.homeBlock{margin:clamp(44px,6vw,84px) 0;padding:0}
 .homeBlock :is(h3,p,small){display:block;margin:0}
 .front .homeBlock h3{font-size:clamp(19px,1.65vw,23px);letter-spacing:-.025em;line-height:1.24;margin:0}
-.front .homeBlock p{font-size:17px;line-height:1.55;color:#354e69;margin:10px 0 0}
-.homeBlock small{font-size:14px;color:#16559f;font-weight:700;margin-bottom:9px}
+.front .homeBlock p{font-size:17px;line-height:1.55;color:var(--slate);margin:10px 0 0}
+.homeBlock small{font-size:14px;color:var(--signal);font-weight:700;margin-bottom:9px}
 .homePicks,.homeRecent,.homePaths,.homeTerms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .homePicks{grid-template-columns:repeat(2,minmax(0,1fr))}
-.homePicks a{display:block;background:#f2f7ff;border-radius:14px}
-.homePicks a+ a{background:#eff9f6}
+.homePicks a{display:block;background:var(--white);border-radius:14px}
+.homePicks a+ a{background:var(--mist)}
 .front .homePicks img{display:block;border-radius:14px 14px 0 0}
 .homePicks a div,.homePaths>div{padding:clamp(20px,2.2vw,30px)}
 .homeRecent{grid-auto-flow:row;gap:0 36px}
-.homeRecent a,.homeTerms a{border-top:1px solid #cbdaeb;padding:21px 0}
-.homePaths>div{border-radius:14px;background:#edf5ff}
-.homePaths>div:nth-child(2){background:#eaf7f5}
-.homePaths>div:last-child{background:#f5f2ff}
+.homeRecent a,.homeTerms a{border-top:1px solid var(--line);padding:21px 0}
+.homePaths>div{border-radius:14px;background:var(--mist)}
+.homePaths>div:nth-child(2){background:var(--mist)}
+.homePaths>div:last-child{background:var(--white)}
 .homePaths a{display:block;padding:15px 0;font-weight:700;line-height:1.45}
-.homePaths a+a{border-top:1px solid #102b5022}
+.homePaths a+a{border-top:1px solid #1255a822}
 .homePaths a:last-child{padding-bottom:0}
 .front .homePaths h3{margin-bottom:8px}
-.front section.homeAbout{border-top:1px solid #cbdaeb;padding-top:36px}
+.front section.homeAbout{border-top:1px solid var(--line);padding-top:36px}
 .front .homeAbout p{max-width:68ch}
-.homeAbout a{display:inline-block;margin-right:24px;padding:18px 0;color:#0754c4;font-weight:700}
-.homeBlock a:is(:hover,:focus-visible),.homeBlock a:is(:hover,:focus-visible) h3{color:#054eb8;text-decoration:underline;text-underline-offset:4px}
-.homeBlock a:focus-visible{outline:3px solid #0754c4;outline-offset:4px}
+.homeAbout a{display:inline-block;margin-right:24px;padding:18px 0;color:var(--signal);font-weight:700}
+.homeBlock a:is(:hover,:focus-visible),.homeBlock a:is(:hover,:focus-visible) h3{color:var(--signal);text-decoration:underline;text-underline-offset:4px}
+.homeBlock a:focus-visible{outline:3px solid var(--signal);outline-offset:4px}
 @media(max-width:900px){
 .homeRecent{grid-template-columns:1fr 1fr}
 .homePaths{grid-template-columns:1fr}
@@ -33,15 +33,15 @@
 .homeBlock .lineup{flex-wrap:wrap;gap:8px}
 }
 .front #tools .featured a{overflow:hidden;line-height:1.35;text-wrap:initial}
-.front #tools .featured small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:#31567b;margin:14px 0 7px}
+.front #tools .featured small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:var(--signal);margin:14px 0 7px}
 .front #tools .featured strong{display:block;font-size:clamp(17px,1.4vw,21px);font-weight:640;letter-spacing:-.025em;text-wrap:balance}
-.front #tools .featured span{display:block;color:#48586b;font-weight:440;font-size:15px;line-height:1.5;margin-top:8px;letter-spacing:0}
-.front #tools .model-note{font-size:14px;max-width:78ch;color:#4d5c6a;line-height:1.55}
+.front #tools .featured span{display:block;color:var(--slate);font-weight:440;font-size:15px;line-height:1.5;margin-top:8px;letter-spacing:0}
+.front #tools .model-note{font-size:14px;max-width:78ch;color:var(--slate);line-height:1.55}
 .front:not(.compact13) .opening{padding-bottom:clamp(32px,4vw,54px)}
 @media(max-width:600px){
  .front #tools .featured{grid-template-columns:1fr;gap:12px}
  .front:not(.compact13) #tools .featured a{display:grid;grid-template-columns:26% 1fr;column-gap:14px;padding:15px;align-items:start}
- .front:not(.compact13) #tools .featured img{grid-row:1/4;width:100%;margin:0;aspect-ratio:1.2;object-fit:cover;border-radius:10px}
+ .front:not(.compact13) #tools .featured img{grid-row:1/4;width:100%;margin:0;aspect-ratio:1.2;object-fit:cover;border-radius:8px}
  .front #tools .featured small{margin:0 0 4px}
  .front #tools .featured span{margin-top:4px;font-size:14px}
 }

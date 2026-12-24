@@ -1,4 +1,4 @@
-# Understand AV 1.5.0
+# Understand AV 1.9.0
 
 Independent Kuraosity publication for event planners and technicians. Node 24, Astro, Netlify. Run npm ci, npm run build and npm test. Netlify publishes dist. Run node preview.mjs after a local nonproduction build to create a single-file offline edition. Keep preview.html out of Git.
 
@@ -6,7 +6,7 @@ Production pages allow indexing when Netlify CONTEXT is production unless PUBLIC
 
 UAV_GOOGLE_CMP=enabled enables the guarded advertising loader in the page head. Google manages regional advertising messages and Auto ads. Netlify serves a cross-origin-compatible Referrer-Policy. Analytics uses the single existing GA4 measurement ID G-RET23VR5ZG. Analytics is available only on the canonical production origin unless UAV_ANALYTICS=disabled. Enable Google's consent mode for advertising and analytics in the European regulations settings and verify both published messages. Google controls analytics permission where applicable. Only an explicit not-applicable response permits the small local opt-in. Missing or unconfigured signals leave Analytics off. The footer lets visitors check or restrict tracking. Declining or withdrawing disables GA4. There are no manual ad slots. Keep Auto ads off during the AdSense review and until advertising consent and opt-out functionality are verified. Do not install the separate GTM container.
 
-Run npm test for simulated consent and local search tests following a build. Run CHROME=/path/to/chromium python consent-test.py with Python Playwright for browser integration tests under interception. These tests do not validate Google's live responses or establish legal compliance.
+Run npm test for simulated consent and local search tests following a build. Run CHROME=/path/to/chromium python QA/consent-test.py with Python Playwright for browser integration tests under interception. These tests do not validate Google's live responses or establish legal compliance.
 
 ## Publishing
 src/lib/topics.ts owns the public topic routes and pillar guide assignments. src/lib/content.ts validates guide metadata and composes category and related lists. Search fetches one local JSON index only when opened. No search query is sent to a search service.
@@ -16,7 +16,7 @@ Copy a Markdown file under src/guides. Use a unique ID and slug, quoted ISO publ
 Preserve existing article URLs. When adding many pages, implement pagination with crawlable links before lists become unwieldy. Future tools and venue resources should have dedicated routes and published, useful content, with stable IDs separate from the article collection.
 
 ## Cover artwork
-The 30 guide covers, six topic pictures, and the homepage stage are our own 3D renders. The Blender scenes are in the art folder: art/covers.py draws one cover per guide slug, art/scene.py draws the stage, and art/kit.py holds the shared equipment. Run them from the art folder with the bpy Python package, for example: python covers.py name=di-box out=di-box.png res=1280x720 spp=20. Export each cover to public/SLUG-cover.webp at 1280 by 720 and public/SLUG-card.webp at 480 by 270. Topic pictures are 1600 by 900 with a 640 by 360 thumb. covers.mjs and art.mjs drew the earlier flat artwork and are no longer used. The scenes show equipment only.
+The 36 guide covers, six topic pictures, and the homepage stage are our own 3D renders. The Blender scenes are in the art folder: art/covers.py draws one cover per guide slug, art/rooms.py draws the event-space covers, art/scene.py draws the stage, and art/kit.py holds the shared equipment. art/carpet.py makes the wave carpet and must run before rooms.py. If a guide appears in both files, rooms.py is the current one. Run them from the art folder with the bpy Python package, for example: python covers.py name=di-box out=di-box.png res=1280x720 spp=20. Export each cover to public/SLUG-cover.webp at 1280 by 720 and public/SLUG-card.webp at 480 by 270. Topic pictures are 1600 by 900 with a 640 by 360 thumb. covers.mjs and art.mjs drew the earlier flat artwork and are no longer used. The scenes show equipment only.
 
 ## Headline style
 Use publication title case for guide titles. Capitalize the first and last words, nouns, pronouns, adjectives, verbs (including Is and Do), adverbs and major words in hyphenated compounds. Lowercase articles, coordinating conjunctions, short prepositions, infinitive to and vs. in the middle. Preserve technical spelling and acronyms. Use sentence case for instructional subheadings. Set the title once in the guide metadata. Keep published slugs stable.
@@ -50,3 +50,16 @@ The homepage opens on a rendered stage with a House lights and Showtime switch. 
 
 ## Release 16
 Code Batch 3A. The uplighting and stage plot tools now open as 3D rooms: public/uplight-3d.js and public/plot-3d.js, mounted by public/stage-lab.js. That makes six 3D rooms. Pool overlap in the uplighting tool is a teaching model and not a brightness calculation. public/stage-plot-example.svg is the printable example in the stage plot guide.
+
+## Release 17
+Brand colors are defined once in src/styles/brand.css. Use the names, such as var(--signal), in styles. check.mjs fails the build when a style, tool, or drawing file uses any other color. Candle light and warm stage light inside 3D scenes are listed there as natural colors. The six event tools are in public/event-lab.js, and public/switch-3d.js draws the video switcher room. Guides can include a diagram with <figure class="dia">. See video-switchers.md for the path style, event-power.md for bars, and show-calling.md for steps.
+
+Every guide needs a one-sentence picture description in src/lib/covers.ts. The build uses it as the image description and in link previews, and stops if one is missing. Update it when a cover changes. The build also lists each cover in sitemap.xml.
+
+On screens at least 1100 pixels wide, public/stage-live.js draws moving beams and sound meters over public/stage-still.webp on the homepage. It never loads on phones, with reduced motion, or with data saver on. It stops when the stage is out of view, and visitors can pause it.
+
+Hover, press, menu, and header behavior live in src/styles/feel.css, which loads last. Add new cards and buttons to its lists instead of writing separate hover rules. The header height is the --bar value there, and section links use it so they land below the header. The small scripts for the header and gliding links are at the end of public/reader.js. Motion is off for visitors who ask for less.
+
+Hands-on tools. public/play.js runs on every guide with a tool. It adds either a hands-on tool (public/play-*.js) or a challenge, and never changes the original tool below it. Shared parts, the crew ranks, and the sound switch are in public/play-kit.js. To add a hands-on tool, write public/play-name.js with a mount function, add it to GAMES in public/play.js, and add the same line to playFile in src/pages/[...path].astro. Keep ads away from these tools, and never reward an ad view or click.
+
+After changing a tool, run npm run build, CHROME=/path/to/chromium python QA/tool-heights.py, and npm run build again so pages hold the right space. Then run python QA/play-test.py, which plays every tool to the end.

@@ -24,17 +24,22 @@ A quote says “two screens, one DSM, FOH.” How many screens can attendees see
 These definitions describe common live event usage. Follow each term to a practical guide. For a venue example, compare [Cornell’s location features glossary](https://scheduling.cornell.edu/event-scheduling/location-features-glossary) with the equipment list for your room.
 
 - [**Aspect ratio**](/guides/slide-size/) · Video — The proportion of image width to height. Check whether the whole picture fits the screen.
+- [**Assistive listening**](/guides/captions/) · Audio — A system that sends clear sound to a receiver or hearing aid. Ask where guests collect a receiver.
 - [**Auxiliary send (aux)**](/guides/audio-mixers/) · Audio — A separate mix path from a channel. Ask whether a house fade should affect the monitor feed.
 - [**Back light**](/guides/stage-lighting/) · Lighting — Light from behind a person that separates them from the background. Check that it doesn’t shine into the front row.
+- [**Bitrate**](/guides/live-streaming/) · Video — How much data a stream uses each second. Compare it with the venue’s upload speed.
 - [**BNC**](/guides/hdmi-vs-sdi/) · Video — The round connector used for SDI. It twists and locks so it can’t be pulled out by accident.
 - [**Call time**](/guides/av-technician/) · Production — When someone must report for work. Confirm access to the room at that time.
+- [**CART captioning**](/guides/captions/) · Production — Live captions typed by a trained captioner. Send names and slides ahead of time.
+- [**Circuit**](/guides/event-power/) · Production — A group of outlets that share one breaker. Ask the venue which outlets are on the same one.
 - [**Color temperature**](/guides/color-temperature/) · Lighting — A description of the warm or cool appearance of white light, expressed in kelvin. Record the camera setting separately.
-- [**Comms**](/guides/av-technician/) · Production — The headsets the crew uses to talk during a show. Agree on who needs one.
+- [**Comms**](/guides/show-calling/) · Production — The headsets the crew uses to talk during a show. Agree on who needs one.
 - [**Confidence monitor (DSM)**](/guides/confidence-monitor/) · Video — A presenter-facing display, often called a downstage monitor. Confirm whether it shows slides, notes, or time.
 - [**Cue**](/guides/run-of-show/) · Production — A timed or triggered action. Record the trigger, operator, and fallback.
 - [**Delay speaker**](/guides/pa-system/) · Audio — A speaker partway down a long room, timed to match the stage. Listen for an echo between the two.
 - [**Direct injection box (DI)**](/guides/di-box/) · Audio — A device that interfaces a source such as a bass guitar with a balanced audio input. Check the pickup and output type.
 - [**DMX512**](/guides/dmx-lighting/) · Lighting — A lighting control protocol. Match each device’s mode and address to the console patch.
+- [**Encoder**](/guides/live-streaming/) · Video — A device or program that turns video into a stream. Keep a spare ready.
 - [**Equalizer (EQ)**](/guides/feedback/) · Audio — A control that raises or lowers part of the sound, such as bass or treble. Make small changes and listen.
 - [**Feedback**](/guides/feedback/) · Audio — The ringing when a microphone picks up its own sound from a speaker. Turn that microphone down first.
 - [**Floater**](/guides/breakout-rooms/) · Production — A technician shared across rooms. Agree on how hosts request support.
@@ -50,22 +55,25 @@ These definitions describe common live event usage. Follow each term to a practi
 - [**Line array**](/guides/pa-system/) · Audio — A tall column of speakers hung as one unit to cover a large room. It needs trained riggers.
 - [**Load-in and load-out**](/guides/venue-walkthrough/) · Production — Moving equipment into the room before a show and out after it. Get both times in writing.
 - [**Lumens**](/guides/led-vs-projection/) · Video — How much light a projector puts out. Larger screens and brighter rooms need more.
-- [**Mix-minus**](/guides/signal-flow/) · Audio — A mix that leaves out a selected signal, often a remote guest’s own return. Ask the guest to check for echo.
+- [**Mix-minus**](/guides/hybrid-events/) · Audio — A mix that leaves out a selected signal, often a remote guest’s own return. Ask the guest to check for echo.
 - [**Moving head**](/guides/dmx-lighting/) · Lighting — A light that turns and tilts by remote control. Check how many DMX channels its mode uses.
 - [**Nits**](/guides/led-vs-projection/) · Video — How bright a screen or LED wall looks. Indoor events rarely need the maximum.
 - [**Phantom power**](/guides/di-box/) · Audio — 48 volts sent up a microphone cable to power some microphones and DI boxes. Mute the channel before switching it.
 - [**Pixel pitch**](/guides/led-pixel-pitch/) · Video — The distance between adjacent pixel centers. Ask for the exact cabinet resolution as well.
 - [**Playback**](/guides/run-of-show/) · Video — The operation of prepared media. Identify who starts each clip and on which cue.
+- [**Preview**](/guides/video-switchers/) · Video — The next picture, seen only by the operator. Check it before sending it to the screen.
+- [**Program**](/guides/video-switchers/) · Video — The picture the audience sees right now. Record this output.
 - [**Public address system (PA)**](/guides/pa-system/) · Audio — The system that reinforces sound for listeners. Check speech at the outer seats.
 - [**Rigging**](/guides/in-house-av/) · Production — Hanging equipment above people. Only qualified crews approved by the venue should do it.
 - [**Run of show (ROS)**](/guides/run-of-show/) · Production — The ordered sequence of program events and technical actions. Mark the current revision.
 - [**SDI**](/guides/hdmi-vs-sdi/) · Video — Serial Digital Interface. Verify the supported signal format at both ends of the path.
-- [**Show caller**](/guides/run-of-show/) · Production — The person who tells the crew when to act. Everyone waits for the word “go.”
+- [**Show caller**](/guides/show-calling/) · Production — The person who tells the crew when to act. Everyone waits for the word “go.”
 - [**Stage left and stage right**](/guides/stage-plot/) · Production — Left and right as seen by a person on stage facing the audience. Label both on every drawing.
 - [**Stage plot**](/guides/stage-plot/) · Production — A drawing that shows where performers and equipment go. Include the viewing direction.
+- [**Standby**](/guides/show-calling/) · Production — The call that tells an operator to get ready. Answer it, then stay quiet.
 - [**Strike**](/guides/venue-walkthrough/) · Production — Dismantling and removing the setup. Check when the last case must leave.
 - [**Subwoofer**](/guides/pa-system/) · Audio — A speaker for the lowest notes. Music and video need it more than speech does.
-- [**Switcher**](/guides/signal-flow/) · Video — A device that selects video sources for outputs. Check which destinations can show different pictures.
+- [**Switcher**](/guides/video-switchers/) · Video — A device that selects video sources for outputs. Check which destinations can show different pictures.
 - [**Throw ratio**](/guides/led-vs-projection/) · Video — Lens-to-screen distance divided by image width. It tells you if a projector fits the room.
 - [**Truss**](/guides/stage-lighting/) · Lighting — Metal framework that holds lights, screens, or speakers. Ask who approves the weight.
 - [**Uplight**](/guides/uplighting/) · Lighting — A fixture aimed upward, often to color a wall. Check the effect on the actual surface.

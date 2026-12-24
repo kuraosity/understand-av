@@ -1,0 +1,69 @@
+---
+id: AV031
+cat: video
+label: Video
+slug: live-streaming
+title: "Live Streaming an Event"
+desc: "Plan an event live stream: check the venue’s upload speed, follow the signal from camera to viewer, and prepare a backup."
+source: "YouTube Help, live encoder settings, bitrates, and resolutions"
+url: "https://support.google.com/youtube/answer/2853702"
+author: Understand AV
+date: "2026-12-24"
+draft: false
+featured: false
+related: [hybrid-events, video-switchers, signal-flow]
+credit: Understand AV
+ads: false
+---
+A live stream sends one finished program from the venue to people watching online. It needs clean sound, a picture, and an internet connection that holds steady for the whole show. The connection is the part that most often gets checked too late.
+
+## How a Stream Gets to the Viewer
+
+<figure class="dia"><p class="dia-t">From the Stage to a Viewer</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="m15.5 11 6-3v8l-6-3"/></svg>Cameras<small>And slides</small></li><li class="wire">Video</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>Picks the shot</small></li><li class="wire">Program</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>Encoder<small>Makes the stream</small></li><li class="wire">Upload</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg>Platform<small>Copies it out</small></li><li class="wire hdmi">Internet</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Viewer<small>At home</small></li></ol><figcaption>The encoder turns the finished program into a stream. Everything after it depends on the venue’s upload speed.</figcaption></figure>
+
+The **encoder** can be a small box, a feature built into the switcher, or software on a computer. It squeezes the video into a steady flow of data. The streaming platform receives that one flow and sends a copy to every viewer. That’s why a bigger audience doesn’t need a faster connection at the venue.
+
+Sound takes its own route. The [audio mixer](/guides/audio-mixers/) should send the stream a separate mix, because a music track that fills the room may be too quiet, or too loud, for someone wearing earbuds.
+
+## How Much Upload Speed You Need
+
+Streaming uses **upload** speed, which is often much slower than the download speed a venue advertises. Start with the bitrate of your stream, measured in megabits per second (Mbps). Add anything else that shares the line, such as a backup stream or a video call.
+
+Then leave room. Many crews want a tested upload speed of at least twice the total. A connection that only just fits will stutter when somebody else starts a large upload.
+
+<figure class="dia"><p class="dia-t">One 6 Mbps Stream on a 20 Mbps Line</p><ul class="reach"><li style="--w:30%"><b>Your stream <span>6 Mbps</span></b><i></i></li><li class="part" style="--w:10%"><b>Other traffic <span>2 Mbps</span></b><i></i></li><li style="--w:100%"><b>Tested upload speed <span>20 Mbps</span></b><i></i></li><li class="scale" aria-hidden="true"><span>0</span><span>10 Mbps</span><span>20 Mbps</span></li></ul><figcaption>The stream and other traffic use 8 of 20 Mbps. The rest is headroom for dips in speed.</figcaption></figure>
+
+Platforms change their recommended bitrates, so look up the current figure for your resolution and frame rate. YouTube keeps a [table of encoder settings](https://support.google.com/youtube/answer/2853702) for this.
+
+## Questions to Ask the Venue
+
+- Can we have a **wired connection** at the control desk? Shared guest Wi-Fi slows down when the audience arrives.
+- Is the line **reserved for us**, or do other rooms use it?
+- What **upload speed** is promised in writing, and what does it cost?
+- Does the network **block** streaming services or ask for a login page?
+- Who can we call if it drops during the show?
+
+Run a speed test at the control desk at the same time of day as your event. Run it more than once and plan around the slowest result.
+
+## Plan for the Moment It Fails
+
+| If this fails | Viewers see | What helps |
+| --- | --- | --- |
+| Venue internet | A frozen picture | A second connection from a different provider, such as a cellular bonding unit |
+| Encoder | The stream stops | A spare encoder sending to the platform’s backup address |
+| Sound to the stream | A silent picture | One person listening to the stream on headphones all day |
+| Platform or login | Nothing at all | A second operator with access to the account |
+
+Always **record in the room** as well. If the stream breaks up, you still have a clean copy to post later.
+
+<p class="tip">Ask one person to watch the public stream on a phone that isn’t on the venue network. It’s the only way to see what viewers see.</p>
+
+## Before You Go Live
+
+1. Send a **private test stream** from the actual desk with the actual cameras.
+2. Play a video with music and check that viewers hear it in sync.
+3. Confirm you have **permission** to stream the speakers, slides, and music. Platforms can mute or stop a stream over a song.
+4. Turn on [captions](/guides/captions/) and check that they appear for viewers.
+5. Put up a holding slide with the start time before anyone joins.
+
+If remote guests also need to speak, you’re planning a [hybrid event](/guides/hybrid-events/), which adds a return path for their sound.

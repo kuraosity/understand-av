@@ -1,0 +1,66 @@
+---
+id: AV035
+cat: production
+label: Production
+slug: show-calling
+title: "Crew Headsets and Show Calling"
+desc: "Learn what a show caller says on headset, how standby and go work, and the simple rules that keep a crew together during a live event."
+source: "Clear-Com, The Miss Manners of Intercom"
+url: "https://clearcom.com/Admin/Resources/the-miss-manners-of-intercom"
+author: Understand AV
+date: "2026-12-24"
+draft: false
+featured: false
+related: [run-of-show, av-technician, video-switchers]
+credit: Understand AV
+ads: false
+---
+On a live event, the lights, the sound, and the video often need to change at the same second. The crew can’t shout across the room, so they wear headsets, and one person gives the timing. That person is the show caller. On a theater production, it’s usually the stage manager.
+
+## Standby, Then Go
+
+<figure class="dia"><p class="dia-t">One Cue from Start to Finish</p><ol class="steps"><li><b>Standby</b>“Standby video 3.” The operator gets ready.</li><li><b>Answer</b>“Video standing by.” Now the caller knows.</li><li><b>Wait</b>The headset goes quiet. Everyone listens.</li><li><b>Go</b>“Video 3, go.” The operator presses the button.</li></ol><figcaption>The wait between standby and go can be five seconds or a minute. Nothing changes on stage until the word “go.”</figcaption></figure>
+
+The order of words matters. “Go” always comes **last**, right when the action should happen. If the caller said “go video 3,” someone might react to the first word before knowing which cue it was.
+
+For the same reason, **nobody says “go” on the headset for any other reason.** Crews say “head to the stage” or spell it out as “G-O” when they need the word in conversation.
+
+## What the Caller Says
+
+| Call | Meaning | You answer |
+| --- | --- | --- |
+| Warning, or heads up | A cue is a minute or so away | “Thank you” |
+| Standby lights 12 | Get ready and stop talking | “Lights standing by” |
+| Lights 12, go | Do it now | Nothing. Just do it. |
+| Hold | Don’t do anything yet | “Holding” |
+| Cancel that | The cue isn’t happening | “Canceled” |
+
+Several departments can share a call: “Standby lights 12, sound 7, and video 3.” Each one answers. Then a single “go” moves all of them together.
+
+## Headset Manners
+
+- **Say who you are** when you join, and announce when you’re taking the headset off.
+- **Keep your microphone off** unless you’re speaking. An open microphone sends the whole room into everyone’s ears.
+- **Stay quiet after a standby** until the cue has gone.
+- Say what you need in a few words. “Audio, the lectern microphone is off” is enough.
+- Assume that a speaker, a client, or a guest may be listening.
+- If you miss a call, say “say again.” Don’t guess.
+
+## Choosing a Headset System
+
+- **Wired party line.** A belt pack on a cable. Everyone on a channel hears everyone else. It’s dependable and has no battery to run out.
+- **Wireless.** Better for stage crew who move. It needs charged batteries and its own frequencies, so tell the audio operator.
+- **Two-way radios.** Fine for loading in and parking. Only one person can talk at a time, which makes them a poor choice for calling cues.
+- **Phone apps.** Useful for small events, but they depend on the network.
+
+Larger shows split people onto two or more channels, so the video team can talk without interrupting the caller.
+
+## Calling Your First Show
+
+1. Number every cue in the [run of show](/guides/run-of-show/) before rehearsal.
+2. Mark **where the standby goes**, not only the cue. A line or two earlier works for most speeches.
+3. Write down the exact word or action that triggers the go.
+4. Practice the hard sequences out loud with the operators.
+5. During the show, look at the stage as much as the page. Speakers skip lines.
+
+<p class="tip">If something goes wrong, the caller says what happens next, not who caused it. There’s time for that after the show.</p>

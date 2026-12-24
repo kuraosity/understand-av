@@ -22,6 +22,8 @@ For a conference, start by marking where people will stand, sit, and walk. A sta
 
 Each direction of light does a different job. Try them one at a time in the 3D tool.
 
+<figure class="dia"><p class="dia-t">Build the Look One Light at a Time</p><ol class="steps"><li><b>Front</b>Shows the face. Set this first.</li><li><b>Side</b>Adds shape to the face.</li><li><b>Back</b>Separates the speaker from the background.</li></ol><figcaption>Turn them on in this order during setup. You’ll see what each one adds.</figcaption></figure>
+
 - **Front light** shows the face. It comes from the audience side.
 - **Side light** adds shape, so a face doesn’t look flat.
 - **Back light** puts a thin bright edge on the shoulders and hair. It separates a speaker from the background.

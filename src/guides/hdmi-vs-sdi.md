@@ -20,6 +20,8 @@ A presentation laptop may offer HDMI while the switcher at the back of the ballr
 
 ## HDMI vs. SDI at a Glance
 
+<figure class="dia"><p class="dia-t">From the Lectern to the Screen</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Laptop<small>At the lectern</small></li><li class="wire hdmi">HDMI</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>Converter<small>HDMI in, SDI out</small></li><li class="wire sdi">Long SDI</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>At the back</small></li><li class="wire sdi">SDI</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Screen<small>Or its processor</small></li></ol><figcaption>Keep the HDMI cable short. Put the converter near the laptop and let SDI cover the distance.</figcaption></figure>
+
 | Feature | HDMI | SDI |
 | --- | --- | --- |
 | Where you see it | Laptops, TVs, and most projectors | Broadcast cameras, switchers, and LED processors |
@@ -28,7 +30,11 @@ A presentation laptop may offer HDMI while the switcher at the back of the ballr
 | Usual distance | Short. Many crews stay under about 25 ft (8 m) with ordinary cables. | Long. Good coax can carry 1080p60 about 250 ft (75 m). |
 | Copy protection | Some movies and streams are locked and won’t pass through a converter | Doesn’t carry protected content |
 
-The locking connector matters on a stage. Someone can trip on an HDMI cable and pull it out. A BNC connector stays put.
+<p class="tip">Someone can trip on an HDMI cable and pull it out. A locking SDI connector stays put.</p>
+
+## How Far Can Each Cable Go?
+
+<figure class="dia"><p class="dia-t">How Far Will It Reach?</p><ul class="reach"><li class="hdmi" style="--w:10%"><b>HDMI <span>About 25 ft</span></b><i></i></li><li class="sdi" style="--w:100%"><b>SDI <span>About 250 ft</span></b><i></i></li><li class="scale" aria-hidden="true"><span>0 ft</span><span>125 ft</span><span>250 ft</span></li></ul><figcaption>Typical working distances for a 1080p60 picture, drawn to scale. Your cable and equipment set the actual limit.</figcaption></figure>
 
 Distance depends on the cable, the picture format, and the equipment. [Belden recommends testing](https://www.belden.com/blog/key-to-video-cable-performance) its common RG6 video cable beyond about 250 ft at 1080p60. Higher formats have a shorter reach. For very long runs, crews use fiber.
 

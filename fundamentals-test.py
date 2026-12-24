@@ -17,13 +17,13 @@ with sync_playwright() as w:
   p.locator('a[href$="#workshop"]').nth(1).click()
   p.wait_for_selector('basics-lab input')
   rows=p.locator('.term-list li:visible')
-  assert rows.count()==50,rows.count()
+  assert rows.count()==58,rows.count()
   p.fill('basics-lab input','F.O.H.')
   assert rows.count()==1 and 'Front of house' in rows.first.inner_text()
   p.select_option('basics-lab select','Video')
   assert rows.count()==0
   p.click('basics-lab button')
-  assert rows.count()==50 and p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  assert rows.count()==58 and p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   p.fill('basics-lab input','DSM')
   rows.first.locator('a').click()
   p.wait_for_selector('video-lab select')
@@ -31,5 +31,5 @@ with sync_playwright() as w:
   print('Fundamentals passed',width)
  p=b.new_page(java_script_enabled=False)
  p.goto(Path('dist/guides/av-glossary/index.html').resolve().as_uri())
- assert p.locator('.term-list li:visible').count()==50
+ assert p.locator('.term-list li:visible').count()==58
  print('Static glossary passed')

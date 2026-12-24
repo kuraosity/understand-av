@@ -19,15 +19,15 @@ export function createRoom(host,{label='3D room',onpick}={}){
  renderer.toneMapping=T.ACESFilmicToneMapping
  renderer.toneMappingExposure=1.12
  const scene=new T.Scene()
- scene.background=new T.Color('#16243a')
+ scene.background=new T.Color('#eff7ff')
  const camera=new T.PerspectiveCamera(42,1.5,.3,900)
- const sun=new T.DirectionalLight('#ffe9cc',3.1)
+ const sun=new T.DirectionalLight('#ffffff',2.7)
  sun.castShadow=true
  sun.shadow.mapSize.set(2048,2048)
  sun.shadow.bias=-.0006
  sun.shadow.normalBias=.06
  sun.shadow.radius=4
- const sky=new T.HemisphereLight('#dbe8ff','#cbc3b6',2.05)
+ const sky=new T.HemisphereLight('#eff7ff','#d8e3ee',2.05)
  scene.add(sky,sun,sun.target)
  const world=new T.Group()
  scene.add(world)
@@ -170,16 +170,23 @@ export function createRoom(host,{label='3D room',onpick}={}){
 
 // Soft carpet with darker edges, so the walls sit on the floor.
 function carpet(W,D){
- const c=document.createElement('canvas'),g=c.getContext('2d'),n=c.width=c.height=512
- g.fillStyle='#5d6b80';g.fillRect(0,0,n,n)
+ const c=document.createElement('canvas'),g=c.getContext('2d'),n=c.width=c.height=1024
+ g.fillStyle='#d8e3ee';g.fillRect(0,0,n,n)
  let seed=7
- for(let i=0;i<9000;i++){
+ for(let i=0;i<36000;i++){
   seed=seed*16807%2147483647
-  g.fillStyle=i%2?'#ffffff09':'#00000012';g.fillRect(seed%n,(seed>>9)%n,2,2)
+  g.fillStyle=i%2?'#ffffff30':'#1255a80d';g.fillRect(seed%n,(seed>>9)%n,2,2)
  }
- const edge=60
+ // Quiet wave lines, like the picture on our homepage stage.
+ g.lineWidth=1.6
+ for(let b=0;b<5;b++)for(let i=0;i<9;i++){
+  g.strokeStyle=i===4?'#1255a838':'#56a9e833';g.beginPath()
+  for(let x=0;x<=n;x+=8){const a=x/n*Math.PI*4+b*2.3,y=(b+.5)*n/5+34*Math.sin(a)+(i-4)*(6+4*Math.sin(a+1.3));x?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke()
+ }
+ const edge=120
  for(const [x0,y0,x1,y1] of [[0,0,edge,0],[n,0,n-edge,0],[0,0,0,edge],[0,n,0,n-edge]]){
-  const s=g.createLinearGradient(x0,y0,x1,y1);s.addColorStop(0,'#0a121e8c');s.addColorStop(1,'#0a121e00')
+  const s=g.createLinearGradient(x0,y0,x1,y1);s.addColorStop(0,'#1255a833');s.addColorStop(1,'#1255a800')
   g.fillStyle=s;g.fillRect(0,0,n,n)
  }
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
@@ -188,21 +195,21 @@ function carpet(W,D){
 // Light spilling from a picture or lamp. Decoration only, not a brightness reading.
 export function glow(r,w,d,color,x,y,z,strength=.5){
  const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=128
- const s=g.createRadialGradient(64,64,0,64,64,64);s.addColorStop(0,'#fff');s.addColorStop(.45,'#666');s.addColorStop(1,'#000')
+ const s=g.createRadialGradient(64,64,0,64,64,64);s.addColorStop(0,'#ffffff');s.addColorStop(.45,'#4f5d6d');s.addColorStop(1,'#1b2430')
  g.fillStyle=s;g.fillRect(0,0,128,128)
  const o=r.add(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({color,alphaMap:new T.CanvasTexture(c),transparent:true,opacity:strength,blending:2,depthWrite:false}),x,y,z,false)
  o.rotation.x=-Math.PI/2
  return o
 }
 // Walls face inward only, so the near side disappears as the room turns.
-export function shell(r,W,D,H,color='#cfc8bb'){
+export function shell(r,W,D,H,color='#eff7ff'){
  r.light(W,D,H)
  const room=r.add(new T.BoxGeometry(W,H,D),r.mat(color,{side:T.BackSide}),0,H/2,D/2,false)
  room.receiveShadow=true
  r.add(new T.PlaneGeometry(W,D),r.mat('#ffffff',{map:carpet(W,D),roughness:.96}),0,.02,D/2,false).rotation.x=-Math.PI/2
  r.world.children.at(-1).receiveShadow=true
  // Ceiling lights, visible only from inside.
- for(let z=8;z<D-3;z+=10)for(const x of [-W*.26,W*.26])r.add(new T.PlaneGeometry(4,2),new T.MeshBasicMaterial({color:'#fff4e2',toneMapped:false}),x,H-.03,z,false).rotation.x=Math.PI/2
+ for(let z=8;z<D-3;z+=10)for(const x of [-W*.26,W*.26])r.add(new T.PlaneGeometry(4,2),new T.MeshBasicMaterial({color:'#ffffff',toneMapped:false}),x,H-.03,z,false).rotation.x=Math.PI/2
 }
 export function line(r,points,color,dashed){
  const g=new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(...p)))
@@ -237,21 +244,21 @@ export function chairs(r,seats,color,{except,hide=false}={}){
  }
  make(new T.BoxGeometry(1.55,.22,1.45),seats,s=>[s.x,1.45,s.z],color,true)
  make(new T.BoxGeometry(1.55,1.45,.16),seats,s=>[s.x,2.25,s.z+.72],color,true)
- for(const k of [-.66,.66])for(const j of [-.6,.6])make(new T.CylinderGeometry(.05,.05,1.36,8),seats,s=>[s.x+k,.68,s.z+j],()=>'#c3ccd6')
+ for(const k of [-.66,.66])for(const j of [-.6,.6])make(new T.CylinderGeometry(.05,.05,1.36,8),seats,s=>[s.x+k,.68,s.z+j],()=>'#d8e3ee')
 }
 // A 6 ft camera on a tripod.
 export function tripod(r,x,z){
  const m=c=>r.mat(c)
  for(const a of [0,2.1,4.2]){
-  const leg=r.add(new T.CylinderGeometry(.06,.08,4.95,10),m('#2b3441'),x+Math.sin(a)*.62,2.4,z+Math.cos(a)*.62)
+  const leg=r.add(new T.CylinderGeometry(.06,.08,4.95,10),m('#1b2430'),x+Math.sin(a)*.62,2.4,z+Math.cos(a)*.62)
   leg.rotation.order='YXZ';leg.rotation.y=a;leg.rotation.x=-.25
  }
- r.add(new T.CylinderGeometry(.2,.26,.4,16),m('#4b5866'),x,4.95,z)
- r.add(new T.BoxGeometry(.85,.85,1.7),m('#1e2732'),x,5.55,z)
- r.add(new T.BoxGeometry(.6,.14,.9),m('#39485a'),x,6.02,z+.1)
- const lens=r.add(new T.CylinderGeometry(.34,.3,.9,24),m('#39485a'),x,5.55,z-1.2);lens.rotation.x=Math.PI/2
- const hood=r.add(new T.CylinderGeometry(.44,.36,.24,24),m('#111820'),x,5.55,z-1.7);hood.rotation.x=-Math.PI/2
- const view=r.add(new T.BoxGeometry(.1,.55,.8),m('#66b6ff'),x-.72,5.7,z+.35);view.rotation.y=.5
+ r.add(new T.CylinderGeometry(.2,.26,.4,16),m('#4f5d6d'),x,4.95,z)
+ r.add(new T.BoxGeometry(.85,.85,1.7),m('#1b2430'),x,5.55,z)
+ r.add(new T.BoxGeometry(.6,.14,.9),m('#4f5d6d'),x,6.02,z+.1)
+ const lens=r.add(new T.CylinderGeometry(.34,.3,.9,24),m('#4f5d6d'),x,5.55,z-1.2);lens.rotation.x=Math.PI/2
+ const hood=r.add(new T.CylinderGeometry(.44,.36,.24,24),m('#1b2430'),x,5.55,z-1.7);hood.rotation.x=-Math.PI/2
+ const view=r.add(new T.BoxGeometry(.1,.55,.8),m('#8fd0ff'),x-.72,5.7,z+.35);view.rotation.y=.5
 }
 // Overlay buttons shared by every room.
 // Rooms open with the basics. Exact numbers wait in a closed section, along
@@ -285,36 +292,54 @@ export function toolbar(host,room){
  host.append(bar)
 }
 // A sample slide with small text, so the view from the back row means something.
+// Our logo as a small sign: one per room, on something that belongs there.
+const logo=(g,x,y,s,ground=true)=>{
+ const k=s/64
+ if(ground){g.fillStyle='#1255a8';g.fillRect(x,y,s,s)}
+ // Same drawing as logo.svg. On blue it shrinks to leave a margin.
+ const z=ground?k*.68:k,ox=x+(ground?10.2*k:0),oy=y+(ground?10*k:0)
+ g.strokeStyle=g.fillStyle='#ffffff';g.lineWidth=7*z;g.lineCap='round'
+ for(const [r,left,right] of [[23.5,8,15],[12,20,25]]){g.beginPath();g.moveTo(ox+(32-r)*z,oy+left*z);g.lineTo(ox+(32-r)*z,oy+32.5*z);g.arc(ox+32*z,oy+32.5*z,r*z,Math.PI,0,true);g.lineTo(ox+(32+r)*z,oy+right*z);g.stroke()}
+ g.beginPath();g.arc(ox+32*z,oy+32.5*z,4.5*z,0,7);g.fill()
+}
+export function sign(size){
+ const c=document.createElement('canvas');c.width=c.height=256
+ logo(c.getContext('2d'),0,0,256)
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+ return new T.Mesh(new T.PlaneGeometry(size,size),new T.MeshStandardMaterial({map,roughness:.7}))
+}
 export function slide(kind,ratio){
  const c=document.createElement('canvas'),h=1024,w=c.width=Math.round(h*ratio)
  c.height=h
  const g=c.getContext('2d'),font=(px,weight=600)=>g.font=weight+' '+px+'px Inter,Arial,sans-serif'
- g.fillStyle=kind==='sheet'?'#ffffff':'#12335c';g.fillRect(0,0,w,h)
+ g.fillStyle=kind==='sheet'?'#ffffff':'#1255a8';g.fillRect(0,0,w,h)
  const u=w/16
  if(kind==='title'){
-  g.fillStyle='#fff';font(118,700);g.fillText('Opening Keynote',u,h*.46)
-  g.fillStyle='#9fd8ff';font(56);g.fillText('Welcome and program overview',u,h*.58)
-  g.fillStyle='#5be1cf';g.fillRect(u,h*.66,u*3,12)
+  g.fillStyle='#ffffff';font(118,700);g.fillText('Opening Keynote',u,h*.46)
+  g.fillStyle='#8fd0ff';font(56);g.fillText('Welcome and program overview',u,h*.58)
+  g.fillStyle='#56a9e8';g.fillRect(u,h*.66,u*3,12)
+  logo(g,u*.72,h*.78,110,false)
  }else if(kind==='chart'){
-  g.fillStyle='#fff';font(76,700);g.fillText('Attendance by Session',u,h*.15)
-  g.fillStyle='#a9cdf0';font(34);g.fillText('Registered guests, sample data',u,h*.21)
+  g.fillStyle='#ffffff';font(76,700);g.fillText('Attendance by Session',u,h*.15)
+  g.fillStyle='#8fd0ff';font(34);g.fillText('Registered guests, sample data',u,h*.21)
   ;[214,322,256,441,598].forEach((v,i)=>{
    const x=u*(1.2+i*2.85),t=v*.98
-   g.fillStyle=i===4?'#5be1cf':'#70b0ff';g.fillRect(x,h*.86-t,u*1.8,t)
-   g.fillStyle='#fff';font(40);g.fillText(v,x+u*.42,h*.86-t-16)
+   g.fillStyle=i===4?'#56a9e8':'#8fd0ff';g.fillRect(x,h*.86-t,u*1.8,t)
+   g.fillStyle='#ffffff';font(40);g.fillText(v,x+u*.42,h*.86-t-16)
    font(30);g.fillText('Session '+(i+1),x+u*.1,h*.91)
   })
+  logo(g,w-u*1.7,h*.07,92,false)
  }else{
-  g.fillStyle='#12335c';font(48,700);g.fillText('Room Budget Detail',u*.6,h*.09)
+  g.fillStyle='#1255a8';font(48,700);g.fillText('Room Budget Detail',u*.6,h*.09)
   const cols=['Item','Qty','Days','Rate','Total'],rows=['Wireless handheld','Lavalier kit','Digital mixer','Main speaker','Stage monitor','LCD projector','Fold-up screen','Confidence display','Video switcher','Recorder','Lighting fixture','Operator','Setup crew']
-  g.fillStyle='#dfe9f6';g.fillRect(u*.5,h*.13,w-u,h*.06)
+  g.fillStyle='#eff7ff';g.fillRect(u*.5,h*.13,w-u,h*.06)
   const xs=[.7,6.2,8.2,10.2,12.6]
-  g.fillStyle='#12335c';font(30,700);cols.forEach((t,i)=>g.fillText(t,u*xs[i],h*.17))
+  g.fillStyle='#1255a8';font(30,700);cols.forEach((t,i)=>g.fillText(t,u*xs[i],h*.17))
   font(28,500)
   rows.forEach((t,i)=>{
    const y=h*(.235+i*.056),q=1+i*3%5,d=1+i%3,rate=45+i*37
-   g.fillStyle='#1b2a3d';[t,q,d,'$'+rate,'$'+q*d*rate].forEach((v,j)=>g.fillText(v,u*xs[j],y))
-   g.fillStyle='#ccd6e2';g.fillRect(u*.5,y+h*.014,w-u,2)
+   g.fillStyle='#1b2430';[t,q,d,'$'+rate,'$'+q*d*rate].forEach((v,j)=>g.fillText(v,u*xs[j],y))
+   g.fillStyle='#d8e3ee';g.fillRect(u*.5,y+h*.014,w-u,2)
   })
  }
  const t=new T.CanvasTexture(c)

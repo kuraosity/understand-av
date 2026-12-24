@@ -22,6 +22,8 @@ A confidence monitor is a screen facing the presenter. It lets them check a slid
 
 Pick one main job for each monitor. A crowded screen is hard to read in a quick glance.
 
+<figure class="dia"><p class="dia-t">Two Screens, Two Pictures</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Slide computer<small>Slides and notes</small></li><li class="wire">Video</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>Sends each picture</small></li><li class="wire">Slides</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Audience screen<small>Slides only</small></li><li class="wire hdmi">Notes</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Stage monitor<small>Only the speaker sees it</small></li></ol><figcaption>The switcher sends slides to the audience and notes to the speaker. Check both before doors open.</figcaption></figure>
+
 | Picture | Best for | Watch out for |
 | --- | --- | --- |
 | Current slide | Speakers who point out details | Small text is hard to read from the lectern. |

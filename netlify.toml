@@ -14,3 +14,8 @@ for = "/*"
 for = "/search-index.json"
   [headers.values]
   X-Robots-Tag = "noindex"
+
+[[redirects]]
+from = "/guides/"
+to = "/articles/"
+status = 301

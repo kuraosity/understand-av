@@ -9,7 +9,7 @@ source: "Ross Video, Mosaic video processing for IMAG"
 url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [confidence-monitor, led-vs-projection, stage-lighting, run-of-show]
@@ -22,6 +22,8 @@ Image magnification, often shortened to IMAG, shows a live camera picture on a d
 ## Read a Delay Measurement in Context
 
 The camera sees a presenter tap the lectern. The audience sees the tap on the wall a moment later. To compare those moments, record a short test with the physical action and its screen image in the same shot. Step through the recording and count the frames between them. Use the test recording’s actual capture rate for the calculation.
+
+<figure class="dia"><p class="dia-t">From the Stage to the Big Screen</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="m15.5 11 6-3v8l-6-3"/></svg>Camera<small>Films the stage</small></li><li class="wire">SDI</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>Picks the shot</small></li><li class="wire">Program</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>Processor<small>Fits the screen</small></li><li class="wire">Video</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Side screen<small>Shows it live</small></li></ol><figcaption>Each step adds a little delay. The tool shows how to measure it.</figcaption></figure>
 
 For example, six frames at 120 frames per second represent about 50 milliseconds. Six frames at 30 frames per second represent 200 milliseconds. A report that says only “six frames late” leaves the production lead guessing.
 

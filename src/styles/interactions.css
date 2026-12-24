@@ -5,11 +5,11 @@
    Never stretch an inline citation, form, or text input. */
 @media screen {
   :root {
-    --hit-accent:#0754c4;
-    --hit-tint:#e5f0ff;
-    --hit-line:#9bbfed;
+    --hit-accent:var(--signal);
+    --hit-tint:var(--mist);
+    --hit-line:var(--beam);
     --hit-ring:3px solid var(--hit-accent);
-    --hit-shadow:0 5px 15px #123e7514;
+    --hit-shadow:0 5px 15px #1255a814;
     --hit-speed:155ms;
   }
   [data-card], .term-list li:has(>a:only-of-type) {
@@ -31,49 +31,49 @@
     outline:var(--hit-ring); outline-offset:3px;
   }
   footer :is(a,button):focus-visible,#scenarios a:focus-visible {
-    outline-color:#ffcc71;
+    outline-color:var(--beam);
   }
   [data-card]:has([data-primary]:focus-visible),.term-list li:has(>a:only-of-type:focus-visible) {
     outline:var(--hit-ring);outline-offset:4px;
   }
   [data-primary]:focus-visible {text-decoration:underline}
-  :is(.featured,.shelf) a,.scene,.hero,.guideRow,.file-row {border-radius:12px}
+  :is(.featured,.shelf) a,.scene,.hero,.guideRow,.file-row {border-radius:14px}
   .featured a {
     display:block; padding:clamp(8px,1vw,14px);
-    background:#f5f8fd;box-shadow:inset 0 0 0 1px #dae5f1;
+    background:var(--white);box-shadow:inset 0 0 0 1px var(--line);
   }
-  .front .featured img {border-radius:7px}
+  .front .featured img {border-radius:8px}
   .file-row,.guideRow,.library a.guideRow,.hero,article .term-list li {
     padding-inline:clamp(8px,1.2vw,16px);
   }
   .hero {padding-block:14px}
   .file-row,.guideRow,article .term-list li {border-radius:0}
-  .file-links [data-primary] {background:#eff5ff}
+  .file-links [data-primary] {background:var(--white)}
   .front #scenarios a,.next13 a,.quick13 a,.lineup a,#downloads .lineup a,
   .guide-nav>a,.guide-nav .contents summary {
-    border-radius:9px; padding:10px 14px; min-height:44px;
+    border-radius:8px; padding:10px 14px; min-height:44px;
     display:inline-flex; align-items:center; line-height:1.45;
     text-decoration:none; font-weight:650;
   }
   .front #scenarios a {margin:8px 8px 0 0}
-  .front #scenarios [data-primary] {background:#fff;color:#0b3568}
-  .front #scenarios [data-secondary] {color:#e0efff;border:1px solid #6384ad}
+  .front #scenarios [data-primary] {background:var(--white);color:var(--ink)}
+  .front #scenarios [data-secondary] {color:var(--white);border:1px solid var(--signal)}
   .lineup a,#downloads .lineup a,.quick13 a,.guide-nav>a,.guide-nav .contents summary {
-    background:#eff5ff;color:#094caa;
+    background:var(--white);color:var(--signal);
   }
   .guide-nav,.next13,.quick13 {gap:10px}
   .guide-nav .contents summary {gap:.5em}
-  .next13 [data-primary] {padding-inline:4px;color:#064ba9}
-  .next13 [data-secondary] {background:#fff;color:#164471}
+  .next13 [data-primary] {padding-inline:4px;color:var(--signal)}
+  .next13 [data-secondary] {background:var(--white);color:var(--signal)}
   .next13 a,.quick13 a {max-width:100%}
   .bar details nav {align-items:stretch;padding:10px;min-width:190px}
   .bar details nav a,.rail a,dialog a:not([hidden]),.guide-nav .contents a {
-    display:block;border-radius:6px;padding:12px;min-height:44px;
+    display:block;border-radius:8px;padding:12px;min-height:44px;
   }
   .bar button,.bar summary,dialog button,.analytics-choice button {min-width:44px;min-height:44px;justify-content:center}
   .guide-nav .contents li {margin-block:0}
   footer .wrap a,footer .wrap button.privacy-link:not([hidden]) {
-    padding:12px 6px;min-height:44px;margin-block:0;line-height:20px;border-radius:6px;
+    padding:12px 6px;min-height:44px;margin-block:0;line-height:20px;border-radius:8px;
   }
   article :is(p,li,td,dd) a:not(.continue) {text-decoration:underline;text-decoration-thickness:1px}
   :is(button,a,summary):active:not(:disabled,[data-primary],.term-list a) {transition-duration:0s;filter:brightness(.93)}
@@ -87,24 +87,24 @@
     .front :is(.featured,.shelf) a:hover,.front .scene:hover,.actions a:hover,
     .front .lineup a:hover,.front #scenarios a:hover,.file-links a:hover,
     .guide-nav :is(a,summary):hover {text-decoration:none}
-    .front .scene:hover strong {background:#e6f2ff;color:#073d8e;text-decoration:none}
+    .front .scene:hover strong {background:var(--mist);color:var(--signal);text-decoration:none}
     :is(.guideRow,.hero,.featured a,.shelf a):hover,
-    .file-row:has([data-primary]:hover),.term-list li:has(>a:only-of-type:hover) {background:#f0f6ff}
+    .file-row:has([data-primary]:hover),.term-list li:has(>a:only-of-type:hover) {background:var(--white)}
     .rail a:hover,.bar details nav a:hover,.guide-nav :is(a,summary):hover,
     dialog a:not([hidden]):hover,.lineup a:hover,.quick13 a:hover,.actions a:hover,
     .jump:hover,.continue:hover,.next13:has([data-primary]:hover),
     .file-links [data-primary]:hover,.front #scenarios [data-primary]:hover,
     .bar button:hover,.bar summary:hover,dialog button:hover,.analytics-choice button:hover,
     .chips13 button[aria-pressed=false]:hover {
-      color:#093f87;background:var(--hit-tint);box-shadow:inset 0 0 0 1px var(--hit-line);
+      color:var(--signal);background:var(--hit-tint);box-shadow:inset 0 0 0 1px var(--hit-line);
     }
     .next13 [data-secondary]:hover,.opening .actions a:first-child:hover,
     .file-links a[download]:hover,#contact13 button:enabled:hover,
-    .chips13 [aria-pressed=true]:hover {background:#053e9d;color:white;box-shadow:var(--hit-shadow)}
-    footer .wrap :is(button,a):hover,.front #scenarios [data-secondary]:hover {background:#ffffff21;color:white}
+    .chips13 [aria-pressed=true]:hover {background:var(--signal);color:var(--white);box-shadow:var(--hit-shadow)}
+    footer .wrap :is(button,a):hover,.front #scenarios [data-secondary]:hover {background:#ffffff21;color:var(--white)}
     .bar>nav a:hover {box-shadow:inset 0 -3px currentColor}
     article :is(p,li,td,dd) a:not(.continue):hover,.breadcrumbs a:hover {
-      color:#043d91;text-decoration:underline;text-decoration-thickness:2px;
+      color:var(--signal);text-decoration:underline;text-decoration-thickness:2px;
     }
     #workshop button:enabled:hover {box-shadow:0 0 0 2px var(--hit-line)}
   }

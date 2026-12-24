@@ -50,7 +50,7 @@ export function mount(root,refresh){
   const W=Math.max(w*1.7,28),depth=Math.max(D+8,30),H=Math.max(b+h+2,L+2,12)
   r.clear()
   shell(r,W,depth,H)
-  r.add(new T.BoxGeometry(w+.5,h+.5,.12),r.mat('#141d28'),0,b+h/2,.08)
+  r.add(new T.BoxGeometry(w+.5,h+.5,.12),r.mat('#1b2430'),0,b+h/2,.08)
   r.add(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:slide('chart',16/9),toneMapped:false}),0,b+h/2,.18,false)
   if(lost){
    // Project the camera and tripod outline from the lens and clip it to the image.
@@ -58,7 +58,7 @@ export function mount(root,refresh){
    const shade=points=>{
     const o=new T.Shape()
     points.forEach(([X,Y],i)=>o[i?'lineTo':'moveTo']((x+X)*k2,L+(Y-L)*k2))
-    r.add(new T.ShapeGeometry(o),new T.MeshBasicMaterial({color:'#05080c',clippingPlanes:clip,side:T.DoubleSide}),0,0,.22,false)
+    r.add(new T.ShapeGeometry(o),new T.MeshBasicMaterial({color:'#1b2430',clippingPlanes:clip,side:T.DoubleSide}),0,0,.22,false)
    }
    shade([[-.44,5.1],[.44,5.1],[.44,TALL],[-.44,TALL]]);shade([[-.8,5.4],[-.4,5.4],[-.4,6],[-.8,6]]);shade([[-.12,0],[.12,0],[.16,5.1],[-.16,5.1]])
    for(const s of [-1,1])shade([[s*1.2,0],[s*1.05,0],[s*.04,5],[s*-.1,5]])
@@ -66,15 +66,15 @@ export function mount(root,refresh){
   const corners=[[-w/2,b],[w/2,b],[w/2,b+h],[-w/2,b+h]].map(([X,Y])=>[X,Y,.2]),pos=[]
   corners.forEach((q,i)=>pos.push(0,L,D,...q,...corners[(i+1)%4]))
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
-  r.add(g,new T.MeshBasicMaterial({color:inside?'#3d93e6':'#e0862c',transparent:true,opacity:.17,side:T.DoubleSide,depthWrite:false}),0,0,0,false)
-  for(const q of corners)line(r,[[0,L,D],q],inside?'#1d5fae':'#a65310')
-  r.add(new T.BoxGeometry(1.8,.65,1.5),r.mat('#f0f2f4'),0,L,D+.85)
+  r.add(g,new T.MeshBasicMaterial({color:inside?'#56a9e8':'#b4401f',transparent:true,opacity:.17,side:T.DoubleSide,depthWrite:false}),0,0,0,false)
+  for(const q of corners)line(r,[[0,L,D],q],inside?'#1255a8':'#b4401f')
+  r.add(new T.BoxGeometry(1.8,.65,1.5),r.mat('#eff7ff'),0,L,D+.85)
   r.add(new T.CylinderGeometry(.24,.24,.3,20),r.mat('#1b2430'),0,L,D+.02).rotation.x=Math.PI/2
-  if(L>6)r.add(new T.CylinderGeometry(.08,.08,H-L,10),r.mat('#59636f'),0,(H+L)/2,D+.85)
-  else r.add(new T.BoxGeometry(2.4,Math.max(.1,L-.35),1.8),r.mat('#59636f'),0,(L-.35)/2,D+.9)
+  if(L>6)r.add(new T.CylinderGeometry(.08,.08,H-L,10),r.mat('#4f5d6d'),0,(H+L)/2,D+.85)
+  else r.add(new T.BoxGeometry(2.4,Math.max(.1,L-.35),1.8),r.mat('#4f5d6d'),0,(L-.35)/2,D+.9)
   tripod(r,x,p)
   status.textContent=behind?'The camera is behind the projector.':lost?'The camera casts a shadow.':'No shadow. The whole picture shows.'
-  status.style.color=lost?'#9d341e':'#135b51'
+  status.style.color=lost?'#b4401f':'#1255a8'
   const shift=L-(b+h/2)
   second.textContent=(behind?'It can’t block the picture from there.':lost?'Raise the projector, or move the camera to one side.':'')+(inside?'':' This projector position is outside the lens range below.')
   facts.replaceChildren()

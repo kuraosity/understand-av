@@ -18,6 +18,12 @@ if(cue){
  house.onclick=async()=>{await load();set(!!photo)}
  dark.onclick=()=>set(false)
  cue.hidden=false
+ // Wide screens get slowly moving lights, unless the visitor asked for less motion.
+ if(matchMedia('(min-width:1100px) and (prefers-reduced-motion:no-preference)').matches&&!navigator.connection?.saveData){
+  const go=()=>import('/stage-live.js').then(m=>m.start(show,cue.querySelector('.hold'))).catch(()=>{})
+  addEventListener('load',()=>setTimeout(go,1200),{once:true})
+  if(document.readyState==='complete')setTimeout(go,1200)
+ }
 }
 // A light drawing appears first. The full 3D room replaces it as it scrolls into view.
 const root=document.querySelector('[data-fitlab]')

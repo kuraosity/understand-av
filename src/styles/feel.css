@@ -1,0 +1,110 @@
+/* How the site responds. Loaded last, so every card, button, and link behaves the same way. */
+:root{--bar:72px;--ease:cubic-bezier(.2,0,.2,1);--quick:.16s;--card-ring:0 0 0 1px var(--beam),0 8px 24px #1255a81f}
+@media(max-width:760px){:root{--bar:60px}}
+
+@media screen{
+ /* Header */
+ body>header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:translate .24s var(--ease)}
+ body>header .bar{height:var(--bar)}
+ .tucked body>header:not(:focus-within){translate:0 -101%}
+ html{scroll-padding-top:var(--bar)}
+ #main-content{scroll-margin-top:240px}
+ #main-content:focus{outline:none}
+ .g4 .toc{top:calc(var(--bar) + 24px);max-height:calc(100vh - var(--bar) - 48px)}
+ .g4 .toc li a{transition:color var(--quick) var(--ease),border-color .28s var(--ease)}
+ .skip{z-index:30}
+
+ /* Topics menu */
+ .bar .pick{display:block;position:relative}
+ .bar .pick summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0;background:none;color:inherit;font:inherit;font-weight:560;cursor:pointer;list-style:none;border-radius:0}
+ .bar .pick summary::-webkit-details-marker{display:none}
+ .bar .pick summary::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 1.8px 1.8px 0;rotate:45deg;transition:rotate var(--quick) var(--ease),margin var(--quick) var(--ease)}
+ .bar .pick[open] summary::after{rotate:225deg;margin-top:3px}
+ .bar .pick summary.on{color:var(--signal);box-shadow:inset 0 -3px currentColor}
+ .bar .pick>div{position:absolute;top:calc(100% + 8px);left:-18px;min-width:210px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--white);box-shadow:0 14px 40px #1255a826}
+ .bar .pick>div a{display:block;padding:11px 14px;border-radius:8px;box-shadow:none!important;color:var(--ink)}
+ .bar .pick>div a[aria-current]{color:var(--signal);background:var(--mist)}
+
+ /* Where am I: shown when a link opens the page at its tool */
+ .tool-from{display:none}
+ .g4 .tool-from:has(~ #workshop:target){display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;max-width:none!important;margin:44px 0 -18px;padding:10px 0;font-size:15px;line-height:1.4;color:var(--slate)}
+ .tool-from b{font-weight:600;color:var(--ink)}
+ #workshop:target{scroll-margin-top:74px}
+
+ /* Menus and search open softly */
+ .bar .pick[open]>div,.bar details[open]>nav,dialog[open]{animation:arrive .16s var(--ease)}
+ dialog[open]::backdrop{animation:fade .16s linear}
+}
+@media screen and (max-width:760px){
+ #workshop:target{scroll-margin-top:90px}
+}
+@media screen and (min-height:560px){
+ #workshop.room-active .r3-host:not(:fullscreen){top:calc(var(--bar) + 8px);transition:top .24s var(--ease)}
+ .tucked #workshop.room-active .r3-host:not(:fullscreen){top:8px}
+}
+@keyframes arrive{from{opacity:0;translate:0 -6px}}
+@keyframes fade{from{opacity:0}}
+
+/* Buttons: one main style, one quiet style */
+@media screen{
+ main :is(button,.show-go a,.hp-buttons a,.file-links a,.next13 a,.actions a,.guide-nav>a),dialog button,.bar :is(button,summary){transition:color var(--quick) var(--ease),background-color var(--quick) var(--ease),border-color var(--quick) var(--ease),box-shadow var(--quick) var(--ease),scale .1s var(--ease)}
+ main :is(button:enabled,.show-go a,.hp-buttons a,.file-links [data-secondary],.next13 [data-secondary],.actions a,.guide-nav>a):active{scale:.98;filter:none}
+ .result-tools .done{opacity:1!important;background:var(--mist)!important;border-color:var(--beam)!important;color:var(--signal)!important}
+
+ #contact13 button[type=submit],.sent button{border-radius:100px!important}
+ /* Fields and sliders */
+ .fitlab input[type=range]{appearance:none;padding:0;height:44px;margin:0;background:none;cursor:pointer}
+ .fitlab input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:var(--signal)}
+ .fitlab input[type=range]::-moz-range-track{height:5px;border-radius:9px;background:var(--signal)}
+ .fitlab input[type=range]::-webkit-slider-thumb{appearance:none;width:23px;height:23px;margin-top:-9px;border:2px solid var(--white);border-radius:50%;background:var(--signal);box-shadow:0 0 0 1px var(--signal)}
+ .fitlab input[type=range]::-moz-range-thumb{width:21px;height:21px;border:2px solid var(--white);border-radius:50%;background:var(--signal);box-shadow:0 0 0 1px var(--signal)}
+ :is(input:not([type=range],[type=checkbox]),select,textarea){transition:border-color var(--quick) var(--ease),box-shadow var(--quick) var(--ease)}
+ input[type=range]::-webkit-slider-thumb{transition:box-shadow var(--quick) var(--ease)}
+}
+@media screen and (hover:hover) and (pointer:fine){
+ /* Main buttons deepen */
+ main :is(.show-go a:first-child,.file-links a[download],.next13 [data-primary],#contact13 button,.sent button,.challenge button:first-child,.result-tools button:first-child:not(.done),.sw-desk .sw-cut,.guide-nav>a:first-child):hover,
+ main button[aria-pressed=true]:enabled:hover{background:var(--deep)!important;border-color:var(--deep)!important;color:var(--white)!important;box-shadow:none!important}
+ /* Quiet buttons take a light tint */
+ main :is(.show-go a+a,.file-links [data-primary],.next13 [data-secondary],.actions a,.guide-nav>a:not(:first-child),.challenge button:not(:first-child),.result-tools button:not(:first-child)):hover,
+ main button[aria-pressed=false]:enabled:hover{background:var(--mist)!important;border-color:var(--beam)!important;color:var(--signal)!important;box-shadow:none!important;text-decoration:none!important}
+ .hp-case .hp-buttons a:first-child:hover{background:var(--mist)!important;text-decoration:none!important}
+ main .hp-files>a:hover{border-color:var(--line)!important;box-shadow:none!important}
+ .bar .pick>div a:hover{background:var(--mist);color:var(--signal)}
+ .bar .pick summary:hover{color:var(--signal);background:none;box-shadow:inset 0 -3px currentColor}
+
+ /* Cards: a soft line and shadow, and the title turns blue. Nothing jumps. */
+ main :is(.hp-tools>a,.shelf a,.rooms3 a,.toc-tool,.file-row){transition:border-color var(--quick) var(--ease),box-shadow var(--quick) var(--ease)}
+ main :is(.hp-tools>a,.shelf a,.rooms3 a,.toc-tool):hover,main .file-row:has([data-primary]:hover){translate:none!important;border-color:var(--beam)!important;box-shadow:var(--card-ring)!important}
+ .directory .shelf a:hover{background:var(--white)!important}
+ /* Cards without a frame show the same line around their picture */
+ main :is(.hp-lead,.hp-list>a,.more a,#guide-list a,.hero,.guideRow):hover{translate:none!important;box-shadow:none!important;background:none!important;text-decoration:none!important}
+ main :is(.hp-lead,.hp-list>a,.more a,#guide-list a,.hero,.guideRow) img{transition:box-shadow var(--quick) var(--ease)}
+ main :is(.hp-lead,.hp-list>a,.more a,#guide-list a,.hero,.guideRow):hover img{box-shadow:var(--card-ring)}
+ main .hp-topics a:hover{border-color:var(--beam)!important;box-shadow:var(--card-ring)!important}
+ .front .hp .hp-topics a:hover img{scale:none}
+ main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.hp-topics,.shelf,.rooms3,.more,#guide-list) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2{text-decoration:none!important}
+ main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.shelf,#guide-list) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2,main .more a:hover{color:var(--signal)!important;text-decoration:none!important}
+
+ :is(input:not([type=range],[type=checkbox]),select,textarea):enabled:hover:not(:focus){border-color:var(--signal)!important}
+ input[type=range]:enabled:hover::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--signal),0 0 0 7px #1255a821!important}
+ input[type=range]:enabled:hover::-moz-range-thumb{box-shadow:0 0 0 1px var(--signal),0 0 0 7px #1255a821!important}
+}
+
+/* A brief, soft change between pages in browsers that support it */
+@media (prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}
+}
+@media (prefers-reduced-motion:reduce){
+ body>header,.bar .pick summary::after,.g4 .toc li a,#workshop .r3-host{transition:none!important}
+ .bar .pick[open]>div,.bar details[open]>nav,dialog[open],dialog[open]::backdrop{animation:none}
+ main :is(button,a):active{scale:none!important}
+}
+@media screen{
+ .tool-from span{color:var(--slate)}
+ /* Phone menu: pages first, then topics */
+ .bar details:not(.pick) nav a:is(.active,[aria-current]){box-shadow:none;background:var(--mist);color:var(--signal)}
+ .bar details:not(.pick) nav a:nth-child(5){position:relative;margin-top:17px}
+ .bar details:not(.pick) nav a:nth-child(5)::before{content:"";position:absolute;left:0;right:0;top:-9px;height:1px;background:var(--line)}
+}

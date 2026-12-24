@@ -22,6 +22,8 @@ A direct-view LED wall makes the image with illuminated pixels. A projector send
 
 Projector brightness is measured in lumens. The larger the screen, the more that light spreads out. AVIXA’s community guide suggests [starting at about 100 lumens per square foot](https://xchange.avixa.org/posts/how-to-pick-the-proper-projector) of screen.
 
+<figure class="dia"><p class="dia-t">Two Ways to Make a Picture</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Source<small>Slides or camera</small></li><li class="wire">Video</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>Projector<small>Sends light</small></li><li class="wire hdmi">Open air</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Screen<small>Reflects it back</small></li></ol><figcaption>A projector needs a clear path to its screen. An LED wall makes its own light, so nothing can block the beam.</figcaption></figure>
+
 A 12 ft wide 16:9 image covers 81 square feet, so the first estimate is about 8,100 lumens. A dark room needs less. A bright room may need more than any projector you can rent, and that’s when LED makes sense.
 
 LED brightness is measured in nits. Most walls are far brighter than an indoor event needs, so operators turn them down. Ask how the picture looks at a low setting, because some walls lose smooth color there.

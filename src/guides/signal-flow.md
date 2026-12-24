@@ -9,7 +9,7 @@ source: "Yamaha, Basic audio signal flow"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [di-box, what-is-av, pa-system, slide-size]
@@ -22,6 +22,8 @@ Take a blank sheet and draw a box for each place a person expects to hear or see
 ## Separate What the Room Hears from What Gets Recorded
 
 [Yamaha’s introduction to signal flow](https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2) follows sound from the source through the system. On a conference desk, draw a second line wherever the signal splits. A working loudspeaker proves only that its own path works.
+
+<figure class="dia"><p class="dia-t">One Laptop, Two Destinations</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Laptop<small>Video clip</small></li><li class="wire">Sound</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Mixer<small>Splits the signal</small></li><li class="wire">Room send</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg>Speakers<small>In the room</small></li><li class="wire hdmi">Record send</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Recorder<small>A separate path</small></li></ol><figcaption>The mixer splits the sound. If the room is fine and the recording is silent, look at the second path.</figcaption></figure>
 
 For a rehearsal, put a spoken count on a presentation laptop. Ask the room operator to listen in the audience while a second person records ten seconds. Play the recording back through headphones. If it contains speech from the lectern but no count, the recorder captured at least one source. Follow the laptop channel into the recording mix before replacing the recorder.
 

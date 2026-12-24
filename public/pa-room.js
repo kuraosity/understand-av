@@ -80,17 +80,17 @@ function draw(c,canvas,mode,a,b,coverage){
   poly(colors[1],[x,z+d,y],[x+l,z+d,y],[x+l,z+d,y+t],[x,z+d,y+t])
   slab(x,z,y+t,l,d,colors[2])
  }
- const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#e0e8ef');bg.addColorStop(1,'#fffcf7')
+ const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#d8e3ee');bg.addColorStop(1,'#ffffff')
  c.fillStyle=bg;c.fillRect(0,0,w,h)
- slab(-X,0,0,2*X,Z,'#d3d9da')
- for(let i=1;i<9;i++)line('#c4cbcc',.8,[-X,i*sz],[X,i*sz])
+ slab(-X,0,0,2*X,Z,'#d8e3ee')
+ for(let i=1;i<9;i++)line('#d8e3ee',.8,[-X,i*sz],[X,i*sz])
  const spread=Math.tan(coverage*Math.PI/360),edge=Math.min(X,spread*Z),reach=edge/spread
- poly('#acd6fb',[0,0],[edge,reach],[edge,Z],[-edge,Z],[-edge,reach])
- for(const sign of [-1,1])line('#155eb8',1.7,[0,0],[sign*edge,reach])
- line('#30527b',1,[0,0],[0,Z],[4,4])
- line('#8b4218',1.6,[0,0],[b,a],[5,3])
+ poly('#d8e3ee',[0,0],[edge,reach],[edge,Z],[-edge,Z],[-edge,reach])
+ for(const sign of [-1,1])line('#1255a8',1.7,[0,0],[sign*edge,reach])
+ line('#1255a8',1,[0,0],[0,Z],[4,4])
+ line('#b4401f',1.6,[0,0],[b,a],[5,3])
  const u=Math.min(sx,sz)
- const ink=['#17293c','#263d53','#486278']
+ const ink=['#1255a8','#1255a8','#1255a8']
  solid(-.55*u,0,0,1.1*u,.48*u,.09*u,ink)
  solid(-.065*u,.12*u,0,.13*u,.15*u,1.2*u,ink)
  solid(-.46*u,-.38*u,1.1*u,.92*u,.8*u,1.42*u,ink)
@@ -98,7 +98,7 @@ function draw(c,canvas,mode,a,b,coverage){
   for(const [height,radius] of [[1.6,.31],[2.2,.14]]){
    const [x,y]=point(0,.43*u,height*u)
    c.beginPath();c.ellipse(x,y,radius*u*scale*cos,radius*u*scale*lift,0,0,2*Math.PI)
-   c.fillStyle='#0d1c2d';c.fill();c.strokeStyle='#889eb7';c.lineWidth=ratio;c.stroke()
+   c.fillStyle='#1255a8';c.fill();c.strokeStyle='#7c8ea1';c.lineWidth=ratio;c.stroke()
   }
  }
  const seats=[],targets=[]
@@ -112,15 +112,15 @@ function draw(c,canvas,mode,a,b,coverage){
  seats.sort(([x,z],[xx,zz])=>(z-zz)*cos+(x-xx)*sin)
  for(const [x,z] of seats){
   const selected=x===b&&z===a
-  const palette=selected?['#873417','#bd501c','#ffc27e']:Math.abs(x)<=spread*z+1e-8?['#1e4e85','#2564a5','#609bd2']:['#47596a','#6d7c88','#a5b0ba']
-  slab(x-.34*u,z-.23*u,.01,.74*u,.65*u,'#10253733')
+  const palette=selected?['#b4401f','#b4401f','#8fd0ff']:Math.abs(x)<=spread*z+1e-8?['#1255a8','#1255a8','#1255a8']:['#1255a8','#7c8ea1','#7c8ea1']
+  slab(x-.34*u,z-.23*u,.01,.74*u,.65*u,'#1255a833')
   solid(x-.3*u,z-.28*u,.03*u,.6*u,.56*u,.29*u,palette)
   solid(x-.3*u,z+.18*u,.32*u,.6*u,.11*u,.42*u,palette)
   const [cx,cy]=point(x,z,.36*u)
   targets.push({x:cx,y:cy,offset:x,forward:z})
  }
  const [cx,cy]=point(b,a,.36*u)
- for(const [color,width] of [['white',5],['#a13b0a',2]]){
+ for(const [color,width] of [['white',5],['#b4401f',2]]){
   c.beginPath();c.arc(cx,cy,Math.max(7*ratio,.63*u*scale),0,Math.PI*2)
   c.lineWidth=width*ratio;c.strokeStyle=color;c.stroke()
  }

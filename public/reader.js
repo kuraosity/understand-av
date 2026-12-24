@@ -31,6 +31,12 @@
    const note=document.createElement('div')
    note.className='practice'
    const hints={
+    'live-streaming':'Add a second backup stream at the same bitrate. Is there still room to spare?',
+    'hybrid-events':'Fix the setup, then break one path on purpose. Who would notice first?',
+    'event-power':'Add one coffee urn. How many lights would you have to remove to make room for it?',
+    'video-switchers':'Run the show once with Cut and once with Auto. Which one suits a live talk?',
+    'show-calling':'Call the standby on the very first line, then try it one line before the cue. Which is easier for the crew?',
+    'captions':'Try 200 seats, then 500, then 1,000. Does the number of receivers grow at the same rate?',
     'breakout-rooms':'Add two minutes to the walk. Does the operator run out of time while walking or while setting up?',
     'venue-walkthrough':'Try a 60-minute window with 15 minutes for delivery, 35 for setup, and 20 for testing. Which task crosses the deadline?',
     'audio-mixers':'Use the arrow keys to move the fader by 1 dB. Watch which send stays at unity.',
@@ -56,7 +62,7 @@
    tip.textContent=hints[workshop.dataset.topic]
    bear.src='/bear.svg';bear.alt='';bear.loading='lazy'
    note.append(bear,tip)
-   if(workshop.dataset.topic==='terms')workshop.before(note)
+   if(workshop.dataset.topic==='terms')(article.querySelector('.tool-from')||workshop).before(note)
    else workshop.after(note)
   }
  }
@@ -118,7 +124,7 @@
 // The 3D room is the main view. Wide screens open it on approach. Phones tap the picture.
 function addPoster(box){
  const open=box.querySelector(':scope>button[aria-expanded]')
- const [src,text]={'projection-screen-size':['/screen-room.webp','Open the 3D room'],'pa-system':['/pa-room.webp','Open the 3D room'],'led-vs-projection':['/throw-room.webp','Open the 3D room'],'stage-lighting':['/light-room.webp','Open the 3D stage'],uplighting:['/uplight-room.webp','Open the 3D wall'],'stage-plot':['/plot-room.webp','Open the 3D stage']}[box.dataset.topic]||[]
+ const [src,text]={'projection-screen-size':['/screen-room.webp','Open the 3D room'],'pa-system':['/pa-room.webp','Open the 3D room'],'led-vs-projection':['/throw-room.webp','Open the 3D room'],'video-switchers':['/switch-room.webp','Open the 3D room'],'stage-lighting':['/light-room.webp','Open the 3D stage'],uplighting:['/uplight-room.webp','Open the 3D wall'],'stage-plot':['/plot-room.webp','Open the 3D stage']}[box.dataset.topic]||[]
  if(!open||!src||window.UAV_PREVIEW_INDEX)return
  const img=new Image(800,450)
  img.src=src;img.alt='';img.loading='lazy'
@@ -231,12 +237,12 @@ function addWorkshopView(box,fields,out){
    const sx=x+b*scale,sy=y-a*scale
    // Only calculated coordinates enter the SVG.
    frame.innerHTML=`<svg viewBox="0 0 360 184" aria-hidden="true">
-    <path d="M${x} ${y} L${x-dx} ${y-dy} A131 131 0 0 1 ${x+dx} ${y-dy}Z" fill="#d7ebff" stroke="#0756c9" stroke-width="1.6"/>
-    <path d="M180 158V12 M180 ${sy}H${sx}" stroke="#537390" stroke-dasharray="4 4" fill="none"/>
-    <path d="M180 158L${sx} ${sy}" stroke="#08254b" stroke-width="2"/>
-    <rect x="169" y="154" width="22" height="12" rx="2" fill="#09264c"/>
-    <circle cx="${sx}" cy="${sy}" r="6" fill="#a43d04" stroke="white" stroke-width="2"/>
-    <g font-size="12" fill="#09264c" font-weight="650"><text x="180" y="181" text-anchor="middle">Speaker</text><text x="${sx+9}" y="${sy-7}">Seat</text></g></svg>`
+    <path d="M${x} ${y} L${x-dx} ${y-dy} A131 131 0 0 1 ${x+dx} ${y-dy}Z" fill="#eff7ff" stroke="#1255a8" stroke-width="1.6"/>
+    <path d="M180 158V12 M180 ${sy}H${sx}" stroke="#1255a8" stroke-dasharray="4 4" fill="none"/>
+    <path d="M180 158L${sx} ${sy}" stroke="#1255a8" stroke-width="2"/>
+    <rect x="169" y="154" width="22" height="12" rx="2" fill="#1255a8"/>
+    <circle cx="${sx}" cy="${sy}" r="6" fill="#b4401f" stroke="white" stroke-width="2"/>
+    <g font-size="12" fill="#1255a8" font-weight="650"><text x="180" y="181" text-anchor="middle">Speaker</text><text x="${sx+9}" y="${sy-7}">Seat</text></g></svg>`
    frame.append(el('div','Top view · The shaded sector shows the nominal angle, not a distance limit.','diagram-note'))
   }else if(topic==='confidence-monitor'){
    for(const [i,name] of ['Audience','Presenter','Recorder'].entries()){
@@ -257,7 +263,7 @@ function addWorkshopView(box,fields,out){
   for(const event of ['input','change','click'])box.addEventListener(event,draw)
   draw()
  }
- if(topic==='terms'||box.querySelector('[aria-pressed]'))return
+ if(topic==='terms'||topic==='show-calling'||box.querySelector('[aria-pressed]'))return
  const bar=el('div','','result-tools')
  const copy=el('button',topic==='av-rfp'||topic==='av-technician'?'Copy Draft':'Copy Results')
  copy.type='button'
@@ -279,7 +285,7 @@ function addWorkshopView(box,fields,out){
    return name+' — '+value
   })
   const text=[box.getAttribute('aria-label'),'For education only. Visuals are not to scale. Verify all results before use.',...lines,'',out.innerText,'','https://understandav.com'+(window.UAV_PREVIEW_INDEX?location.hash.slice(1).split('#')[0]:location.pathname)].join('\n')
-  try{await navigator.clipboard.writeText(text);msg.textContent='Copied to clipboard.'}
+  try{await navigator.clipboard.writeText(text);msg.textContent='Copied to clipboard.';const was=copy.textContent;copy.textContent='Copied';copy.classList.add('done');copy.disabled=true;setTimeout(()=>{copy.textContent=was;copy.classList.remove('done');copy.disabled=false},1600)}
   catch{
    const field=el('textarea','')
    field.readOnly=true;field.value=text;field.setAttribute('aria-label','Tool summary')
@@ -287,4 +293,39 @@ function addWorkshopView(box,fields,out){
    msg.textContent='Select and copy the summary below.'
   }
  }
+}
+
+// Mark the current section in the contents rail.
+{
+ const links=[...document.querySelectorAll('.toc li a')],heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))))
+ if(links.length&&heads.every(Boolean)){
+  let wait=0
+  const mark=()=>{wait=0;const at=heads.findLastIndex(h=>h.getBoundingClientRect().top<innerHeight*.35);links.forEach((a,i)=>i===at?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
+  addEventListener('scroll',()=>{wait||=requestAnimationFrame(mark)},{passive:true});mark()
+ }
+}
+
+// The header stays in reach. On phones it steps aside while reading down and returns on the way up.
+{
+ const root=document.documentElement,phone=matchMedia('(max-width:760px)'),calm=matchMedia('(prefers-reduced-motion:reduce)')
+ let last=scrollY,ready=false,wait=0
+ const settle=()=>{last=scrollY;ready=true}
+ addEventListener('load',()=>setTimeout(settle,600))
+ const move=()=>{
+  wait=0
+  const y=scrollY,by=y-last
+  if(!ready)return
+  if(Math.abs(by)<6)return
+  last=y
+  root.classList.toggle('tucked',phone.matches&&by>0&&y>140&&!document.querySelector('header details[open]'))
+ }
+ addEventListener('scroll',()=>{wait||=requestAnimationFrame(move)},{passive:true})
+ phone.addEventListener('change',()=>root.classList.remove('tucked'))
+ // Links within a page glide. Links from another page open in place at once.
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href*="#"]')
+  if(!a||calm.matches||e.ctrlKey||e.metaKey||a.pathname!==location.pathname||a.origin!==location.origin)return
+  root.style.scrollBehavior='smooth'
+  setTimeout(()=>root.style.scrollBehavior='',1500)
+ })
 }

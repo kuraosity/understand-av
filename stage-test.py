@@ -30,6 +30,6 @@ with sync_playwright() as w:
     for x in get('input').all():x.fill('<i>test</i>')
     assert 'ready' in out() and get('output i').count()==0
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   get('button').click();assert start in out()
+   get('button').last.click();assert start in out()
   assert not errors,errors
   print(width,'stage passed')
