@@ -1,3 +1,12 @@
+// Workshop links go straight to the room. Other visits keep the button.
+// The offline preview cannot load modules, so it stays closed there.
+function openFromLink(toggle){
+ if(window.UAV_PREVIEW_INDEX)return
+ const check=()=>{if(toggle.isConnected&&location.hash==='#workshop'&&toggle.getAttribute('aria-expanded')==='false')toggle.click()}
+ if(document.readyState==='complete')check()
+ else document.addEventListener('DOMContentLoaded',check,{once:true})
+ window.addEventListener('hashchange',check)
+}
 customElements.define('audio-lab',class extends HTMLElement{
  connectedCallback(){
  const topic=this.dataset.topic
@@ -27,7 +36,8 @@ customElements.define('audio-lab',class extends HTMLElement{
   toggle.setAttribute('aria-expanded','false')
   toggle.textContent='View in 3D'
   panel.hidden=true
-  this.querySelector('.resetlab').after(toggle,panel)
+  // Picture first, with the sliders underneath.
+  this.querySelector('label').before(toggle,panel)
   toggle.onclick=async()=>{
    if(!model){
     toggle.disabled=true
@@ -35,7 +45,7 @@ customElements.define('audio-lab',class extends HTMLElement{
      const {mount}=await import('/pa-room.js')
      model=mount(panel,sliders)
     }catch{
-     panel.textContent='3D unavailable. Use the angle diagram above.'
+     panel.textContent='3D unavailable. Use the angle diagram below.'
      panel.hidden=false
      toggle.textContent='Retry 3D'
      return
@@ -47,6 +57,7 @@ customElements.define('audio-lab',class extends HTMLElement{
    toggle.textContent=panel.hidden?'View in 3D':'Close 3D'
    refresh()
   }
+  openFromLink(toggle)
  }
  const refresh=()=>{
  if(quiz){out.textContent='Select an action to see the reasoning.';return}

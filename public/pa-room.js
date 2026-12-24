@@ -2,10 +2,10 @@
 export function mount(root,sliders){
  root.className='projection-room'
  root.innerHTML=`<h3>Which Seats Fall Inside?</h3>
- <p>Tap an empty chair or use the distance sliders above. Compare the same seat with two different horizontal angles.</p>
- <div class="room-views" role="group" aria-label="Camera view"><button type="button">Room</button><button type="button">Overhead</button><button type="button">Reverse angle</button></div>
+ <p>Tap an empty chair or use the distance sliders below. Compare the same seat with two different horizontal angles.</p>
  <div class="scale-note">Educational model only · Not to scale</div>
  <canvas class="pa-canvas" role="img" aria-label="Speaker and empty seats"></canvas>
+ <div class="room-views" role="group" aria-label="Camera view"><button type="button">Room</button><button type="button">Overhead</button><button type="button">Reverse angle</button></div>
  <p role="status"></p>
  <div class="pa-compare"><button type="button">60° pattern<span></span></button><button type="button">90° pattern<span></span></button></div>
  <small>Blue shows the nominal horizontal angle. The ring marks your seat. Sound continues beyond the lines. This example cannot predict loudness, speech clarity, or safe listening levels. It omits vertical coverage, reflections and other speakers.</small>`

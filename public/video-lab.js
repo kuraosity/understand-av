@@ -1,3 +1,12 @@
+// Workshop links go straight to the room. Other visits keep the button.
+// The offline preview cannot load modules, so it stays closed there.
+function openFromLink(toggle){
+ if(window.UAV_PREVIEW_INDEX)return
+ const check=()=>{if(toggle.isConnected&&location.hash==='#workshop'&&toggle.getAttribute('aria-expanded')==='false')toggle.click()}
+ if(document.readyState==='complete')check()
+ else document.addEventListener('DOMContentLoaded',check,{once:true})
+ window.addEventListener('hashchange',check)
+}
 customElements.define('video-lab',class extends HTMLElement{
  connectedCallback(){
  const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US')
@@ -63,7 +72,8 @@ customElements.define('video-lab',class extends HTMLElement{
    open.setAttribute('aria-expanded','false')
    const panel=document.createElement('div')
    panel.hidden=true
-   reset.after(open,panel)
+   // Picture first, with the calculator fields underneath.
+   this.querySelector('.labgrid').before(open,panel)
    open.onclick=async()=>{
      if(!view){
        open.disabled=true
@@ -78,10 +88,12 @@ customElements.define('video-lab',class extends HTMLElement{
        }finally{open.disabled=false}
      }
      panel.hidden=!panel.hidden
+     this.classList.toggle('room-active',!panel.hidden)
      open.setAttribute('aria-expanded',String(!panel.hidden))
      open.textContent=panel.hidden?'View in 3D':'Close 3D'
      refresh()
    }
+   openFromLink(open)
  }
  const refresh=()=>{
  convert()

@@ -34,7 +34,7 @@
     'venue-walkthrough':'Try a 60-minute window with 15 minutes for delivery, 35 for setup, and 20 for testing. Which task crosses the deadline?',
     'audio-mixers':'Use the arrow keys to move the fader by 1 dB. Watch which send stays at unity.',
     'color-temperature':'Use the arrow keys in 100 K steps. Match both values, then change just the camera setting.',
-    'pa-system':'Choose View in 3D. With the seat 5 units forward and 3 to the side, compare 60° and 90° patterns. Why does the same seat change categories?',
+    'pa-system':'In the 3D view, with the seat 5 units forward and 3 to the side, compare 60° and 90° patterns. Why does the same seat change categories?',
     'stage-plot':'Switch to the performer’s view. Check that the moderator stays in the same physical chair.',
     'stage-lighting':'Mark the lectern Even and the crossing Shadow. After adjusting the lighting, which two positions would you test again?',
     'paths':'Switch between the room and the remote guest. Check where the two audio paths diverge.',
@@ -44,7 +44,7 @@
     'led-vs-projection':'Set a 5 m image width and a 6 m lens distance with a 1.4–2.0 lens. How far back would the lens need to move to enter the range?',
     'dmx-lighting':'Start at 25 with 40 fixtures. Change each fixture from 12 to 14 channels. Which fixture is the first that cannot fit entirely in this universe?',
     'led-pixel-pitch':'For square cabinets, compare 8 columns by 4 rows with 8 by 5. Watch the empty space move from the sides to the top and bottom.',
-    'projection-screen-size':'Choose View in 3D and try the low ceiling. Switch to the narrower image, then check the back row. What did you gain and what became harder to see?',
+    'projection-screen-size':'In the 3D view, try the low ceiling. Switch to the narrower image, then check the back row. What did you gain and what became harder to see?',
     'slide-size':'Switch from Fit to Fill. Which edges would lose a sponsor logo?',
     'signal-flow':'After choosing a response, name the first point where you would listen to the recording feed.',
     'feedback':'Before resetting, identify which speaker can still feed sound back to the microphone.'
@@ -239,7 +239,7 @@ function addWorkshopView(box,fields,out){
  copy.type='button'
  const msg=el('span','')
  msg.setAttribute('role','status')
- const reset=box.querySelector('button:not([aria-pressed])')
+ const reset=box.querySelector('button:not([aria-pressed],[aria-expanded])')
  bar.append(copy,reset,msg)
  box.append(bar)
  const clear=()=>{msg.textContent='';bar.querySelector('textarea')?.remove()}

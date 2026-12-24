@@ -2,14 +2,14 @@
 export function mount(root,refresh){
  root.className='projection-room'
  root.innerHTML=`<h3>Screen in the Room</h3>
- <p>Compare 12 ft and 10 ft images under a 10 ft ceiling. Both examples reset the room and keep the bottom edge 4 ft above the floor.</p>
- <div class="labgrid">${['Room width','Room depth','Ceiling height'].map((label,i)=>'<label>'+label+' <span></span><input type="number" required step="any" value="'+[32,40,14][i]+'"></label>').join('')}</div>
- <div class="room-views" role="group" aria-label="Camera view"><button type="button">Room</button><button type="button">Back row</button><button type="button">Front elevation</button></div>
  <div class="scale-note">Educational model only · Not to scale</div>
  <canvas role="img" aria-label="Room model" style="display:block;width:100%;height:auto;aspect-ratio:1.38;border-radius:14px;touch-action:pan-y"></canvas>
- <div class="room-turn"><button type="button" aria-label="Rotate left">−15°</button> <button type="button" aria-label="Rotate right">+15°</button> <span>Drag to rotate</span></div>
+ <div class="room-turn"><button type="button" aria-label="Rotate left −15°">−15°</button> <button type="button" aria-label="Rotate right +15°">+15°</button> <span>Drag to rotate</span></div>
+ <div class="room-views" role="group" aria-label="Camera view"><button type="button">Room</button><button type="button">Back row</button><button type="button">Front elevation</button></div>
  <div class="room-views challenge"><button type="button">Try a low ceiling</button><button type="button">Try a narrower image</button></div>
- <p role="status"></p><small></small>`
+ <p role="status"></p><small></small>
+ <p>The two examples compare 12 ft and 10 ft images under a 10 ft ceiling. Both reset the room and keep the bottom edge 4 ft above the floor.</p>
+ <div class="labgrid">${['Room width','Room depth','Ceiling height'].map((label,i)=>'<label>'+label+' <span></span><input type="number" required step="any" value="'+[32,40,14][i]+'"></label>').join('')}</div>`
  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d')
  if(!ctx)throw Error('Canvas unavailable')
  const inputs=[...root.querySelectorAll('input')],tabs=[...root.querySelectorAll('[aria-label="Camera view"] button')]
@@ -26,7 +26,7 @@ export function mount(root,refresh){
  new ResizeObserver(render).observe(canvas)
  const trials=root.querySelectorAll('.challenge button')
  trials.forEach((button,i)=>button.onclick=()=>{
-  const fields=root.closest('video-lab').querySelectorAll('.labgrid input,.labgrid select')
+  const fields=root.closest('video-lab').querySelectorAll(':scope>.labgrid :is(input,select)')
   const k=unit==='ft'?1:0.3048
   fields[0].value=+((i?10:12)*k).toFixed(6)
   fields[2].value='16:9'
@@ -49,7 +49,7 @@ export function mount(root,refresh){
   const [W,D,H]=inputs.map(e=>+e.value/scale)
   const w=width/scale,h=height/scale,b=bottom/scale
   const bad=inputs.find(el=>!el.validity.valid)
-  const error=!ok?'Check the image dimensions above.':bad?'Enter '+bad.parentElement.firstChild.textContent.trim().toLowerCase()+' between '+bad.min+' and '+bad.max+' '+u+'.':''
+  const error=!ok?'Check the image dimensions below.':bad?'Enter '+bad.parentElement.firstChild.textContent.trim().toLowerCase()+' between '+bad.min+' and '+bad.max+' '+u+'.':''
   canvas.hidden=!!error;canvas.style.display=error?'none':'block'
   turn.hidden=!!error||mode!==0
   tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===mode)))
@@ -71,8 +71,9 @@ export function mount(root,refresh){
  return {update,reset(){unit='ft';mode=0;yaw=29;inputs.forEach(el=>el.value=el.defaultValue)}}
 }
 
-function draw(c,canvas,{W,D,H,w,h,b},mode,yaw){
- const r=Math.min(devicePixelRatio||1,2),A=canvas.width=Math.round(canvas.clientWidth*r),B=canvas.height=Math.round(A/1.38)
+// The homepage preview reuses this drawing with its own canvas shape.
+export function draw(c,canvas,{W,D,H,w,h,b},mode,yaw,aspect=1.38){
+ const r=Math.min(devicePixelRatio||1,2),A=canvas.width=Math.round(canvas.clientWidth*r),B=canvas.height=Math.round(A/aspect)
  const eye=mode===1,front=mode===2,angle=front?0:yaw*Math.PI/180,s=Math.sin(angle),q=Math.cos(angle)
  const pitch=front?0:0.49,sp=Math.sin(pitch),cp=Math.cos(pitch)
  const depth=front?0:D,top=Math.max(H,b+h),wide=Math.max(W,w)

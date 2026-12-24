@@ -2,6 +2,7 @@
 import './style.css'
 import '../styles/home.css'
 import '../styles/interactions.css'
+import '../styles/updates.css'
 import {topics} from '../lib/topics'
 import {posts, categoryPosts, relatedPosts} from '../lib/content'
 export function getStaticPaths(){
@@ -20,7 +21,7 @@ export function getStaticPaths(){
 const {title,p,category,copy}=Astro.props as any
 const home=Astro.url.pathname==='/'
 const guide=(slug:string)=>posts.find(g=>g.slug===slug)!
-import {tools,workshops} from '../lib/workshops'
+import {tools,workshops,questions} from '../lib/workshops'
 const dateLabel=(value:string)=>new Date(value+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',dateStyle:'long'})
 const experiment=process.env.UAV_EXPERIMENT==='yes' && process.env.CONTEXT!=='production'
 const contact=Astro.url.pathname==='/contact/'
@@ -92,12 +93,12 @@ const terms=[
  ['run-of-show','Cue','A timed or triggered action.']
 ]
 const spotlights=[
- ['projection-screen-size','3D · Video','Will the screen fit?','Try a lower ceiling and check the view from the back row.'],
+ ['event-av-cost','Event Planning','What will the AV cost?','Change the crew, hours, and breakout rooms to see the subtotal move.'],
  ['pa-system','3D · Audio','Is the seat inside the angle?','Pick a seat and compare 60° and 90° speaker patterns.'],
  ['led-pixel-pitch','Video','Will the slides fit the wall?','Change the cabinet layout to see where a 16:9 slide leaves gaps.'],
  ['signal-flow','Audio','What’s missing from the recording?','Trace a missing laptop feed from the room to the recorder.']
 ]
-const reserved=new Set(['conference-av','venue-walkthrough',...spotlights.map(t=>t[0]),...terms.map(t=>t[0]),...paths.flatMap(p=>p.slugs),...picks.map(g=>g.slug)])
+const reserved=new Set(['conference-av','venue-walkthrough','projection-screen-size',...spotlights.map(t=>t[0]),...terms.map(t=>t[0]),...paths.flatMap(p=>p.slugs),...picks.map(g=>g.slug)])
 const recent=posts.filter(g=>!reserved.has(g.slug)).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).slice(0,6)
 const index=cases.findIndex(g=>g.slug===p?.slug)
 const labels=['When a Laptop Can’t Be Shared','One Elevator, Two Deliveries','Who Answers the 10:12 Call?','When the Lower Bid Costs More','Stop Recording before the Panel','Which Screen Faces the Speaker?']
@@ -154,7 +155,7 @@ const schema={'@context':'https://schema.org','@graph':[
 <link rel="icon" href="/icon.png"/><meta property="og:title" content={title}/><meta property="og:url" content={url}/><meta property="og:type" content={p?'article':'website'}/><meta property="og:description" content={desc}/><meta property="og:image" content={pageImage}/><meta property="og:site_name" content="Understand AV"/><meta property="og:locale" content="en_US"/><meta name="twitter:title" content={title}/><meta name="twitter:image" content={pageImage}/><meta name="twitter:description" content={desc}/><meta name="twitter:card" content="summary_large_image"/>
 <meta name="google-adsense-account" content={publisher}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/>
 <script is:inline src="/choices.js" data-analytics={analytics&&!errorPage?'enabled':'disabled'} data-cmp={cmp&&!errorPage?'enabled':'disabled'}></script>
-<script is:inline src="/reader.js" defer></script>{(contact||directory)&&<script is:inline defer src="/visitor.js"></script>}<script is:inline src="/search.js" defer></script>{audioLab&&<script is:inline defer src="/audio-lab.js"></script>}{videoLab&&<script is:inline defer src="/video-lab.js"></script>}{stageLab&&<script is:inline defer src="/stage-lab.js"></script>}{planningLab&&<script is:inline defer src="/planning-lab.js"></script>}{basicsLab&&<script is:inline defer src="/basics-lab.js"></script>}{workshop&&!basicsLab&&!audioLab&&!videoLab&&!stageLab&&!planningLab&&<script is:inline defer src="/guide-tools.js"></script>}</head>
+<script is:inline src="/reader.js" defer></script>{home&&<script is:inline type="module" src="/fit-lab.js"></script>}{(contact||directory)&&<script is:inline defer src="/visitor.js"></script>}<script is:inline src="/search.js" defer></script>{audioLab&&<script is:inline defer src="/audio-lab.js"></script>}{videoLab&&<script is:inline defer src="/video-lab.js"></script>}{stageLab&&<script is:inline defer src="/stage-lab.js"></script>}{planningLab&&<script is:inline defer src="/planning-lab.js"></script>}{basicsLab&&<script is:inline defer src="/basics-lab.js"></script>}{workshop&&!basicsLab&&!audioLab&&!videoLab&&!stageLab&&!planningLab&&<script is:inline defer src="/guide-tools.js"></script>}</head>
 <body><a class="skip" href="#main-content">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/icon.png" width="40" height="40" alt=""/>Understand <span>AV</span></a>
 <nav aria-label="Main"><a href="/articles/" aria-current={Astro.url.pathname==="/articles/"?"page":undefined}>All Guides</a><a href="/tools/" aria-current={directory?"page":undefined}>Tools</a><a href="/#topics">Topics</a><a href="/downloads/" aria-current={downloads?"page":undefined}>Downloads</a><a href="/guides/av-glossary/">Glossary</a></nav>
 <button aria-label="Search guides" data-search-open><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></button>
@@ -173,13 +174,20 @@ const schema={'@context':'https://schema.org','@graph':[
 <section class="opening"><div><small class="edition">Live event production</small><h1>The World of AV, <em>Explained.</em></h1>
 <p>Learn how sound, video, and lighting work at live events. Explore a room in 3D, compare equipment, or plan your next show.</p>
 <div class="actions"><a href="/tools/">Explore tools&nbsp;→</a><a href="/articles/">Browse guides</a></div></div>
-<a class="scene" href="/guides/conference-av/"><img src="/conference-av-cover.webp" alt="" width="800" height="450" fetchpriority="high"/><strong>Plan AV for a conference&nbsp;→</strong></a></section>
+<div class="fitlab" data-fitlab role="group" aria-labelledby="fitlab-title">
+<div class="fitlab-stage"><img src="/projection-screen-size-cover.webp" alt="" width="800" height="450" fetchpriority="high"/><canvas role="img" aria-label="Room model" hidden></canvas></div>
+<div class="fitlab-body"><h2 id="fitlab-title">Will the Screen Fit?</h2><p class="fitlab-result" role="status">Clears the ceiling by 3.25 ft</p>
+<fieldset disabled><legend class="sr">Room settings</legend>
+<label>Ceiling height <b>14 ft</b><input type="range" min="8" max="20" step="0.5" value="14" autocomplete="off"/></label>
+<label>Image width <b>12 ft</b><input type="range" min="8" max="20" step="0.5" value="12" autocomplete="off"/></label>
+<div class="fitlab-views"><button type="button" aria-pressed="true">Room</button><button type="button" aria-pressed="false">Back row</button></div></fieldset>
+<a href="/guides/projection-screen-size/#workshop">Open the full tool&nbsp;→</a><small>16:9 image, 4 ft above the floor. For education only. Not to scale.</small></div></div></section>
 {experiment&&<div class="quick13"><strong>Start with a task</strong><a href="/guides/event-av-cost/#workshop">Build a budget&nbsp;→</a><a href="/guides/compare-av-quotes/#workshop">Compare quotes&nbsp;→</a><a href="/guides/venue-walkthrough/#workshop">Time a load-in&nbsp;→</a></div>}
 <section id="tools"><div class="lineup"><h2>Try It Yourself</h2><a href="/tools/">All tools&nbsp;→</a></div>
 <div class="featured">{spotlights.map(([slug,kind,label,task])=><a href={guide(slug).href+'#workshop'}>
 <img src={cover(guide(slug))} width="400" height="225" alt="" loading="lazy"/>
 <small>{kind}</small><strong>{label}</strong><span>{task}</span></a>)}</div>
-<p class="model-note">For education only. Models are not to scale. Choose “View in 3D” inside either 3D workshop.</p></section>
+<p class="model-note">For education only. Models are not to scale.</p></section>
 <section class="homeBlock"><h2>Featured Guides</h2>
 <div class="homePicks">{picks.map(g=><a href={g.href} data-card>
 <img src={cover(g)} width="400" height="225" loading="lazy" alt=""/>
@@ -209,10 +217,11 @@ const schema={'@context':'https://schema.org','@graph':[
 <div class="file-links"><a data-secondary href={'/'+r.file} download={r.file} aria-label={'Download '+r.title+' ('+r.format+')'}>Download {r.format}&nbsp;↓</a>
 <a data-primary href={guide(r.slug).href} aria-label={'Read the guide for '+r.title}>Read the guide&nbsp;→</a></div>
 </section>)}</section>}
-{directory&&<section class="directory"><h1>AV Tools and Calculators</h1><p>Choose a task or browse by topic. Each tool opens inside a guide. For a room view, open Screen Dimensions or Speaker Coverage and select “View in 3D”.</p><Fragment set:html={lessonNotice}/>
-<div hidden id="filter13"><div class="chips13">{['All',...tasks].map(task=><button type="button" aria-pressed={task==='All'?'true':'false'}>{task}</button>)}</div><small role="status">30 workshops</small></div>
+{directory&&<section class="directory"><h1>AV Tools and Calculators</h1><p>Choose a task or browse by topic. Each tool opens inside a guide. Screen Dimensions and Speaker Coverage open with a 3D view of the room.</p><Fragment set:html={lessonNotice}/>
+<div hidden id="filter13"><h2 class="filter-label">By Task</h2><div class="chips13" role="group" aria-label="Filter by task">{['All',...tasks].map(task=><button type="button" aria-pressed={task==='All'?'true':'false'}>{task}</button>)}</div><small role="status">30 workshops</small></div>
+<h2 class="filter-label">By Topic</h2>
 <div class="actions">{topics.map(t=><a href={'#'+t.key}>{t.label}</a>)}</div>
-{topics.map(t=><section id={t.key}><h2>{t.label}</h2><div class="shelf">{categoryPosts(t.key).map(g=><a data-task={workshops[g.slug][1]} href={g.href+'#workshop'}><img alt="" src={cover(g)} width="160" height="90" loading="lazy"/>{tools[g.slug]}&nbsp;→</a>)}</div></section>)}</section>}
+{topics.map(t=><section id={t.key}><h2>{t.label}</h2><div class="shelf">{categoryPosts(t.key).map(g=><a data-task={workshops[g.slug][1]} href={g.href+'#workshop'}><img alt="" src={cover(g)} width="160" height="90" loading="lazy"/><div>{tools[g.slug]}&nbsp;→<small>{questions[g.slug]}</small></div></a>)}</div></section>)}</section>}
 
 
 
@@ -309,6 +318,6 @@ const schema={'@context':'https://schema.org','@graph':[
 </>}
 </main>
 <footer><div class="wrap"><strong>Understand AV</strong><p>The World of AV, Explained. <a href="/contact/?topic=correction">Send a Correction</a></p><div>{['articles','about','contact','editorial-standards','privacy','cookies','terms'].map(k=><a href={'/'+k+'/'}>{k==='articles'?'All Guides':k.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}</a>)}</div><a class="privacy-link" href="/cookies/#preferences">Privacy Choices</a> <button class="privacy-link" data-analytics-open aria-controls="analytics-choices" hidden type="button">Analytics choices</button><p>© 2026 Understand AV · A Kuraosity project</p></div></footer><section id="analytics-choices" class="analytics-choice" data-analytics-panel hidden aria-label="Analytics choices">
-<div><button type="button" class="dismiss" data-analytics-close aria-label="Close analytics choices">×</button><strong>Optional analytics</strong><p>Allow Google Analytics cookies to help us understand which guides people read? You can change this in the footer. Advertising choices are separate. <a href="/privacy/">Privacy policy</a></p><p data-analytics-status role="status">Analytics off until you allow it.</p></div>
+<div><button type="button" class="dismiss" data-analytics-close aria-label="Close analytics choices">×</button><strong>Optional analytics</strong><p>Allow Google Analytics cookies to help us see which guides people read? Change this anytime in the footer. Ad choices are separate. <a href="/privacy/">Privacy policy</a></p><p data-analytics-status role="status">Analytics off until you allow it.</p></div>
 <div class="analytics-actions"><button type="button" data-analytics-no aria-pressed="false">Decline analytics</button><button type="button" data-analytics-yes aria-pressed="false">Allow analytics</button></div>
 </section></body></html>
