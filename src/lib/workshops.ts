@@ -131,12 +131,12 @@ export const workshops:Record<string,[string,string,string]>={
   "stage-plot"
  ],
  "stage-plot": [
-  "Stage layout",
+  "Stage plot in 3D",
   "Plan",
   "stage-lighting"
  ],
  "uplighting": [
-  "Uplight spacing",
+  "Uplighting in 3D",
   "Calculate",
   "dmx-lighting"
  ],

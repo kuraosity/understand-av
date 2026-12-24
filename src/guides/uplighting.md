@@ -9,7 +9,7 @@ source: "CHAUVET Professional, WELL Fit fixture specifications"
 url: "https://chauvetprofessional.com/product/well-fit/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [stage-lighting, color-temperature, venue-walkthrough]
@@ -30,6 +30,12 @@ Mark the entrance view and the likely photographer position. If the backdrop is 
 Ask the lighting team to demonstrate two fixtures on the actual surface with the expected house lights on. Start with the desired color and compare two distances between fixtures. Look for a dark valley between beams, a hot spot near the floor, or a bright patch on the ceiling.
 
 Take a photo from the entrance for each option using consistent camera settings. Label the images with the wall section, fixture model, and spacing. The photo is a comparison aid. Make the final color decision in the room.
+
+## Move the Lights before You Add More
+
+Two things change how the pools of light meet: the space between fixtures and their distance from the wall. Move two lights closer together and the dark gap fills in. Move both farther from the wall and each pool spreads wider and softer, but the lights take up floor space where guests walk.
+
+Try both in the 3D wall above. Then switch to the dark curtain. The spacing hasn’t changed, but most of the color is gone. If your room has dark drape, ask about a lighter fabric before you order more fixtures.
 
 ## Plan for a Room Change
 

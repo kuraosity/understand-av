@@ -99,7 +99,9 @@ const rooms3d=[
  ['projection-screen-size','/screen-room.webp','Will the Screen Fit?','Set the ceiling and image size, then sit in the back row.'],
  ['pa-system','/pa-room.webp','Which Seats Does the Speaker Cover?','Aim a speaker and watch the sound reach each row.'],
  ['led-vs-projection','/throw-room.webp','Will the Camera Block the Beam?','Move the camera or projector until the shadow clears.'],
- ['stage-lighting','/light-room.webp','Can the Audience See the Lectern?','Switch front, side, and back light on and off.']
+ ['stage-lighting','/light-room.webp','Can the Audience See the Lectern?','Switch front, side, and back light on and off.'],
+ ['stage-plot','/plot-room.webp','Which Side Is Stage Left?','See the stage from the audience, the performer’s spot, and above.'],
+ ['uplighting','/uplight-room.webp','How Many Uplights Does the Wall Need?','Add lights until the wall looks even.']
 ]
 const spotlights=[
  ['pa-system','3D room · Audio','Which Seats Does the Speaker Cover?','Tilt the speaker, add a second one, and watch the sound reach each row.'],
@@ -216,7 +218,7 @@ const schema={'@context':'https://schema.org','@graph':[
 <a data-primary href={guide(r.slug).href} aria-label={'Read the guide for '+r.title}>Read the guide</a></div>
 </section>)}</section>}
 {directory&&<section class="directory"><h1>AV Tools and Calculators</h1><p>Start with a 3D room, or pick a tool below. Each one opens inside its guide.</p>
-<h2>Explore in 3D</h2><div class="rooms3">{rooms3d.map(([slug,src,label,task])=><a href={guide(slug).href+'#workshop'}><img src={src} width="800" height="450" alt=""/><div><h3>{label}</h3><p>{task}</p></div></a>)}</div>
+<h2>Explore in 3D</h2><div class="rooms3">{rooms3d.map(([slug,src,label,task],i)=><a href={guide(slug).href+'#workshop'}><img src={src} width="800" height="450" alt="" loading={i>1?'lazy':undefined}/><div><h3>{label}</h3><p>{task}</p></div></a>)}</div>
 <h2>All 30 Tools</h2>
 <div hidden id="filter13"><div class="chips13" role="group" aria-label="Filter tools">{['All',...tasks].map(task=><button type="button" aria-pressed={task==='All'?'true':'false'}>{task}</button>)}</div><small role="status">30 tools</small></div>
 {topics.map(t=><section id={t.key}><h3>{t.label}</h3><div class="shelf">{categoryPosts(t.key).map(g=><a data-task={workshops[g.slug][1]} href={g.href+'#workshop'}><img alt="" src={card(g)} width="480" height="270" loading="lazy"/><div>{tools[g.slug]}<small>{questions[g.slug]}</small></div></a>)}</div></section>)}<Fragment set:html={lessonNotice}/></section>}

@@ -38,7 +38,6 @@ customElements.define('stage-lab',class extends HTMLElement{
  const controls=[...this.querySelectorAll('input,select')],out=this.querySelector('output'),draw=this.querySelector('.drawing')
  let view
  const refresh=()=>{
- view?.update()
  draw.replaceChildren()
  const bad=controls.find(x=>!x.validity.valid)
  const values=controls.map(x=>{
@@ -46,19 +45,21 @@ customElements.define('stage-lab',class extends HTMLElement{
  return ['number','range'].includes(x.type)?x.valueAsNumber:x.value})
  const [head,detail]=bad?['Check '+bad.parentElement.textContent,'Use a value between '+bad.min+' and '+bad.max+(bad.step==='1'?' in whole numbers.':'.')]:calc(values,html=>draw.innerHTML=html)
  const b=document.createElement('strong');b.textContent=head;out.replaceChildren(b,detail)
+ view?.update(!bad)
  }
- if(this.dataset.topic==='stage-lighting'){
+ const room={'stage-lighting':'/light-3d.js',uplighting:'/uplight-3d.js','stage-plot':'/plot-3d.js'}[this.dataset.topic]
+ if(room){
   // Workshop links open the room directly. The offline preview cannot load modules.
   const open=document.createElement('button'),panel=document.createElement('div')
   open.type='button';open.textContent='View in 3D';open.setAttribute('aria-expanded','false');panel.hidden=true
   // The checklist belongs to the site visit, so it follows the room.
-  const list=document.createElement('p');list.className='list-title';list.textContent='On-site check: what do you see at each position?'
-  this.querySelector('.labgrid').before(open,panel,list)
+  this.querySelector('.labgrid').before(open,panel)
+  if(this.dataset.topic==='stage-lighting'){const list=document.createElement('p');list.className='list-title';list.textContent='On-site check: what do you see at each position?';panel.after(list)}
   open.onclick=async()=>{
    if(!view){
     open.disabled=true;open.textContent='Loading 3D…'
-    try{view=(await import('/light-3d.js')).mount(panel,()=>refresh())}
-    catch{panel.replaceChildren('3D isn’t available in this browser. The checklist below still works.');panel.hidden=false;open.textContent='Retry 3D';return}
+    try{view=(await import(room)).mount(panel,()=>refresh(),controls)}
+    catch{panel.replaceChildren('3D isn’t available in this browser. The tool below still works.');panel.hidden=false;open.textContent='Retry 3D';return}
     finally{open.disabled=false}
    }
    panel.hidden=!panel.hidden
@@ -75,7 +76,7 @@ customElements.define('stage-lab',class extends HTMLElement{
  }
  this.oninput=refresh;this.onchange=refresh
  const resets=this.querySelectorAll(':scope>button')
- resets[resets.length-1].onclick=()=>{view?.reset();controls.forEach(x=>x.tagName==='SELECT'?x.selectedIndex=0:x.value=x.defaultValue);refresh()}
+ resets[resets.length-1].onclick=()=>{view?.reset();controls.forEach(x=>x.tagName==='SELECT'?x.selectedIndex=0:x.value=x.defaultValue);view?.start?.();refresh()}
  refresh()
  }
 })

@@ -9,7 +9,7 @@ source: "Craft Productions, confidence monitors for presenters"
 url: "https://craft.productions/blog/audio-visual-equipment/what-is-a-confidence-monitor/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [imag, run-of-show, stage-plot]
@@ -17,6 +17,29 @@ credit: Understand AV
 ads: false
 ---
 A confidence monitor is a screen facing the presenter. It lets them check a slide, cue, or timer while looking toward the audience. What goes on the screen matters as much as where it sits.
+
+## What Can Go on the Screen?
+
+Pick one main job for each monitor. A crowded screen is hard to read in a quick glance.
+
+| Picture | Best for | Watch out for |
+| --- | --- | --- |
+| Current slide | Speakers who point out details | Small text is hard to read from the lectern. |
+| Current and next slide | Rehearsed talks with planned transitions | Each picture gets half the space. |
+| Notes | Hosts reading names or sponsor lines | Long notes pull the speaker’s eyes down. |
+| Timer | Panels and tight schedules | Agree on what happens when it reaches zero. |
+
+[Encore’s advice on supporting presenters](https://www.encoreglobal.com/event-planning-resources/industry-insights/ask-an-event-expert-best-practices-for-supporting-your-presenters/) makes a similar point. Some speakers work from their slides and others want notes, so ask each one before the show.
+
+## Where to Put It and How Big
+
+The usual spot is the front edge of the stage, low and tilted up toward the speaker. The crew may call it a **downstage monitor**, or DSM. The speaker can glance down and still face the audience.
+
+- **One monitor** works for a speaker who stays near the lectern or center stage.
+- **Two monitors** help a speaker who walks. Place one toward each side and show the same picture on both.
+- **A panel** often needs its own monitor, since the chairs may face a different way.
+
+Rental monitors for this job are often between 32 and 60 inches. Don’t pick from the number alone. Put your smallest text on the screen, walk to the farthest speaking spot, and read it out loud. If you have to lean in, enlarge the text first. Then try a larger screen or move it closer.
 
 ## Keep the Speaker’s Notes Off the Public Feed
 
@@ -42,8 +65,27 @@ For a keynote, assign the audience screens the full slide and send presenter vie
 
 Use a test slide with a harmless speaker note such as “Pause here.” Check the monitor, room screens, stream, and recording. Only the presenter should see the note. Repeat after switching to the backup laptop.
 
+## Set Up a Timer People Will Follow
+
+A timer only helps when everyone knows what it means. Agree on three points before the session.
+
+1. **What it counts.** Time left is easier to act on than time used.
+2. **When it changes.** For a 30-minute talk, you might turn it yellow at five minutes and red at one.
+3. **What happens at zero.** Decide whether the moderator steps in or the speaker gets one closing line.
+
+Tell the speaker who controls the clock. If a session starts late, the stage manager should reset it to the time that is left, not the time that was planned.
+
 ## Test the Walk
 
 Stand at the lectern and then move to the spot where the speaker takes questions. Can they read the countdown from both positions? Check the sightline from the front row too. A screen that hides the presenter’s face from a seated guest needs a different position.
 
 Agree on a fallback cue with the stage manager. If presenter view disappears, the operator can return the current slide to the monitor while the stage manager gives a time signal. Put that cue into the [run of show](/guides/run-of-show/).
+
+## Common Problems and Quick Fixes
+
+| Problem | Likely cause | Try this |
+| --- | --- | --- |
+| The audience sees the notes | The two laptop outputs are swapped | Show a holding slide, then swap the displays in the presentation settings. |
+| The monitor matches the audience screen | The laptop is mirroring its displays | Change the laptop from mirror to extend. |
+| The speaker can’t read it | Text too small or glare from stage light | Enlarge the text, then tilt the screen away from the light. |
+| The picture goes black after a laptop change | The new laptop sends a different format | Check its display settings, then test the backup laptop before the show. |

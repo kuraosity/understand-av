@@ -9,7 +9,7 @@ source: "Thomas Jefferson University, classroom AV pricing example"
 url: "https://academiccommons.jefferson.edu/av-pricing.cfm"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [compare-av-quotes, av-rfp, breakout-rooms]
@@ -32,6 +32,29 @@ Here is a one-day example in US dollars. The worksheet uses sample rates to show
 
 The subtotal is **$7,600** before any unlisted charges. At full attendance that works out to $30.40 per guest. Dividing the bill by attendance is useful for evaluating ticket revenue. Multiplying that figure by next year’s attendance is a poor way to estimate equipment.
 
+## What Pushes the Price Up?
+
+| Choice | Why it costs more | A cheaper option to ask about |
+| --- | --- | --- |
+| More rooms at the same time | Each room needs its own gear and crew | Run some sessions back to back in one room |
+| Early access or a late finish | Longer crew days can bring overtime | Set up the day before, if the room is free |
+| Live cameras | Camera, operator, and switching | One camera, or slides only |
+| Recording and streaming | Extra gear, an operator, and file work | Record the keynote only |
+| Hanging equipment | Approved points and trained labor | Stands or a ground support, if the plan allows |
+| Last-minute changes | Rush delivery and new labor calls | Set a date after which changes need approval |
+
+## How Crew Time Is Billed
+
+Labor is easy to underestimate because you rarely pay for only the hours of the show. Check three rules on the quote.
+
+- **Minimum call.** The shortest shift you can be billed for. A two-hour job can still cost a full minimum.
+- **Overtime.** A higher rate after a set number of hours, and sometimes at night or on weekends.
+- **Meal breaks.** Skipping or delaying a break can add a penalty.
+
+These rules differ by city, venue, and labor agreement. As one example, [Marin Center in California](https://marincenter.marincounty.gov/facilities-rental/facilities-rental-policies/stagehand-rates) lists a five-hour minimum call for extra stagehands and time-and-a-half after eight hours. Ask your own supplier for its rules in writing.
+
+Try it with our sample rate of $75. A crew of four on a ten-hour day costs $3,000 at a flat rate. With time-and-a-half after eight hours, it costs **$3,300**.
+
 ## Test a Schedule Change
 
 Run the two workshops back to back in the same room. Change the breakout quantity from two to one. That saves $550. If the longer program adds two hours for all four crew members, enter eight additional person-hours at $75. The revised subtotal is **$7,650**. Check minimum calls and overtime before accepting even that small difference.
@@ -43,6 +66,24 @@ Suppose a producer suggests reusing one breakout package to save $550. With four
 [Jefferson’s classroom AV schedule](https://academiccommons.jefferson.edu/av-pricing.cfm) shows how an institution can quote individual items by the hour and specify advance notice. Its rates apply to that service. For a commercial event, request the billing unit, minimum call, and cancellation deadline from the supplier.
 
 Keep the original quote intact. Duplicate the estimate, change only the affected lines, and record who confirmed each new rate. Before approving a shorter equipment list, ask the [breakout lead](/guides/breakout-rooms/) whether a room reset fits between sessions.
+
+## Where to Save and Where Not To
+
+**Good places to save**
+
+- Use the venue’s installed screen or speakers after you test them.
+- Keep the same room setup all day.
+- Share one design and one set of gear across similar sessions.
+- Collect slides early, so nobody pays a crew to wait for a file.
+
+**Risky places to save**
+
+- The sound operator. Guests forgive a plain stage sooner than they forgive sound they can’t follow.
+- Rehearsal time. Problems cost less to fix before guests arrive.
+- Spares for the microphone, laptop, and adapters.
+- Internet for a live stream. Ask for a wired line.
+
+Set some money aside for changes. Late requests are normal, and a separate line keeps them from surprising the person who approves the bill.
 
 ## What Changes at 50 or 1,000 Guests?
 

@@ -47,3 +47,6 @@ Four workshops open as 3D rooms: public/screen-3d.js, public/pa-3d.js, public/th
 
 ## Release 15
 The homepage opens on a rendered stage with a House lights and Showtime switch. The second picture loads only when someone uses the switch. Styles for this release are in src/styles/stage.css, which loads last. Each guide needs a short answer in src/lib/quick.ts, and the build stops if one is missing. The four 3D rooms open on their own on wide screens and from a picture on phones. Site photographs were removed in favor of our own renders.
+
+## Release 16
+Code Batch 3A. The uplighting and stage plot tools now open as 3D rooms: public/uplight-3d.js and public/plot-3d.js, mounted by public/stage-lab.js. That makes six 3D rooms. Pool overlap in the uplighting tool is a teaching model and not a brightness calculation. public/stage-plot-example.svg is the printable example in the stage plot guide.

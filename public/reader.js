@@ -36,7 +36,8 @@
     'audio-mixers':'Use the arrow keys to move the fader by 1 dB. Watch which send stays at unity.',
     'color-temperature':'Use the arrow keys in 100 K steps. Match both values, then change just the camera setting.',
     'pa-system':'Aim the narrow speaker for the most seats, then switch to the wide one. Which change helped more?',
-    'stage-plot':'Switch to the performer’s view. Check that the moderator stays in the same physical chair.',
+    'stage-plot':'Stand in the room and point to stage left. Then switch to the stage view. Were you right?',
+    'uplighting':'Switch to the dark curtain. Can extra lights make up for the surface?',
     'stage-lighting':'Turn on only the back light, then only the front. What does each one add?',
     'paths':'Switch between the room and the remote guest. Check where the two audio paths diverge.',
     'terms':'Search by abbreviation or select a department. Clear restores the full list.',
@@ -117,7 +118,7 @@
 // The 3D room is the main view. Wide screens open it on approach. Phones tap the picture.
 function addPoster(box){
  const open=box.querySelector(':scope>button[aria-expanded]')
- const [src,text]={'projection-screen-size':['/screen-room.webp','Open the 3D room'],'pa-system':['/pa-room.webp','Open the 3D room'],'led-vs-projection':['/throw-room.webp','Open the 3D room'],'stage-lighting':['/light-room.webp','Open the 3D stage']}[box.dataset.topic]||[]
+ const [src,text]={'projection-screen-size':['/screen-room.webp','Open the 3D room'],'pa-system':['/pa-room.webp','Open the 3D room'],'led-vs-projection':['/throw-room.webp','Open the 3D room'],'stage-lighting':['/light-room.webp','Open the 3D stage'],uplighting:['/uplight-room.webp','Open the 3D wall'],'stage-plot':['/plot-room.webp','Open the 3D stage']}[box.dataset.topic]||[]
  if(!open||!src||window.UAV_PREVIEW_INDEX)return
  const img=new Image(800,450)
  img.src=src;img.alt='';img.loading='lazy'
