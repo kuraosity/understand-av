@@ -1,0 +1,94 @@
+---
+id: AV007
+cat: fundamentals
+label: Fundamentals
+slug: av-glossary
+title: "AV Glossary for Live Events and Conferences"
+desc: "Look up AV terms on quotes, equipment lists, and cue sheets. Filter the glossary by department or search for an abbreviation."
+source: "Cornell University, Location features glossary"
+url: "https://scheduling.cornell.edu/event-scheduling/location-features-glossary"
+author: Understand AV
+date: "2026-12-21"
+updated: "2026-12-22"
+draft: false
+featured: false
+related: [hdmi-vs-sdi, what-is-av, compare-av-quotes, imag]
+credit: Understand AV
+ads: false
+flow: Room / Stage / Control
+---
+A quote says “two screens, one DSM, FOH.” How many screens can attendees see? Probably two. The third display may face the presenter. Before comparing prices, ask for a floor plan with arrows showing which way each display faces.
+
+## Look Up an AV Term
+
+These definitions describe common live event usage. Follow each term to a practical guide. For a venue example, compare [Cornell’s location features glossary](https://scheduling.cornell.edu/event-scheduling/location-features-glossary) with the equipment list for your room.
+
+- [**Aspect ratio**](/guides/slide-size/) · Video — The proportion of image width to height. Check whether the whole picture fits the screen.
+- [**Auxiliary send (aux)**](/guides/audio-mixers/) · Audio — A separate mix path from a channel. Ask whether a house fade should affect the monitor feed.
+- [**Call time**](/guides/av-technician/) · Production — When someone must report for work. Confirm access to the room at that time.
+- [**Color temperature**](/guides/color-temperature/) · Lighting — A description of the warm or cool appearance of white light, expressed in kelvin. Record the camera setting separately.
+- [**Confidence monitor (DSM)**](/guides/confidence-monitor/) · Video — A presenter-facing display, often called a downstage monitor. Confirm whether it shows slides, notes, or time.
+- [**Cue**](/guides/run-of-show/) · Production — A timed or triggered action. Record the trigger, operator, and fallback.
+- [**DMX512**](/guides/dmx-lighting/) · Lighting — A lighting control protocol. Match each device’s mode and address to the console patch.
+- [**Direct injection box (DI)**](/guides/di-box/) · Audio — A device that interfaces a source such as a bass guitar with a balanced audio input. Check the pickup and output type.
+- [**Floater**](/guides/breakout-rooms/) · Production — A technician shared across rooms. Agree on how hosts request support.
+- [**Front of house (FOH)**](/guides/pa-system/) · Audio — The audience-side control position or the mix sent to the audience. Ask which meaning the drawing uses.
+- [**Gain**](/guides/audio-mixers/) · Audio — An adjustment to signal level. Identify the stage of the signal chain before changing it.
+- [**HDMI**](/guides/hdmi-vs-sdi/) · Video — High-Definition Multimedia Interface. Check the source output format and the destination input.
+- [**Image magnification (IMAG)**](/guides/imag/) · Video — A live camera picture enlarged for an audience in the room. Check the view from the back.
+- [**Lavalier (lav)**](/guides/microphone-choice/) · Audio — A small wearable microphone. Listen for fabric noise when the speaker turns.
+- [**Lectern**](/guides/stage-plot/) · Production — A stand for speaking notes. Confirm whether a microphone is included.
+- [**Mix-minus**](/guides/signal-flow/) · Audio — A mix that leaves out a selected signal, often a remote guest’s own return. Ask the guest to check for echo.
+- [**Pixel pitch**](/guides/led-pixel-pitch/) · Video — The distance between adjacent pixel centers. Ask for the exact cabinet resolution as well.
+- [**Playback**](/guides/run-of-show/) · Video — The operation of prepared media. Identify who starts each clip and on which cue.
+- [**Public address system (PA)**](/guides/pa-system/) · Audio — The system that reinforces sound for listeners. Check speech at the outer seats.
+- [**Run of show (ROS)**](/guides/run-of-show/) · Production — The ordered sequence of program events and technical actions. Mark the current revision.
+- [**SDI**](/guides/hdmi-vs-sdi/) · Video — Serial Digital Interface. Verify the supported signal format at both ends of the path.
+- [**Stage plot**](/guides/stage-plot/) · Production — A drawing that shows where performers and equipment go. Include the viewing direction.
+- [**Strike**](/guides/venue-walkthrough/) · Production — Dismantling and removing the setup. Check when the last case must leave.
+- [**Switcher**](/guides/signal-flow/) · Video — A device that selects video sources for outputs. Check which destinations can show different pictures.
+- [**Uplight**](/guides/uplighting/) · Lighting — A fixture aimed upward, often to color a wall. Check the effect on the actual surface.
+- [**Wash**](/guides/stage-lighting/) · Lighting — Light spread across a performance area. Walk the route between speaking positions to check consistency.
+
+## At the Front of the Room
+
+**Lectern.** The stand that holds a speaker’s notes. People often call this a podium. If the presenter needs to see notes while speaking, specify whether they will bring paper, use a laptop, or read a display. Ask separately about a microphone.
+
+**Downstage monitor (DSM).** A screen near the audience edge of the stage that faces the speaker. A confidence monitor can show current slides, a timer, or a custom layout. Ask for a sample of the actual image. A mirrored display shows the audience picture. Verify that private notes stay on a separate output.
+
+## In the Audience
+
+**Front of house (FOH).** In a production drawing this often means the control position. Ask for its footprint including chairs and access. If it takes the place of two banquet tables, update the seating count before selling those seats.
+
+**Image magnification (IMAG).** A live camera view on a room display. [Plan the camera view](/guides/imag/) before assuming that two displays let you show two different pictures.
+
+## Behind the Scenes
+
+**Playback.** Running prepared media, such as an awards introduction. Identify the person who starts it and the words they wait for.
+
+**Switcher.** The equipment used to select pictures. A switcher line alone tells you little about how many independent destinations the operator can control.
+
+Try sending this clarification with your floor plan. “Please label every screen, tell us what appears on each during the awards video, and mark the control table on the seating plan.” The answer turns a list of abbreviations into a room you can approve.
+
+## Which Screen Faces the Speaker?
+
+Read this fictional ballroom order as if you were approving a floor plan. Work from the person using each item back to the equipment. The [AV fundamentals guide](/guides/what-is-av/) explains how to trace those paths.
+
+| Order line | What it does here | Ask before approval |
+| --- | --- | --- |
+| Two audience screens | Show slides to attendees | Do both receive the same picture? |
+| One DSM | Faces the moderator | Does it show notes, time, or slides? |
+| FOH desk | Seats the operators | How many attendee seats does it displace? |
+| IMAG camera | Shows a close view | Who selects the camera picture? |
+| Playback laptop | Runs the introduction | Who checks the clip’s sound? |
+| Video switcher | Selects the picture | Can the moderator get an independent feed? |
+
+**Only two displays face the audience.** Before the keynote, put a practice slide on both audience screens and a harmless sample note in the presenter view. Stand in the audience and confirm that the note is hidden. Ask the moderator to read the note from the speaking position.
+
+Three more terms help when the order includes crew.
+
+- **Call time** is when a person reports for work. Ask whether the venue will admit the crew then.
+- **Floater** describes a shared technician. Ask which rooms the person covers and how to request help.
+- **Strike** means dismantling and removing the setup. Ask whether the quote covers the time until the last case leaves.
+
+Pair the marked plan with the [staffing schedule](/guides/breakout-rooms/) before approving the proposal.
