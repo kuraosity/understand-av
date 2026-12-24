@@ -18,6 +18,8 @@ ads: false
 ---
 A stage plot is a drawing of where people and equipment belong onstage. An input list tells the audio team what connects at each position. Use matching labels on both so a crew member can move from the drawing to the cable list without guessing.
 
+<a class="continue" download="av-stage-plot.pdf" href="/av-stage-plot.pdf">Download the stage plot and input list (PDF)</a>
+
 ## Fix the Viewpoint
 
 Draw the audience along the bottom edge. A presenter facing them sees stage right on the audience’s left. Put both labels on the drawing. Mark the usable stage dimensions and the positions of stairs, accessible routes, screens, and entrances.

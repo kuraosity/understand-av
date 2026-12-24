@@ -58,10 +58,9 @@
     'feedback':'Before resetting, identify which speaker can still feed sound back to the microphone.'
    }
    if(!hints[workshop.dataset.topic])return
-   const tip=document.createElement('p'),bear=new Image(56,56)
+   const tip=document.createElement('p')
    tip.textContent=hints[workshop.dataset.topic]
-   bear.src='/bear.svg';bear.alt='';bear.loading='lazy'
-   note.append(bear,tip)
+   note.append(tip)
    if(workshop.dataset.topic==='terms')(article.querySelector('.tool-from')||workshop).before(note)
    else workshop.after(note)
   }

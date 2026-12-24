@@ -1,4 +1,4 @@
-// Shared parts for the hands-on tools: layout, sound switch, progress, and the moment you solve one.
+// Shared parts for the hands-on tools: layout, progress, and the moment you solve one.
 export const calm=matchMedia('(prefers-reduced-motion:reduce)')
 export const TOTAL=36
 const KEY='uav.crew.v1'
@@ -12,64 +12,32 @@ export const crew={
 }
 export const slug=location.pathname.split('/')[2]||''
 
-// Sound is off until a visitor turns it on. Everything is made in the browser, so there are no files to load.
-let ctx,master,on=false
-const heard=new Set()
-export const sound={
- get on(){return on},get ctx(){return ctx},get out(){return master},
- watch(f){heard.add(f)},
- async set(v){
-  if(v&&!ctx){
-   try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch{return}
-   const limit=ctx.createDynamicsCompressor();limit.threshold.value=-16;limit.ratio.value=12
-   master=ctx.createGain();master.gain.value=.42;master.connect(limit).connect(ctx.destination)
-  }
-  on=v
-  heard.forEach(f=>f(v))
-  if(ctx)await (v?ctx.resume():ctx.suspend()).catch(()=>{})
- },
- note(freq,at=0,length=.18,level=.12,type='sine'){
-  if(!on||!ctx)return
-  const t=ctx.currentTime+at,o=ctx.createOscillator(),g=ctx.createGain()
-  o.type=type;o.frequency.value=freq
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+.012);g.gain.exponentialRampToValueAtTime(.0004,t+length)
-  o.connect(g).connect(master);o.start(t);o.stop(t+length+.03)
- },
- click(){this.note(1250,0,.04,.05,'triangle')},
- good(){this.note(659,0,.16);this.note(988,.09,.24)},
- bad(){this.note(196,0,.2,.12,'triangle')},
- win(){[523,659,784,1047].forEach((f,i)=>this.note(f,i*.085,.5,.1))}
-}
-document.addEventListener('visibilitychange',()=>{if(ctx&&on)document.hidden?ctx.suspend():ctx.resume()})
-
 const css=`
 :host{display:block;color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;letter-spacing:-.005em}
 *{box-sizing:border-box}[hidden]{display:none!important}
 h3,p{margin:0}
 .kick{display:block;font-size:14px;color:var(--slate)}
-.head{display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.head{margin-bottom:16px}
 .head h3{margin:4px 0 6px;font-size:clamp(23px,3.2vw,29px);line-height:1.18;letter-spacing:-.035em;font-weight:680;text-wrap:balance}
 .head p{max-width:60ch;color:var(--slate);text-wrap:pretty}
 button{font:600 16px/1.2 Inter,Arial,sans-serif;letter-spacing:-.01em;min-height:46px;padding:11px 20px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);cursor:pointer;touch-action:manipulation;transition:background-color .16s,border-color .16s,color .16s,scale .1s}
-button:active:enabled{scale:.97}
+button.main{box-shadow:0 4px 0 var(--deep)}button.main:active:enabled{translate:0 3px;box-shadow:0 1px 0 var(--deep)}button:active:enabled{scale:.98}
+button.main:disabled{box-shadow:none}
 button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 button.main,button[aria-pressed=true]{background:var(--signal);color:var(--white)}
 button:disabled{border-color:var(--line);background:var(--mist);color:var(--slate);cursor:default}
 @media(hover:hover){button:enabled:hover{background:var(--mist);border-color:var(--mid)}button.main:enabled:hover,button[aria-pressed=true]:enabled:hover{background:var(--deep);border-color:var(--deep);color:var(--white)}}
-.sound{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;font-size:15px;white-space:nowrap}
-.sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sound .off{opacity:0}.sound[aria-pressed=false] .wave{opacity:0}.sound[aria-pressed=false] .off{opacity:1}
 .board{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--mist)}
 .board.night{border-color:var(--ink);background:var(--ink);color:var(--white)}
 canvas{display:block;width:100%}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.say{margin-top:16px;padding:14px 18px;border:1px solid #b9dcf8;border-left:4px solid var(--signal);border-radius:14px;background:var(--mist);min-height:78px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.row:not(:has(>:not([hidden]))){display:none}
+.say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;border:2px solid #b9dcf8;border-radius:16px;background:var(--mist);min-height:92px}.say .next{flex:none;min-width:132px;min-height:52px;font-size:17px;margin-bottom:4px}
 .say strong{display:block;font-size:19px;line-height:1.35;letter-spacing:-.02em;font-weight:660}
 .say.no{background:var(--blush);border-color:#b4401f}
-.steps{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:600;color:var(--slate)}
-.steps i{width:26px;height:6px;border-radius:9px;background:var(--line);transition:background-color .3s}
+.steps{display:flex;gap:6px;align-items:center;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--slate)}
+.steps i{flex:1;height:10px;border-radius:9px;background:var(--line);transition:background-color .3s}
 .steps i.ok{background:var(--signal)}.steps i.now{background:var(--beam)}.steps i.miss{background:#b4401f}
-.steps span{margin-left:6px}
+.steps span{margin-left:8px;min-width:84px;text-align:right;white-space:nowrap}
 input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--signal)}
 input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--signal)}
@@ -89,7 +57,7 @@ label{display:block;font-size:15px;font-weight:600}label b{float:right;color:var
 @keyframes draw{from{stroke-dashoffset:110}}
 @keyframes pop{from{transform:scale(0)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:560px){.head{gap:8px}.sound{width:46px;padding:0;justify-content:center;gap:0}.sound span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.row button{flex:1 1 auto}}
+@media(max-width:560px){.row button{flex:1 1 auto}.say{display:block}.say .next{width:100%;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*,.won *{animation:none!important;transition:none!important}.won .ring{opacity:.5}}
 @media print{:host{display:none}}`
 const mark='<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="34"/><circle class="ring" cx="32" cy="32" r="34"/><g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"><path class="arc" d="M8.5 8v24.5a23.5 23.5 0 0 0 47 0V15"/><path class="arc" d="M20 20v12.5a12 12 0 0 0 24 0V25"/></g><circle class="dot" cx="32" cy="32.5" r="4.5" fill="#ffffff"/></svg>'
@@ -113,21 +81,19 @@ export function solved(box,title,text,which=slug){
  el.querySelector('span').textContent=text
  el.querySelector('a').textContent='Crew pass: '+n+' of '+TOTAL
  box.replaceChildren(el);box.hidden=false
- sound.win()
 }
-export function game(host,{title,intro,html,style='',noise=true,kick='Hands-on tool'}){
+export function game(host,{title,intro,html,style='',kick='Hands-on tool'}){
  const root=shell(host,style)
  const box=document.createElement('div')
- box.innerHTML='<div class="head"><div><small class="kick">'+kick+'</small><h3>'+title+'</h3><p>'+intro+'</p></div>'+(noise?'<button type="button" class="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.5 9.500z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Sound off</span></button>':'')+'</div>'+html+'<div class="say" role="status"></div><div class="prize" hidden></div>'
+ box.innerHTML='<div class="head"><small class="kick">'+kick+'</small><h3>'+title+'</h3><p>'+intro+'</p></div>'+html+'<div class="say"><div class="txt" role="status"></div></div><div class="prize" hidden></div>'
  root.append(box)
- const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)],out=$('.say'),prize=$('.prize')
- const b=$('.sound')
- if(b){
-  b.onclick=()=>sound.set(!sound.on).then(()=>sound.click())
-  sound.watch(v=>{b.setAttribute('aria-pressed',String(v));b.lastElementChild.textContent=v?'Sound on':'Sound off'})
- }
+ const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)],out=$('.say'),text=$('.txt'),prize=$('.prize')
+ // Progress always sits at the top, and Next always sits beside the answer.
+ const steps=$('.steps'),next=$('.next')
+ if(steps)$('.head').after(steps)
+ if(next)out.append(next)
  return {root,$,$$,
-  say(head,text='',bad=false){const s=document.createElement('strong');s.textContent=head;out.replaceChildren(s,text);out.classList.toggle('no',bad)},
+  say(head,more='',bad=false){const s=document.createElement('strong');s.textContent=head;text.replaceChildren(s,more);out.classList.toggle('no',bad)},
   win(head,text){solved(prize,head,text)},
   unwin(){prize.hidden=true}
  }

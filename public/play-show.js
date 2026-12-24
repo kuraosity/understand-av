@@ -1,6 +1,5 @@
 // Call the Show Live: standby, wait, go. The clock keeps running, like it does on the night.
-import {game,sound,steps,loop,calm} from './play-kit.js'
-import {talker} from './play-audio.js'
+import {game,steps,loop,calm} from './play-kit.js'
 const PART=[
  {say:'Good morning, everyone. Please find a seat. We’re about to begin. Please welcome our host, Rosa Lane.',cue:'Lights 1',on:'Rosa Lane',scene:'show',ok:'The stage lights come up as Rosa walks on.'},
  {say:'Thank you. Last year our volunteers planted four hundred trees. One of them let us follow him for a day. Here’s his story.',cue:'Video 3',on:'his story',scene:'film',ok:'The film starts as the sentence ends.'},
@@ -14,7 +13,7 @@ export function mount(host){
 .call{min-width:min(100%,280px);min-height:58px;font-size:18px}.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.marks div{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--slate)}.marks b{display:block;font-size:16px;color:var(--ink)}`,
   html:'<div class="board night"><div class="pic" data-s="house"><div class="in"><img class="house" src="/stage-house.webp" alt="" loading="lazy"><img class="stage" src="/stage-show.webp" alt="" loading="lazy"><svg class="film" viewBox="0 0 320 124" preserveAspectRatio="none" aria-hidden="true"><path fill="#8fd0ff" d="M0 0h320v124H0z"/><circle cx="250" cy="34" r="15" fill="#fff4dc"/><path fill="#56a9e8" d="M0 86Q80 52 160 82T320 70v54H0z"/><path fill="#1255a8" d="M0 104Q90 84 190 102T320 96v28H0z"/><g fill="#0d4488"><circle cx="62" cy="70" r="17"/><path d="M59 80h6v28h-6z"/><circle cx="118" cy="60" r="22"/><path d="M114 74h8v34h-8z"/><circle cx="196" cy="74" r="15"/><path d="M193 82h6v24h-6z"/></g></svg></div><span class="tag">House lights</span></div></div><p class="script"></p><div class="row"><button type="button" class="main call">Start the show</button><button type="button" class="slow" aria-pressed="false">Slower pace</button><div class="steps"></div></div><div class="marks">'+PART.map(p=>'<div>'+p.cue+'<b>–</b></div>').join('')+'</div>'})
  const {$,$$,say}=ui,script=$('.script'),call=$('.call'),pic=$('.pic'),boxes=$$('.marks b')
- let part=-1,marks=[],errors=[],words=[],clock=0,at=-1,due=0,ready=null,state='idle',slow=calm.matches,voice
+ let part=-1,marks=[],errors=[],words=[],clock=0,at=-1,due=0,ready=null,state='idle',slow=calm.matches
  $('.slow').setAttribute('aria-pressed',String(slow))
  const scene=s=>{pic.dataset.s=s;$('.tag').textContent={house:'House lights',show:'Stage lights',film:'Film playing'}[s]}
  const load=i=>{
@@ -31,7 +30,7 @@ export function mount(host){
   const p=PART[part],[m,word]=ready===null&&e!==null?['miss','No standby']:grade(e)
   marks.push(m);errors.push(e===null?2:Math.abs(e));state='rest'
   boxes[part].textContent=word+(e===null?'':' · '+(e>=0?'+':'−')+Math.abs(e).toFixed(2)+' s')
-  scene(p.scene);m==='ok'?sound.good():sound.bad()
+  scene(p.scene)
   say(word,m==='ok'?p.ok:word==='No standby'?'The operator wasn’t ready, so the change came late. Always warn first.':e===null?'The room waited and nothing happened. Say go on the last blue word.':e<0?'The change landed on top of the speaker.':'The audience saw a gap.',m==='miss')
   steps($('.steps'),marks,3);call.disabled=true;call.textContent=part<2?'Get ready…':'Show over'
   setTimeout(()=>{call.disabled=false;if(part<2)load(part+1);else finish()},2600)
@@ -40,21 +39,20 @@ export function mount(host){
   state='idle';call.textContent='Run it again'
   const good=marks.filter(m=>m==='ok').length,avg=errors.reduce((a,b)=>a+b,0)/3
   if(good===3)ui.win('Clean show.','Your calls were '+avg.toFixed(2)+' seconds off on average.')
-  say(good===3?'Three clean cues':good+' of 3 cues landed',good===3?(avg<.2?'That’s sharp. Turn the sound on and try it with a voice.':'Try to get your average under 0.20 seconds.'):'Listen for the end of the sentence, not the start of the last word.')
+  say(good===3?'Three clean cues':good+' of 3 cues landed',good===3?(avg<.2?'That’s sharp. Try it again without looking at the button.':'Try to get your average under 0.20 seconds.'):'Watch for the end of the sentence, not the start of the last word.')
  }
  call.onclick=()=>{
   if(state==='idle'){marks=[];errors=[];boxes.forEach(b=>b.textContent='–');scene('house');ui.unwin();load(0);return}
   if(state!=='run')return
-  if(ready===null){ready=clock;sound.click();call.textContent='“'+PART[part].cue+', go”';say('“'+PART[part].cue+' standing by”','Now wait for it…');return}
+  if(ready===null){ready=clock;call.textContent='“'+PART[part].cue+', go”';say('“'+PART[part].cue+' standing by”','Now wait for it…');return}
   end(clock-due)
  }
  $('.slow').onclick=()=>{slow=!slow;$('.slow').setAttribute('aria-pressed',String(slow))}
- sound.watch(v=>{if(v&&!voice){const g=sound.ctx.createGain();g.gain.value=.6;g.connect(sound.out);voice=talker(sound.ctx,g,{auto:false})}})
  loop(pic,(_,dt)=>{
   if(state!=='run')return
   clock+=dt
   const k=words.findLastIndex(o=>clock>=o.t)
-  if(k!==at){at=k;words.forEach((o,i)=>{o.el.classList.toggle('gone',i<=k);o.el.classList.toggle('now',i===k)});if(k>=0&&sound.on&&voice&&!/[(…]/.test(words[k].w))voice.word(undefined,Math.min(.3,words[k].len*.8))}
+  if(k!==at){at=k;words.forEach((o,i)=>{o.el.classList.toggle('gone',i<=k);o.el.classList.toggle('now',i===k)});}
   if(clock>due+2.2)end(null)
  })
  script.textContent='The host’s words will appear here, one at a time.';scene('house');say('Press start when you’re ready','You’ll use one button for everything. The space bar works too.');steps($('.steps'),marks,3,'Three cues')

@@ -28,7 +28,7 @@ Request the current service order before comparing totals. If the hotel proposal
 
 ## Read the Venue Agreement First
 
-Ask the venue for its current outside AV terms in writing, and ask before you sign the room contract. That is when you have the most room to negotiate. Look for three words.
+Ask the venue for its current outside AV terms in writing, and ask before you sign the room contract. That’s when the details are easiest to clear up. Look for three words.
 
 - **Exclusive** means only the house team may do that job. Power and rigging are common examples.
 - **Preferred** usually means you may bring your own company, but extra fees or rules can apply.
@@ -61,9 +61,9 @@ Imagine the house proposal totals $9,800 including a network connection and room
 
 Check for overlap before adding charges. If the outside crew already budgeted for a network technician, ask whether that person manages the stream or provides the connection. Both may be necessary.
 
-## Which Option Fits Your Event?
+## Who Usually Runs What?
 
-| Your event | Often a good fit | Why |
+| The event | A common setup | Why |
 | --- | --- | --- |
 | A few meeting rooms with installed screens | In-house | The team knows the system and is already in the building. |
 | A keynote with custom staging or cameras | Outside | One crew can plan and rehearse the show with you. |
@@ -82,6 +82,6 @@ A split arrangement can work well when the house manages installed meeting rooms
 2. Which services must we buy from the house team?
 3. What fees apply if we bring our own company? Please list each one.
 4. When are drawings, insurance, and power orders due?
-5. Can any of these fees be reduced or removed in the contract?
+5. Which of these fees are fixed, and which depend on the plan?
 
 Save the answers with the contract. An email from the sales team can be hard to find on show day.

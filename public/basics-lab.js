@@ -1,20 +1,26 @@
 customElements.define('basics-lab',class extends HTMLElement{
  connectedCallback(){
  if(this.dataset.topic==='terms'){
- const list=this.nextElementSibling
- if(!list?.matches('.term-list'))return
+ const list=this.parentElement.querySelector('.term-list'),bar=this.parentElement.querySelector('.letters')
+ if(!list)return
  const entries=[...list.children]
  this.innerHTML='<label>Search the glossary<input type="search" autocomplete="off" placeholder="Try FOH, monitor, or SDI"></label><label>Department<select><option>All</option><option>Audio</option><option>Lighting</option><option>Production</option><option>Video</option></select></label><button type="button">Clear</button><output aria-live="polite"></output>'
  const [query,dept]=this.querySelectorAll('input,select')
  const norm=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'')
  const refresh=()=>{
  const words=query.value.trim().split(/\s+/).map(norm)
- let total=0
+ let total=0,last=''
  for(const li of entries){
  const value=li.textContent
  li.hidden=!(words.every(w=>norm(value).includes(w))&&(dept.value==='All'||value.includes('· '+dept.value+' —')))
- if(!li.hidden)total++
+ if(li.hidden)continue
+ total++
+ // The big letter moves to the first term still showing.
+ const letter=li.id[5].toUpperCase()
+ if(letter!==last)li.dataset.letter=last=letter
+ else delete li.dataset.letter
  }
+ for(const a of bar?.children||[]){const first=entries.find(li=>!li.hidden&&li.dataset.letter===a.textContent);a.toggleAttribute('data-off',!first);if(first)a.href='#'+first.id;else a.removeAttribute('href')}
  this.querySelector('output').textContent=total?total+' of '+entries.length+' terms':'No matches. Try another term or clear the filters.'
  }
  this.oninput=this.onchange=refresh

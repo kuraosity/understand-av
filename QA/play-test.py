@@ -17,30 +17,15 @@ def solve(p,slug):
     f=lambda i,v:p.locator('#workshop-field-%d'%i).fill(str(v))
     c=lambda i,v:p.locator('#workshop-field-%d'%i).select_option(label=v)
     tick=lambda i,v=True:p.locator('#workshop-field-%d'%i).set_checked(v)
-    if slug=='feedback':
-        bands=g.locator('.bands button')
-        for r in range(3):
-            # Use the lower and higher hints, the way a visitor would.
-            lo,hi,i=0,6,3
-            for _ in range(20):
-                if g.locator('.next').is_visible(): break
-                bands.nth(i).click();t=g.locator('.say').inner_text()
-                if 'higher' in t: lo=i+1;i=min(6,i+1)
-                elif 'lower' in t: hi=i-1;i=max(0,i-1)
-                elif 'already fixed' in t: i+=1
-                elif 'fixed' in t.split('\n')[0]: i=0
-            assert g.locator('.next').is_visible(),t
-            if r<2: g.locator('.next').click()
-    elif slug=='audio-mixers':
-        s=g.locator('input')
-        for i in (1,2,3): s.nth(i).fill('-28')
-        s.nth(0).fill('0');b('Next moment').click()
-        b('Mute Host').click()
-        for i,v in ((1,0),(2,-1),(3,-2)): s.nth(i).fill(str(v))
-        b('Next moment').click();b('Mute Host').click()
-        s.nth(0).fill('0')
-        for i in (1,2,3): s.nth(i).fill('-60')
-        b('Run it again').wait_for()
+    if slug in ('feedback','audio-mixers'):
+        # Answers come from the file the visitor gets, so this also checks that every round can be won.
+        src=open('public/play-'+('feedback' if slug=='feedback' else 'mixer')+'.js',encoding='utf-8').read()
+        names=re.findall(r"'([^']+)'",re.search(r"NAMES=\[(.*?)\]",src).group(1)) if slug=='audio-mixers' else None
+        key={q:(names[int(a)] if a.isdigit() else a.strip("'")) for q,a in re.findall(r"^ \['([^']+)',(\d+|'[^']+'),",src,re.M)}
+        assert len(key)>8
+        for r in range(6):
+            q=g.locator('.q').inner_text()
+            g.locator('.picks button').nth([x.strip().split('\n')[-1].strip() for x in g.locator('.picks button').all_inner_texts()].index(key[q])).click();b(re.compile('Next|Play again')).click() if r<5 else None
     elif slug=='show-calling':
         # Press the button on the last cue word by watching the page itself.
         p.evaluate("""()=>{const r=document.querySelector('av-play').shadowRoot,c=r.querySelector('.call');c.click()

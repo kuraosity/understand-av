@@ -1,5 +1,5 @@
 // Five quick situations from the guide. Every answer says why.
-import {game,sound,steps,shuffle} from './play-kit.js'
+import {game,steps,shuffle} from './play-kit.js'
 import {mics} from './visuals.js'
 const MIC=['Handheld','Lavalier','Headset']
 const SETS={
@@ -43,32 +43,38 @@ const terms=()=>{
  const all=[...document.querySelectorAll('.term-list li')].map(li=>{const name=li.querySelector('strong,b')?.textContent.trim().replace(/[.:]$/,''),t=li.textContent,cut=t.indexOf('—');return {name,dept:(t.match(/· (\w+) —/)||[])[1],def:cut>0?t.slice(cut+1).trim().split(/(?<=[.!?])\s/).reduce((d,x)=>d.length<42?(d+' '+x).trim():d,''):''}}).filter(x=>x.name&&x.def.length>15&&!x.def.toLowerCase().includes(x.name.toLowerCase().replace(/\s*\(.*/,'')))
  return all.length<12?null:{title:'Term Sprint',intro:'Eight definitions from the list above. Pick the term that fits.',win:'You speak AV.',total:8,rounds:shuffle(all).slice(0,8).map(a=>[a.def,a.name,shuffle(all.filter(b=>b.name!==a.name).sort((x,y)=>(y.dept===a.dept)-(x.dept===a.dept)).slice(0,6)).slice(0,2).map(b=>b.name),''])}
 }
-export function mount(host,box,slug){
- const make=()=>slug==='av-glossary'?terms():SETS[slug]
+export const mount=(host,box,slug)=>rounds(host,()=>slug==='av-glossary'?terms():SETS[slug])
+// Runs one set. A round is [question, answer, wrong answers, why, picture]. Sets with `same` keep the same buttons every
+// round, so their rounds are [question, position of the answer, why, picture]. `draw` fills the picture, before and after.
+export function rounds(host,make){
  let set=make();if(!set)return host.remove()
- const total=set.total||5,ask=slug==='av-glossary'
- const ui=game(host,{title:set.title,intro:set.intro,kick:'Quick rounds',
-  style:`.card{padding:22px 20px 20px}.q{min-height:3.1em;font-size:clamp(20px,2.8vw,24px);line-height:1.4;letter-spacing:-.025em;font-weight:650;text-wrap:pretty}.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.picks button{min-height:64px;padding:12px 14px;border-radius:12px;border-color:var(--edge);color:var(--ink);line-height:1.3;opacity:1}.picks svg{display:block;width:100%;max-width:150px;margin:2px auto 10px;border-radius:8px;background:var(--mist)}.picks.pics button{padding:12px}
-.picks .yes{background:var(--signal);border-color:var(--signal);color:var(--white)}.picks .nope{background:var(--blush);border-color:#b4401f;color:#b4401f}@media(max-width:600px){.picks{grid-template-columns:1fr}.picks.pics{grid-template-columns:repeat(3,1fr);gap:8px}.picks.pics button{padding:8px 4px;font-size:15px}.card{padding:18px 16px 16px}}`,
-  html:'<div class="board card"><p class="q"></p><div class="picks'+(set.same?' pics':'')+'"></div></div><div class="row"><div class="steps"></div><button type="button" class="main next" hidden>Next</button></div>'})
+ const total=set.total||5,ask=!!set.total&&set.title==='Term Sprint',icons=set.icons||ICON
+ const ui=game(host,{title:set.title,intro:set.intro,kick:set.kick||'Quick rounds',
+  style:`.card{padding:22px 20px 20px}.q{min-height:3.1em;font-size:clamp(20px,2.8vw,24px);line-height:1.4;letter-spacing:-.025em;font-weight:650;text-wrap:pretty}.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.picks button{min-height:64px;padding:12px 14px;border:2px solid #b9dcf8;border-bottom-width:5px;border-radius:14px;color:var(--ink);line-height:1.3;opacity:1}.picks button:active:enabled{scale:1;translate:0 3px;border-bottom-width:2px;margin-bottom:3px}.picks button:disabled{background:var(--white);color:var(--slate)}.picks svg{display:block;width:100%;max-width:150px;margin:2px auto 10px;border-radius:8px;background:var(--mist)}.picks.pics button{padding:12px}
+.picks button.yes{background:var(--signal);border-color:var(--deep);color:var(--white)}.picks button.nope{background:var(--blush);border-color:#b4401f;color:#b4401f}@media(max-width:600px){.picks{grid-template-columns:1fr}.picks.pics{grid-template-columns:repeat(3,1fr);gap:8px}.picks.pics button{padding:8px 4px;font-size:15px}.card{padding:18px 16px 16px}}`+(set.style||''),
+  html:'<div class="board card">'+(set.scene||'')+'<div class="ask"><p class="q"></p><div class="picks'+(set.same?' pics':'')+'"></div></div></div><div class="row"><div class="steps"></div><button type="button" class="main next" hidden>Next</button></div>'})
  const {$,say}=ui,picks=$('.picks')
- let deck,marks=[],row=0,top=0
+ let deck,marks=[],row=0
  const deal=()=>{
-  const r=deck[marks.length],names=set.same||shuffle([r[1],...r[2]]),right=set.same?set.same[r[1]]:r[1]
+  const r=deck[marks.length],right=set.same?set.same[r[1]]:r[1]
+  const names=set.same||(right.startsWith('Spot ')?[right,...r[2]].sort():shuffle([right,...r[2]]))
   $('.q').textContent=ask?'“'+r[0]+'”':r[0];$('.next').hidden=true;ui.unwin()
-  picks.replaceChildren(...names.map((n,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=set.same?ICON[i]:'';b.append(n);b.onclick=()=>answer(b,n,right,r.at(-1));return b}))
+  picks.replaceChildren(...names.map((n,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=set.same?icons[i]:'';b.append(n);b.onclick=()=>answer(b,n,right,r);return b}))
+  set.draw?.(ui,r,false)
   steps($('.steps'),marks,total)
   say(ask?'Which term is it?':'What’s your call?',row>1?row+' in a row so far.':'')
  }
- const answer=(b,n,right,why)=>{
-  const ok=n===right;row=ok?row+1:0;top=Math.max(top,row);marks.push(ok?'ok':'miss')
-  picks.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===right)x.className='yes'});if(!ok)b.className='nope'
+ const answer=(b,n,right,r)=>{
+  const ok=n===right,why=set.same?r[2]:r[3];row=ok?row+1:0;marks.push(ok?'ok':'miss')
+  picks.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.lastChild.textContent===right)x.className='yes'});if(!ok)b.className='nope'
+  set.draw?.(ui,r,true)
   steps($('.steps'),marks,total)
-  const score=marks.filter(m=>m==='ok').length,over=marks.length===total
-  say(ok?(row>2?'Yes. '+row+' in a row':'Yes'):'Not quite. '+(/^[“]/.test(right)?right:'It’s '+(ask?right:set.same?'the '+right.toLowerCase():'“'+right+'”')),why||(ok?right+' it is.':'Search the list above to see the full entry.'),!ok)
+  const score=marks.filter(m=>m==='ok').length,over=marks.length===total,need=Math.ceil(total*.8)
+  const quiet=/^[“]/.test(right)||set.plain,answered=ask?right:set.same?(set.plain?right:'the '+right.toLowerCase()):quiet?right:'“'+right+'”'
+  say(ok?(row>2?'Yes. '+row+' in a row':'Yes'):'Not quite. '+(quiet&&!set.same?right:'It’s '+answered),why||(ok?right+' it is.':'Search the list above to see the full entry.'),!ok)
   $('.next').hidden=false;$('.next').textContent=over?'Play again':'Next'
-  if(over&&score>=Math.ceil(total*.8))ui.win(set.win,score+' of '+total+' right.');else ok?sound.good():sound.bad()
-  if(over&&score<Math.ceil(total*.8))say(score+' of '+total+' this time',(why?why+' ':'')+'Get '+Math.ceil(total*.8)+' right to finish this one.')
+  if(over&&score>=need)ui.win(set.win,score+' of '+total+' right.')
+  else if(over)say(score+' of '+total+' this time',(why?why+' ':'')+'Get '+need+' right to finish this one.')
   $('.next').focus({preventScroll:true})
  }
  const begin=()=>{set=make()||set;deck=shuffle(set.rounds).slice(0,total);marks=[];row=0;deal()}

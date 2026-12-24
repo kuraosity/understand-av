@@ -1,9 +1,9 @@
 // Match the Camera: the light changes, and you bring the picture back to white.
-import {game,sound,steps,pick} from './play-kit.js'
+import {game,steps,pick} from './play-kit.js'
 // Approximate color of a white light at a given temperature.
 const rgb=k=>{const t=k/100,c=v=>Math.max(1,Math.min(255,v));return t<=66?[255,c(99.47*Math.log(t)-161.12),c(138.52*Math.log(t-10)-305.04)]:[c(329.7*Math.pow(t-60,-.1332)),c(288.12*Math.pow(t-60,-.0755)),255]}
 export function mount(host){
- const ui=game(host,{title:'Match the Camera by Eye',noise:false,
+ const ui=game(host,{title:'Match the Camera by Eye',
   intro:'The stage light just changed and the camera’s picture has a color cast. Move the camera setting until the curtain looks white.',
   style:`.shot{position:relative;aspect-ratio:1.9;overflow:hidden}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shot i{position:absolute;inset:0;mix-blend-mode:multiply}.card{position:absolute;right:12px;bottom:12px;padding:10px 14px;border-radius:9px;background:#ffffff;color:var(--ink);font-size:14px;font-weight:600}.set{margin-top:14px}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--slate)}`,
   html:'<div class="board"><div class="shot"><img src="/stage-lighting-cover.webp" width="1280" height="720" alt="A lectern in front of a white curtain, seen through the camera" loading="lazy"><i></i><span class="card">True white</span></div></div><div class="set"><label>Camera white balance <b></b><input type="range" min="2800" max="7000" step="100" value="5600"></label><div class="ends" aria-hidden="true"><span>2800 K</span><span>7000 K</span></div></div><div class="row"><button type="button" class="main lock">Lock it in</button><div class="steps"></div></div>'})
@@ -29,7 +29,7 @@ export function mount(host){
   say(off===0?'Exactly right':off<=200?'You can’t tell them apart':ok?'Close enough for a second camera to match':'Still a color cast','The light was '+light+' K and you set '+cam.value+' K, so you were '+off+' K off.',!ok)
   $('.lock').textContent=marks.length===3?'Play again':'Next light'
   const n=marks.filter(m=>m==='ok').length
-  if(marks.length===3&&n>=2)ui.win('You have a camera eye.',n+' of 3 lights matched within 500 K.');else ok?sound.good():sound.bad()
+  if(marks.length===3&&n>=2)ui.win('You have a camera eye.',n+' of 3 lights matched within 500 K.');
  }
  begin()
 }

@@ -92,6 +92,12 @@ for(const path of published.keys()){
  assert(!covers.has(image))
  covers.add(image)
 }
+// Every guide's tool opens under a line that names the guide. Picture stories keep their words as page text.
+for(const d of fs.readdirSync('dist/guides').filter(d=>fs.existsSync('dist/guides/'+d+'/index.html'))){
+ const h=read('dist/guides/'+d+'/index.html'),story=h.match(/<figure class="story"[\s\S]*?<\/figure>/)?.[0]
+ if(h.includes('id="workshop"'))assert(h.includes('class="tool-from"'),d+' lost the line above its tool')
+ if(story)assert((story.match(/<li>/g)||[]).length===6&&(story.match(/<\/svg><p>[^<]{12,90}<\/p>/g)||[]).length===6,d+' story needs six pictures with captions')
+}
 console.log(covers.size+' article covers matched')
 
 // Editorial and privacy regression checks run at build time.
@@ -115,17 +121,21 @@ for(const file of files){
  }
 }
 console.log(checked+' headings checked, section links and privacy entry points verified')
-// Both menus must land on the resource page, with three real download targets.
+// Both menus must land on the resource page, with real download targets.
 for (const file of files) {
  const header=read('dist/'+file).split('</header>')[0]
  assert.equal(header.match(/href="\/downloads\/"/g)?.length,2,file+' Downloads navigation')
 }
-for(const file of ['av-budget.xlsx','av-rfp.docx','av-checklist.pdf']){
- assert(fs.statSync('dist/'+file).size>0)
- for(const page of ['index.html','downloads/index.html']){
-  assert([...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"')),page+' download '+file)
- }
+const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx']
+const saved14=(page,file)=>[...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"'))
+for(const file of downloads14){
+ assert(fs.statSync('dist/'+file).size>5000,file+' is empty')
+ assert(fs.existsSync('dist/file-'+file.split('.')[0]+'.webp'),file+' has no preview')
+ assert(saved14('downloads/index.html',file),'Downloads page is missing '+file)
+ // Every file needs a guide that offers it.
+ assert([...published.keys()].some(r=>saved14(r.slice(1)+'index.html',file)),'No guide links to '+file)
 }
+assert.equal(downloads14.filter(f=>saved14('index.html',f)).length,3,'Homepage shows three downloads')
 
 // Batch 13 • keep each workshop reachable by task, with a working next step.
 const directory13=read('dist/tools/index.html')
@@ -148,4 +158,27 @@ for(const f of styled)for(const [,hex] of read(f).matchAll(/#([0-9a-fA-F]{8}|[0-
  assert(palette.has(c)||natural.has(c),f+' uses '+c+', which is not a brand color. See src/styles/brand.css')
 }
 console.log(styled.length+' style and drawing files use brand colors')
+// The bear is an Easter egg: the page-not-found screen and a perfect quiz score, always at one size.
+for(const f of files){
+ const bears=[...read('dist/'+f).matchAll(/<img[^>]*bear\.svg[^>]*>/g)].map(m=>m[0])
+ assert(bears.length<=(f==='404.html'?1:0),f+' should not show the bear')
+ for(const b of bears)assert(/class="bear"/.test(b)&&/width="112" height="112"/.test(b),f+' has a bear in a size that is not standard')
+}
+for(const f of fs.readdirSync('public').filter(f=>f.endsWith('.js')&&f!=='play-quiz.js'))assert(!read('public/'+f).includes('bear.svg'),f+' adds the bear')
 console.log('Workshop navigation, editorial vocabulary and form markup passed')
+
+// No sounds anywhere on the site. A zip upload can leave the retired play-audio.js behind, which is fine if nothing loads it.
+for(const f of fs.readdirSync('public').filter(f=>/\.(js|html)$/.test(f)&&f!=='play-audio.js'))assert(!read('public/'+f).includes('play-audio')&&!/AudioContext|new Audio\(|createOscillator|<audio/i.test(read('public/'+f)),f+' plays sound')
+
+// The AV Quiz: every question has one right answer, two different wrong ones, a reason, and a guide that exists.
+const quiz15=JSON.parse(read('dist/quiz.json')),asked15=new Set()
+for(const {slug,list} of quiz15){
+ assert(published.has('/guides/'+slug+'/'),slug+' has questions but no guide')
+ for(const [level,q,right,a,b,why,pic] of list){
+  assert([1,2,3].includes(level)&&/[?.]$/.test(q)&&why.length>9,slug+' question: '+q)
+  assert.equal(new Set([right,a,b]).size,3,'Repeated answer: '+q)
+  assert(!asked15.has(q),'Repeated question: '+q);asked15.add(q)
+  if(pic)assert(fs.existsSync('dist/'+pic+'-card.webp')||fs.existsSync('dist/'+pic+'-cover.webp'),'Quiz picture missing: '+pic)
+ }
+}
+console.log(asked15.size+' quiz questions checked')

@@ -68,9 +68,9 @@ A bidder can now identify six simultaneous microphone inputs, a timer, and a rec
 
 If a hotel provides the screen, ask who supplies the projector, controls the room lights, and responds when an input fails. Attach the venue’s outside-provider terms. Label equipment that bidders may assume is available and list anything awaiting confirmation.
 
-## Should You Share Your Budget?
+## Do Planners Share Their Budget?
 
-Sharing a range helps companies propose something you can afford. It also saves a round of redesign. If you worry that every bid will land at the top number, ask for two prices: one that meets the basic needs, and one with the upgrades they would suggest. Both must cover the same rooms and hours.
+Some do, and some leave it out. A range tells companies how big a plan to draw. Without one, two proposals can describe very different shows. A third approach asks for two versions: one that meets the basic needs, and one with the extras each company would suggest. Both cover the same rooms and hours.
 
 ## Ask for a Comparable Response
 

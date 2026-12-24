@@ -1,5 +1,5 @@
 // Load the Circuit: plug things in, watch the load, and see what makes the breaker trip.
-import {game,sound,calm} from './play-kit.js'
+import {game,calm} from './play-kit.js'
 const ICON=[
  '<rect x="16" y="7" width="16" height="34" rx="3"/><circle cx="24" cy="29" r="5"/><circle cx="24" cy="15" r="2.5"/>',
  '<path d="M17 12h14l3 14H14z"/><path d="M24 12V6M16 33l-3 7M24 33v8M32 33l3 7"/>',
@@ -29,7 +29,7 @@ export function mount(host,box){
   bar.firstChild.style.width=over?'0%':w/top*100+'%';bar.className='track'+(over?' out':w>limit?' hot':'')
   $('.lim').style.left=limit/top*100+'%';$('.max').style.left=full/top*100+'%'
   $('.board').classList.toggle('dark',over)
-  if(over&&!tripped){sound.note(90,0,.35,.3,'square');if(!calm.matches){$('.board').classList.add('trip');setTimeout(()=>$('.board').classList.remove('trip'),320)}}
+  if(over&&!tripped){if(!calm.matches){$('.board').classList.add('trip');setTimeout(()=>$('.board').classList.remove('trip'),320)}}
   tripped=over;$('.reset').hidden=!over||last<0
   if(over)say('The breaker tripped','Everything on this circuit just went dark, including things you didn’t plug in. That’s '+(w-full).toLocaleString('en-US')+' W too much.',true)
   else if(n[4]>=1&&n[0]>=1&&w<=limit&&amps===20){say('Coffee and sound, on one circuit','One urn and one speaker use 1,900 of the 1,920 W limit. There’s no room for anything else, so give the urn its own circuit.');if(!won){won=true;ui.win('Power planner.','You made room without passing the limit.')}}
@@ -37,8 +37,8 @@ export function mount(host,box){
   else say(n[4]?'The urn is on':w?'There’s '+(limit-w).toLocaleString('en-US')+' W left to use':'Nothing is plugged in',n[4]?'Now add a speaker.':'An urn needs 1,500 W. What could you unplug?')
   beforeW=w
  }
- items.forEach((el,i)=>{const [a,b]=el.querySelectorAll('button');a.onclick=()=>{last=-1;set(i,read()[i]-1);sound.click();if(a.disabled)b.focus()};b.onclick=()=>{last=i;sound.click();set(i,read()[i]+1);if(tripped)$('.reset').focus({preventScroll:true})}})
- $('.reset').onclick=()=>{const i=last;last=-1;set(i,read()[i]-1);sound.good();items[i].querySelectorAll('button')[1].focus({preventScroll:true})}
+ items.forEach((el,i)=>{const [a,b]=el.querySelectorAll('button');a.onclick=()=>{last=-1;set(i,read()[i]-1);if(a.disabled)b.focus()};b.onclick=()=>{last=i;set(i,read()[i]+1);if(tripped)$('.reset').focus({preventScroll:true})}})
+ $('.reset').onclick=()=>{const i=last;last=-1;set(i,read()[i]-1);items[i].querySelectorAll('button')[1].focus({preventScroll:true})}
  for(const e of ['input','change'])box.addEventListener(e,()=>paint())
  box.addEventListener('click',e=>{if(e.target.closest?.('.result-tools'))setTimeout(paint)})
  paint()

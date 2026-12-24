@@ -18,6 +18,8 @@ ads: false
 ---
 An AV technician sets up, tests, and operates the systems used to present sound and images. The exact assignment depends on the show. A breakout technician might cover an entire room while a general session has separate audio, video, and lighting operators.
 
+<a class="continue" download="av-call-sheet.docx" href="/av-call-sheet.docx">Download the crew call sheet (Word)</a>
+
 ## Before Doors Open
 
 Consider a workshop that starts with slides and ends with a remote interview. The technician checks the room plan, connects the presentation system, and tests the microphone. For the interview, someone on the far end needs to confirm they hear the presenter and see the intended feed.

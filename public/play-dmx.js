@@ -1,5 +1,5 @@
 // Light the Rig: give each fixture its address and it comes on.
-import {game,sound,steps,loop,sheet,shuffle,calm} from './play-kit.js'
+import {game,steps,loop,sheet,shuffle,calm} from './play-kit.js'
 const JOBS=[[1,10,6,2],[1,12,8,4],[25,12,8,6],[101,16,10,8]] // first address, channels each, fixtures, which one is dark
 const TINT=['#8fd0ff','#56a9e8','#ffd27a','#ffffff']
 export function mount(host){
@@ -19,11 +19,11 @@ export function mount(host){
  }
  keys.forEach(k=>k.onclick=()=>{
   const [s,c,,d]=JOBS[at],v=+k.textContent
-  if(v!==answer){k.disabled=true;slip=true;sound.bad();return say('Still dark',v>answer?'That address belongs to fixture '+(d+1)+'. Only '+(d-1)+' blocks come before this one.':'That’s the last channel of fixture '+(d-1)+'. The next block starts one higher.',true)}
+  if(v!==answer){k.disabled=true;slip=true;return say('Still dark',v>answer?'That address belongs to fixture '+(d+1)+'. Only '+(d-1)+' blocks come before this one.':'That’s the last channel of fixture '+(d-1)+'. The next block starts one higher.',true)}
   lit=true;marks.push(slip?'miss':'ok');keys.forEach(b=>b.disabled=true);steps($('.steps'),marks,4)
   say('Fixture '+d+' is on',s+' + '+(d-1)+' × '+c+' = '+answer+'. It listens to '+answer+'–'+(answer+c-1)+'.')
   $('.next').hidden=false;$('.next').textContent=marks.length===4?'Patch it again':'Next rig'
-  if(marks.length===4){party=1;ui.win('The rig is patched.',marks.filter(m=>m==='ok').length+' of 4 right on the first try. Enjoy the chase.')}else sound.good()
+  if(marks.length===4){party=1;ui.win('The rig is patched.',marks.filter(m=>m==='ok').length+' of 4 right on the first try. Enjoy the chase.')}
   $('.next').focus({preventScroll:true})
  })
  $('.next').onclick=()=>{if(marks.length===4){marks=[];at=0;party=0}else at++;begin();keys[0].focus({preventScroll:true})}

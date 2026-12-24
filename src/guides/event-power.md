@@ -19,6 +19,8 @@ Speakers, projectors, and lights all share the building’s power with everythin
 
 This guide is for planning conversations. **Leave electrical work to qualified people.** The venue’s engineer or a licensed electrician decides what can be connected and where.
 
+<a class="continue" download="av-power-worksheet.xlsx" href="/av-power-worksheet.xlsx">Download the event power worksheet (Excel)</a>
+
 ## Watts, Volts, and Amps
 
 - **Volts** are the pressure in the wiring. Ordinary outlets in the United States and Canada are about 120 V. Much of the world uses about 230 V.

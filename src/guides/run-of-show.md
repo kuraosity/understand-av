@@ -19,6 +19,8 @@ flow: Standby / Go / Clear
 ---
 A printed agenda says “9:00 welcome.” The audio operator needs to know when to fade the music, the graphics operator needs a slide name, and the host needs permission to walk. A run of show puts those decisions in one shared sequence.
 
+<a class="continue" download="av-run-of-show.xlsx" href="/av-run-of-show.xlsx">Download the run of show (Excel)</a>
+
 ## Write the Words the Caller Will Actually Say
 
 The [University of Alaska Fairbanks stage management handbook](https://www.uaf.edu/theatrefilm/stage-managers-handbook.php) explains how a stage manager prepares operators for cues. Agree on the exact terminology with your crew. The following example adapts that practice to a conference with a prerecorded introduction.

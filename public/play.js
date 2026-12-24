@@ -1,5 +1,5 @@
 // Adds the hands-on tool, or a challenge, to the top of each guide's tool.
-import {shell,solved,crew,slug,sound} from './play-kit.js'
+import {shell,solved,crew,slug} from './play-kit.js'
 const box=document.getElementById('workshop')
 const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','av-glossary':'rounds'}
 const $=i=>box.querySelector('#workshop-field-'+i),v=i=>$(i)?.type==='checkbox'?$(i).checked:$(i)?.type==='number'?$(i).valueAsNumber:$(i)?.value.trim()
@@ -13,11 +13,11 @@ const GOALS={
  'av-technician':['Write a handoff with nothing left pending.',()=>all(4,x=>x.length>2),'Clean handoff.','The next shift can start without calling you.'],
  'breakout-rooms':['Keep the 2-minute walk and still finish with 2 minutes to spare.',()=>v(2)>=2&&v(0)-v(1)-v(2)-v(3)>=2,'That’s a workable gap.','Two spare minutes cover one slow elevator or one question.'],
  captions:['Find the largest room that needs only 10 receivers.',()=>v(0)===250&&!v(1),'250 seats it is.','One more seat adds an eleventh receiver.'],
- 'compare-av-quotes':['Quote B left out rehearsal and the operator. Add the same $350 and $450. Which is cheaper now?',()=>v(3)===350&&v(5)===450,'The low quote wasn’t the low quote.','For the same work, A costs $600 less.'],
+ 'compare-av-quotes':['Quote B left out rehearsal and the operator. Add the same $350 and $450. What happens to the totals?',()=>v(3)===350&&v(5)===450,'The totals traded places.','Now both quotes cover the same work, and A’s total is $600 lower.'],
  'conference-av':['Get a name beside all six decisions.',()=>all(6,x=>x),'Every decision has an owner.','Print the page and take it on your room walk.'],
  'conference-av-equipment-checklist':['Clear all six tests, with at least four passed.',()=>all(6,x=>x==='Passed'||x==='Out of scope')&&[0,1,2,3,4,5].filter(i=>v(i)==='Passed').length>3,'Doors can open.','Nothing on the list is still a guess.'],
  'confidence-monitor':['Give the speaker private notes and keep them off both public feeds.',()=>v(1)==='Presenter notes'&&v(0)==='Slides'&&v(2)==='Slides','The notes stay private.','Always check the recorder too. It’s the feed people forget.'],
- 'event-av-cost':['Bring it to $6,500 or less. Keep both rooms, the rates, and at least two crew for 8 hours.',()=>v(0)>=3200&&v(1)>=2&&v(2)>=550&&v(3)>=2&&v(4)>=8&&v(5)>=75&&+head().replace(/[^\d.]/g,'')<=6500,'On budget.','Crew hours were the biggest lever. Ask what each person covers before you cut one.'],
+ 'event-av-cost':['Bring it to $6,500 or less. Keep both rooms, the rates, and at least two crew for 8 hours.',()=>v(0)>=3200&&v(1)>=2&&v(2)>=550&&v(3)>=2&&v(4)>=8&&v(5)>=75&&+head().replace(/[^\d.]/g,'')<=6500,'On budget.','Crew hours moved the total the most, because each person is multiplied by every hour.'],
  'hybrid-events':['Something is wrong. Fix it so everyone hears the right thing.',()=>v(0)&&v(1)&&v(2)&&!v(3),'Everyone can hear.','Sending the guest everything except their own voice is called a mix-minus.'],
  'in-house-av':['Give all six items one clear owner.',()=>all(6,x=>x!=='Open'&&x!=='Shared'),'No gray areas left.','Get the split in writing before you compare prices.'],
  'live-streaming':['This venue tests at only 12 Mbps. Keep a 6 Mbps stream and still have room to spare.',()=>v(0)===12&&v(1)>=6&&/room to spare/.test(head()),'Ready to go live.','Clearing other uploads off the line made the room you needed.'],
@@ -45,7 +45,7 @@ function steppers(){
    const by=size>=1000?100:size>=100?10:free&&size<3?.1:free&&size<20?.5:1
    const next=Math.max(+(el.min||-1e9),Math.min(+(el.max||1e9),Math.round((now+way*by)*100)/100))
    if(next===now)return
-   el.value=next;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));sound.click()
+   el.value=next;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))
   }
   // Hold a button down to keep going.
   root.querySelectorAll('button').forEach((b,i)=>{

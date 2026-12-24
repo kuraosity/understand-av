@@ -79,8 +79,6 @@
 #workshop .r3-lamps button{min-width:84px;justify-content:center}
 #workshop .r3-inset{border-radius:8px}
 #workshop .r3-quick input[type=range]{border:0;background-color:transparent;box-shadow:none}
-.practice:has(>img){display:flex;align-items:center;gap:14px}
-.practice>img{flex:none;width:56px;height:56px;margin:0;border-radius:0}
 .practice>p{margin:0}
 /* Pictures for the practice workshops */
 #workshop .mic-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -191,3 +189,26 @@ event-lab .ev-list b{flex:none}
 @media screen{#workshop:not([data-enhanced]){display:block;min-height:var(--tool)}#workshop av-play:not([data-ready]){min-height:var(--play)}}
 @media screen and (min-width:741px){#workshop:not([data-enhanced]){min-height:var(--tool-wide)}#workshop av-play:not([data-ready]){min-height:var(--play-wide)}}
 @media (scripting:none){#workshop:not([data-enhanced]){min-height:0}}
+/* The AV Quiz */
+.quiz{max-width:1040px;margin:0 auto}
+.quiz>p{max-width:56ch;font-size:19px;color:var(--slate)}
+av-quiz{display:block;min-height:660px;margin:26px 0 54px;scroll-margin-top:12px}
+.quiz ul{max-width:66ch}
+.quiz-samples{border-top:1px solid var(--line)}
+.quiz-samples details{border-bottom:1px solid var(--line)}
+.quiz-samples summary{padding:16px 0;font-size:18px;font-weight:600;letter-spacing:-.015em;color:var(--ink);cursor:pointer}
+.quiz-samples small{display:block;margin-bottom:3px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--slate)}
+.quiz-samples p{margin:0 0 18px;max-width:66ch}
+.hp-quiz{display:flex;gap:18px 40px;align-items:center;justify-content:space-between;margin:0 0 56px;padding:clamp(24px,3vw,38px) clamp(22px,3.4vw,44px);border:2px solid #b9dcf8;border-radius:22px;background:var(--mist)}
+.hp-quiz h2{margin:0;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.045em;line-height:1.1}
+.hp-quiz p{margin:8px 0 0;font-size:18px;color:var(--slate)}
+.hp-quiz>a{flex:none;padding:16px 28px;border-radius:100px;background:var(--signal);color:var(--white);font-size:18px;font-weight:600;text-decoration:none;box-shadow:0 4px 0 var(--deep)}
+.hp-quiz>a:hover{background:var(--deep)}.hp-quiz>a:active{translate:0 3px;box-shadow:0 1px 0 var(--deep)}
+@media(max-width:700px){.quiz-on{scroll-padding-top:0}.quiz-on body>header{visibility:hidden}av-quiz{min-height:640px;scroll-margin-top:8px}.hp-quiz{display:block}.hp-quiz>a{display:block;margin-top:20px;text-align:center}}
+/* Glossary letters */
+.letters{display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:6px!important;margin:18px 0 10px}
+.letters a{display:grid!important;place-items:center;min-width:44px;height:44px;border:2px solid #b9dcf8;border-bottom-width:4px;border-radius:11px;color:var(--signal);font-size:17px;font-weight:700;text-decoration:none!important}
+.letters a:hover{background:var(--mist)}.letters a[data-off]{border-color:var(--line);color:var(--line)}
+.term-list li{scroll-margin-top:16px}
+.term-list li[data-letter]:before{content:attr(data-letter);display:block;margin:20px 0 6px;color:var(--signal);font-size:30px;font-weight:750;letter-spacing:-.04em;line-height:1.1}
+.term-list li:target strong{background:#fff1dc}

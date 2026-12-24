@@ -14,3 +14,6 @@
  --blush:#fdf0ec;  /* behind a problem */
  --grid:linear-gradient(#1255a817 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,#1255a817 1px,transparent 1px) -1px 0/24px 24px;
 }
+
+/* The bear is an Easter egg. On pages he appears only on the page-not-found screen. */
+img.bear{display:block;flex:none;width:112px!important;height:112px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important}

@@ -19,6 +19,8 @@ flow: Dock / Stage / Seats
 ---
 Bring the proposed seating plan, an example slide, and the latest agenda. Ask the venue to join you for the walk. A room in its empty afternoon state can hide problems you will encounter once catering, registration, and production all arrive.
 
+<a class="continue" download="av-venue-walkthrough.pdf" href="/av-venue-walkthrough.pdf">Download the venue walkthrough checklist (PDF)</a>
+
 ## Work Backward from the First Rehearsal
 
 Use the first moment the presenter needs a working room as the deadline. A room that opens at 8:00 for a 9:00 rehearsal offers 60 minutes. If delivery takes 15 minutes, setup takes 35, and testing takes 20, the team needs 70 minutes when those activities happen in sequence.

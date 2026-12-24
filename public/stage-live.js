@@ -1,35 +1,35 @@
 // Slow beams and sound meters over a still of the stage with its lights off.
-// Points are fractions of the 1920 x 1040 picture: where a light hangs, where it aims, how strong.
-const W=1920,H=1040
+// Points are fractions of the 1680 x 1176 picture: where a light hangs, where it aims, its color,
+// how strong it is, and how far the lens sits from where it hangs. art/scene.py prints them.
+const W=1680,H=1176
 const lights=[
- [.4532,.2181,.1173,.8524,'18,110,225',.5],[.5264,.2184,.2856,.8517,'120,195,255',.36],
- [.5957,.2187,.4445,.8511,'18,110,225',.42],[.7415,.2192,.8961,.8492,'120,195,255',.36],
- [.8104,.2195,1.0525,.8486,'18,110,225',.5],[.883,.2198,1.2169,.8479,'120,195,255',.36],
- [.3605,.0978,.6033,.6113,'18,110,225',.5],[.977,.1012,.7341,.6112,'18,110,225',.5]]
+ [.2523,.2739,-.1365,.8428,'18,110,225',.5,15],[.3363,.2739,.0561,.8428,'120,195,255',.36,15],
+ [.416,.2739,.2386,.8428,'18,110,225',.42,15],[.584,.2739,.7614,.8428,'120,195,255',.36,15],
+ [.6637,.2739,.9439,.8428,'18,110,225',.5,15],[.7477,.2739,1.1365,.8428,'120,195,255',.36,15],
+ [.1473,.172,.424,.6252,'18,110,225',.5,21],[.8527,.172,.576,.6252,'18,110,225',.5,21]]
 const meters=[
- [[.7415,.7637],[.8317,.7634],[.8364,.8535],[.7436,.8539]],
- [[.9531,.763],[1.0428,.7628],[1.0533,.8527],[.9611,.853]]]
+ [[.3381,.7808],[.4348,.7808],[.4331,.8565],[.3338,.8565]],
+ [[.5652,.7808],[.6619,.7808],[.6662,.8565],[.5669,.8565]]]
 export async function start(show,hold){
  if(!hold||show.querySelector('.live'))return
  const still=new Image()
- still.src='/stage-still.webp'
+ still.src='/home-still.webp'
  await still.decode()
  const c=document.createElement('canvas'),x=c.getContext('2d')
  if(!x)return
  c.className='live';c.setAttribute('aria-hidden','true')
  show.querySelector('.show-frame').insertBefore(c,show.querySelector('.cue'))
- let t=0,last=0,held=false,seen=true,frame=0,scale=1,ox=0,oy=0
+ let t=0,last=0,held=false,seen=true,frame=0,scale=1
  const level=Array.from({length:32},()=>.4)
  function size(){
   const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5)
   c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)
-  // Same crop as the picture: cover, anchored at 88% 50%.
-  scale=Math.max(c.width/W,c.height/H);ox=(c.width-W*scale)*.88;oy=(c.height-H*scale)*.5
+  scale=c.width/W
   draw()
  }
- function beam([a,b,p,q,color,power],i){
+ function beam([a,b,p,q,color,power,lens],i){
   const sway=Math.sin(t*.32+i*1.7)*.085+Math.sin(t*.19+i)*.04
-  const aim=Math.atan2(q*H-b*H,p*W-a*W),angle=aim+sway,X=a*W+Math.cos(aim)*9,Y=b*H+Math.sin(aim)*9,reach=Math.hypot(q*H-Y,p*W-X)*1.02,glow=power*(.86+.14*Math.sin(t*.5+i*2.1))
+  const aim=Math.atan2(q*H-b*H,p*W-a*W),angle=aim+sway,X=a*W+Math.cos(aim)*lens,Y=b*H+Math.sin(aim)*lens,reach=Math.hypot(q*H-Y,p*W-X)*1.02,glow=power*(.86+.14*Math.sin(t*.5+i*2.1))
   x.save();x.translate(X,Y);x.rotate(angle)
   // Nested cones give the beam a soft edge.
   for(let k=0;k<7;k++){
@@ -54,7 +54,7 @@ export async function start(show,hold){
  }
  function draw(){
   x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over'
-  x.setTransform(scale,0,0,scale,ox,oy);x.drawImage(still,0,0,W,H)
+  x.setTransform(scale,0,0,scale,0,0);x.drawImage(still,0,0,W,H)
   meters.forEach(meter)
   x.globalCompositeOperation='lighter';lights.forEach(beam)
  }

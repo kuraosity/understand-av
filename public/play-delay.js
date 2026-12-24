@@ -1,10 +1,10 @@
 // How Much Delay Can You See? Two screens copy the stage. One runs late, by less each time.
-import {game,sound,steps,loop,sheet} from './play-kit.js'
+import {game,steps,loop,sheet} from './play-kit.js'
 const LADDER=[260,190,140,100,70,45]
 export function mount(host){
- const ui=game(host,{title:'How Much Delay Can You See?',kick:'Test yourself',noise:false,
+ const ui=game(host,{title:'How Much Delay Can You See?',kick:'Test yourself',
   intro:'The light in the middle is on stage. Both screens show it, but one runs late. Pick the late one. It gets harder each time.',
-  style:`.pickers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pickers button{min-height:58px}`,
+  style:`.pickers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pickers button{min-height:62px;border:2px solid #b9dcf8;border-bottom-width:5px;border-radius:14px;color:var(--ink)}`,
   html:'<div class="board night"><canvas role="img" aria-label="A moving light on stage between two screens that copy it"></canvas></div><div class="pickers"><button type="button">Left screen is late</button><button type="button">Right screen is late</button></div><div class="row"><div class="steps"></div><button type="button" class="main go">Start the test</button></div>'})
  const {$,$$,say}=ui,canvas=$('canvas'),keys=$$('.pickers button')
  let step=0,late=0,marks=[],tries=0,best=0,run=false,t0=0,show=false
@@ -18,8 +18,8 @@ export function mount(host){
  }
  $('.go').onclick=()=>{step=0;marks=[];tries=0;best=0;run=true;$('.go').hidden=true;ui.unwin();deal();paint();say('Which screen is late?','Watch the turns at each end.');keys[0].focus({preventScroll:true})}
  keys.forEach((k,i)=>k.onclick=()=>{
-  if(i===late){best=LADDER[step];marks.push('ok');tries=0;step++;sound.good();if(step===LADDER.length)return stop();deal();paint();say('Yes, by '+best+' ms','Next: '+LADDER[step]+' ms.')}
-  else if(!tries){tries=1;sound.bad();deal();say('Not that one','One more try at '+LADDER[step]+' ms.',true)}
+  if(i===late){best=LADDER[step];marks.push('ok');tries=0;step++;if(step===LADDER.length)return stop();deal();paint();say('Yes, by '+best+' ms','Next: '+LADDER[step]+' ms.')}
+  else if(!tries){tries=1;deal();say('Not that one','One more try at '+LADDER[step]+' ms.',true)}
   else{marks.push('miss');stop()}
  })
  paint();say('Ready when you are','There are six levels. A guess is fine.')

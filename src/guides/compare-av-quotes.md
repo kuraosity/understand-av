@@ -19,6 +19,8 @@ flow: Scope / Extras / Total
 ---
 Imagine two bids for a one-day conference. One totals $4,800 and the other $5,400. Start by covering the totals. Read what happens at 7 a.m. when the keynote speaker wants to rehearse while two breakout hosts need help. That moment often reveals what the numbers include.
 
+<a class="continue" download="av-quote-comparison.xlsx" href="/av-quote-comparison.xlsx">Download two quotes, side by side (Excel)</a>
+
 ## Build One Comparison Sheet
 
 Use one row per room and time block. Across the top, put the service you need, who supplies it, the amount included, and the open question. Separate the venue invoice from the production invoice. An excluded item can still cost money even if neither bidder supplies it.
@@ -45,13 +47,13 @@ Both proposals say “one technician.” One call ends when the keynote finishes
 | Recording included | Who checks the file, who receives it, and when? |
 | Venue services excluded | Which team obtains the venue estimate and adds it to the comparison? |
 
-If the cheaper proposal includes fewer hours, send a short written amendment to both bidders. Keep the original totals and the revisions side by side. One shared line belongs in both alternatives if you will pay it under either plan.
+If one proposal includes fewer hours, send the same short written question to both bidders. Keep the original totals and the revisions side by side. One shared line belongs in both alternatives if you will pay it under either plan.
 
 ## Ask About a Late Finish
 
 Give both teams the same scenario. “Our dinner runs 45 minutes over and teardown moves back. Which roles stay, what billing increment applies, and who approves extra time?” Record any minimums and the cutoff for changes. Leave unknown amounts marked pending instead of treating them as zero.
 
-## Make the Decision Traceable
+## Keep Track of What Changed
 
 Attach the [room brief](/guides/conference-av/) and its revision date to the selected proposal. Save the response that confirms who pays the venue. If the program changes, you can identify the exact rows that need repricing without reopening every equipment decision.
 
@@ -59,9 +61,9 @@ Attach the [room brief](/guides/conference-av/) and its revision date to the sel
 
 One quote lists two technicians from 8 a.m. to 5 p.m. The other lists two from 7 a.m. to 6 p.m. Before breaks and billing rules, that is 18 versus 22 scheduled person-hours. Mark which four hours cover setup or strike. Ask both vendors to price the same access window and describe any minimum calls.
 
-Keep the answer beside the quoted total. It explains why the cheaper proposal may change once the [venue access schedule](/guides/venue-walkthrough/) is confirmed.
+Keep the answer beside the quoted total. It explains why a total may change once the [venue access schedule](/guides/venue-walkthrough/) is confirmed.
 
-## When the Lower Bid Costs More
+## Why Two Totals Can Trade Places
 
 For the 300-person conference, compare **first-morning breakout support only**. Both suppliers include an operator dedicated to the interview in Room C and a floater shared between B and D. Supplier B also includes a second technician in D while the floater tests B.
 
@@ -75,7 +77,7 @@ At 10:12, the host in D reports a failed remote. If immediate help is essential,
 
 With immediate coverage, **B costs $90 less**. If the host can use a keyboard and wait for the floater, A meets the lower requirement and costs $250 less than B’s original offer. Ask whether B would also reduce its price if you remove that second position.
 
-The break-even add-on for A is $250. Below that figure, A remains cheaper for equivalent work. If A has not confirmed the extra charge, keep the decision pending. The example excludes venue fees and tax and does not estimate market rates.
+The two offers match when A’s add-on is $250. The example leaves out venue fees and tax, and the amounts are made up to show the arithmetic. Which offer suits an event depends on what that event needs.
 
 **Send both bidders the same question**
 

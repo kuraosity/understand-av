@@ -1,9 +1,9 @@
 // Walk Up to the Wall: see where the dots of an LED wall stop and the picture starts.
-import {game,sound,steps,sheet} from './play-kit.js'
+import {game,steps,sheet} from './play-kit.js'
 const PITCH=[1.5,2.5,3.9,6],JOBS=[25,40,60]
 const WALL=4 // meters across
 export function mount(host){
- const ui=game(host,{title:'Walk Up to the Wall',noise:false,
+ const ui=game(host,{title:'Walk Up to the Wall',
   intro:'Finer walls cost more. For each front row, choose the biggest pixel pitch that still looks smooth from there.',
   style:`.set{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:16px;align-items:end}.pitch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.pitch button{padding:8px 2px;min-height:48px}.lab{font-size:15px;font-weight:600}.badge{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:9px;background:var(--white);color:var(--signal);font-size:14px;font-weight:650}@media(max-width:620px){.set{grid-template-columns:1fr}}`,
   html:'<div class="board night"><canvas role="img"></canvas><span class="badge"></span></div><div class="set"><label>Your distance <b></b><input type="range" min="2" max="60" step="1" value="6"></label><div><span class="lab">Pixel pitch</span><div class="pitch" role="group" aria-label="Pixel pitch">'+PITCH.map(p=>'<button type="button" aria-pressed="false">'+p+' mm</button>').join('')+'</div></div></div><div class="row"><button type="button" class="main lock">Choose this wall</button><div class="steps"></div></div>'})

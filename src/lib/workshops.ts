@@ -166,7 +166,7 @@ export const questions:Record<string,string>={
  "av-technician": "What does the next crew shift need to know?",
  "breakout-rooms": "Can one operator cover two rooms?",
  "color-temperature": "Will the picture look too warm or too cool?",
- "compare-av-quotes": "Which quote costs less for the same scope?",
+ "compare-av-quotes": "Do these two quotes cover the same work?",
  "conference-av-equipment-checklist": "Which tests are still open before doors?",
  "conference-av": "Who owns each decision for the room?",
  "confidence-monitor": "Will private notes stay off the main screen?",

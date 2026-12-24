@@ -6,8 +6,8 @@ if(cue){
  let photo
  // The second picture loads only when someone reaches for the switch.
  const load=()=>photo||=new Promise((ok,no)=>{
-  const i=new Image(1920,1040)
-  i.className='house';i.alt='';i.src='/stage-house.webp'
+  const i=new Image(1680,1176)
+  i.className='house';i.alt='';i.src='/home-house.webp'
   i.decode().then(()=>{show.querySelector('picture').after(i);i.offsetWidth;ok()},no)
  }).catch(()=>{photo=null})
  const set=on=>{

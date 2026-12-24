@@ -109,11 +109,8 @@ article figure.photo span a{color:inherit!important;font-weight:450!important}
 .sent{display:flex;align-items:center;gap:22px;margin:24px 0;padding:clamp(20px,4vw,32px);background:var(--white);border:1px solid var(--line);border-radius:14px}
 .sent[hidden]{display:none}
 .sent :is(h2,p){margin:0 0 8px}
-.sent img{flex:none;width:88px;height:88px}
 .sent button{min-height:44px;padding:0 18px;border:1px solid var(--signal);border-radius:14px;background:var(--white);color:var(--signal);font:600 15px Inter,Arial,sans-serif;cursor:pointer}
-.lost-bear{display:block;width:120px;height:120px;margin:0 0 8px}
 @media(min-width:700px){.hp-paths{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:460px){.sent{flex-direction:column;align-items:flex-start}}
 #contact13[hidden]{display:none}
 #contact13 .send button,.sent button{display:inline-flex;align-items:center;justify-content:center;line-height:1}
-.front .case-bear{display:block;width:80px;height:80px;margin:0 0 14px;border-radius:50%;background:var(--line)}

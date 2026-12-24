@@ -1,0 +1,79 @@
+/* Picture stories inside guides. Without scripts, all pictures show in order. */
+.story{margin:34px 0 46px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--white)}
+.story-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 4px 14px}
+.story-top p{margin:0!important;font-size:clamp(22px,2.4vw,29px)!important;line-height:1.18!important;font-weight:680;letter-spacing:-.035em;color:var(--ink)!important;text-wrap:balance}
+.story-count{flex:none;font-size:15px;font-weight:600;color:var(--slate);font-variant-numeric:tabular-nums}
+.story-bar{display:flex;gap:6px;margin:0 0 16px}
+.story-bar i{flex:1;height:10px;border-radius:9px;background:var(--line);transition:background-color .3s}
+.story-bar i.ok{background:var(--signal)}
+.story ol{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.story li{margin:0!important;padding:0!important}.story li::marker{content:none}
+.story li>svg{display:block;width:100%;height:auto;aspect-ratio:1.6;border-radius:14px;overflow:hidden;font-family:Inter,Arial,sans-serif;font-weight:700;letter-spacing:-.03em;user-select:none}
+.story li>p{margin:16px 4px 0!important;font-size:18px!important;line-height:1.35!important;font-weight:620;letter-spacing:-.02em;color:var(--ink)!important;text-wrap:balance}
+@media(scripting:enabled){
+ .story{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
+ .story-top,.story-bar,.story ol{grid-column:1/-1}
+ .story ol{display:block}
+ .story li{display:none}
+ .story li.on,.story:not(:has(li.on)) li:first-child{display:block}
+ .story li>p{min-height:2.7em;margin-right:250px!important;font-size:22px!important;display:flex;align-items:center}
+ .story-nav{grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;height:54px;margin-top:-57px;pointer-events:none}
+/* Hold the space for the progress bar and buttons until the script adds them, so nothing below moves. */
+ .story-top:not(:has(+.story-bar)){margin-bottom:40px}
+}
+.story-nav :is(button,a){pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border:2px solid var(--signal);border-radius:100px;font:620 17px/1 Inter,Arial,sans-serif;letter-spacing:-.01em;cursor:pointer;touch-action:manipulation;text-decoration:none!important}
+.story-nav [hidden]{display:none}
+.story-nav .next{min-width:128px;background:var(--signal);color:var(--white)!important;box-shadow:0 4px 0 var(--deep)}
+.story-nav .next:active{translate:0 3px;box-shadow:0 1px 0 var(--deep)}
+.story-nav .back{width:52px;padding:0;border-color:#b9dcf8;background:var(--white);color:var(--signal);box-shadow:0 4px 0 #b9dcf8}
+.story-nav .back:active:enabled{translate:0 3px;box-shadow:0 1px 0 #b9dcf8}
+.story-nav .back:disabled{border-color:var(--line);color:var(--edge);box-shadow:none;cursor:default}
+.story-nav :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+@media(hover:hover){.story-nav .next:hover{background:var(--deep)}.story-nav .back:enabled:hover{background:var(--mist)}}
+@media(max-width:760px){
+ .story{margin:28px 0 38px;padding:16px 14px}
+ .story ol{grid-template-columns:1fr}
+ .story li>svg{aspect-ratio:1.34;border-radius:12px}
+ @media(scripting:enabled){
+  .story li>p{margin-right:4px!important;min-height:4.05em;font-size:20px!important}
+  .story-top p{font-size:20px!important}
+  .story:not(:has(.story-nav)){padding-bottom:88px}
+  .story-nav{margin-top:14px;height:58px}.story-nav .next{flex:1}
+ }
+}
+/* The acting. Only the picture on screen moves. */
+@media(prefers-reduced-motion:no-preference){
+ .story.play .on :is(.hop,.pump,.bob,.shake,.sway){transform-box:fill-box;transform-origin:50% 100%}
+ .story.play .on .hop{animation:st-hop 1.5s cubic-bezier(.3,0,.4,1) infinite}
+ .story.play .on .pump{animation:st-pump .9s ease-in-out infinite}
+ .story.play .on .bob{animation:st-bob 2.6s ease-in-out infinite}
+ .story.play .on .sway{animation:st-sway 4.6s ease-in-out infinite}
+ .story.play .on .shake{animation:st-shake .16s linear 14}
+ .story.play .on .tail{animation:st-tail .8s ease-in-out infinite alternate}
+ .story.play .on .cone{animation:st-cone .9s ease-in-out infinite}
+ .story.play .on .eye{transform-box:fill-box;transform-origin:50% 50%;animation:st-blink 4.4s 1.2s infinite}
+ .story.play .on .wave{animation:st-wave 1.35s linear infinite;opacity:0}
+ .story.play .on .w1{animation-delay:.2s}.story.play .on .w2{animation-delay:.4s}
+ .story.play .on .pulse{stroke-dasharray:46 300;animation:st-pulse 1.35s linear infinite}
+ .story.play .on .spin{transform-origin:600px 375px;animation:st-spin 7s linear infinite}
+ .story.play .on .burst{transform-origin:760px 470px;animation:st-spin 60s linear infinite}
+ .story.play .on .say{transform-box:fill-box;transform-origin:50% 100%;animation:st-pop .5s .15s cubic-bezier(.2,1.7,.4,1) both}
+ .story.play .on .say~.say{animation-delay:.95s}
+ .story.play .on .shout>text{transform-box:fill-box;transform-origin:50% 50%;animation:st-in .45s .1s ease-out both}
+ .story.play .on .shout>text:nth-child(2){animation-delay:.2s}.story.play .on .shout>text:nth-child(3){animation-delay:.3s}.story.play .on .shout>text:nth-child(4){animation-delay:.4s}.story.play .on .shout>text:nth-child(5){animation-delay:.5s}
+ .story.play .on>p{animation:st-in .35s ease-out both}
+}
+@keyframes st-hop{0%,46%,100%{transform:none}8%{transform:scale(1.05,.93)}24%{transform:translateY(-34px) scale(.97,1.04)}38%{transform:scale(1.04,.95)}}
+@keyframes st-pump{0%,100%{transform:none}40%{transform:scale(1.035,1.025)}}
+@keyframes st-bob{0%,100%{transform:none}50%{transform:scale(1.012,.985)}}
+@keyframes st-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.2deg)}}
+@keyframes st-shake{0%,100%{transform:none}25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
+@keyframes st-tail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes st-cone{0%,100%{transform:none}40%{transform:scale(1.09)}}
+@keyframes st-blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+@keyframes st-wave{0%{opacity:0}25%,55%{opacity:1}90%,100%{opacity:0}}
+@keyframes st-pulse{from{stroke-dashoffset:46}to{stroke-dashoffset:-300}}
+@keyframes st-spin{to{transform:rotate(360deg)}}
+@keyframes st-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes st-in{from{opacity:0;translate:0 8px}}
+@media print{.story li{display:block!important}.story-nav,.story-bar,.story-count{display:none}}
