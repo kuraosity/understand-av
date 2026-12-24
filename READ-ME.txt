@@ -1,0 +1,25 @@
+Understand AV | Batch 13 consent correction | December 23, 2026
+
+Status
+Prepared and tested locally. No production or account changes have been made.
+The original published /choices.js and /privacy/ matched the Batch 13 files and build exactly. The original page exposed only Decline when Google's callback never arrived. The reason that callback was missing in your browser remains unknown.
+
+Release order
+1. Check Netlify production deploys are available and the GitHub branch still uses Batch 13. If you have later edits to either target file, merge the changes rather than overwrite those edits. The QA folder contains a unified diff. The 13.2 style files are separate. Keep your current fonts and CSS.
+2. Before rollout, check all sites using European messages in this AdSense account. The analytics setting applies to all of them. If another site relies on Google for analytics consent, hold this release until that dependency is resolved.
+3. Immediately before deploying, go to AdSense > Privacy & messaging > European regulations > Settings > Consent mode. Turn OFF only Enable consent mode for analytics purposes and save. Keep the advertising option enabled and both regional messages published. Check the Google message copy for any custom text that still claims to control GA4. Do not change ad partners or install a second tag. If deployment fails, restore the prior setting. Do not switch while deploys are paused.
+4. Extract this ZIP. Copy the contents of Upload (public and src) into the existing repository root, merging the folders. Only public/choices.js and src/pages/[...path].astro should change. Never delete the existing folders. Keep the QA folder and this file out of production. If maintaining the private test suite, replace its two corresponding tests from QA separately. Commit once. Suggested commit message is "Decouple optional GA4 consent from AdSense readiness".
+5. Confirm Netlify publishes that commit. Verify /choices.js contains uav.analytics.v2 and /privacy/ explains the independent choice. The existing github-13 marker stays unchanged. No new dependencies or environment variables. Keep UAV_GOOGLE_CMP enabled for ads. UAV_ANALYTICS=disabled remains the build-time measurement kill switch.
+
+New behavior
+The website owns GA4 opt-in everywhere. Advertising choices are handled separately by Google. Visitors may encounter two different controls. Analytics defaults to denied. An advertising choice never authorizes this site's GA4 loader. A Google advertising or consent script may still load before GA4. Close leaves the choice unchanged. A new visitor may see the prompt on a later page after closing. Declines from the previous site control last until their original expiry. Previous grants require a fresh opt-in. Global Privacy Control suppresses opt-in. Blocked storage keeps analytics off. The footer allows changes. Revoking permission can reload the page and removes accessible first-party _ga and _ga_* cookies.
+
+Live checks after deployment
+Use a fresh browser profile without extensions blocking Google. Check the Network tab for gtag/js and g/collect with measurement ID G-RET23VR5ZG. On a fresh visit and after declining, expect no GA4 requests for this property or _ga cookies. Reopen Analytics choices in the footer. Allow analytics and look for one tag load per page and a page_view for the correct property in Tag Assistant or GA4 DebugView. Confirm analytics_storage changes to granted without the local control granting ad permissions. Visit a second guide, then turn analytics off. Verify cookie removal, no further GA4 events after reload and persistence on navigation. Test regional Google advertising choices and US opt-out separately, including withdrawal. Check that prompts do not obscure each other. Recheck live mobile and desktop PageSpeed. If behavior differs, revert the commit and restore the prior AdSense setting. If measurement must remain off, use the build-time kill switch.
+
+Local evidence
+47 pages built. Production checks passed for all 30 guides. Node tests covered default denial, withdrawal, persistence, cross-tab updates, GPC, storage failure and preview isolation. Chromium tests covered advertising integration enabled and disabled, the production hostname and a nonproduction hostname, keyboard dismissal, migration of old choices, and cookie cleanup with simulated cookies. The analytics panel had no automated axe violations at 320, 390 and 1440 pixels. No actual Google requests were delivered in those tests. No legal certification, live regional behavior, GA4 receipt or PageSpeed score is implied.
+
+Google documentation
+https://support.google.com/adsense/answer/16053245?hl=en
+https://developers.google.com/funding-choices/fc-api-docs
