@@ -9,7 +9,7 @@ source: "Shure, Audio Systems Guide for Video and Film Production"
 url: "https://content-files.shure.com/Pubs/audio-systems-guide-for-video-and-film-production/audio-systems-guide-for-video-and-film-production-english.pdf#page=13"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [pa-system, feedback, conference-av]
@@ -18,6 +18,16 @@ ads: false
 flow: Hand / Lapel / Head
 ---
 Ask the speaker to demonstrate the first thirty seconds of the talk. Someone who says they will stay at the lectern may immediately walk to a flip chart, pick up two markers, and turn away. That small demonstration changes which microphone makes sense.
+
+## Plan the Wireless before the Show
+
+Most event microphones are wireless, so three things can stop them even when you picked the right type.
+
+- **Batteries.** Start each session with fresh or fully charged ones. Name the person who swaps them.
+- **A spare.** Keep one handheld switched on, tested, and within reach of the stage. It’s the fastest fix for any microphone problem.
+- **Interference.** Every wireless microphone, in-ear monitor, and intercom needs its own frequency. Ask the venue what other rooms are using, and have the audio operator scan the room on site.
+
+In the United States, some older wireless systems are no longer legal to use. The [FCC lists the rules for wireless microphones](https://www.fcc.gov/topic/wireless-microphone). Check before you bring out old gear.
 
 ## Run a Wardrobe and Movement Test
 

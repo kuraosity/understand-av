@@ -9,7 +9,7 @@ source: "Blackmagic Design, Micro Converter HDMI to SDI 3G technical specificati
 url: "https://www.blackmagicdesign.com/products/microconverters/techspecs/W-CONU-11"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [av-glossary, signal-flow, slide-size]
@@ -17,6 +17,20 @@ credit: Understand AV
 ads: false
 ---
 A presentation laptop may offer HDMI while the switcher at the back of the ballroom accepts SDI. Both can carry digital video and audio. They use different signaling, so a connector change alone won’t connect the two systems.
+
+## HDMI vs. SDI at a Glance
+
+| Feature | HDMI | SDI |
+| --- | --- | --- |
+| Where you see it | Laptops, TVs, and most projectors | Broadcast cameras, switchers, and LED processors |
+| Connector | Flat plug held in by friction | Round BNC connector that twists and locks |
+| Cable | Many small wires inside | One coaxial cable |
+| Usual distance | Short. Many crews stay under about 25 ft (8 m) with ordinary cables. | Long. Good coax can carry 1080p60 about 250 ft (75 m). |
+| Copy protection | Some movies and streams are locked and won’t pass through a converter | Doesn’t carry protected content |
+
+The locking connector matters on a stage. Someone can trip on an HDMI cable and pull it out. A BNC connector stays put.
+
+Distance depends on the cable, the picture format, and the equipment. [Belden recommends testing](https://www.belden.com/blog/key-to-video-cable-performance) its common RG6 video cable beyond about 250 ft at 1080p60. Higher formats have a shorter reach. For very long runs, crews use fiber.
 
 ## Diagnose the Picture One Connection at a Time
 

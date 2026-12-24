@@ -9,7 +9,7 @@ source: "Shure, How to Control Feedback in a Sound System"
 url: "https://www.shure.com/en-US/insights/how-to-control-feedback-in-a-sound-system"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [pa-system, microphone-choice, stage-lighting]
@@ -18,6 +18,16 @@ ads: false
 flow: Mic / Speaker / Mic
 ---
 A presenter sounds clear at the lectern. Three steps toward the audience and a ringing note appears. The microphone is picking up sound from the loudspeaker, sending it through the system, and picking it up again. If enough of that sound returns at a particular frequency, the ring can grow quickly.
+
+## Fix It in This Order
+
+1. **Turn down** the microphone that’s ringing.
+2. **Move it closer** to the mouth. The voice gets louder, so the system can come down.
+3. **Keep it behind the speakers.** The main speakers should be in front of the microphone and pointed away from it.
+4. **Mute open microphones** that nobody is using. Each one adds to the problem.
+5. **Use EQ last.** The operator finds the ringing note and turns down only that narrow range.
+
+Shure’s guide suggests [cutting the ringing frequency by about 3 dB](https://www.shure.com/en-US/insights/how-to-control-feedback-in-a-sound-system) at a time. EQ helps, but it can’t rescue a microphone that’s standing in front of a speaker.
 
 ## Identify the Return Path
 

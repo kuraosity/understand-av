@@ -16,7 +16,7 @@ Copy a Markdown file under src/guides. Use a unique ID and slug, quoted ISO publ
 Preserve existing article URLs. When adding many pages, implement pagination with crawlable links before lists become unwieldy. Future tools and venue resources should have dedicated routes and published, useful content, with stable IDs separate from the article collection.
 
 ## Cover artwork
-All 30 article covers are original vector compositions authored for Understand AV with code assistance in covers.mjs, rendered with sharp. No stock images, venue photographs or third-party product artwork are included in the covers. Files use the guide slug plus -cover.webp. The committed WebP files are used directly by Astro. Node and sharp are needed only to regenerate the artwork with node covers.mjs. Review new illustrations at thumbnail and full size.
+The 30 guide covers, six topic pictures, and the homepage stage are our own 3D renders. The Blender scenes are in the art folder: art/covers.py draws one cover per guide slug, art/scene.py draws the stage, and art/kit.py holds the shared equipment. Run them from the art folder with the bpy Python package, for example: python covers.py name=di-box out=di-box.png res=1280x720 spp=20. Export each cover to public/SLUG-cover.webp at 1280 by 720 and public/SLUG-card.webp at 480 by 270. Topic pictures are 1600 by 900 with a 640 by 360 thumb. covers.mjs and art.mjs drew the earlier flat artwork and are no longer used. The scenes show equipment only.
 
 ## Headline style
 Use publication title case for guide titles. Capitalize the first and last words, nouns, pronouns, adjectives, verbs (including Is and Do), adverbs and major words in hyphenated compounds. Lowercase articles, coordinating conjunctions, short prepositions, infinitive to and vs. in the middle. Preserve technical spelling and acronyms. Use sentence case for instructional subheadings. Set the title once in the guide metadata. Keep published slugs stable.
@@ -41,3 +41,9 @@ The Event Planning category links to seven planning worksheets plus the existing
 
 ## Release 13
 See RELEASE-13.md for editorial findings and live checks. After generating the preview, run fundamentals-test.py with the existing workshop tests. The searchable glossary enhances a static list, so keep the first unordered list in av-glossary.md reserved for terms.
+
+## Release 14
+Four workshops open as 3D rooms: public/screen-3d.js, public/pa-3d.js, public/throw-3d.js, and public/light-3d.js. The scenes show equipment and seats only, never figures of people. public/visuals.js draws the pictures for the practice tools, and public/bear.svg is the mascot. They share public/room3d.js and a bundled subset of three.js in public/three.js (MIT License). The engine loads only when a room opens, on the homepage after the page is idle, or on phones after the first touch. Browsers without WebGL fall back to screen-room.js and pa-room.js.
+
+## Release 15
+The homepage opens on a rendered stage with a House lights and Showtime switch. The second picture loads only when someone uses the switch. Styles for this release are in src/styles/stage.css, which loads last. Each guide needs a short answer in src/lib/quick.ts, and the build stops if one is missing. The four 3D rooms open on their own on wide screens and from a picture on phones. Site photographs were removed in favor of our own renders.

@@ -4,9 +4,9 @@ let shell=''
 const safeJson=x=>JSON.stringify(x).replace(/</g,'\\u003c')
 for(const file of fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'))){
  const html=fs.readFileSync('dist/'+file,'utf8')
- if(file==='index.html')shell=html.split('<body>')[0].replace(/<script[^>]*src="\/(?:choices|search|reader|fit-lab)\.js"[^>]*><\/script>/g,'')
+ if(file==='index.html')shell=html.split(/<body[^>]*>/)[0].replace(/<script[^>]*src="\/(?:choices|search|reader|fit-lab)\.js"[^>]*><\/script>/g,'')
  const path='/'+file.replace('index.html','')
- pages[path]=html.split('<body>')[1].split('</body>')[0].replaceAll(' src=', ' data-src=').replaceAll('href="#','href="#'+path+'#').replaceAll('href="/','href="#/')
+ pages[path]=html.split(/<body[^>]*>/)[1].split('</body>')[0].replaceAll(' src=', ' data-src=').replaceAll('href="#','href="#'+path+'#').replaceAll('href="/','href="#/')
  titles[path]=html.match(/<title>(.*?)<\/title>/)[1]
 }
 const assets={}

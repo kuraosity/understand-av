@@ -1,9 +1,9 @@
 // Stable public routes. Add a category here once, then use its key in guide frontmatter.
 export const topics = [
-  {key:'event-planning',label:'Event Planning',intro:'What goes into an AV quote? Start with the agenda and work out what each room needs.',pillar:'conference-av'},
-  {key:'audio',label:'Audio',intro:'A microphone is only the first stop on the way to the back row.',pillar:'pa-system'},
-  {key:'video',label:'Video',intro:'From laptop to screen, see what happens to the picture along the way.',pillar:'led-vs-projection'},
-  {key:'fundamentals',label:'Fundamentals',intro:'New to AV? A familiar laptop presentation is a good place to begin.',pillar:'what-is-av'},
-  {key:'lighting',label:'Lighting',intro:'A room can look great in person and completely different on camera. Here’s how to light for both.',pillar:'stage-lighting'},
-  {key:'production',label:'Production',intro:'Behind every smooth changeover is a crew that knows who moves what and when.',pillar:'av-technician'}
+  {key:'event-planning',label:'Event Planning',meta:'Plan event AV with practical guides to budgets, quotes, requests for proposal, venue walkthroughs, breakout rooms, and equipment checklists.',intro:'What goes into an AV quote? Start with the agenda and work out what each room needs.',pillar:'conference-av'},
+  {key:'audio',label:'Audio',meta:'Learn live event audio: choosing microphones, digital and analog mixers, DI boxes, speaker coverage, and how to stop microphone feedback.',intro:'A microphone is only the first stop on the way to the back row.',pillar:'pa-system'},
+  {key:'video',label:'Video',meta:'Compare LED walls and projection, size a screen, match slides to the display, and plan camera screens and confidence monitors.',intro:'From laptop to screen, see what happens to the picture along the way.',pillar:'led-vs-projection'},
+  {key:'fundamentals',label:'Fundamentals',meta:'Start with the basics of AV. Learn what audiovisual means, how signals travel, when to use HDMI or SDI, and the terms event crews use.',intro:'New to AV? A familiar laptop presentation is a good place to begin.',pillar:'what-is-av'},
+  {key:'lighting',label:'Lighting',meta:'Light a stage for the room and the camera. Guides to stage lighting, color temperature, uplighting, and DMX control for live events.',intro:'A room can look great in person and completely different on camera. Here’s how to light for both.',pillar:'stage-lighting'},
+  {key:'production',label:'Production',meta:'See how live event crews work, with guides to AV technician duties, run of show documents, stage plots, and breakout room staffing.',intro:'Behind every smooth changeover is a crew that knows who moves what and when.',pillar:'av-technician'}
 ]

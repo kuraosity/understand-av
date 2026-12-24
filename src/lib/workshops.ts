@@ -52,7 +52,7 @@ export const workshops:Record<string,[string,string,string]>={
  ],
  "di-box": [
   "DI box selection",
-  "Connect",
+  "Practice",
   "audio-mixers"
  ],
  "dmx-lighting": [
@@ -67,7 +67,7 @@ export const workshops:Record<string,[string,string,string]>={
  ],
  "feedback": [
   "Audio feedback check",
-  "Check",
+  "Practice",
   "microphone-choice"
  ],
  "hdmi-vs-sdi": [
@@ -91,13 +91,13 @@ export const workshops:Record<string,[string,string,string]>={
   "slide-size"
  ],
  "led-vs-projection": [
-  "Projector throw distance",
+  "Projector throw in 3D",
   "Calculate",
   "projection-screen-size"
  ],
  "microphone-choice": [
   "Microphone selection",
-  "Compare",
+  "Practice",
   "audio-mixers"
  ],
  "pa-system": [
@@ -112,12 +112,12 @@ export const workshops:Record<string,[string,string,string]>={
  ],
  "run-of-show": [
   "Rehearse a cue",
-  "Plan",
+  "Practice",
   "breakout-rooms"
  ],
  "signal-flow": [
   "Trace a signal",
-  "Check",
+  "Practice",
   "hdmi-vs-sdi"
  ],
  "slide-size": [
@@ -126,7 +126,7 @@ export const workshops:Record<string,[string,string,string]>={
   "projection-screen-size"
  ],
  "stage-lighting": [
-  "Stage lighting coverage",
+  "Stage lighting in 3D",
   "Calculate",
   "stage-plot"
  ],
@@ -172,14 +172,14 @@ export const questions:Record<string,string>={
  "imag": "How far does the screen lag the stage?",
  "in-house-av": "What does the venue handle, and what is yours?",
  "led-pixel-pitch": "How many pixels is the wall, and do slides fit?",
- "led-vs-projection": "Is the projector the right distance away?",
+ "led-vs-projection": "Will a camera block the projector?",
  "microphone-choice": "Which microphone suits a moving presenter?",
  "pa-system": "Is a seat inside the speaker’s angle?",
  "projection-screen-size": "Will the screen fit under the ceiling?",
  "run-of-show": "Do you call the cue or hold?",
  "signal-flow": "Why is the laptop missing from the recording?",
  "slide-size": "What gets cropped when you fill the screen?",
- "stage-lighting": "Which stage positions need another look?",
+ "stage-lighting": "Can the audience see the lectern?",
  "stage-plot": "Which side is stage left?",
  "uplighting": "How many uplights does the wall need?",
  "venue-walkthrough": "Is there enough time before rehearsal?",

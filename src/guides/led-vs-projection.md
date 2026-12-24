@@ -9,7 +9,7 @@ source: "Digital Projection, choosing a lens (page 101)"
 url: "https://www.projectorcentral.com/pdf/projector_manual_12108.pdf#page=101"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [projection-screen-size, what-is-av, av-technician]
@@ -17,6 +17,14 @@ credit: Understand AV
 ads: false
 ---
 A direct-view LED wall makes the image with illuminated pixels. A projector sends light onto a screen. That difference changes how each system fits into a room, especially when the audience needs light for taking notes.
+
+## How Bright Does It Need to Be?
+
+Projector brightness is measured in lumens. The larger the screen, the more that light spreads out. AVIXA’s community guide suggests [starting at about 100 lumens per square foot](https://xchange.avixa.org/posts/how-to-pick-the-proper-projector) of screen.
+
+A 12 ft wide 16:9 image covers 81 square feet, so the first estimate is about 8,100 lumens. A dark room needs less. A bright room may need more than any projector you can rent, and that’s when LED makes sense.
+
+LED brightness is measured in nits. Most walls are far brighter than an indoor event needs, so operators turn them down. Ask how the picture looks at a low setting, because some walls lose smooth color there.
 
 ## Look at the Room with the Lights On
 

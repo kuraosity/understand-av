@@ -9,7 +9,7 @@ source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [dmx-lighting, av-technician, pa-system]
@@ -18,11 +18,23 @@ ads: false
 ---
 For a conference, start by marking where people will stand, sit, and walk. A stage wash is a broad area of light intended to cover those positions. A colorful backdrop can look finished while the moderator’s face is still in shadow.
 
+## Front, Side, and Back Light
+
+Each direction of light does a different job. Try them one at a time in the 3D tool.
+
+- **Front light** shows the face. It comes from the audience side.
+- **Side light** adds shape, so a face doesn’t look flat.
+- **Back light** puts a thin bright edge on the shoulders and hair. It separates a speaker from the background.
+
+A common starting point is two front lights, each about 45 degrees up and 45 degrees to the side. If a light is too high, it puts shadows under the eyes and nose. If it’s too low, it shines in the speaker’s eyes and throws a shadow on the screen or curtain. ETC, a lighting manufacturer, [shows how each angle changes the picture](https://blog.etcconnect.com/stage-lighting-design-part-5).
+
+Treat 45 degrees as a place to start. The ceiling, the screen, and the camera positions often decide the final angle.
+
 ## Mark the Speaking Area
 
 Sketch the lectern, panel chairs, and any space a presenter might use to approach the audience. Include the outermost chairs. A seated panelist is lower than a standing presenter and may sit farther upstage.
 
-Use the four marks above to record a first pass. If the lectern looks even but the crossing falls into shadow, test both positions again after the adjustment. A change that fixes one spot can affect the next.
+Check the lectern, the center mark, the path between them, and the outer chair. If the lectern looks even but the crossing falls into shadow, test both positions again after the adjustment. A change that fixes one spot can affect the next.
 
 ## Look for Changes Across the Stage
 

@@ -25,9 +25,9 @@ customElements.define('audio-lab',class extends HTMLElement{
  ['Lavalier under the lapel','Fabric movement can still reach the capsule. Find a clear position or try a headset.']],1]}
  const mixer=topic==='audio-mixers',quiz=cases[topic]
  const slider=(title,min,max,val,step=1)=>'<label>'+title+' <b></b><input aria-label="'+title+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>'
- const title=mixer?'Follow the Channel Fader':quiz?quiz[0]:'Check an Outer Seat'
- const hint=mixer?'Move a single fader. Both sends start at unity. This silent model shows relative level changes in dB with input gain fixed.':quiz?quiz[1]:'Set the distances in metres or feet, using the same unit for both. This top view assumes a symmetrical pattern.'
- this.innerHTML='<small>Audio workshop</small><h2>'+title+'</h2><p>'+hint+'</p>'+(quiz?'<div class="picks">'+quiz[2].map(a=>'<button aria-pressed="false">'+a[0]+'</button>').join('')+'</div>':mixer?slider('Channel fader',-60,0,-12)+['Pre-fader send','Post-fader send','Room mix'].map(x=>'<div class="track">'+x+'<b></b><div><i></i></div></div>').join(''):slider('Forward distance',1,50,5)+slider('Side offset',0,50,3)+slider('Horizontal coverage',30,120,60,5))+'<output aria-live="polite"></output><button class="resetlab">Reset</button>'
+ const title=mixer?'Follow the Channel Fader':quiz?quiz[0]:'Which Seats Does the Speaker Reach?'
+ const hint=mixer?'Move a single fader. Both sends start at unity. This silent model shows relative level changes in dB with input gain fixed.':quiz?quiz[1]:'Set where the seat is, in feet from the speaker. The pattern is assumed to be the same on both sides.'
+ this.innerHTML='<small>Audio tool</small><h2>'+title+'</h2><p>'+hint+'</p>'+(quiz?'<div class="picks">'+quiz[2].map(a=>'<button aria-pressed="false">'+a[0]+'</button>').join('')+'</div>':mixer?slider('Channel fader',-60,0,-12)+['Pre-fader send','Post-fader send','Room mix'].map(x=>'<div class="track">'+x+'<b></b><div><i></i></div></div>').join(''):slider('Forward distance',1,60,20)+slider('Side offset',0,30,12)+slider('Horizontal coverage',30,120,60,5))+'<output aria-live="polite"></output><button class="resetlab">Reset</button>'
  const sliders=[...this.querySelectorAll('input')],buttons=[...this.querySelectorAll('.picks button')],out=this.querySelector('output')
  let model
  if(topic==='pa-system'){
@@ -42,8 +42,8 @@ customElements.define('audio-lab',class extends HTMLElement{
    if(!model){
     toggle.disabled=true
     try{
-     const {mount}=await import('/pa-room.js')
-     model=mount(panel,sliders)
+     try{model=(await import('/pa-3d.js')).mount(panel,sliders)}
+     catch{model=(await import('/pa-room.js')).mount(panel,sliders)}
     }catch{
      panel.textContent='3D unavailable. Use the angle diagram below.'
      panel.hidden=false
@@ -53,6 +53,7 @@ customElements.define('audio-lab',class extends HTMLElement{
    }
    panel.hidden=!panel.hidden
    this.classList.toggle('room-active',!panel.hidden)
+   if(document.activeElement===toggle)panel.querySelector('button')?.focus({preventScroll:true})
    toggle.setAttribute('aria-expanded',String(!panel.hidden))
    toggle.textContent=panel.hidden?'View in 3D':'Close 3D'
    refresh()
@@ -61,7 +62,7 @@ customElements.define('audio-lab',class extends HTMLElement{
  }
  const refresh=()=>{
  if(quiz){out.textContent='Select an action to see the reasoning.';return}
- const [a,b,c]=sliders.map((x,i)=>{x.previousElementSibling.textContent=x.value+(mixer?' dB':i===2?'°':'');return +x.value})
+ const [a,b,c]=sliders.map((x,i)=>{x.previousElementSibling.textContent=x.value+(mixer?' dB':i===2?'°':' ft');return +x.value})
  if(mixer){
  this.querySelectorAll('.track').forEach((row,i)=>{const v=i?a:0;row.querySelector('b').textContent=v+' dB';row.querySelector('i').style.width=(v+60)/60*100+'%'})
  out.textContent=a===0?'At unity, both sends pass the same relative level. Move the fader down to see the difference.':'The post-fader send and room mix fall by '+(-a)+' dB. The pre-fader send stays at unity. Bars span −60 to 0 dB.'

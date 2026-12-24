@@ -1,0 +1,33 @@
+// Short answers shown on each topic page. Links point to the guide that explains more.
+export const answers:Record<string,[string,string][]>={
+'event-planning':[
+['When Should You Start Planning AV?','Start as soon as you have a draft agenda and a venue in mind. The agenda tells a provider how many rooms run at once, who speaks, and what has to appear on screen. <a href="/guides/conference-av/">Our conference guide</a> works through one event room by room.'],
+['Why Do Two AV Quotes Differ So Much?','They often describe different jobs. One may include setup labor, overtime, and spare equipment that the other leaves out. Match the scope line by line before you compare totals. <a href="/guides/compare-av-quotes/">See how to compare two quotes</a>.'],
+['Do You Have to Use the Venue’s AV Team?','It depends on your venue contract. Some venues allow outside providers but charge fees or keep certain work, such as rigging and power, for their own crew. Ask before you sign. <a href="/guides/in-house-av/">Compare in-house and outside AV</a>.'],
+['What Should You Check on a Venue Visit?','Look at sightlines, ceiling height, power, loading access, and the time you’re allowed in the room. <a href="/guides/venue-walkthrough/">Take the walkthrough checklist with you</a>.']],
+audio:[
+['Which Microphone Should a Speaker Use?','A handheld gives strong, steady sound when it stays close to the mouth. A lavalier leaves both hands free but picks up more of the room. A headset stays in place when the speaker turns. <a href="/guides/microphone-choice/">Compare the three</a>.'],
+['What Causes Microphone Feedback?','A microphone picks up its own sound from a loudspeaker, and the loop builds into a squeal. Moving the microphone closer to the mouth and farther from the speaker usually helps first. <a href="/guides/feedback/">Work through the likely causes</a>.'],
+['How Many Speakers Does a Room Need?','Count seats, not watts. Each speaker covers an angle, and people outside it hear less detail. Wide or deep rooms often need more than one position. <a href="/guides/pa-system/">Check a layout in 3D</a>.'],
+['How Do You Connect a Laptop to a Mixer?','A stereo DI box or a USB audio interface is the usual route. A DI box converts the headphone output to a balanced signal that suits a long cable run. <a href="/guides/di-box/">Find out when you need a DI box</a>.']],
+video:[
+['Should You Use an LED Wall or a Projector?','LED walls stay bright in a room with the lights up. Projection often costs less for a large image but needs a controlled room and a clear beam path. <a href="/guides/led-vs-projection/">Compare both for your event</a>.'],
+['How Big Should the Screen Be?','Work back from the last row. The farther people sit, the taller the image must be for them to read it, and the ceiling sets the limit. <a href="/guides/projection-screen-size/">Try your room in 3D</a>.'],
+['What Pixel Pitch Do You Need?','Pixel pitch is the distance between the centers of neighboring pixels. The closer your front row sits, the smaller the pitch should be. <a href="/guides/led-pixel-pitch/">See how pitch and resolution relate</a>.'],
+['Why Do Slides Show Black Bars?','The slides and the screen have different shapes. A 4:3 deck on a 16:9 screen leaves empty space on both sides unless you redesign it. <a href="/guides/slide-size/">Fix slide size before the event</a>.']],
+fundamentals:[
+['What Does AV Mean?','AV stands for audiovisual. At an event it covers the sound, screens, lighting, and cameras, and often the crew who run them. <a href="/guides/what-is-av/">Start with a simple presentation</a>.'],
+['What Is Signal Flow?','It’s the path a signal takes from its source to the audience, such as microphone, mixer, amplifier, and loudspeaker. If something fails, you follow the path and test each step. <a href="/guides/signal-flow/">Draw your own diagram</a>.'],
+['When Do You Need SDI Instead of HDMI?','HDMI suits short runs between a laptop and a nearby display. SDI uses a locking connector and handles longer cable runs, so crews often use it for cameras. <a href="/guides/hdmi-vs-sdi/">Compare the two</a>.'],
+['What Do All the AV Terms Mean?','Crews use a lot of shorthand on site. <a href="/guides/av-glossary/">The glossary explains common terms in plain language</a>.']],
+lighting:[
+['How Do You Light a Speaker?','Start with two front lights, each about 45 degrees up and to the side, then add light from behind to separate the speaker from the background. Check every spot where someone will stand. <a href="/guides/stage-lighting/">Plan a speaker or panel</a>.'],
+['Why Do Faces Look Orange or Blue on Camera?','The camera’s white balance doesn’t match the light on stage. Set it under the light you’ll use for the event, and avoid mixing warm and cool light on faces. <a href="/guides/color-temperature/">See the effect of a mismatch</a>.'],
+['What Does DMX Do?','DMX512 carries control levels from a lighting console to the fixtures. One DMX universe has 512 channels, and each fixture uses a block of them. <a href="/guides/dmx-lighting/">Learn how addressing works</a>.'],
+['How Many Uplights Does a Room Need?','It depends on wall length, ceiling height, beam angle, and how much color you want. Measure the walls and test one light before you order a full set. <a href="/guides/uplighting/">Plan the spacing</a>.']],
+production:[
+['What Does an AV Technician Do?','Technicians set up equipment, test it, run it during the event, and pack it out. On larger events, separate people look after audio, video, and lighting. <a href="/guides/av-technician/">Follow a technician through the day</a>.'],
+['What Goes in a Run of Show?','List each cue in order with its time, what happens, and who is responsible. Everyone on the crew should work from the same version. <a href="/guides/run-of-show/">Build one for your event</a>.'],
+['What Is a Stage Plot?','It’s a simple overhead drawing of what goes on stage and where, along with the microphones, power, and monitors each person needs. <a href="/guides/stage-plot/">See how to draw one</a>.'],
+['How Many Technicians Do Breakout Rooms Need?','Count the rooms that start or change over at the same moment, then see how far apart they are. One person can’t fix two rooms at once. <a href="/guides/breakout-rooms/">Work out the staffing</a>.']]
+}

@@ -9,7 +9,7 @@ source: "AVIXA, display image size calculators for different viewing tasks"
 url: "https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [led-vs-projection, slide-size, imag]
@@ -17,6 +17,20 @@ credit: Understand AV
 ads: false
 ---
 Start with the smallest thing a guest needs to recognize. A keynote audience may only need to read a name. A training audience might have to distinguish two nearly identical spreadsheet values. The same screen can work for one session and fail the other.
+
+## How Big Should the Screen Be?
+
+Measure from the screen to the last row. Divide that distance by one of these numbers to get a starting image height.
+
+| What people need to see | Divide by | Last row at 60 ft (18.3 m) |
+| --- | --- | --- |
+| Spreadsheets and fine detail | 4 | 15 ft high |
+| Normal slides | 6 | 10 ft high |
+| Video and large titles | 8 | 7.5 ft high |
+
+A 10 ft high image in 16:9 is about 17 ft 9 in wide. If that won’t fit, use larger text, add a second screen closer to the back, or bring the last row forward.
+
+This is an old rule of thumb for a first sketch. For the final size, use the [AVIXA calculator](https://www.avixa.org/standards/discas-calculators/discas), which looks at the size of your smallest text.
 
 ## Separate the Active Image from the Screen Frame
 

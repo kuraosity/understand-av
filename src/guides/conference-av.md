@@ -9,7 +9,7 @@ source: "Shure, Audio Systems Guide for Meetings and Conferences"
 url: "https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: true
 related: [av-rfp, pa-system, what-is-av]
@@ -28,7 +28,7 @@ For microphone planning, consult [Shure’s conference audio guide](https://cont
 
 ## Work Through One Session
 
-Imagine a morning keynote followed immediately by a four-person panel. The keynote speaker stays to moderate. That detail matters. Four people on stage at once means four speaking positions if you want everyone ready to speak independently. An audience question adds a fifth position. Decide whether a staff member will bring a handheld microphone to the audience or the moderator will read submitted questions.
+Imagine a morning keynote followed immediately by a panel of four people. The keynote speaker stays on stage as the moderator and is one of the four. That detail matters. Four people on stage at once means four speaking positions if you want everyone ready to speak independently. An audience question adds a fifth position. Decide whether a staff member will bring a handheld microphone to the audience or the moderator will read submitted questions.
 
 The screen needs a plan too. Will the slides stay up during the discussion? If the panel uses a title slide, assign someone to advance to it while the chairs come out. Put that change on the schedule and rehearse it.
 

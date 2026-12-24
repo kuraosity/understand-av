@@ -9,7 +9,7 @@ source: "Radial Engineering, JDI questions and answers"
 url: "https://www.radialeng.com/product/jdi/faq"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [signal-flow, audio-mixers, pa-system]
@@ -17,6 +17,14 @@ credit: Understand AV
 ads: false
 ---
 A direct injection box, usually called a DI, takes a source such as a bass guitar and provides a balanced output for the sound system. A typical stage DI feeds a microphone input. Check the actual box and instrument before selecting a cable or input setting.
+
+## Why Not Just Run a Long Cable?
+
+A guitar cable or laptop cable is unbalanced, so it picks up more noise as it gets longer. The signal from many instruments also weakens and loses high notes. A DI box sits next to the source and changes the signal into the balanced kind a microphone cable carries. That cable can then run a long way to the mixer.
+
+**Passive or active?** A passive DI needs no power and suits strong sources such as keyboards and laptops. An active DI needs power, usually 48-volt phantom power sent up the cable from the mixer. It suits quiet sources such as a bass without a battery.
+
+**Stop a laptop buzz.** If you hear a hum when the charger is plugged in, press the ground lift switch on the DI. It breaks the loop that causes many hums. If the box uses phantom power, check its manual, because on some models [lifting the ground also cuts the power](https://www.radialeng.com/di-questions).
 
 ## Choose the Input Around the Pickup
 
@@ -28,6 +36,7 @@ Start by asking the player what sits between the pickup and the cable. Two ident
 | --- | --- | --- |
 | Passive bass plugged straight in | High-impedance instrument input or active DI | Compare note attack with the player’s familiar sound. |
 | Guitar with a passive piezo | Piezo-compatible preamp or DI | Match the specified load and listen for changes in body tone. |
+| Laptop headphone jack | Stereo DI or a USB audio interface | Listen for a buzz with the charger plugged in. |
 | Keyboard with powered line outputs | Compatible line inputs or a suitable passive DI | Check peak level and whether the patch needs both channels. |
 
 For an active device, confirm its power requirements in the manual before patching. Use an instrument or line output for this exercise. A loudspeaker output requires equipment specifically rated for that purpose.

@@ -25,7 +25,7 @@ customElements.define('stage-lab',class extends HTMLElement{
  paint('<div class="plan">'+(rev?row.reverse():row).map(x=>'<span class="'+(x&&(x===m||!panel)?'focus':'')+'">'+x+'</span>').join('')+'</div>'+caption)
  return panel?['Moderator at '+m,m==='P3'?'Center stage. Confirm the microphone assignment.':(m==='P1'?'Stage right':'Stage left')+'. Read the revised position back to audio.']:['Lectern at L1','Stage right, on the audience’s left. The host starts at center.']
  }],
- 'stage-lighting':['Walk the Speaking Area','Mark each tested position. Recheck a problem spot after the operator adjusts the look.', ['Lectern','Crossing','Center mark','Outer chair'].map(x=>select(x,['Untested','Even','Shadow','Too bright'])).join(''),(states,paint)=>{
+ 'stage-lighting':['Can the Audience See the Lectern?','Switch the front, side, and back lights in 3D. Then use the list on site to mark what you see at each position.', ['Lectern','Crossing','Center mark','Outer chair'].map(x=>select(x,['Untested','Even','Shadow','Too bright'])).join(''),(states,paint)=>{
  const labels=['Lectern','Crossing','Center mark','Outer chair']
  paint('<div class="light-map">'+states.map((x,i)=>'<div class="'+(x==='Even'?'even':x==='Untested'?'waiting':'retest')+'"><b>'+labels[i]+'</b><span>'+x+'</span></div>').join('')+'</div><div class="map-caption">Audience view · Walk the four marks in both directions.</div>')
  const open=states.flatMap((x,i)=>x==='Even'?[]:[labels[i]+' · '+x])
@@ -34,9 +34,11 @@ customElements.define('stage-lab',class extends HTMLElement{
  'av-technician':['Write a Shift Handoff','Use role names and avoid private details. This note stays on this page. Copy it before leaving.',text('Last confirmed result','Lectern clear in room')+text('Open issue','Remote host hears silence')+text('Owner and next action','Audio lead checks outgoing mix')+text('Decision time','10:18 local time'),(values)=>[values.every(x=>x.trim())?'Handoff ready to review':'Draft handoff',values.map((x,i)=>['Confirmed','Open','Next','Decision'][i]+' — '+(x.trim()||'Pending')).join('\n')]]
  }
  const [title,hint,fields,calc]=labs[this.dataset.topic]
- this.innerHTML='<small>Production workshop</small><h2>'+title+'</h2><p>'+hint+'</p><div class="labgrid">'+fields+'</div><div class="drawing"></div><output aria-live="polite"></output><button type="button">Reset</button>'
+ this.innerHTML='<small>Production tool</small><h2>'+title+'</h2><p>'+hint+'</p><div class="labgrid">'+fields+'</div><div class="drawing"></div><output aria-live="polite"></output><button type="button">Reset</button>'
  const controls=[...this.querySelectorAll('input,select')],out=this.querySelector('output'),draw=this.querySelector('.drawing')
+ let view
  const refresh=()=>{
+ view?.update()
  draw.replaceChildren()
  const bad=controls.find(x=>!x.validity.valid)
  const values=controls.map(x=>{
@@ -45,8 +47,35 @@ customElements.define('stage-lab',class extends HTMLElement{
  const [head,detail]=bad?['Check '+bad.parentElement.textContent,'Use a value between '+bad.min+' and '+bad.max+(bad.step==='1'?' in whole numbers.':'.')]:calc(values,html=>draw.innerHTML=html)
  const b=document.createElement('strong');b.textContent=head;out.replaceChildren(b,detail)
  }
+ if(this.dataset.topic==='stage-lighting'){
+  // Workshop links open the room directly. The offline preview cannot load modules.
+  const open=document.createElement('button'),panel=document.createElement('div')
+  open.type='button';open.textContent='View in 3D';open.setAttribute('aria-expanded','false');panel.hidden=true
+  // The checklist belongs to the site visit, so it follows the room.
+  const list=document.createElement('p');list.className='list-title';list.textContent='On-site check: what do you see at each position?'
+  this.querySelector('.labgrid').before(open,panel,list)
+  open.onclick=async()=>{
+   if(!view){
+    open.disabled=true;open.textContent='Loading 3D…'
+    try{view=(await import('/light-3d.js')).mount(panel,()=>refresh())}
+    catch{panel.replaceChildren('3D isn’t available in this browser. The checklist below still works.');panel.hidden=false;open.textContent='Retry 3D';return}
+    finally{open.disabled=false}
+   }
+   panel.hidden=!panel.hidden
+   this.classList.toggle('room-active',!panel.hidden)
+   if(document.activeElement===open)panel.querySelector('button')?.focus({preventScroll:true})
+   open.setAttribute('aria-expanded',String(!panel.hidden))
+   open.textContent=panel.hidden?'View in 3D':'Close 3D'
+   refresh()
+  }
+  const check=()=>{if(!window.UAV_PREVIEW_INDEX&&location.hash==='#workshop'&&open.getAttribute('aria-expanded')==='false')open.click()}
+  if(document.readyState==='complete')check()
+  else document.addEventListener('DOMContentLoaded',check,{once:true})
+  window.addEventListener('hashchange',check)
+ }
  this.oninput=refresh;this.onchange=refresh
- this.querySelector('button').onclick=()=>{controls.forEach(x=>x.tagName==='SELECT'?x.selectedIndex=0:x.value=x.defaultValue);refresh()}
+ const resets=this.querySelectorAll(':scope>button')
+ resets[resets.length-1].onclick=()=>{view?.reset();controls.forEach(x=>x.tagName==='SELECT'?x.selectedIndex=0:x.value=x.defaultValue);refresh()}
  refresh()
  }
 })

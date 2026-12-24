@@ -25,7 +25,7 @@ customElements.define('planning-lab',class extends HTMLElement{
  'in-house-av':['Assign Venue Responsibilities','Use the current agreement. Shared items stay open until the split is documented. This worksheet does not establish permission.',...review(['Room sound','Power','Rigging','Network','Labor and liaison','Recording'],owners)]
  }
  const [title,hint,fields,calc]=labs[this.dataset.topic]
- this.innerHTML='<small>Planning workshop</small><h2>'+title+'</h2><p>'+hint+'</p><div class="labgrid">'+fields.map(([label,value,step])=>'<label>'+label+(Array.isArray(value)?'<select>'+value.map(x=>'<option>'+x+'</option>').join('')+'</select>':typeof value==='string'?'<input autocomplete="off" maxlength="120" placeholder="'+value+'">':'<input type="number" min="0" max="'+(step?10000:10000000)+'" step="'+(step||0.01)+'" value="'+value+'">')+'</label>').join('')+'</div><output aria-live="polite"></output><button type="button">Reset</button>'
+ this.innerHTML='<small>Planning tool</small><h2>'+title+'</h2><p>'+hint+'</p><div class="labgrid">'+fields.map(([label,value,step])=>'<label>'+label+(Array.isArray(value)?'<select>'+value.map(x=>'<option>'+x+'</option>').join('')+'</select>':typeof value==='string'?'<input autocomplete="off" maxlength="120" placeholder="'+value+'">':'<input type="number" min="0" max="'+(step?10000:10000000)+'" step="'+(step||0.01)+'" value="'+value+'">')+'</label>').join('')+'</div><output aria-live="polite"></output><button type="button">Reset</button>'
  const controls=[...this.querySelectorAll('input, select')],out=this.querySelector('output')
  const update=()=>{
  const invalid=controls.findIndex(x=>!x.validity.valid&& (x.value!==''||x.validity.badInput))

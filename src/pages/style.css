@@ -575,8 +575,8 @@ h1,h2,h3,.brand,footer .wrap>strong{font-family:Inter,Arial,sans-serif;font-weig
 #workshop .projection-room small{display:block;line-height:1.55;color:#3c5067}
 #workshop .projection-room small{font-size:14px;letter-spacing:normal;text-transform:none;font-weight:450}
 #workshop video-lab button[aria-expanded],video-lab#workshop button[aria-expanded]{margin-inline-start:8px}
-.lesson-notice,#workshop .lesson-notice{display:block;flex-basis:100%;grid-column:1/-1;max-width:74ch;margin:15px 0;padding:13px 16px;border-left:3px solid #47749d;border-radius:0 10px 10px 0;background:#fffdf7;color:#344457;font:450 15px/1.55 Inter,Arial,sans-serif}
-#workshop .scale-note{color:#633e0d;background:#fff5dc;border:1px solid #ebd6aa;border-radius:10px;padding:9px 12px;margin:12px 0 6px;font:630 14px/1.45 Inter,Arial,sans-serif}
+#workshop .lesson-notice,.lesson-notice{display:block;flex-basis:100%;grid-column:1/-1;max-width:80ch;margin:14px 0 0;padding:0;border:0;background:none;color:#53616f;font:400 13px/1.5 Inter,Arial,sans-serif}
+#workshop .scale-note{color:#53616f;margin:0 0 6px;font:400 13px/1.45 Inter,Arial,sans-serif}
 #workshop.room-active .field-view{display:none}
 #workshop .pa-canvas{display:block;cursor:crosshair;width:100%;aspect-ratio:1.24;height:auto;border-radius:14px}
 #workshop .pa-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px;margin:12px 0}

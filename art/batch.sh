@@ -1,0 +1,3 @@
+# batch.sh RES SPP DIR names...
+R=$1;P=$2;D=$3;shift 3;mkdir -p $D
+for n in "$@";do timeout 280 bv/bin/python covers.py name=$n out=$D/$n.png res=$R spp=$P > $D/$n.log 2>&1 || true; [ -f $D/$n.png ] || { echo "FAIL $n"; grep -A3 "Traceback\|Error" $D/$n.log | tail -4; }; done; echo batchdone

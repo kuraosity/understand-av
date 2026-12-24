@@ -9,7 +9,7 @@ source: "Yamaha, Aux Sends and Returns"
 url: "https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [pa-system, signal-flow, di-box]
@@ -17,6 +17,20 @@ credit: Understand AV
 ads: false
 ---
 A small analog mixer with a dedicated knob for each microphone can be easy to hand over between workshops. A digital desk can store settings for several sessions. Try the hardest transition of your day on each desk before choosing.
+
+## What Is the Difference?
+
+On an analog mixer, each knob does one job for one channel. You can walk up and see how everything is set. On a digital mixer, sound is turned into data. You select a channel, and one shared set of controls and a screen adjust it.
+
+| Feature | Analog mixer | Digital mixer |
+| --- | --- | --- |
+| Controls | A row of knobs for every channel | Shared controls, layers, and a screen |
+| Saving a setup | Write it down or take a photo | Save a scene and recall it |
+| Sound shaping | Basic EQ, with extra gear for the rest | EQ, compression, and delay are usually built in |
+| Separate mixes | Limited by the knobs on the desk | Usually more, for recordings, streams, and monitors |
+| Learning it | Easier to pick up | Takes practice on that model |
+
+For one room with two microphones and a laptop, analog is often enough. For changing sessions, a recording, and a remote guest, digital saves time.
 
 ## Test a Fader before Choosing a Console
 

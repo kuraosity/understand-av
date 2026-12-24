@@ -9,7 +9,7 @@ source: "Planar, pixel pitch and viewing distance"
 url: "https://www.planar.com/blog/2025/what-is-pixel-pitch-and-why-does-it-matter/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [slide-size, projection-screen-size, led-vs-projection]
@@ -17,6 +17,15 @@ credit: Understand AV
 ads: false
 ---
 Pixel pitch measures the distance from the center of one LED pixel to the center of the next, usually in millimeters. At the same physical width, a smaller pitch gives the designer more pixels to work with.
+
+## How Close Can People Sit?
+
+There’s no single rule, so use two simple checks.
+
+- **Nearest seat.** One meter of distance for each millimeter of pitch is a [common minimum](https://europe.4wall.com/help/help-led-wall-viewing-distance-n-102). A 2.5 mm wall suggests a front row at least 2.5 m (about 8 ft) away.
+- **Smooth picture.** Multiply the pitch by 10 to get a distance in feet. [Planar uses this shortcut](https://www.planar.com/media/439462/understanding-viewing-distance.pdf). A 2.5 mm wall looks smooth from about 25 ft.
+
+Between those two distances the picture works, but some people may notice the dots. Small text needs a finer pitch than video does. Look at the wall in person before you order.
 
 ## Build the Canvas before You Export
 

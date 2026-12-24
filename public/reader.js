@@ -26,6 +26,7 @@
    target.after(button)
   }
   const workshop=article.querySelector('#workshop')
+  if(['microphone-choice','feedback','signal-flow'].includes(workshop?.dataset.topic)&&!window.UAV_PREVIEW_INDEX)import('/visuals.js').then(m=>m.show(workshop,workshop.dataset.topic)).catch(()=>{})
   if(workshop){
    const note=document.createElement('div')
    note.className='practice'
@@ -34,23 +35,26 @@
     'venue-walkthrough':'Try a 60-minute window with 15 minutes for delivery, 35 for setup, and 20 for testing. Which task crosses the deadline?',
     'audio-mixers':'Use the arrow keys to move the fader by 1 dB. Watch which send stays at unity.',
     'color-temperature':'Use the arrow keys in 100 K steps. Match both values, then change just the camera setting.',
-    'pa-system':'In the 3D view, with the seat 5 units forward and 3 to the side, compare 60° and 90° patterns. Why does the same seat change categories?',
+    'pa-system':'Aim the narrow speaker for the most seats, then switch to the wide one. Which change helped more?',
     'stage-plot':'Switch to the performer’s view. Check that the moderator stays in the same physical chair.',
-    'stage-lighting':'Mark the lectern Even and the crossing Shadow. After adjusting the lighting, which two positions would you test again?',
+    'stage-lighting':'Turn on only the back light, then only the front. What does each one add?',
     'paths':'Switch between the room and the remote guest. Check where the two audio paths diverge.',
     'terms':'Search by abbreviation or select a department. Clear restores the full list.',
     'conference-av':'Use the list during your room walk. Print the page before leaving to retain your checks.',
     'run-of-show':'Compare the calls. Decide what the audience should see while the crew confirms readiness.',
-    'led-vs-projection':'Set a 5 m image width and a 6 m lens distance with a 1.4–2.0 lens. How far back would the lens need to move to enter the range?',
+    'led-vs-projection':'Clear the shadow by raising the projector. Reset, then clear it by moving the camera. Which would be easier in your room?',
     'dmx-lighting':'Start at 25 with 40 fixtures. Change each fixture from 12 to 14 channels. Which fixture is the first that cannot fit entirely in this universe?',
     'led-pixel-pitch':'For square cabinets, compare 8 columns by 4 rows with 8 by 5. Watch the empty space move from the sides to the top and bottom.',
-    'projection-screen-size':'In the 3D view, try the low ceiling. Switch to the narrower image, then check the back row. What did you gain and what became harder to see?',
+    'projection-screen-size':'Lower the ceiling to 10 ft and find the largest screen that fits. What happens to the back row?',
     'slide-size':'Switch from Fit to Fill. Which edges would lose a sponsor logo?',
     'signal-flow':'After choosing a response, name the first point where you would listen to the recording feed.',
     'feedback':'Before resetting, identify which speaker can still feed sound back to the microphone.'
    }
    if(!hints[workshop.dataset.topic])return
-   note.textContent=hints[workshop.dataset.topic]
+   const tip=document.createElement('p'),bear=new Image(56,56)
+   tip.textContent=hints[workshop.dataset.topic]
+   bear.src='/bear.svg';bear.alt='';bear.loading='lazy'
+   note.append(bear,tip)
    if(workshop.dataset.topic==='terms')workshop.before(note)
    else workshop.after(note)
   }
@@ -72,12 +76,6 @@
 ;(()=>{
  function prepare(){
   const box=document.getElementById('workshop')
-  if(box?.previousElementSibling?.matches('.lesson-notice')){
-   const lesson=box.previousElementSibling
-   const title=box.querySelector('h2')
-   if(title)title.after(lesson)
-   else box.prepend(lesson)
-  }
   if(!box||box.dataset.enhanced||!box.querySelector('output'))return
   box.dataset.enhanced='yes'
   const heading=box.querySelector('h2'),out=box.querySelector('output')
@@ -106,13 +104,38 @@
   box.addEventListener('click',sync)
   sync()
   addWorkshopView(box,controls,out)
+  addPoster(box)
+  // One quiet line at the end of the tool.
+  const lesson=box.previousElementSibling
+  if(lesson?.matches('.lesson-notice'))box.append(lesson)
  }
  if(document.readyState==='complete')prepare()
  else document.addEventListener('DOMContentLoaded',prepare)
  window.addEventListener('hashchange',prepare)
 })()
 
-// Draw from the same inputs as the workshop. No remote calls or persistent storage.
+// The 3D room is the main view. Wide screens open it on approach. Phones tap the picture.
+function addPoster(box){
+ const open=box.querySelector(':scope>button[aria-expanded]')
+ const [src,text]={'projection-screen-size':['/screen-room.webp','Open the 3D room'],'pa-system':['/pa-room.webp','Open the 3D room'],'led-vs-projection':['/throw-room.webp','Open the 3D room'],'stage-lighting':['/light-room.webp','Open the 3D stage']}[box.dataset.topic]||[]
+ if(!open||!src||window.UAV_PREVIEW_INDEX)return
+ const img=new Image(800,450)
+ img.src=src;img.alt='';img.loading='lazy'
+ const poster=document.createElement('button'),name=document.createElement('span')
+ poster.type='button';poster.className='poster';name.textContent=text
+ poster.append(img,name)
+ open.before(poster)
+ poster.onclick=()=>open.click()
+ const wide=matchMedia('(min-width:741px)').matches&&!navigator.connection?.saveData&&document.createElement('canvas').getContext('webgl2')
+ if(!wide)return
+ const near=new IntersectionObserver(([e])=>{
+  if(!e.isIntersecting)return
+  near.disconnect()
+  if(open.getAttribute('aria-expanded')==='false'&&!open.disabled)open.click()
+ },{rootMargin:'150px'})
+ near.observe(box)
+}
+// Draw from the same inputs as the tool. No remote calls or persistent storage.
 function addWorkshopView(box,fields,out){
  const topic=box.dataset.topic
  const frame=document.createElement('div')
@@ -258,7 +281,7 @@ function addWorkshopView(box,fields,out){
   try{await navigator.clipboard.writeText(text);msg.textContent='Copied to clipboard.'}
   catch{
    const field=el('textarea','')
-   field.readOnly=true;field.value=text;field.setAttribute('aria-label','Workshop summary')
+   field.readOnly=true;field.value=text;field.setAttribute('aria-label','Tool summary')
    bar.append(field);field.focus();field.select()
    msg.textContent='Select and copy the summary below.'
   }

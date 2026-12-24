@@ -9,14 +9,26 @@ source: "Yamaha, PA Beginners Guide: Speakers"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/equipments/speaker.html"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [audio-mixers, led-vs-projection, stage-lighting]
 credit: Understand AV
 ads: false
 ---
-A public address system takes a sound, turns it into an electrical signal, adjusts, and amplifies that signal, then turns it back into sound for listeners. Think about a presenter speaking at a lectern.
+A public address system takes a sound, turns it into an electrical signal, adjusts and amplifies that signal, and turns it back into sound for listeners. Think about a presenter speaking at a lectern.
+
+## Mains, Subwoofers, and Delay Speakers
+
+A quote may list several kinds of speakers. Each has its own job.
+
+- **Mains** cover most of the audience, usually from each side of the stage.
+- **Subwoofers** play only the lowest notes. Music and video need them. Speech usually doesn’t.
+- **Front fills** are small speakers on the stage edge for the first rows, which the mains may miss.
+- **Delay speakers** sit partway down a long room, so the back rows hear clearly without making the front too loud.
+- **Monitors** point at the people on stage.
+
+Delay speakers get their name from a small timing change. Sound moves at about 1,130 feet per second, or close to one foot each millisecond. A speaker 60 feet from the stage has to wait about 53 milliseconds. Without that wait, people hear every word twice. [QSC explains the setup](https://support.qsc.com/en_US/sound-advice/sound-advice-%7C-using-delay-loudspeakers-in-a-venue) in more detail.
 
 ## Read a Coverage Specification from the Audience
 

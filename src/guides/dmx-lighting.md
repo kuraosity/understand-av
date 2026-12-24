@@ -9,7 +9,7 @@ source: "ETC, DMX512 information"
 url: "https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/DMX512-Info"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-23"
+updated: "2026-12-24"
 draft: false
 featured: false
 related: [stage-lighting, uplighting, color-temperature]
@@ -17,6 +17,17 @@ credit: Understand AV
 ads: false
 ---
 DMX512 carries lighting control values from a controller to devices such as stage lights. A universe contains up to 512 control slots. A single fixture may use several consecutive slots for functions such as intensity, color, and movement.
+
+## How the Lights Connect
+
+DMX runs in one line. A cable goes from the controller to the first light, from that light to the second, and so on.
+
+- **Use DMX cable.** The standard connector has five pins, though many smaller lights use three. A microphone cable may fit, but it isn’t made for this signal and can cause flicker.
+- **Stop at 32 devices** on one line. After that, add a splitter.
+- **Don’t split the line with a Y cable.** Use a powered splitter instead.
+- **Finish with a terminator.** This small plug goes in the last light and stops the signal from bouncing back.
+
+[ENTTEC’s guide](https://support.enttec.com/dmx/dmx-basics/dmx-termination-when-the-120-ohm-resistor-matters) explains when the terminator matters. If lights flicker at random, check the cables and the terminator before you change any addresses.
 
 ## Check the Patch before the Fixtures Arrive
 

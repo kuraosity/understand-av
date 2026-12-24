@@ -1,3 +1,7 @@
+# 1.7.0 | Release 15 | December 24, 2026
+
+New homepage with a rendered stage and a lights switch. A short answer at the top of all 30 guides. Added explanations for HDMI and SDI, stage lighting angles, screen size, LED distance, projector brightness, DI boxes, wireless microphones, speaker types, feedback, DMX cabling, and mixers. 24 new glossary terms. New 3D artwork for every guide and topic. Updated look for the four 3D rooms. Simpler Tools and All Guides pages. Site photographs removed.
+
 # 1.5.0 | Code Batch 9 | December 22, 2026
 
 Twelve new illustrated guides, three planning downloads, guide title case, topic filters, archive sorting, print styles and full search results. No change to consent or advertising configuration.
