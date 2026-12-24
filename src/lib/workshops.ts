@@ -101,12 +101,12 @@ export const workshops:Record<string,[string,string,string]>={
   "audio-mixers"
  ],
  "pa-system": [
-  "Speaker coverage",
+  "Speaker coverage in 3D",
   "Calculate",
   "feedback"
  ],
  "projection-screen-size": [
-  "Screen dimensions",
+  "Screen dimensions in 3D",
   "Calculate",
   "led-vs-projection"
  ],

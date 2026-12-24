@@ -24,6 +24,8 @@ Pixel pitch measures the distance from the center of one LED pixel to the center
 
 Imagine a supplier offers 500 mm square cabinets with 192 pixels per side. Eight across and four high give you a 4 × 2 m wall (about 13.1 × 6.6 ft) with a 1,536 × 768 canvas. That’s a 2:1 image. A 16:9 slide fitted to the full height occupies about 1,365 pixels across. Decide who will design the remaining space before anyone exports a deck.
 
+Add a fifth row in the calculator. The wall now has 960 pixels of height. A centered 16:9 slide uses 864, leaving 48 pixels above and below. Ask the designer to show both layouts with the same slide.
+
 Ask the processor operator for the active image rectangle and its position in the incoming feed. Send a test image with numbered corners and a circle. Missing numbers suggest cropping. An oval suggests unequal scaling. Check the [slide dimensions](/guides/slide-size/) before revising every graphic.
 
 ## Compare Two Walls of Equal Size

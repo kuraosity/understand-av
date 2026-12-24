@@ -20,6 +20,34 @@ customElements.define('audio-lab',class extends HTMLElement{
  const hint=mixer?'Move a single fader. Both sends start at unity. This silent model shows relative level changes in dB with input gain fixed.':quiz?quiz[1]:'Set the distances in metres or feet, using the same unit for both. This top view assumes a symmetrical pattern.'
  this.innerHTML='<small>Audio workshop</small><h2>'+title+'</h2><p>'+hint+'</p>'+(quiz?'<div class="picks">'+quiz[2].map(a=>'<button aria-pressed="false">'+a[0]+'</button>').join('')+'</div>':mixer?slider('Channel fader',-60,0,-12)+['Pre-fader send','Post-fader send','Room mix'].map(x=>'<div class="track">'+x+'<b></b><div><i></i></div></div>').join(''):slider('Forward distance',1,50,5)+slider('Side offset',0,50,3)+slider('Horizontal coverage',30,120,60,5))+'<output aria-live="polite"></output><button class="resetlab">Reset</button>'
  const sliders=[...this.querySelectorAll('input')],buttons=[...this.querySelectorAll('.picks button')],out=this.querySelector('output')
+ let model
+ if(topic==='pa-system'){
+  const toggle=document.createElement('button'),panel=document.createElement('div')
+  toggle.type='button'
+  toggle.setAttribute('aria-expanded','false')
+  toggle.textContent='View in 3D'
+  panel.hidden=true
+  this.querySelector('.resetlab').after(toggle,panel)
+  toggle.onclick=async()=>{
+   if(!model){
+    toggle.disabled=true
+    try{
+     const {mount}=await import('/pa-room.js')
+     model=mount(panel,sliders)
+    }catch{
+     panel.textContent='3D unavailable. Use the angle diagram above.'
+     panel.hidden=false
+     toggle.textContent='Retry 3D'
+     return
+    }finally{toggle.disabled=false}
+   }
+   panel.hidden=!panel.hidden
+   this.classList.toggle('room-active',!panel.hidden)
+   toggle.setAttribute('aria-expanded',String(!panel.hidden))
+   toggle.textContent=panel.hidden?'View in 3D':'Close 3D'
+   refresh()
+  }
+ }
  const refresh=()=>{
  if(quiz){out.textContent='Select an action to see the reasoning.';return}
  const [a,b,c]=sliders.map((x,i)=>{x.previousElementSibling.textContent=x.value+(mixer?' dB':i===2?'°':'');return +x.value})
@@ -27,12 +55,13 @@ customElements.define('audio-lab',class extends HTMLElement{
  this.querySelectorAll('.track').forEach((row,i)=>{const v=i?a:0;row.querySelector('b').textContent=v+' dB';row.querySelector('i').style.width=(v+60)/60*100+'%'})
  out.textContent=a===0?'At unity, both sends pass the same relative level. Move the fader down to see the difference.':'The post-fader send and room mix fall by '+(-a)+' dB. The pre-fader send stays at unity. Bars span −60 to 0 dB.'
  }else{
+ model?.update(a,b,c)
  const angle=Math.atan2(b,a)*180/Math.PI
  out.textContent=angle.toFixed(1)+'° off axis · '+(Math.abs(angle-c/2)<0.05?'At':angle<c/2?'Inside':'Outside')+' the nominal '+(c/2)+'° half-angle. Listen at this seat to check intelligibility.'
  }}
  buttons.forEach((btn,i)=>btn.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(btn===x)));out.textContent=(i===quiz[3]?'Recommended. ':'Consider another option. ')+quiz[2][i][1]})
  this.oninput=refresh
- this.querySelector('.resetlab').onclick=()=>{sliders.forEach(x=>x.value=x.defaultValue);buttons.forEach(x=>x.setAttribute('aria-pressed','false'));refresh()}
+ this.querySelector('.resetlab').onclick=()=>{model?.reset();sliders.forEach(x=>x.value=x.defaultValue);buttons.forEach(x=>x.setAttribute('aria-pressed','false'));refresh()}
  refresh()
  }
 })

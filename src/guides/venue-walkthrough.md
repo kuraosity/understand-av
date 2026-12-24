@@ -9,7 +9,7 @@ source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-23"
 draft: false
 featured: false
 related: [in-house-av, conference-av, compare-av-quotes, stage-lighting]
@@ -22,6 +22,8 @@ Bring the proposed seating plan, an example slide, and the latest agenda. Ask th
 ## Work Backward from the First Rehearsal
 
 Use the first moment the presenter needs a working room as the deadline. A room that opens at 8:00 for a 9:00 rehearsal offers 60 minutes. If delivery takes 15 minutes, setup takes 35, and testing takes 20, the team needs 70 minutes when those activities happen in sequence.
+
+In this example, testing starts at 8:50 and ends at 9:10. To preserve the full test, ask whether the crew can start delivery at 7:50. If access is fixed, confirm a later rehearsal time with the presenter.
 
 The [Sprout Fund site visit worksheet](https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1) includes questions about room setup and available equipment. For a production visit, add the person authorized to open each door and the earliest confirmed time the crew can use it.
 

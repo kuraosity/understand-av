@@ -30,19 +30,21 @@
    const note=document.createElement('div')
    note.className='practice'
    const hints={
+    'breakout-rooms':'Add two minutes to the walk. Does the operator run out of time while walking or while setting up?',
+    'venue-walkthrough':'Try a 60-minute window with 15 minutes for delivery, 35 for setup, and 20 for testing. Which task crosses the deadline?',
     'audio-mixers':'Use the arrow keys to move the fader by 1 dB. Watch which send stays at unity.',
     'color-temperature':'Use the arrow keys in 100 K steps. Match both values, then change just the camera setting.',
-    'pa-system':'Move the side offset while keeping the forward distance fixed. Find the point where the seat leaves the nominal coverage angle.',
+    'pa-system':'Choose View in 3D. With the seat 5 units forward and 3 to the side, compare 60° and 90° patterns. Why does the same seat change categories?',
     'stage-plot':'Switch to the performer’s view. Check that the moderator stays in the same physical chair.',
-    'stage-lighting':'Choose a result for each position. Use the remaining list as your next rehearsal checklist.',
+    'stage-lighting':'Mark the lectern Even and the crossing Shadow. After adjusting the lighting, which two positions would you test again?',
     'paths':'Switch between the room and the remote guest. Check where the two audio paths diverge.',
     'terms':'Search by abbreviation or select a department. Clear restores the full list.',
     'conference-av':'Use the list during your room walk. Print the page before leaving to retain your checks.',
     'run-of-show':'Compare the calls. Decide what the audience should see while the crew confirms readiness.',
-    'led-vs-projection':'Keep the screen width fixed and change the lens distance. Check the required ratio against the lens range.',
-    'dmx-lighting':'Try 14 channels per fixture. The bar shows the occupied portion of one universe. Red means the requested block exceeds it.',
-    'led-pixel-pitch':'Each tile represents one cabinet. Change the row count and compare the new shape with your slide format.',
-    'projection-screen-size':'The diagram shows image proportions. Compare the top edge with the lowest obstruction in the room.',
+    'led-vs-projection':'Set a 5 m image width and a 6 m lens distance with a 1.4–2.0 lens. How far back would the lens need to move to enter the range?',
+    'dmx-lighting':'Start at 25 with 40 fixtures. Change each fixture from 12 to 14 channels. Which fixture is the first that cannot fit entirely in this universe?',
+    'led-pixel-pitch':'For square cabinets, compare 8 columns by 4 rows with 8 by 5. Watch the empty space move from the sides to the top and bottom.',
+    'projection-screen-size':'Choose View in 3D and try the low ceiling. Switch to the narrower image, then check the back row. What did you gain and what became harder to see?',
     'slide-size':'Switch from Fit to Fill. Which edges would lose a sponsor logo?',
     'signal-flow':'After choosing a response, name the first point where you would listen to the recording feed.',
     'feedback':'Before resetting, identify which speaker can still feed sound back to the microphone.'
@@ -70,6 +72,12 @@
 ;(()=>{
  function prepare(){
   const box=document.getElementById('workshop')
+  if(box?.previousElementSibling?.matches('.lesson-notice')){
+   const lesson=box.previousElementSibling
+   const title=box.querySelector('h2')
+   if(title)title.after(lesson)
+   else box.prepend(lesson)
+  }
   if(!box||box.dataset.enhanced||!box.querySelector('output'))return
   box.dataset.enhanced='yes'
   const heading=box.querySelector('h2'),out=box.querySelector('output')
@@ -136,7 +144,63 @@ function addWorkshopView(box,fields,out){
   }else if(topic==='compare-av-quotes'){
    bars([['A with additions',Math.round((a+c+e+g)*100)/100],['B with additions',Math.round((b+d+f+g)*100)/100]],money)
   }else if(['breakout-rooms','venue-walkthrough'].includes(topic)){
-   bars([['Time available',a],['Time required',b+c+d]],v=>v+' min')
+   const names=topic==='breakout-rooms'?['Pack up','Walk','Setup']:['Delivery','Setup','Testing']
+   const end=b+c+d,span=Math.max(a,end,1)
+   const strip=el('div','','task-strip')
+   strip.setAttribute('aria-hidden','true')
+   frame.append(el('b','Deadline · '+a+' min'),strip)
+   let start=0
+   ;[b,c,d].forEach((duration,i)=>{
+    const finish=start+duration
+    const block=el('i','','phase-'+i)
+    block.style.width=duration/span*100+'%'
+    strip.append(block)
+    const row=el('div','','phase-row')
+    row.append(el('i','','phase-'+i),el('span',names[i]),el('b',duration?start+'–'+finish+' min':'No time allocated'))
+    if(finish>a&&duration>0)row.append(el('small',Math.min(duration,finish-a)+' min past deadline'))
+    frame.append(row)
+    start=finish
+   })
+   const limit=el('span')
+   limit.style.left=a/span*100+'%'
+   strip.append(limit)
+  }else if(topic==='led-vs-projection'){
+   if(d>e)return
+   const low=a*d,high=a*e,span=Math.max(high,b)
+   const unit=n=>Number(n.toPrecision(6))+' '+c
+   const strip=el('div','','lens-strip')
+   strip.setAttribute('aria-hidden','true')
+   const range=el('i'),marker=el('span')
+   range.style.left=low/span*100+'%'
+   range.style.width=(high-low)/span*100+'%'
+   marker.style.left=b/span*100+'%'
+   strip.append(range,marker)
+   const inside=b/a>=d-1e-10&&b/a<=e+1e-10
+   frame.append(el('b','Screen to lens · '+unit(b)),strip,
+    el('div','Blue range · '+unit(low)+' to '+unit(high)),
+    el('div',inside?'The marker falls within the entered lens range.':'To reach the nearest limit, move the lens '+unit(Math.abs(b-(b<low?low:high)))+(b<low?' farther from the screen.':' closer to the screen.'),'diagram-note'))
+  }else if(topic==='led-pixel-pitch'){
+   const width=a*c,height=b*d
+   const r=width/height,slide=16/9
+   const wall=el('div','','slide-wall'),pic=el('div')
+   const same=width*9===height*16
+   frame.append(el('b','16:9 slide · Fit without cropping'))
+   if(r>=.2&&r<=6){
+    wall.style.aspectRatio=String(r)
+    wall.style.maxWidth=Math.min(360,144*r)+'px'
+    pic.style.width=Math.min(1,slide/r)*100+'%'
+    pic.style.height=Math.min(1,r/slide)*100+'%'
+    wall.append(pic)
+    frame.append(wall)
+   }
+   const gap=r>slide?(width-height*slide)/2:(height-width/slide)/2
+   frame.append(el('div',same?'Exact fit. The slide fills the canvas.':'Unused space ≈ '+Number(gap.toFixed(2))+' px '+(r>slide?'on each side.':'at both top and bottom.'),'diagram-note'))
+  }else if(topic==='dmx-lighting'){
+   const available=513-a,fit=Math.min(c,Math.floor(available/b)),end=a+fit*b-1
+   frame.append(el('b','Complete fixtures · '+fit+' of '+c))
+   if(fit)frame.append(el('div','First fixture · '+a+'–'+(a+b-1)))
+   if(fit>1)frame.append(el('div','Last complete fixture · '+(end-b+1)+'–'+end))
+   frame.append(el('div',fit<c?'Fixture '+(fit+1)+' needs '+b+' channels. Only '+(512-end)+' remain in this block.':(512-end)+' addresses follow this block. Check other reservations.','diagram-note'))
   }else if(topic==='pa-system'){
    const angle=c*Math.PI/360,r=131,x=180,y=158,scale=r/Math.hypot(a,b)
    const dx=r*Math.sin(angle),dy=r*Math.cos(angle)
@@ -164,7 +228,7 @@ function addWorkshopView(box,fields,out){
    frame.append(bar)
   }
  }
- if(['conference-av','event-av-cost','compare-av-quotes','breakout-rooms','venue-walkthrough','pa-system','confidence-monitor'].includes(topic)){
+ if(['dmx-lighting','led-pixel-pitch','led-vs-projection','conference-av','event-av-cost','compare-av-quotes','breakout-rooms','venue-walkthrough','pa-system','confidence-monitor'].includes(topic)){
   out.before(frame)
   for(const event of ['input','change','click'])box.addEventListener(event,draw)
   draw()
@@ -190,7 +254,7 @@ function addWorkshopView(box,fields,out){
    const value=x.type==='checkbox'?(x.checked?'Confirmed':'Open'):x.getAttribute('aria-valuetext')||x.value.trim()||'To confirm'
    return name+' — '+value
   })
-  const text=[box.getAttribute('aria-label'),...lines,'',out.innerText,'','https://understandav.com'+(window.UAV_PREVIEW_INDEX?location.hash.slice(1).split('#')[0]:location.pathname)].join('\n')
+  const text=[box.getAttribute('aria-label'),'For education only. Visuals are not to scale. Verify all results before use.',...lines,'',out.innerText,'','https://understandav.com'+(window.UAV_PREVIEW_INDEX?location.hash.slice(1).split('#')[0]:location.pathname)].join('\n')
   try{await navigator.clipboard.writeText(text);msg.textContent='Copied to clipboard.'}
   catch{
    const field=el('textarea','')

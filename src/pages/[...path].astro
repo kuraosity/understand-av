@@ -1,5 +1,6 @@
 ---
 import './style.css'
+import '../styles/home.css'
 import '../styles/interactions.css'
 import {topics} from '../lib/topics'
 import {posts, categoryPosts, relatedPosts} from '../lib/content'
@@ -79,6 +80,25 @@ const directory=Astro.url.pathname==='/tools/'
 
 
 const cases=['conference-av','venue-walkthrough','breakout-rooms','compare-av-quotes','run-of-show','av-glossary'].map(guide)
+const picks=['led-vs-projection','microphone-choice'].map(guide)
+const paths=[
+ {title:'For Event Planners',slugs:['event-av-cost','compare-av-quotes','breakout-rooms']},
+ {title:'For AV Technicians',slugs:['stage-plot','hdmi-vs-sdi','feedback']},
+ {title:'AV Fundamentals',slugs:['what-is-av','av-technician','av-glossary']}
+]
+const terms=[
+ ['slide-size','Aspect Ratio','The proportion of image width to height.'],
+ ['confidence-monitor','Confidence Monitor','A presenter-facing display, often called a downstage monitor.'],
+ ['run-of-show','Cue','A timed or triggered action.']
+]
+const spotlights=[
+ ['projection-screen-size','3D · Video','Will the screen fit?','Try a lower ceiling and check the view from the back row.'],
+ ['pa-system','3D · Audio','Is the seat inside the angle?','Pick a seat and compare 60° and 90° speaker patterns.'],
+ ['led-pixel-pitch','Video','Will the slides fit the wall?','Change the cabinet layout to see where a 16:9 slide leaves gaps.'],
+ ['signal-flow','Audio','What’s missing from the recording?','Trace a missing laptop feed from the room to the recorder.']
+]
+const reserved=new Set(['conference-av','venue-walkthrough',...spotlights.map(t=>t[0]),...terms.map(t=>t[0]),...paths.flatMap(p=>p.slugs),...picks.map(g=>g.slug)])
+const recent=posts.filter(g=>!reserved.has(g.slug)).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).slice(0,6)
 const index=cases.findIndex(g=>g.slug===p?.slug)
 const labels=['When a Laptop Can’t Be Shared','One Elevator, Two Deliveries','Who Answers the 10:12 Call?','When the Lower Bid Costs More','Stop Recording before the Panel','Which Screen Faces the Speaker?']
 const next=(index+1)%cases.length
@@ -101,9 +121,10 @@ const initialBody=basicsLab?(p.slug==='av-glossary'?original.replace('<ul>','<ba
 const hero=posts[0],cats=topics.map(t=>[t.key,t.label])
 const list=p?relatedPosts(p):category?categoryPosts(category):[]
 
-const body=experiment?initialBody.replace('<video-lab ','<video-lab data-pilot="yes" '):initialBody
+const lessonNotice='<aside class="lesson-notice"><strong>For education only.</strong> Illustrations and 3D models are not to scale. Verify measurements and equipment specifications with a qualified AV professional before making production or safety decisions.</aside>'
+const body=workshop?initialBody.replace(/<([a-z-]+) id="workshop"/,lessonNotice+'<$1 id="workshop"'):initialBody
 const url=new URL(Astro.url.pathname,Astro.site).href
-const desc=contact?'Contact Understand AV about a guide, suggest an AV topic, report a calculator issue, or ask a production question.':Astro.url.pathname==='/terms/'?'Read the terms for using Understand AV guides, workshop results, illustrations, and downloadable planning resources.':downloads?'Download a free event AV budget worksheet in Excel, an editable AV request for proposal in Word, and a printable conference room checklist in PDF.':directory?'Free AV calculators, interactive diagrams, and practice exercises grouped by topic. Jump straight to a tool inside its guide.':(category&&topics.find(t=>t.key===category)?.intro)||p?.desc||copy?.[0]||(home?'Free AV guides and interactive tools for live events. Size a screen, trace a signal, or plan the sound for a conference.':'Browse practical audiovisual guides by topic from Understand AV.')
+const desc=contact?'Contact Understand AV about a guide, suggest an AV topic, report a calculator issue, or ask a production question.':Astro.url.pathname==='/terms/'?'Read the terms for using Understand AV guides, workshop results, illustrations, and downloadable planning resources.':downloads?'Download a free event AV budget worksheet in Excel, an editable AV request for proposal in Word, and a printable conference room checklist in PDF.':directory?'Explore AV calculators, interactive diagrams, and 3D models for live events. Check room timing, compare screen sizes, and trace audio signals.':(category&&topics.find(t=>t.key===category)?.intro)||p?.desc||copy?.[0]||(home?'Explore live event AV with free guides and interactive tools. Try 3D models of projection screens and speaker patterns, or build a conference AV budget.':'Browse practical audiovisual guides by topic from Understand AV.')
 const publisher='ca-pub-4028590679673254'
 const live=process.env.CONTEXT==='production' && process.env.PUBLIC_LAUNCH!=='no'
 const cmp=live && process.env.UAV_GOOGLE_CMP==='enabled'
@@ -129,6 +150,7 @@ const schema={'@context':'https://schema.org','@graph':[
 <!doctype html><html lang="en"><head><meta name="uav-release" content="github-13"/><meta name="referrer" content="strict-origin-when-cross-origin"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title} | Understand AV</title><meta name="description" content={desc.slice(0,175)}/><link rel="canonical" href={url}/>
 {!isIndexable&&<meta name="robots" content="noindex"/>}
+<link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
 <link rel="icon" href="/icon.png"/><meta property="og:title" content={title}/><meta property="og:url" content={url}/><meta property="og:type" content={p?'article':'website'}/><meta property="og:description" content={desc}/><meta property="og:image" content={pageImage}/><meta property="og:site_name" content="Understand AV"/><meta property="og:locale" content="en_US"/><meta name="twitter:title" content={title}/><meta name="twitter:image" content={pageImage}/><meta name="twitter:description" content={desc}/><meta name="twitter:card" content="summary_large_image"/>
 <meta name="google-adsense-account" content={publisher}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/>
 <script is:inline src="/choices.js" data-analytics={analytics&&!errorPage?'enabled':'disabled'} data-cmp={cmp&&!errorPage?'enabled':'disabled'}></script>
@@ -148,16 +170,34 @@ const schema={'@context':'https://schema.org','@graph':[
 
 
 {home&&<div class={experiment?"front compact13":"front"}>
-<section class="opening"><div><h1>The World of AV, <em>Explained.</em></h1>
-<p>Can the back row hear the speaker and read the slides? Find out with free guides and tools for live events.</p>
+<section class="opening"><div><small class="edition">Live event production</small><h1>The World of AV, <em>Explained.</em></h1>
+<p>Learn how sound, video, and lighting work at live events. Explore a room in 3D, compare equipment, or plan your next show.</p>
 <div class="actions"><a href="/tools/">Explore tools&nbsp;→</a><a href="/articles/">Browse guides</a></div></div>
 <a class="scene" href="/guides/conference-av/"><img src="/conference-av-cover.webp" alt="" width="800" height="450" fetchpriority="high"/><strong>Plan AV for a conference&nbsp;→</strong></a></section>
 {experiment&&<div class="quick13"><strong>Start with a task</strong><a href="/guides/event-av-cost/#workshop">Build a budget&nbsp;→</a><a href="/guides/compare-av-quotes/#workshop">Compare quotes&nbsp;→</a><a href="/guides/venue-walkthrough/#workshop">Time a load-in&nbsp;→</a></div>}
 <section id="tools"><div class="lineup"><h2>Try It Yourself</h2><a href="/tools/">All tools&nbsp;→</a></div>
-<div class="featured">{[['projection-screen-size','Size a screen'],['pa-system','Check speaker coverage'],['led-pixel-pitch','Calculate LED resolution'],['signal-flow','Trace a signal']].map(([slug,label])=><a href={guide(slug).href+'#workshop'}><img src={cover(guide(slug))} width="400" height="225" alt=""/>{label}&nbsp;→</a>)}</div></section>
+<div class="featured">{spotlights.map(([slug,kind,label,task])=><a href={guide(slug).href+'#workshop'}>
+<img src={cover(guide(slug))} width="400" height="225" alt="" loading="lazy"/>
+<small>{kind}</small><strong>{label}</strong><span>{task}</span></a>)}</div>
+<p class="model-note">For education only. Models are not to scale. Choose “View in 3D” inside either 3D workshop.</p></section>
+<section class="homeBlock"><h2>Featured Guides</h2>
+<div class="homePicks">{picks.map(g=><a href={g.href} data-card>
+<img src={cover(g)} width="400" height="225" loading="lazy" alt=""/>
+<div><small>{g.label}</small><h3>{g.title} →</h3><p>{g.desc}</p></div>
+</a>)}</div></section>
 <section id="topics"><h2>Explore by Topic</h2><div class="shelf">{topics.map(t=><a href={'/'+t.key+'/'}><img src={'/'+t.key+'-thumb.webp'} alt="" width="160" height="90" loading="lazy"/>{t.label}&nbsp;→</a>)}</div></section>
-<section id="scenarios" data-card><small>Behind the show · Decision 2 of 6</small><h2>One Conference, Six Decisions</h2><p>Rehearsal starts at 8. Catering has the freight elevator until 7:30. Your crew needs 50 minutes. What would you change?</p><a data-primary href={cases[1].href+'#exercise'}>Solve the elevator conflict&nbsp;→</a> <a data-secondary href={cases[0].href+'#exercise'}>Start at decision 1&nbsp;→</a></section>
+<section class="homeBlock"><div class="lineup"><h2>More Guides</h2><a href="/articles/">All guides →</a></div>
+<div class="homeRecent">{recent.map(g=><a href={g.href}><small>{g.label} · <time datetime={g.date}>{dateLabel(g.date)}</time></small><h3>{g.title} →</h3></a>)}</div></section>
+<section id="scenarios" data-card><small>Behind the show · Decision 2 of 6</small><h2>One Conference, Six Decisions</h2><p>Rehearsal starts at 8 a.m. Catering has the freight elevator until 7:30 a.m. Your crew needs 50 minutes. What would you change?</p><a data-primary href={cases[1].href+'#exercise'}>Solve the elevator conflict&nbsp;→</a> <a data-secondary href={cases[0].href+'#exercise'}>Start at decision 1&nbsp;→</a></section>
+<section class="homeBlock"><h2>Where to Start</h2>
+<div class="homePaths">{paths.map(path=><div><h3>{path.title}</h3>
+{path.slugs.map(guide).map(g=><a href={g.href}>{g.title} →</a>)}</div>)}</div></section>
 <section id="downloads"><div class="lineup"><h2>Free Planning Resources</h2><a href="/downloads/">All downloads&nbsp;→</a></div><div class="shelf">{resources.map(r=><a download={r.file} href={'/'+r.file}><div>{r.title}&nbsp;↓<small>Download {r.format}</small></div></a>)}</div></section>
+<section class="homeBlock"><div class="lineup"><h2>AV Terms</h2><a href="/guides/av-glossary/">Full glossary →</a></div>
+<div class="homeTerms">{terms.map(([slug,name,definition])=><a href={guide(slug).href}><h3>{name} →</h3><p>{definition}</p></a>)}</div></section>
+<section class="homeBlock homeAbout"><h2>About Understand AV</h2>
+<p>Understand AV is an independent Kuraosity publication for the people who plan events and the technicians who run them.</p>
+<a href="/about/">About us →</a><a href="/editorial-standards/">Editorial standards →</a></section>
 </div>}
 {!home&&!errorPage&&<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{breadcrumbs.map(([name,path],i)=><li>{i===breadcrumbs.length-1?<span aria-current="page">{name}</span>:<a href={path}>{name}</a>}</li>)}</ol></nav>}
 {downloads&&<section class="files">
@@ -169,7 +209,7 @@ const schema={'@context':'https://schema.org','@graph':[
 <div class="file-links"><a data-secondary href={'/'+r.file} download={r.file} aria-label={'Download '+r.title+' ('+r.format+')'}>Download {r.format}&nbsp;↓</a>
 <a data-primary href={guide(r.slug).href} aria-label={'Read the guide for '+r.title}>Read the guide&nbsp;→</a></div>
 </section>)}</section>}
-{directory&&<section class="directory"><h1>AV Tools and Calculators</h1><p>Choose a task or browse by topic. Each link opens the workshop inside its guide.</p>
+{directory&&<section class="directory"><h1>AV Tools and Calculators</h1><p>Choose a task or browse by topic. Each tool opens inside a guide. For a room view, open Screen Dimensions or Speaker Coverage and select “View in 3D”.</p><Fragment set:html={lessonNotice}/>
 <div hidden id="filter13"><div class="chips13">{['All',...tasks].map(task=><button type="button" aria-pressed={task==='All'?'true':'false'}>{task}</button>)}</div><small role="status">30 workshops</small></div>
 <div class="actions">{topics.map(t=><a href={'#'+t.key}>{t.label}</a>)}</div>
 {topics.map(t=><section id={t.key}><h2>{t.label}</h2><div class="shelf">{categoryPosts(t.key).map(g=><a data-task={workshops[g.slug][1]} href={g.href+'#workshop'}><img alt="" src={cover(g)} width="160" height="90" loading="lazy"/>{tools[g.slug]}&nbsp;→</a>)}</div></section>)}</section>}
@@ -198,7 +238,7 @@ const schema={'@context':'https://schema.org','@graph':[
 <small>Netlify receives your message and forwards it to Understand AV. <a href="/privacy/">Privacy details</a></small>
 <button type="submit">Send message&nbsp;→</button><div role="status" tabindex="-1"></div>
 </form>}
-{title==='Terms of Use'&&<><h2>Using Workshop Results</h2><p>Check units, product specifications, and room measurements before using a result in a production plan. A calculated image size excludes the frame and supports. A venue drawing or equipment manual may list additional clearance requirements.</p><h2>Using the Downloads</h2><p>Replace example figures with your project details. Keep client data in your own copy. Contact us before republishing the templates or illustrations.</p></>}
+{title==='Terms of Use'&&<><h2>Using Workshop Results</h2><Fragment set:html={lessonNotice}/><p>These examples do not establish safe sound levels, mounting positions, rigging requirements, sightlines, or equipment fit. Use measured site data and qualified review for real installations.</p><p>Check units, product specifications, and room measurements before using a result in a production plan. A calculated image size excludes the frame and supports. A venue drawing or equipment manual may list additional clearance requirements.</p><h2>Using the Downloads</h2><p>Replace example figures with your project details. Keep client data in your own copy. Contact us before republishing the templates or illustrations.</p></>}
 {title==='About Understand AV' &&<>
 <h2>Why We Publish</h2><p>AV is easier to understand when you can see what changes. Move a seat on a diagram, swap a lens, or give a panelist a microphone and see what that means for the rest of the room.</p>
 <p>A proposal says “two wireless microphones.” Will that cover a moderator, two panelists, and questions from the floor? The answer depends on who needs to speak at the same time and who can pass a microphone.</p>

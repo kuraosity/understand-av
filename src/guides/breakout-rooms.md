@@ -9,7 +9,7 @@ source: "Clarity Experiences, Breakout session design and AV"
 url: "https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-23"
 draft: false
 featured: false
 related: [conference-av-equipment-checklist, av-technician, compare-av-quotes, run-of-show]
@@ -22,6 +22,8 @@ Three sessions start at 10 a.m. One presenter needs a slide remote, one is bring
 ## Check the Travel Time before Combining Roles
 
 A technician finishes a laptop test at 9:57. The next host needs help at 10:00. With a two-minute walk, the operator has one minute to pack up and enter the next room. If the first speaker runs a second clip for 90 seconds, the plan already fails.
+
+If the next host needs a one-minute microphone check, enter that minute under Setup. The operator would finish at 10:01. Agree on who can cover that first minute before the agenda goes out.
 
 [Clarity Experiences discusses how room design and session format affect AV planning](https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences). Walk the route during a busy changeover if possible. Use the actual doors, corridors, and access points that staff will use on show day.
 

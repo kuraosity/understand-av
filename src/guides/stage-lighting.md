@@ -9,7 +9,7 @@ source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-23"
 draft: false
 featured: false
 related: [dmx-lighting, av-technician, pa-system]
@@ -21,6 +21,8 @@ For a conference, start by marking where people will stand, sit, and walk. A sta
 ## Mark the Speaking Area
 
 Sketch the lectern, panel chairs, and any space a presenter might use to approach the audience. Include the outermost chairs. A seated panelist is lower than a standing presenter and may sit farther upstage.
+
+Use the four marks above to record a first pass. If the lectern looks even but the crossing falls into shadow, test both positions again after the adjustment. A change that fixes one spot can affect the next.
 
 ## Look for Changes Across the Stage
 

@@ -27,7 +27,7 @@ customElements.define('stage-lab',class extends HTMLElement{
  }],
  'stage-lighting':['Walk the Speaking Area','Mark each tested position. Recheck a problem spot after the operator adjusts the look.', ['Lectern','Crossing','Center mark','Outer chair'].map(x=>select(x,['Untested','Even','Shadow','Too bright'])).join(''),(states,paint)=>{
  const labels=['Lectern','Crossing','Center mark','Outer chair']
- paint('<div class="plan">'+states.map((x,i)=>'<span class="'+(x==='Even'?'focus':x==='Untested'?'':'flag')+'">'+(i+1)+'</span>').join('')+'</div>Walk from position 1 to 4, then reverse.')
+ paint('<div class="light-map">'+states.map((x,i)=>'<div class="'+(x==='Even'?'even':x==='Untested'?'waiting':'retest')+'"><b>'+labels[i]+'</b><span>'+x+'</span></div>').join('')+'</div><div class="map-caption">Audience view · Walk the four marks in both directions.</div>')
  const open=states.flatMap((x,i)=>x==='Even'?[]:[labels[i]+' · '+x])
  return [(4-open.length)+' of 4 even',open.join(' / ')||'Repeat with the camera operator before saving the cue.']
  }],

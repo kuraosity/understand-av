@@ -57,6 +57,8 @@ For a conventional lens, throw ratio describes the lens-to-screen distance divid
 
 The only available position might be 8.2 meters away. Dividing by five gives a ratio of 1.64, inside the example range. The distance check passes. Still ask about lens height, permitted shift, equipment clearance, and whether standing presenters will interrupt the light path. A plan view cannot show a beam clipping the top of a scenic panel.
 
+Now move the example lens to 6 m. The marker falls 1 m short of the nearest position in the range. If the lens must stay there, ask the supplier to check a different lens or a narrower image.
+
 For rear projection, include the usable depth behind the surface. A room drawing that allocates seven meters behind the screen leaves no allowance for a projector body at a seven-meter throw. Ask the provider to draw the lens and equipment footprint separately.
 
 ## Use a Consistent Viewing Test

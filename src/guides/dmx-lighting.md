@@ -24,6 +24,8 @@ DMX512 carries lighting control values from a controller to devices such as stag
 
 Suppose an operator reserves addresses 1–24 for existing equipment. Starting at 25 leaves 488 slots. Forty 12-channel fixtures fit with eight slots to spare. Switch those same fixtures to a 16-channel mode and only 30 fit in the remaining range.
 
+Try 14 channels instead. Fixture 34 ends at address 500, leaving 12 slots. Fixture 35 needs 14, so it cannot fit entirely within this universe.
+
 Before assigning a second universe, verify the console output, the node port, and the fixture mode against the patch. The calculator assumes a continuous free block. It cannot detect reservations or inspect a connected rig. See [ETC’s troubleshooting notes](https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/DMX512-Info) for physical network issues.
 
 ## Read a Fixture Schedule
