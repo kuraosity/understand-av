@@ -70,6 +70,8 @@ Money pages. Event AV Cost, Compare AV Quotes, AV RFP, and In-House AV explain h
 
 The AV Quiz. Questions live in src/lib/quiz.ts. The build checks the answers, reasons, and guide links. python QA/quiz-test.py plays it on a laptop and a phone.
 
+Patch Bay, the mini golf game. The whole game is one file: public/patch-bay/play/index.html. It fills the window, has no site header or consent script, and is marked noindex, so check.mjs skips it. Its page on the site is /patch-bay/: words in src/lib/golf.ts, styles in src/styles/golf.css. On a computer, public/golf.js opens the game in place and adds Full Screen. On phones and tablets, Play is a plain link to the full-window game. node QA/golf-test.mjs public/patch-bay/play/index.html sends simulated players through all 18 holes. Add a hole number at the end to test one hole. Scores stay in local storage under av-golf:patch-bay. If the game stores anything new, update the cookies page. No ads run on the game page. When ads are added, keep them below the How to Play notes, at least 150 pixels from the game, and put breaks between holes in the game itself through Google's H5 Games Ads program.
+
 After changing a tool, run npm run build, CHROME=/path/to/chromium python QA/tool-heights.py, and npm run build again so pages hold the right space. Then run python QA/play-test.py, which plays every tool to the end.
 
 ## Release 19

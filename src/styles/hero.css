@@ -105,3 +105,6 @@ main .cue .tint button:is([aria-pressed],[aria-pressed]:hover):enabled:enabled{b
 
 /* With the house lights up, the panel catches the light like the rest of the desk. */
 .show.up .cue{background:linear-gradient(rgb(92,88,82),rgb(48,46,45) 8%,rgb(34,33,34) 60%,rgb(20,20,22))}
+
+/* While the analytics notice is open, the stage ends above it, so the desk stays in reach. */
+@media(min-width:1000px){body:has(.analytics-choice:not([hidden])) .show{--h:max(560px,min(calc(100svh - 162px),58vw))}}

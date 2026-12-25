@@ -1,3 +1,9 @@
+# 2.3.0 | Release 21 | Code Batch 8A | December 25, 2026
+
+Patch Bay, our first full game: 18 holes of 3D mini golf built from AV gear. It has its own page at /patch-bay/, opens in place on computers, and fills the screen on phones and tablets. Scores stay on the visitor's device. It is linked from the footer, the Tools page, the Quiz page, and search, with notes on the privacy and cookies pages. The game file is as its maker sent it, apart from three small edits: a link back to the site on the title screen, the current logo blue, and a white logo on the truck at hole 17.
+
+The sample questions on the Quiz page show on computers again. The homepage stage ends above the analytics notice while the notice is open, so the lighting desk stays in reach.
+
 # 2.2.0 | Release 20 | Code Batch 7A | December 25, 2026
 
 The homepage opens on the full stage, edge to edge. The room starts dark, the lights come up, the beams drift slowly and lean a little toward the cursor, and the picture on the video wall never stops moving. Watch it for a while. The wall changes color slowly, and six buttons on the desk change the color of the overhead lights. New shades of blue across the site: a brighter blue for links and buttons, and midnight for the footer and the Now You Try band. The bear is one size in every cartoon and card. The bear is now the star of the six cartoons and the games, with a calm, curious face. He replaces the yellow speaker character. Outside the cartoons and games he stays an Easter egg on the page-not-found screen and a perfect quiz score.

@@ -31,6 +31,12 @@ Don't redraw it, drop the dot, change its color, add a ring, or stretch it.
 | Signs and slides in the 3D rooms | `public/room3d.js`, used by the speaker, screen, projector, stage plot, video switching, and uplighting rooms |
 | Raised logo on the lectern in the lighting room | `public/light-3d.js` |
 
+## Needs Changing by Hand
+
+| Where people see it | File that draws it |
+| --- | --- |
+| Patch Bay mini golf: the title screen, hole sign, flags, and ball | `public/patch-bay/play/index.html`. The game carries its own copies |
+
 ## Needs Rendering Again
 
 Rendered with Blender from `art/rooms.py`, `art/covers.py`, `art/scene.py`, and `art/stage.py`, which use `art/umark.png` and `art/lecmark.png`.

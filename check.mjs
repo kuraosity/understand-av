@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read=f=>fs.readFileSync(f,'utf8')
-const files=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')).sort()
+// The mini golf game fills the window and has its own markup. Its page on the site is /patch-bay/, which is checked like the rest.
+const files=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&f!=='patch-bay/play/index.html').sort()
 const production=process.env.CONTEXT==='production'&&process.env.PUBLIC_LAUNCH!=='no'
 const cmp=production&&process.env.UAV_GOOGLE_CMP==='enabled'
 const analytics=production&&process.env.UAV_ANALYTICS!=='disabled'
