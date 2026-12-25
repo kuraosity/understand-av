@@ -1,7 +1,7 @@
 // Builds the Word downloads into public/. Run: node art/downloads/words.cjs
 const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle,AlignmentType,Footer,PageNumber,PageBreak,VerticalAlign,LevelFormat,HeadingLevel,TableLayoutType,HeightRule}=require('docx')
 const fs=require('fs'),path=require('path'),OUT=path.join(__dirname,'..','..','public')
-const S='1255A8',D='0D4488',P='B9DCF8',F='EFF7FF',K='1B2430',G='4F5D6D',L='D8E3EE',W='FFFFFF',FULL=10224
+const S='0B5AE8',D='0843B3',P='C2E0FF',F='F1F7FF',K='0F1B36',G='4A5A75',L='DAE5F3',W='FFFFFF',FULL=10224
 const t=(text,o={})=>new TextRun({text,font:'Arial',size:21,color:K,...o})
 // Square brackets mark what to fill in. They print in blue so a missed one is easy to see.
 const mix=(s,o={})=>s.split(/(\[[^\]]+\])/).filter(Boolean).map(x=>/^\[/.test(x)?t(x,{...o,color:S,shading:{type:ShadingType.CLEAR,fill:F,color:'auto'}}):t(x,o))

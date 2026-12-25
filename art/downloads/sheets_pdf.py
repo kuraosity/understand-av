@@ -4,7 +4,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor as H
 from reportlab.pdfbase.pdfmetrics import stringWidth
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','public')
-S,D,B,F,P,K,G,L,E=map(H,('#1255a8','#0d4488','#8fd0ff','#eff7ff','#b9dcf8','#1b2430','#4f5d6d','#d8e3ee','#7c8ea1'))
+S,D,B,F,P,K,G,L,E=map(H,('#0b5ae8','#0843b3','#7ccaff','#f1f7ff','#c2e0ff','#0f1b36','#4a5a75','#dae5f3','#7488a6'))
 W=H('#ffffff');N,X='Helvetica','Helvetica-Bold'
 class Doc:
     def __init__(s,file,title,sub,size=(612,792)):

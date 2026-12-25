@@ -9,7 +9,7 @@ source: "Radial Engineering, JDI questions and answers"
 url: "https://www.radialeng.com/product/jdi/faq"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [signal-flow, audio-mixers, pa-system]
@@ -64,3 +64,8 @@ If the keyboard already has balanced outputs and the console accepts their level
 Have the performer play the loudest passage. If the sound distorts, check where it first becomes distorted, including the instrument output and DI input. A pad on a compatible box can reduce excessive input level. Turning down the room fader cannot undo distortion already present in the source.
 
 Write the final channel count on the [stage plot](/guides/stage-plot/) so the crew can prepare the right number of connections.
+
+## Words You’ll Hear
+
+- **[Balanced audio](/guides/av-glossary/#term-balanced-audio):** a way to send sound over three wires so noise picked up on the way cancels out. That’s what leaves the DI box.
+- **[Mic level and line level](/guides/av-glossary/#term-mic-level-and-line-level):** two signal strengths. A DI box brings a stronger source down to the tiny level a microphone input expects.

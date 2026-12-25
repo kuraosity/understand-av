@@ -9,7 +9,7 @@ source: "Thomas Jefferson University, classroom AV pricing example"
 url: "https://academiccommons.jefferson.edu/av-pricing.cfm"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [compare-av-quotes, av-rfp, breakout-rooms]
@@ -95,3 +95,5 @@ For a 1,000-person plenary, ask for a seating drawing with screen positions and 
 ## Bring the Estimate to the Venue
 
 Mark each line as included, separately billed, or still unknown. Check internet, power, delivery, rigging, service charges, and taxes. A zero in the worksheet means the line contributes nothing to the subtotal. Put unresolved items in the notes so the person approving the budget can see what remains open.
+
+<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-contingency"><b>Contingency</b></a>. It means money held back for surprises, kept on its own line.</p>

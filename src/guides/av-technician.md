@@ -9,7 +9,7 @@ source: "U.S. Bureau of Labor Statistics, Broadcast, Sound, and Video Technician
 url: "https://www.bls.gov/ooh/Media-and-Communication/Broadcast-and-sound-engineering-technicians.htm"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [conference-av, led-vs-projection]
@@ -114,3 +114,10 @@ Stay within your assigned training and venue permissions. Escalate overhead rigg
 Read the call sheet for the reporting location, access procedure, dress requirements, shift end, and supervisor. Ask whether the assignment covers setup, operation, teardown, or all three. A listed show time alone gives little indication of the actual hours.
 
 If you are hiring, describe the work in observable terms. “One technician in Cedar from presenter check through the last guest question, responsible for slides, local sound, and the remote call” is easier to price than “tech support included.” Ask how breaks are covered and how late changes are communicated. The answers tell you whether a second person is needed for the difficult moments.
+
+## Words You’ll Hear
+
+- **[Call time](/guides/av-glossary/#term-call-time):** the time you must be on site, ready to work.
+- **[Stagehand](/guides/av-glossary/#term-stagehand):** someone who moves, builds, and packs equipment.
+- **[A1 and A2](/guides/av-glossary/#term-a1-and-a2):** the A1 mixes the sound, and the A2 fits microphones and looks after the stage.
+- **[Technical director (TD)](/guides/av-glossary/#term-technical-director-td):** the person in charge of the technical plan, who often runs the switcher.

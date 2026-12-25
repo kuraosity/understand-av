@@ -1,4 +1,4 @@
-// Slow beams and sound meters over a still of the stage with its lights off.
+// Slow beams, a moving picture on the video wall, and sound meters, drawn over a still of the stage with its lights off.
 // Points are fractions of the 1680 x 1176 picture: where a light hangs, where it aims, its color,
 // how strong it is, and how far the lens sits from where it hangs. art/scene.py prints them.
 const W=1680,H=1176
@@ -10,15 +10,34 @@ const lights=[
 const meters=[
  [[.3381,.7808],[.4348,.7808],[.4331,.8565],[.3338,.8565]],
  [[.5652,.7808],[.6619,.7808],[.6662,.8565],[.5669,.8565]]]
+// The video wall, as a box in fractions of the picture. home-wall.webp is clear wherever the lectern, microphones, or chairs stand in front of it.
+const wall=[740/2400,648/1680,920/2400,356/1680],TAU=Math.PI*2
+// Slow pools of light behind the ribbon: color, size, brightness, and how each one wanders.
+// The first number says how far around the color wheel each pool sits from the others.
+const pools=[[0,.5,1,.18,.86,.17,.021],[.03,.46,.95,.72,.36,.2,.017],[-.05,.26,.62,.8,.7,.16,.029],[.1,.4,.6,.42,.15,.26,.013],[-.03,.24,.5,.35,.6,.24,.024]]
+// One lap of the color wheel for the wall, starting at our blue. A lap takes two minutes.
+const wheel=[[20,92,245],[92,70,240],[168,58,226],[226,52,150],[236,84,70],[226,134,34],[96,160,60],[20,160,130],[16,136,214]],LAP=120
+const hue=(at,lift=0)=>{const q=((at%1+1)%1)*wheel.length,i=q|0,a=wheel[i],b=wheel[(i+1)%wheel.length];return a.map((v,k)=>{const c=v+(b[k]-v)*(q-i);return Math.round(c+(255-c)*lift)}).join()}
+// Overhead light colors, in the order of the buttons on the desk: every other light gets the paler one.
+const gels=[['18,110,225','120,195,255'],['112,60,255','178,150,255'],['240,40,150','255,140,205'],['255,140,20','255,200,110'],['20,200,110','140,245,190'],['214,226,245','255,244,224']].map(g=>g.map(c=>c.split(',').map(Number)))
+// The desk's middle screen, as a box in fractions of the picture.
+const screen=[1082/2400,1312/1680,236/2400,109/1680]
 export async function start(show,hold){
  if(!hold||show.querySelector('.live'))return
  const still=new Image()
- still.src='/home-still.webp'
- await still.decode()
+ const cut=new Image(),small=matchMedia('(max-width:760px)').matches
+ still.src=small?'/home-phone-still.webp':'/home-still.webp';cut.src='/home-wall.webp'
+ await Promise.all([still.decode(),cut.decode()])
+ // The bear's two faces, drawn once at the size he plays on the wall. Without them the wall still runs.
+ const face=n=>{const i=new Image();i.src='/cast-'+n+'.svg';return i.decode().then(()=>{const k=document.createElement('canvas');k.width=small?170:340;k.height=k.width*.84;k.getContext('2d').drawImage(i,0,0,k.width,k.height);return k}).catch(()=>null)}
+ const [head,wink]=await Promise.all([face('head'),face('wink')])
  const c=document.createElement('canvas'),x=c.getContext('2d')
  if(!x)return
  c.className='live';c.setAttribute('aria-hidden','true')
  show.querySelector('.show-frame').insertBefore(c,show.querySelector('.cue'))
+ // Where the cursor is, as a fraction of the picture. "on" eases between 0 (gone) and 1 (here).
+ const mouse={x:.5,y:.6,on:0,tx:.5,ty:.6,ton:0}
+ const place=lights.map(([a],i)=>[a<.5?1:-1,i>5?0:3-Math.min(i,5-i)])
  let t=0,last=0,held=false,seen=true,frame=0,scale=1
  const level=Array.from({length:32},()=>.4)
  function size(){
@@ -27,9 +46,13 @@ export async function start(show,hold){
   scale=c.width/W
   draw()
  }
- function beam([a,b,p,q,color,power,lens],i){
-  const sway=Math.sin(t*.32+i*1.7)*.085+Math.sin(t*.19+i)*.04
-  const aim=Math.atan2(q*H-b*H,p*W-a*W),angle=aim+sway,X=a*W+Math.cos(aim)*lens,Y=b*H+Math.sin(aim)*lens,reach=Math.hypot(q*H-Y,p*W-X)*1.02,glow=power*(.86+.14*Math.sin(t*.5+i*2.1))
+ let gel=0
+ const lit=lights.map((l,i)=>[...gels[0][l[4].startsWith('18')?0:1]])
+ function beam([a,b,p,q,tone,power,lens],i){
+  const color=lit[i].map(Math.round).join()
+  // Left and right lights mirror each other, and each pair follows the last one a moment later.
+  const [side,pair]=place[i],sway=side*(Math.sin(t*.42-pair*.6)*.055+Math.sin(t*.17-pair*.9)*.03)
+  const aim=Math.atan2(q*H-b*H,p*W-a*W),turn=Math.atan2(mouse.y*H-b*H,mouse.x*W-a*W)-aim,angle=aim+sway+Math.max(-.075,Math.min(.075,turn*.16))*mouse.on,X=a*W+Math.cos(aim)*lens,Y=b*H+Math.sin(aim)*lens,reach=Math.hypot(q*H-Y,p*W-X)*1.02,glow=power*(.86+.14*Math.sin(t*.5+i*2.1))
   x.save();x.translate(X,Y);x.rotate(angle)
   // Nested cones give the beam a soft edge.
   for(let k=0;k<7;k++){
@@ -42,6 +65,54 @@ export async function start(show,hold){
   s.addColorStop(0,'rgba(255,255,255,.95)');s.addColorStop(.35,`rgba(${color},.7)`);s.addColorStop(1,`rgba(${color},0)`)
   x.fillStyle=s;x.fillRect(X-16,Y-16,32,32)
  }
+ // What plays on the wall: a ribbon of light over a gradient, never quite repeating.
+ const film=document.createElement('canvas'),f=film.getContext('2d'),FW=film.width=small?460:920,FH=film.height=small?178:356
+ function play(){
+  f.globalCompositeOperation='source-over';f.fillStyle='#0a1a40';f.fillRect(0,0,FW,FH)
+  f.globalCompositeOperation='screen'
+  const now=t/LAP
+  pools.forEach(([off,size,power,px,py,range,speed],i)=>{
+   const X=(px+Math.sin(t*speed*TAU+i*2)*range)*FW,Y=(py+Math.cos(t*speed*TAU*.8+i)*range)*FH,r=size*FW,g=f.createRadialGradient(X,Y,0,X,Y,r)
+   const color=hue(now+off,i===2||i===4?.3:0);g.addColorStop(0,`rgba(${color},${power})`);g.addColorStop(1,`rgba(${color},0)`);f.fillStyle=g;f.fillRect(0,0,FW,FH)
+  })
+  f.globalCompositeOperation='lighter';f.lineWidth=FW/760
+  const thread=hue(now-.02,.68)
+  for(let k=0;k<30;k++){
+   const u=k/29*2-1
+   f.beginPath()
+   for(let n=0;n<=46;n++){
+    const p=n/46,twist=Math.sin(p*5.4-t*.24+.4)*.75+Math.sin(p*2.3+t*.15)*.35
+    const y=.53+.13*Math.sin(p*4.7-t*.19)+.05*Math.sin(p*8.6+t*.13)+u*twist*.2
+    n?f.lineTo(p*FW,y*FH):f.moveTo(0,y*FH)
+   }
+   f.strokeStyle=k===21?'rgba(255,190,80,.5)':`rgba(${k>24?'255,255,255':thread},${(.2+.7*Math.max(0,u)**3).toFixed(2)})`;f.stroke()
+  }
+  visit()
+  f.globalCompositeOperation='destination-in';f.drawImage(cut,0,0,FW,FH)
+  x.drawImage(film,wall[0]*W,wall[1]*H,wall[2]*W,wall[3]*H)
+  // The wall's color spills onto the stage floor and the front rows.
+  const spill=x.createRadialGradient(W/2,H*.62,0,W/2,H*.62,W*.36),s=hue(now)
+  x.globalCompositeOperation='lighter';spill.addColorStop(0,`rgba(${s},.13)`);spill.addColorStop(1,`rgba(${s},0)`);x.fillStyle=spill;x.fillRect(0,H*.4,W,H*.5);x.globalCompositeOperation='source-over'
+ }
+ // The bear floats across soon after the page opens, then every 30 seconds, from a different side and height. Halfway, he winks.
+ const EVERY=30,STAY=12
+ let due=1.2,way=1,lane=.4
+ function visit(){
+  if(!head||!wink||t<due)return
+  const p=(t-due)/STAY
+  if(p>=1){due+=EVERY;way=Math.random()<.5?-1:1;lane=.34+Math.random()*.14;return}
+  const w=FW*.185,h=w*.84,go=p+.1*Math.sin(p*TAU),X=way>0?-w+go*(FW+2*w):FW+w-go*(FW+2*w),Y=(lane+.06*Math.sin(p*TAU*1.5))*FH
+  f.save();f.globalCompositeOperation='source-over';f.translate(X,Y);f.rotate(way*.1*Math.sin(p*TAU))
+  f.drawImage(p>.46&&p<.56?wink:head,-w/2,-h/2,w,h);f.restore()
+ }
+ // Thin haze drifting through the beams.
+ function haze(){
+  for(let i=0;i<5;i++){
+   const X=((i*.23+t*.006*(1+i*.3))%1.5-.25)*W,Y=(.5+.09*Math.sin(t*.11+i*2))*H,r=300+i*34,g=x.createRadialGradient(X,Y,0,X,Y,r)
+   g.addColorStop(0,'rgba(70,140,255,.055)');g.addColorStop(1,'rgba(70,140,255,0)')
+   x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2)
+  }
+ }
  function meter(q,m){
   const at=(u,v)=>{const l=(a,b,k)=>a+(b-a)*k;return [l(l(q[0][0],q[1][0],u),l(q[3][0],q[2][0],u),v)*W,l(l(q[0][1],q[1][1],u),l(q[3][1],q[2][1],u),v)*H]}
   for(let i=0;i<16;i++){
@@ -52,11 +123,27 @@ export async function start(show,hold){
    }
   }
  }
+ // The desk's middle screen shows the color of the overhead lights as a slow wave.
+ function monitor(){
+  const [X,Y,w,h]=[screen[0]*W,screen[1]*H,screen[2]*W,screen[3]*H],wave=k=>Y+h*(.55+.2*Math.sin(k*5.2+t*.7)+.1*Math.sin(k*9-t*.45)),color=n=>lit[n].map(Math.round).join()
+  x.fillStyle='#02040b';x.fillRect(X,Y,w,h);x.beginPath();x.moveTo(X,Y+h)
+  for(let k=0;k<=1.001;k+=.04)x.lineTo(X+k*w,wave(k))
+  x.lineTo(X+w,Y+h);x.closePath();x.fillStyle=`rgba(${color(0)},.75)`;x.fill();x.beginPath()
+  for(let k=0;k<=1.001;k+=.04)x.lineTo(X+k*w,wave(k))
+  x.strokeStyle=`rgb(${color(1)})`;x.lineWidth=2;x.stroke()
+ }
+ // The lamps' own glow is blue in the picture, so it takes on the chosen color here.
+ function lens([a,b],i){
+  const g=x.createRadialGradient(a*W,b*H,0,a*W,b*H,44),color=lit[i].map(Math.round).join()
+  g.addColorStop(0,`rgba(${color},1)`);g.addColorStop(.5,`rgba(${color},.9)`);g.addColorStop(1,`rgba(${color},0)`)
+  x.globalCompositeOperation='color';x.fillStyle=g;x.fillRect(a*W-44,b*H-44,88,88);x.globalCompositeOperation='source-over'
+ }
  function draw(){
   x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over'
   x.setTransform(scale,0,0,scale,0,0);x.drawImage(still,0,0,W,H)
-  meters.forEach(meter)
-  x.globalCompositeOperation='lighter';lights.forEach(beam)
+  play()
+  meters.forEach(meter);monitor();lights.forEach(lens)
+  x.globalCompositeOperation='lighter';lights.forEach(beam);haze()
  }
  function tick(now){
   frame=0
@@ -65,6 +152,10 @@ export async function start(show,hold){
   // 30 pictures a second is smooth enough at this pace.
   if(now-last<32)return
   t+=Math.min(now-last,60)/1000;last=now
+  for(const k of['x','y','on'])mouse[k]+=(mouse['t'+k]-mouse[k])*.055
+  show.style.setProperty('--px',((.5-mouse.x)*12*mouse.on).toFixed(2)+'px');show.style.setProperty('--py',((.5-mouse.y)*7*mouse.on).toFixed(2)+'px')
+  // A new color rolls in from the outside pair to the middle.
+  lit.forEach((c,i)=>{const to=gels[gel][lights[i][4].startsWith('18')?0:1];if(t>rolled+place[i][1]*.16)c.forEach((v,k)=>{c[k]=v+(to[k]-v)*.14})})
   level.forEach((v,i)=>{const n=.42+.24*Math.sin(t*2.1+i*.9)+.2*Math.sin(t*5.3+i*2.3)+.1*Math.sin(t*9.1+i*5);level[i]=v+(Math.max(.08,Math.min(.98,n))-v)*(n>v?.5:.14)})
   draw()
  }
@@ -72,7 +163,24 @@ export async function start(show,hold){
  size();addEventListener('resize',size)
  new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)run()}).observe(c)
  document.addEventListener('visibilitychange',run)
+ // A mouse nudges the lights. Touch screens keep the drift alone.
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  show.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mouse.tx=(e.clientX-r.x)/r.width;mouse.ty=(e.clientY-r.y)/r.height;mouse.ton=1},{passive:true})
+  show.addEventListener('pointerleave',()=>{mouse.ton=0})
+ }
  show.querySelector('.cue').addEventListener('click',()=>setTimeout(run,60))
+ const tint=show.querySelector('.tint'),swatches=[...tint.children]
+ let rolled=0
+ swatches.forEach((b,n)=>{
+  b.style.setProperty('--c',`rgb(${gels[n][0].join()})`)
+  b.onclick=()=>{
+   gel=n;rolled=t;swatches.forEach(o=>o.setAttribute('aria-pressed',String(o===b)))
+   // The colors only show in the dark, so picking one starts the show. While paused, the change is instant.
+   if(show.classList.contains('up'))show.querySelector('[data-room]:nth-of-type(2)').click()
+   if(held){lit.forEach((c,i)=>gels[n][lights[i][4].startsWith('18')?0:1].forEach((v,k)=>{c[k]=v}));draw()}
+  }
+ })
+ tint.hidden=false
  hold.hidden=false
  hold.onclick=()=>{held=!held;hold.classList.toggle('still',held);hold.setAttribute('aria-label',held?'Play moving lights':'Pause moving lights');run()}
  show.classList.add('moving');run()

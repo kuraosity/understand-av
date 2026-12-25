@@ -28,7 +28,7 @@ customElements.define('guide-tool',class extends HTMLElement{
      if(kind==='dmx-lighting'){
        bar.style.marginLeft=(x-1)/512*100+'%'
        bar.style.width=Math.min(513-x,y*w)/512*100+'%'
-       bar.style.backgroundColor=x+y*w>513?'#b4401f':'#1255a8'
+       bar.style.backgroundColor=x+y*w>513?'#b4401f':'#0b5ae8'
      }else{
        const r=x*w/(y*h)
        meter.style.width=Math.min(100,100*r)+'%'

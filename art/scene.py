@@ -270,4 +270,15 @@ for i,x in enumerate((-5.6,-3.7,-1.9,1.9,3.7,5.6)):
 for x in(-6.6,6.6):print('HEAD',px((x,Y0,TF-.6)),px((x*.25,STAGE_Y+3.2,SH)),'BLUE')
 for i in(0,2):
     q=hood.matrix_world;X=(i-1)*.54;print('METER',[px(q@Vector((X+a,b,0))) for a,b in((-.23,.1225),(.23,.1225),(.23,-.1225),(-.23,-.1225))])
+print('WALL',px((-W/2,sy,sz+H/2)),px((W/2,sy,sz+H/2)),px((W/2,sy,sz-H/2)),px((-W/2,sy,sz-H/2)))
+# mask=1 draws the video wall white and everything in front of it black, so the site can play a moving picture behind the lectern and chairs.
+if A.get('mask')=='1':
+    for o in list(bpy.data.objects):
+        if o.type=='LIGHT':bpy.data.objects.remove(o)
+    for w in bpy.data.worlds:w.use_nodes=False;w.color=(0,0,0)
+    for m in bpy.data.materials:
+        if not m.use_nodes:continue
+        on=any(n.type=='TEX_IMAGE' and n.image and 'wall.png' in n.image.filepath for n in m.node_tree.nodes)
+        n=m.node_tree;n.nodes.clear();e=n.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(1,1,1,1) if on else (0,0,0,1);n.links.new(e.outputs[0],n.nodes.new('ShaderNodeOutputMaterial').inputs[0])
+    sc.use_nodes=False;c.use_denoising=False;c.use_adaptive_sampling=False;sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=0
 bpy.ops.render.render(write_still=True)

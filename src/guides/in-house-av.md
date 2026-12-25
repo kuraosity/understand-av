@@ -9,7 +9,7 @@ source: "Pinnacle Live, Westchester Marriott outside AV terms"
 url: "https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/westchester-marriott/PinnacleLive-Outside-AV-TC-Marriott-Westchester-020725.pdf"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [venue-walkthrough, av-rfp, compare-av-quotes]
@@ -85,3 +85,5 @@ A split arrangement can work well when the house manages installed meeting rooms
 5. Which of these fees are fixed, and which depend on the plan?
 
 Save the answers with the contract. An email from the sales team can be hard to find on show day.
+
+<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-certificate-of-insurance-coi"><b>Certificate of insurance (COI)</b></a>. It means a document that shows a vendor is insured. Many venues ask an outside company for one.</p>

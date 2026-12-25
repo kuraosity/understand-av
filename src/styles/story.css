@@ -25,8 +25,8 @@
 .story-nav [hidden]{display:none}
 .story-nav .next{min-width:128px;background:var(--signal);color:var(--white)!important;box-shadow:0 4px 0 var(--deep)}
 .story-nav .next:active{translate:0 3px;box-shadow:0 1px 0 var(--deep)}
-.story-nav .back{width:52px;padding:0;border-color:#b9dcf8;background:var(--white);color:var(--signal);box-shadow:0 4px 0 #b9dcf8}
-.story-nav .back:active:enabled{translate:0 3px;box-shadow:0 1px 0 #b9dcf8}
+.story-nav .back{width:52px;padding:0;border-color:#c2e0ff;background:var(--white);color:var(--signal);box-shadow:0 4px 0 #c2e0ff}
+.story-nav .back:active:enabled{translate:0 3px;box-shadow:0 1px 0 #c2e0ff}
 .story-nav .back:disabled{border-color:var(--line);color:var(--edge);box-shadow:none;cursor:default}
 .story-nav :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 @media(hover:hover){.story-nav .next:hover{background:var(--deep)}.story-nav .back:enabled:hover{background:var(--mist)}}
@@ -49,7 +49,6 @@
  .story.play .on .bob{animation:st-bob 2.6s ease-in-out infinite}
  .story.play .on .sway{animation:st-sway 4.6s ease-in-out infinite}
  .story.play .on .shake{animation:st-shake .16s linear 14}
- .story.play .on .tail{animation:st-tail .8s ease-in-out infinite alternate}
  .story.play .on .cone{animation:st-cone .9s ease-in-out infinite}
  .story.play .on .eye{transform-box:fill-box;transform-origin:50% 50%;animation:st-blink 4.4s 1.2s infinite}
  .story.play .on .wave{animation:st-wave 1.35s linear infinite;opacity:0}
@@ -68,7 +67,6 @@
 @keyframes st-bob{0%,100%{transform:none}50%{transform:scale(1.012,.985)}}
 @keyframes st-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.2deg)}}
 @keyframes st-shake{0%,100%{transform:none}25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
-@keyframes st-tail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
 @keyframes st-cone{0%,100%{transform:none}40%{transform:scale(1.09)}}
 @keyframes st-blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
 @keyframes st-wave{0%{opacity:0}25%,55%{opacity:1}90%,100%{opacity:0}}

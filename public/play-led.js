@@ -10,9 +10,9 @@ export function mount(host){
  const {$,$$,say}=ui,canvas=$('canvas'),far=$('input'),keys=$$('.pitch button')
  let pitch=6,at=0,marks=[],slip=false
  const scene=(g,w,h)=>{
-  const b=g.createLinearGradient(0,0,w,h);b.addColorStop(0,'#0d4488');b.addColorStop(.55,'#1255a8');b.addColorStop(1,'#56a9e8');g.fillStyle=b;g.fillRect(0,0,w,h)
+  const b=g.createLinearGradient(0,0,w,h);b.addColorStop(0,'#0843b3');b.addColorStop(.55,'#0b5ae8');b.addColorStop(1,'#3f9dff');g.fillStyle=b;g.fillRect(0,0,w,h)
   g.lineWidth=Math.max(1,h*.006)
-  for(let i=0;i<9;i++){g.strokeStyle=i%3?'#8fd0ff':'#ffffff';g.globalAlpha=.3+.07*i;g.beginPath();for(let x=0;x<=1.001;x+=.02)g.lineTo(x*w,h*(.72+.13*Math.sin(x*6+i*.17)*(1-i*.07)+i*.012));g.stroke()}
+  for(let i=0;i<9;i++){g.strokeStyle=i%3?'#7ccaff':'#ffffff';g.globalAlpha=.3+.07*i;g.beginPath();for(let x=0;x<=1.001;x+=.02)g.lineTo(x*w,h*(.72+.13*Math.sin(x*6+i*.17)*(1-i*.07)+i*.012));g.stroke()}
   g.globalAlpha=1;g.fillStyle='#ffffff';g.font='700 '+h*.2+'px Inter,Arial';g.textBaseline='middle';g.fillText('Welcome',w*.07,h*.3);g.font='600 '+h*.07+'px Inter,Arial';g.fillText('Doors 8:30   ·   Hall B',w*.075,h*.475)
  }
  const off=document.createElement('canvas')
@@ -25,11 +25,11 @@ export function mount(host){
   const o=off.getContext('2d'),W=WALL/cell*k,H=W*9/16,sx=view<WALL?W*.07-off.width*.06:0,sy=tall<WALL*9/16?Math.max(0,H*.3-off.height*.5):0
   o.setTransform(1,0,0,1,-Math.max(0,sx),-sy);scene(o,W,H)
   const dw=wide*px,dh=tall*px,x=(w-dw)/2,y=view<WALL?(h-dh)/2:Math.max(0,h*.44-dh/2),dot=cell*px
-  g.fillStyle='#1b2430';g.fillRect(0,0,w,h)
-  if(view>WALL){g.fillStyle='#4f5d6d';g.fillRect(0,y+dh+h*.05,w,h)}
+  g.fillStyle='#0f1b36';g.fillRect(0,0,w,h)
+  if(view>WALL){g.fillStyle='#4a5a75';g.fillRect(0,y+dh+h*.05,w,h)}
   g.imageSmoothingEnabled=dot<1.6;g.drawImage(off,x,y,dw,dh)
-  if(dot>=2.2){g.globalAlpha=Math.min(.85,(dot-1.6)/4);g.fillStyle='#1b2430';const line=Math.max(.7,dot*.24);for(let i=0;i<=cols;i++)g.fillRect(x+i*dot-line/2,y,line,dh);for(let i=0;i<=rows;i++)g.fillRect(x,y+i*dot-line/2,dw,line);g.globalAlpha=1}
-  if(view>WALL){const s=Math.max(5,w/view*.5),base=h-4;g.fillStyle='#7c8ea1';for(let i=0;i<w/(s*1.25);i++){g.beginPath();g.roundRect(i*s*1.25+2,base-s*.95,s,s*.95,[s*.2,s*.2,0,0]);g.fill()}}
+  if(dot>=2.2){g.globalAlpha=Math.min(.85,(dot-1.6)/4);g.fillStyle='#0f1b36';const line=Math.max(.7,dot*.24);for(let i=0;i<=cols;i++)g.fillRect(x+i*dot-line/2,y,line,dh);for(let i=0;i<=rows;i++)g.fillRect(x,y+i*dot-line/2,dw,line);g.globalAlpha=1}
+  if(view>WALL){const s=Math.max(5,w/view*.5),base=h-4;g.fillStyle='#7488a6';for(let i=0;i<w/(s*1.25);i++){g.beginPath();g.roundRect(i*s*1.25+2,base-s*.95,s,s*.95,[s*.2,s*.2,0,0]);g.fill()}}
   const smooth=ft>=pitch*10,near=m<pitch
   far.previousElementSibling.textContent=ft+' ft';far.setAttribute('aria-valuetext',ft+' feet')
   keys.forEach((b,i)=>b.setAttribute('aria-pressed',String(PITCH[i]===pitch)))

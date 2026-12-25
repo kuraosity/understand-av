@@ -17,7 +17,7 @@ def hexc(h):
     f=lambda v:((v+.055)/1.055)**2.4 if v>.04045 else v/12.92
     return tuple(f(int(h[i:i+2],16)/255) for i in(0,2,4))
 black=mat('black',(.022,.026,.034),.45);satin=mat('satin',(.034,.04,.052),.32);metal=mat('metal',(.42,.44,.47),.32,1);dark=mat('dark',(.006,.006,.008),.7)
-grille=mat('grille',(.018,.019,.022),.6);fabric=mat('fabric',hexc('1255a8'),.92,spec=.2);chrome=mat('chrome',(.5,.52,.56),.22,1)
+grille=mat('grille',(.018,.019,.022),.6);fabric=mat('fabric',hexc('0b5ae8'),.92,spec=.2);chrome=mat('chrome',(.5,.52,.56),.22,1)
 white=mat('white',(.75,.77,.8),.4)
 def link(o,m=None,parent=None):
     col.objects.link(o)
@@ -61,7 +61,7 @@ def lamp(kind,loc,target,power,color,**k):
     if target is not None:o.rotation_mode='QUATERNION';o.rotation_quaternion=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y')
     return o
 ON=True
-BLUE=hexc('1255a8');CYAN=hexc('8fd0ff');AMBER=hexc('1255a8');WARM=(1,.86,.7);SH=0;WD=1;EX=0
+BLUE=hexc('0b5ae8');CYAN=hexc('7ccaff');AMBER=hexc('0b5ae8');WARM=(1,.86,.7);SH=0;WD=1;EX=0
 def carpet():
     m=mat('carpet',(.02,.024,.034),.95,spec=.15);n=m.node_tree;b=n.nodes['Principled BSDF']
     t=n.nodes.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=3;t.inputs['Detail'].default_value=8;r=n.nodes.new('ShaderNodeValToRGB')
@@ -154,7 +154,7 @@ def studio(glow=None,gp=0,key=0,rim=0,amber=0,floor=.3,back=6,gz=0,dim=1):
     mesh('sweep',f,m)
     lamp('AREA',(-3.4,-2.6,4.6),(0,0,.4),235*dim,(1,.985,.96),size=3.0)
     lamp('AREA',(3.8,-1.6,3.2),(0,0,.4),70*dim,hexc('cfe8ff'),size=3.4)
-    lamp('AREA',(1.5,3.6,3.8),(0,0,.4),120*dim,hexc('8fd0ff'),size=2.4)
+    lamp('AREA',(1.5,3.6,3.8),(0,0,.4),120*dim,hexc('7ccaff'),size=2.4)
 def tex(name,W,H,fn,strength=None,rough=.6):
     from PIL import Image,ImageDraw,ImageFont
     im=Image.new('RGB',(W,H),'white');d=ImageDraw.Draw(im);F=lambda s,w=700:ImageFont.truetype(f'inter{w}.ttf',s);fn(im,d,F);p=f'tx_{name}.png';im.save(p)
@@ -259,7 +259,7 @@ def projector(g):
     for s in(-1,1):box(.05,.3,.02,black,(s*.35,0,.03),parent=g)
     cyl(.15,.12,black,(.2,-.44,.21),(math.pi/2,0,0),parent=g,bev=.015,seg=64);torus(.13,.012,chrome,(.2,-.5,.21),(math.pi/2,0,0),g);cyl(.105,.01,emis((.75,.88,1),30),(.2,-.495,.21),(math.pi/2,0,0),parent=g,seg=48)
     for k in range(7):box(.28,.01,.012,black,(-.22,-.402,.12+k*.026),parent=g,bev=0)
-def rcase(g,w=1.0,d=.6,h=.7,c='1255a8'):
+def rcase(g,w=1.0,d=.6,h=.7,c='0b5ae8'):
     al=mat('alu',(.55,.57,.6),.3,1);box(w,d,h,mat('ply',hexc(c),.5),(0,0,h/2+.12),parent=g,bev=.01)
     for x in(-1,1):
         for y in(-1,1):

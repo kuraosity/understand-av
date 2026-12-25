@@ -9,7 +9,7 @@ source: "Musicians Institute, live concert planning and stage plots"
 url: "https://www.mi.edu/in-the-know/plan-live-concert-beginners-guide-show-advance-stage-plots-load/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [run-of-show, confidence-monitor, microphone-choice]
@@ -98,3 +98,8 @@ If the transition takes four minutes and the introduction lasts two, change the 
 - **Power is missing.** Mark outlets for monitors, laptops, and any instruments.
 - **There’s no way on or off.** Show the stairs, the ramp, and the path from the wings.
 - **Old copies stay in use.** Put the revision number in large type and collect the old pages.
+
+## Words You’ll Hear
+
+- **[Riser](/guides/av-glossary/#term-riser):** a platform that lifts people or cameras higher. Draw its edges and its steps.
+- **[Pipe and drape](/guides/av-glossary/#term-pipe-and-drape):** portable curtains on a metal frame. Mark the gaps where people walk through.

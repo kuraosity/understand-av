@@ -1,6 +1,6 @@
 // Screen and sightline room. Geometry only: no brightness, frame or rigging.
 import {createRoom,glow,shell,seating,chairs,line,slide,toolbar,moreSettings,T,EYE} from '/room3d.js'
-const bands=[[4,'#1255a8','Reads fine detail'],[6,'#56a9e8','Reads most slides'],[8,'#8fd0ff','Large text only'],[Infinity,'#b4401f','Too far']]
+const bands=[[4,'#0b5ae8','Reads fine detail'],[6,'#3f9dff','Reads most slides'],[8,'#7ccaff','Large text only'],[Infinity,'#b4401f','Too far']]
 const band=n=>bands.findIndex(b=>n<=b[0]+1e-9)
 
 // Image distance in heights. A second pair of screens helps the seats behind it.
@@ -22,31 +22,31 @@ export function buildScreen(r,s){
  r.clear()
  shell(r,W,D,H)
  const stage=Math.min(W*.9,Math.max(12,w+6)),sd=Math.max(2,Math.min(5,first-5))
- r.add(new T.BoxGeometry(stage,1,sd),r.mat('#1b2430',{roughness:.45}),0,.5,sd/2)
- r.add(new T.BoxGeometry(stage,.08,.06),new T.MeshBasicMaterial({color:'#8fd0ff',toneMapped:false}),0,.96,sd+.03,false)
- glow(r,w*1.7,sd*2.4,'#8fd0ff',0,1.03,sd*.45,.5);glow(r,w*2,12,'#8fd0ff',0,.06,sd+3,.32)
+ r.add(new T.BoxGeometry(stage,1,sd),r.mat('#0f1b36',{roughness:.45}),0,.5,sd/2)
+ r.add(new T.BoxGeometry(stage,.08,.06),new T.MeshBasicMaterial({color:'#7ccaff',toneMapped:false}),0,.96,sd+.03,false)
+ glow(r,w*1.7,sd*2.4,'#7ccaff',0,1.03,sd*.45,.5);glow(r,w*2,12,'#7ccaff',0,.06,sd+3,.32)
  // The picture stays readable in any light, like a projected image.
- r.add(new T.BoxGeometry(w+.5,h+.5,.12),r.mat('#1b2430'),0,b+h/2,.08)
+ r.add(new T.BoxGeometry(w+.5,h+.5,.12),r.mat('#0f1b36'),0,b+h/2,.08)
  r.add(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:slide(kind,w/h),toneMapped:false}),0,b+h/2,.18,false)
  if(extra)for(const x of [-extra.x,extra.x]){
-  r.add(new T.BoxGeometry(extra.w+.4,extra.h+.4,.14),r.mat('#1b2430'),x,extra.b+extra.h/2,extra.z)
+  r.add(new T.BoxGeometry(extra.w+.4,extra.h+.4,.14),r.mat('#0f1b36'),x,extra.b+extra.h/2,extra.z)
   r.add(new T.PlaneGeometry(extra.w,extra.h),new T.MeshBasicMaterial({map:slide(kind,w/h),toneMapped:false}),x,extra.b+extra.h/2,extra.z+.09,false)
-  for(const k of [-.4,.4])line(r,[[x+k*extra.w,extra.b+extra.h,extra.z],[x+k*extra.w,H,extra.z]],'#4f5d6d')
+  for(const k of [-.4,.4])line(r,[[x+k*extra.w,extra.b+extra.h,extra.z],[x+k*extra.w,H,extra.z]],'#4a5a75')
  }
  const red=()=>new T.MeshBasicMaterial({color:'#b4401f',transparent:true,opacity:.72,side:T.DoubleSide})
  const over=b+h-H
  if(over>1e-6){const t=Math.min(over,h);r.add(new T.PlaneGeometry(w,t),red(),0,b+h-t/2,.24,false)}
  if(w>W+1e-6)for(const k of [-1,1])r.add(new T.PlaneGeometry((w-W)/2,h),red(),k*(W/2+(w-W)/4),b+h/2,.24,false)
- const c=over>-1e-6?'#b4401f':'#56a9e8'
+ const c=over>-1e-6?'#b4401f':'#3f9dff'
  line(r,[[-W/2,H,0],[W/2,H,0],[W/2,H,D],[-W/2,H,D],[-W/2,H,0]],c,true)
  const rows=seating(W,first,D,{stagger}),seats=rows.flat()
  let pick=selected&&seats.find(p=>p.row===selected.row&&p.seat===selected.seat)
  if(!pick&&rows.length){const last=rows.at(-1);pick=last[Math.floor(last.length/2)]}
  chairs(r,seats,p=>mark&&p===pick?'#ffffff':bands[band(ease(p,s,extra).n)][1],{except:pick,hide:seated})
  if(pick&&mark&&!seated){
-  const ring=r.add(new T.RingGeometry(1.15,1.5,36),new T.MeshBasicMaterial({color:'#1b2430',side:T.DoubleSide}),pick.x,.08,pick.z,false)
+  const ring=r.add(new T.RingGeometry(1.15,1.5,36),new T.MeshBasicMaterial({color:'#0f1b36',side:T.DoubleSide}),pick.x,.08,pick.z,false)
   ring.rotation.x=-Math.PI/2
-  for(const k of [-1,1])line(r,[[pick.x,EYE,pick.z],[k*w/2,b+h/2,.2]],'#1b2430')
+  for(const k of [-1,1])line(r,[[pick.x,EYE,pick.z],[k*w/2,b+h/2,.2]],'#0f1b36')
  }
  return {rows,seats,pick,first}
 }
@@ -144,7 +144,7 @@ export function mount(root,refresh){
   const gap=H-b-h,wide=w-W
   status.textContent=[gap<-1e-6?'The screen is '+dim(-gap)+' too tall.':gap<1e-6?'The screen touches the ceiling.':'The screen fits, with '+dim(gap)+' to spare.',wide>1e-6?'It’s '+dim(wide)+' wider than the room.':'',b<1-1e-6?'The stage hides part of the image.':''].filter(Boolean).join(' ')
   const problem=gap<1e-6||wide>1e-6||b<1-1e-6
-  status.style.color=problem?'#b4401f':'#1255a8'
+  status.style.color=problem?'#b4401f':'#0b5ae8'
   facts.replaceChildren()
   const fact=(name,value,hint)=>{const d=document.createElement('div');for(const [tag,text] of [['span',name],['b',value],['em',hint]]){const e=document.createElement(tag);e.textContent=text;d.append(e)}facts.append(d)}
   if(p){

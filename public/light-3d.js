@@ -5,7 +5,7 @@ const deg=Math.PI/180
 // Beams fade out toward the stage.
 function fade(){
  const c=document.createElement('canvas'),g=c.getContext('2d');c.width=4;c.height=128
- const s=g.createLinearGradient(0,0,0,128);s.addColorStop(0,'#ffffff');s.addColorStop(.35,'#4f5d6d');s.addColorStop(1,'#1b2430')
+ const s=g.createLinearGradient(0,0,0,128);s.addColorStop(0,'#ffffff');s.addColorStop(.35,'#4a5a75');s.addColorStop(1,'#0f1b36')
  g.fillStyle=s;g.fillRect(0,0,4,128)
  return new T.CanvasTexture(c)
 }
@@ -27,9 +27,9 @@ export function mount(root,refresh){
  moreSettings(root,refresh)
  const r=createRoom(host,{label:'Lectern under stage lights'})
  toolbar(host,r)
- r.scene.background=new T.Color('#1b2430')
+ r.scene.background=new T.Color('#0f1b36')
  r.sun.intensity=0;r.sun.castShadow=false
- r.sky.color.set('#8fd0ff');r.sky.groundColor.set('#1b2430');r.sky.intensity=.7
+ r.sky.color.set('#7ccaff');r.sky.groundColor.set('#0f1b36');r.sky.intensity=.7
  const X=-1,Z=11,MID=3.4
  const make=(color,power)=>{
   const l=new T.DirectionalLight(color,power)
@@ -39,24 +39,24 @@ export function mount(root,refresh){
   r.scene.add(l,l.target)
   return l
  }
- const front=[make('#fff1dc',7.4),make('#fff1dc',5)],side=make('#eff7ff',7),back=[make('#eff7ff',4.6),make('#eff7ff',4.6)]
+ const front=[make('#fff1dc',7.4),make('#fff1dc',5)],side=make('#f1f7ff',7),back=[make('#f1f7ff',4.6),make('#f1f7ff',4.6)]
  const groups=[front,[side],back]
  function place(l,yaw,height,d=22){const e=height*deg;l.position.set(X+Math.sin(yaw*deg)*Math.cos(e)*d,MID+Math.sin(e)*d,Z+Math.cos(yaw*deg)*Math.cos(e)*d)}
  function build(){
   r.clear()
   const m=r.mat
   // Stage, curtain and floor stay dark so the light does the work.
-  r.add(new T.BoxGeometry(34,1,18),m('#1b2430',{roughness:.42}),0,.5,9)
-  r.add(new T.BoxGeometry(34,.07,.06),new T.MeshBasicMaterial({color:'#8fd0ff',toneMapped:false}),0,.95,18.03,false)
-  r.add(new T.PlaneGeometry(90,60),m('#1b2430'),0,0,30,false).rotation.x=-Math.PI/2
-  for(let i=0;i<50;i++)r.add(new T.CylinderGeometry(.46,.5,17,14),m('#1255a8',{roughness:.95}),-16.6+i*.68,9.5,i%2?.62:.82,false)
+  r.add(new T.BoxGeometry(34,1,18),m('#0f1b36',{roughness:.42}),0,.5,9)
+  r.add(new T.BoxGeometry(34,.07,.06),new T.MeshBasicMaterial({color:'#7ccaff',toneMapped:false}),0,.95,18.03,false)
+  r.add(new T.PlaneGeometry(90,60),m('#0f1b36'),0,0,30,false).rotation.x=-Math.PI/2
+  for(let i=0;i<50;i++)r.add(new T.CylinderGeometry(.46,.5,17,14),m('#0b5ae8',{roughness:.95}),-16.6+i*.68,9.5,i%2?.62:.82,false)
   // The top overhangs the front panel, so steep light leaves a shadow on the logo.
   const box=(w,h,d,c,x,y,z,o={})=>r.add(new T.BoxGeometry(w,h,d),m(c,{roughness:.6,...o}),X+x,y,Z+z)
-  const wood='#4f5d6d',metal='#d8e3ee'
+  const wood='#4a5a75',metal='#dae5f3'
   box(2.7,.22,1.7,wood,0,1.11,0);box(2.1,3.1,1.1,wood,0,2.75,0)
-  for(const k of [-1,1])box(.14,3.1,.14,'#4f5d6d',k*1.02,2.75,.56)
+  for(const k of [-1,1])box(.14,3.1,.14,'#4a5a75',k*1.02,2.75,.56)
   const top=box(3,.16,2.2,wood,0,4.42,.12);top.rotation.x=.2
-  const lip=box(3,.1,.1,'#4f5d6d',0,4.28,1.2);lip.rotation.x=.2
+  const lip=box(3,.1,.1,'#4a5a75',0,4.28,1.2);lip.rotation.x=.2
   // Raised logo
   const K=.0285,at=m(metal,{roughness:.6}),LY=3.5
   const place=(g,x,y)=>r.add(g,at,X+(x-32)*K,LY-y*K+.02,Z+.6)
@@ -69,20 +69,20 @@ export function mount(root,refresh){
   }
   place(new T.SphereGeometry(dot[2]*K,20,14),dot[0],dot[1])
   // Gooseneck microphone and a small screen on the reading surface
-  const stem=(a,b,rad)=>{const p=new T.Vector3(...a),v=new T.Vector3(...b).sub(p),o=r.add(new T.CylinderGeometry(rad,rad,v.length(),12),m('#7c8ea1'),X+p.x+v.x/2,p.y+v.y/2,Z+p.z+v.z/2);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}
+  const stem=(a,b,rad)=>{const p=new T.Vector3(...a),v=new T.Vector3(...b).sub(p),o=r.add(new T.CylinderGeometry(rad,rad,v.length(),12),m('#7488a6'),X+p.x+v.x/2,p.y+v.y/2,Z+p.z+v.z/2);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}
   stem([.85,4.5,.2],[.8,5.4,.05],.035);stem([.8,5.4,.05],[.62,5.75,-.3],.03)
-  const head=r.add(new T.CapsuleGeometry(.085,.22,6,16),m('#1b2430'),X+.57,5.84,Z-.4);head.rotation.x=-.8
-  const pad=box(1.1,.75,.06,'#1b2430',-.5,4.95,-.35);pad.rotation.x=-.35
+  const head=r.add(new T.CapsuleGeometry(.085,.22,6,16),m('#0f1b36'),X+.57,5.84,Z-.4);head.rotation.x=-.8
+  const pad=box(1.1,.75,.06,'#0f1b36',-.5,4.95,-.35);pad.rotation.x=-.35
   // Floor monitor and cable
-  const wedge=box(2.1,1.1,1.2,'#4f5d6d',3.6,1.55,1.2);wedge.rotation.x=-.55;wedge.rotation.y=-.35
-  const cone=r.add(new T.CylinderGeometry(.4,.4,.06,36),m('#1b2430'),0,0,.6);cone.rotation.x=Math.PI/2;wedge.add(cone)
+  const wedge=box(2.1,1.1,1.2,'#4a5a75',3.6,1.55,1.2);wedge.rotation.x=-.55;wedge.rotation.y=-.35
+  const cone=r.add(new T.CylinderGeometry(.4,.4,.06,36),m('#0f1b36'),0,0,.6);cone.rotation.x=Math.PI/2;wedge.add(cone)
   // Fixtures and soft beams, drawn only for lights that are on.
   if(mode){
    groups.forEach((g,i)=>g.forEach(l=>{
     const p=l.position.clone(),to=new T.Vector3(X,MID,Z),v=to.clone().sub(p),len=v.length(),dir=v.clone().normalize(),turn=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,-1,0),dir)
-    const can=r.add(new T.CylinderGeometry(.5,.62,1.5,20),new T.MeshBasicMaterial({color:on[i]?'#7c8ea1':'#4f5d6d'}),...p.clone().addScaledVector(dir,-.7).toArray(),false);can.quaternion.copy(turn)
+    const can=r.add(new T.CylinderGeometry(.5,.62,1.5,20),new T.MeshBasicMaterial({color:on[i]?'#7488a6':'#4a5a75'}),...p.clone().addScaledVector(dir,-.7).toArray(),false);can.quaternion.copy(turn)
     if(!on[i])return
-    const beam=r.add(new T.CylinderGeometry(.5,2.6,len,32,1,true),new T.MeshBasicMaterial({color:i===2?'#8fd0ff':'#8fd0ff',alphaMap:fade(),transparent:true,opacity:.34,blending:2,side:T.DoubleSide,depthWrite:false,toneMapped:false}),...p.clone().addScaledVector(v,.5).toArray(),false);beam.quaternion.copy(turn)
+    const beam=r.add(new T.CylinderGeometry(.5,2.6,len,32,1,true),new T.MeshBasicMaterial({color:i===2?'#7ccaff':'#7ccaff',alphaMap:fade(),transparent:true,opacity:.34,blending:2,side:T.DoubleSide,depthWrite:false,toneMapped:false}),...p.clone().addScaledVector(v,.5).toArray(),false);beam.quaternion.copy(turn)
    }))
   }
  }
@@ -109,7 +109,7 @@ export function mount(root,refresh){
    :h<=20?['The light is so low that it hits the curtain.','It would also shine in a speaker’s eyes. Raise it.']
    :!k?['The front is clear, but the dark edges fade into the curtain.','Add back light to separate them.']
    :(good=true,['The front is clear, and the lectern stands out.','Check it again on camera and from both sides of the room.'])
-  status.textContent=say[0];second.textContent=say[1];status.style.color=good?'#1255a8':'#b4401f'
+  status.textContent=say[0];second.textContent=say[1];status.style.color=good?'#0b5ae8':'#b4401f'
   r.canvas.setAttribute('aria-label',(mode?'Whole stage. ':'Close-up. ')+say[0])
   const key=String(mode)
   if(key===framed){r.render();return}

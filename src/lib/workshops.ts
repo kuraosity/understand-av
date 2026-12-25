@@ -115,10 +115,20 @@ export const workshops:Record<string,[string,string,string]>={
   "Practice",
   "breakout-rooms"
  ],
+ "no-signal": [
+  "Wake up the screen",
+  "Play",
+  "av-cables"
+ ],
+ "av-cables": [
+  "Grab the right cable",
+  "Play",
+  "hdmi-vs-sdi"
+ ],
  "signal-flow": [
   "Trace a signal",
   "Practice",
-  "hdmi-vs-sdi"
+  "no-signal"
  ],
  "slide-size": [
   "Slide aspect ratio",
@@ -183,6 +193,8 @@ export const questions:Record<string,string>={
  "pa-system": "Is a seat inside the speaker’s angle?",
  "projection-screen-size": "How big a screen fits under the ceiling?",
  "run-of-show": "Do you call the cue or hold?",
+ "no-signal": "Can you find what keeps the screen dark?",
+ "av-cables": "Which plug fits this job?",
  "signal-flow": "Why is the laptop missing from the recording?",
  "slide-size": "What gets cropped when you fill the screen?",
  "stage-lighting": "Can the audience see the lectern?",

@@ -114,7 +114,7 @@ for(const file of files){
  for(const [,text] of html.matchAll(/<h[1-6]\b[^>]*>(.*?)<\/h[1-6]>/gs)){
   const words=text.replace(/<[^>]+>/g,'').trim().split(/\s+/)
   for(const [i,w] of words.entries()){
-   if(/^[a-z]/.test(w))assert(i>0&&i<words.length-1&&exceptions.has(w.replace(/[.,]$/,'')),file+' check heading '+text)
+   if(w!=='speakON'&&/^[a-z]/.test(w))assert(i>0&&i<words.length-1&&exceptions.has(w.replace(/[.,]$/,'')),file+' check heading '+text)
   }
   checked++
  }
@@ -162,13 +162,15 @@ for(const route13 of published.keys()){
 const contact13=read('dist/contact/index.html')
 for(const s of ['name="email"','name="form-name"','name="message"','name="bot-field"','data-netlify="true"','data-live="'+(production?'yes':'no')+'"'])assert(contact13.includes(s),s)
 // Brand colors live in src/styles/brand.css. 3D files may also use the few natural colors listed here, such as sunlight and sound meter lights.
-const palette=new Set([...read('src/styles/brand.css').matchAll(/#[0-9a-f]{6}\b/g)].map(m=>m[0]).concat('#b9dcf8'))
+const palette=new Set([...read('src/styles/brand.css').matchAll(/#[0-9a-f]{6}\b/g)].map(m=>m[0]).concat('#c2e0ff'))
+// The bear's own colors, used only where he is drawn.
+const fur=new Set(['#865331','#a8734a','#6f4327','#b57f55','#e8c8a2','#1d1512']),bearFiles=/stories\.js|play-beam\.js|cast-[a-z]+\.svg/
 const natural=new Set(['#3cd296','#ffbe50','#ff5a50','#fff1dc','#ffd27a','#fff4dc','#000000'])
 const wide=h=>(h.length<6?[...h].slice(0,3).map(c=>c+c).join(''):h.slice(0,6)).toLowerCase()
 const styled=['src/pages/style.css',...fs.readdirSync('src/styles').map(f=>'src/styles/'+f),...fs.readdirSync('public').filter(f=>f.endsWith('.js')&&f!=='three.js').map(f=>'public/'+f),'public/logo.svg','public/favicon.svg','public/stage-plot-example.svg']
 for(const f of styled)for(const [,hex] of read(f).matchAll(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g)){
  const c='#'+wide(hex)
- assert(palette.has(c)||natural.has(c),f+' uses '+c+', which is not a brand color. See src/styles/brand.css')
+ assert(palette.has(c)||natural.has(c)||fur.has(c)&&bearFiles.test(f),f+' uses '+c+', which is not a brand color. See src/styles/brand.css')
 }
 console.log(styled.length+' style and drawing files use brand colors')
 
@@ -193,13 +195,13 @@ console.log(styled.length+' style and drawing files use brand colors')
  for(const s in picks)assert(fs.existsSync(`public/story-${s}.webp`),'Missing homepage picture for the '+s+' story')
  assert.deepEqual(JSON.parse(fs.readFileSync('art/story-cards.lock.json','utf8')),lock(),'A homepage story picture is out of date. Run "node art/story-cards.mjs"')
 }
-// The bear is an Easter egg: the page-not-found screen and a perfect quiz score, always at one size.
+// The bear stars in the cartoons and games. His badge, bear.svg, is an Easter egg: the page-not-found screen and a perfect quiz score, always at one size.
 for(const f of files){
  const bears=[...read('dist/'+f).matchAll(/<img[^>]*bear\.svg[^>]*>/g)].map(m=>m[0])
  assert(bears.length<=(f==='404.html'?1:0),f+' should not show the bear')
  for(const b of bears)assert(/class="bear"/.test(b)&&/width="112" height="112"/.test(b),f+' has a bear in a size that is not standard')
 }
-for(const f of fs.readdirSync('public').filter(f=>f.endsWith('.js')&&f!=='play-quiz.js'))assert(!read('public/'+f).includes('bear.svg'),f+' adds the bear')
+for(const f of fs.readdirSync('public').filter(f=>f.endsWith('.js')&&f!=='play-quiz.js'))assert(!read('public/'+f).includes('/bear.svg'),f+' adds the bear')
 console.log('Workshop navigation, editorial vocabulary and form markup passed')
 
 // No sounds anywhere on the site. A zip upload can leave the retired play-audio.js behind, which is fine if nothing loads it.

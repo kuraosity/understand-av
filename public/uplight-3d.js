@@ -32,7 +32,7 @@ export function mount(root,refresh,controls){
  moreSettings(root,refresh)
  const r=createRoom(host,{label:'Reception wall with uplights'})
  toolbar(host,r)
- r.scene.background=new T.Color('#1b2430')
+ r.scene.background=new T.Color('#0f1b36')
  const feet=()=>unit.value==='m'?3.28084:1
  function paint(xs,L,d){
   const c=document.createElement('canvas'),w=c.width=384,h=c.height=160,g=c.getContext('2d'),img=g.createImageData(w,h)
@@ -70,26 +70,26 @@ export function mount(root,refresh,controls){
   r.light(L,16,HIGH)
   const face=new T.MeshBasicMaterial({map:paint(xs,L,d),toneMapped:false})
   r.add(new T.PlaneGeometry(L,HIGH),face,0,HIGH/2,0,false)
-  r.add(new T.BoxGeometry(L+.6,.35,.6),m('#1b2430'),0,HIGH+.17,-.2,false)
-  for(const k of [-1,1])r.add(new T.BoxGeometry(.3,HIGH,.6),m('#1b2430'),k*(L/2+.15),HIGH/2,-.2,false)
-  const floor=r.add(new T.BoxGeometry(L+14,.4,24),m('#1b2430',{roughness:.6}),0,-.2,11.6)
+  r.add(new T.BoxGeometry(L+.6,.35,.6),m('#0f1b36'),0,HIGH+.17,-.2,false)
+  for(const k of [-1,1])r.add(new T.BoxGeometry(.3,HIGH,.6),m('#0f1b36'),k*(L/2+.15),HIGH/2,-.2,false)
+  const floor=r.add(new T.BoxGeometry(L+14,.4,24),m('#0f1b36',{roughness:.6}),0,-.2,11.6)
   floor.castShadow=false
   const rgb=COLORS[color],tone=new T.Color(...rgb)
   for(const x of xs){
-   const can=r.add(new T.BoxGeometry(.62,.5,.62),m('#1b2430',{roughness:.5}),x,.27,d);can.rotation.x=-.12
+   const can=r.add(new T.BoxGeometry(.62,.5,.62),m('#0f1b36',{roughness:.5}),x,.27,d);can.rotation.x=-.12
    const lens=r.add(new T.CylinderGeometry(.22,.22,.04,20),new T.MeshBasicMaterial({color:tone.clone().lerp(new T.Color('#ffffff'),.45),toneMapped:false}),x,.54,d-.02,false);lens.rotation.x=-.12
    glow(r,5,4.5,tone,x,.03,d+.2,.3)
   }
   // A road case waits at the side.
   const cx=L/2-2.6,badge=sign(1)
-  r.add(new T.BoxGeometry(3.4,2.3,2),m('#4f5d6d',{roughness:.6}),cx,1.45,7)
-  for(const y of [.32,2.6])r.add(new T.BoxGeometry(3.5,.12,2.1),m('#d8e3ee',{roughness:.4}),cx,y,7)
+  r.add(new T.BoxGeometry(3.4,2.3,2),m('#4a5a75',{roughness:.6}),cx,1.45,7)
+  for(const y of [.32,2.6])r.add(new T.BoxGeometry(3.5,.12,2.1),m('#dae5f3',{roughness:.4}),cx,y,7)
   badge.position.set(cx,1.5,8.02);r.world.add(badge)
   // Two cocktail tables give the wall a sense of size.
   for(const x of [-L*.24,L*.2]){
    r.add(new T.CylinderGeometry(1.25,1.25,.12,40),m('#ffffff'),x,3.5,8.5)
-   r.add(new T.CylinderGeometry(.09,.09,3.4,16),m('#7c8ea1'),x,1.75,8.5)
-   r.add(new T.CylinderGeometry(.9,.95,.1,32),m('#4f5d6d'),x,.05,8.5)
+   r.add(new T.CylinderGeometry(.09,.09,3.4,16),m('#7488a6'),x,1.75,8.5)
+   r.add(new T.CylinderGeometry(.9,.95,.1,32),m('#4a5a75'),x,.05,8.5)
    for(const [a,b,h] of [[-.25,.1,.4],[.18,-.15,.55],[.25,.3,.3]]){
     r.add(new T.CylinderGeometry(.11,.11,h,16),m('#fff4dc'),x+a,3.56+h/2,8.5+b)
     r.add(new T.SphereGeometry(.05,10,8),new T.MeshBasicMaterial({color:'#ffd27a',toneMapped:false}),x+a,3.64+h,8.5+b,false)
@@ -127,7 +127,7 @@ export function mount(root,refresh,controls){
   second.textContent=wall==='Dark curtain'?'A dark surface soaks up most of the light. More lights help less than a lighter surface.'
    :d<.75?'So close to the wall, the light is brightest near the floor and fades fast.'
    :good?'The lights sit '+show(actual)+' apart. Take one away to see when it breaks up.':'The lights sit '+show(actual)+' apart. Add a light, or move them farther from the wall.'
-  status.style.color=good?'#1255a8':'#b4401f'
+  status.style.color=good?'#0b5ae8':'#b4401f'
   r.canvas.setAttribute('aria-label',(mode?'View from a table. ':'Whole wall. ')+status.textContent+' '+color+' light on a '+wall.toLowerCase()+'.')
   const key=mode+':'+L
   if(key===framed){r.render();return}

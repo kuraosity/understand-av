@@ -9,7 +9,7 @@ source: "Cornell University, Location features glossary"
 url: "https://scheduling.cornell.edu/event-scheduling/location-features-glossary"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [hdmi-vs-sdi, what-is-av, compare-av-quotes, imag]
@@ -33,7 +33,7 @@ These definitions describe common live event usage. Follow each term to a practi
 - [**Beam angle**](/guides/stage-lighting/) · Lighting — How wide a light spreads. A narrow beam makes a smaller, brighter spot.
 - [**Bitrate**](/guides/live-streaming/) · Video — How much data a stream uses each second. Compare it with the venue’s upload speed.
 - [**Blackout**](/guides/run-of-show/) · Lighting — Every stage light goes off at once. Warn anyone who’ll be walking on stage in the dark.
-- [**BNC**](/guides/hdmi-vs-sdi/) · Video — The round connector used for SDI. It twists and locks so it can’t be pulled out by accident.
+- [**BNC**](/guides/av-cables/) · Video — The round connector used for SDI. It twists and locks so it can’t be pulled out by accident.
 - [**Breaker**](/guides/event-power/) · Production — A safety switch that cuts the power when too much current flows. Find out where the panel is before doors open.
 - [**Breakout room**](/guides/breakout-rooms/) · Production — A smaller room for sessions that run at the same time as others. Give each one its own equipment list.
 - [**Cable ramp**](/guides/venue-walkthrough/) · Production — A low cover that protects a cable where people walk. Plan the route so nobody has to cross it at an exit.
@@ -56,8 +56,10 @@ These definitions describe common live event usage. Follow each term to a practi
 - [**Delay speaker**](/guides/pa-system/) · Audio — A speaker partway down a long room, timed to match the stage. Listen for an echo between the two.
 - [**Dimmer**](/guides/stage-lighting/) · Lighting — A control that changes how bright a light is. Some LED lamps flicker on older models, so test them together.
 - [**Direct injection box (DI)**](/guides/di-box/) · Audio — A device that interfaces a source such as a bass guitar with a balanced audio input. Check the pickup and output type.
+- [**DisplayPort**](/guides/av-cables/) · Video — A flat plug on many computers and monitors, with one cut corner. Many have a button to press before you pull.
 - [**DMX address**](/guides/dmx-lighting/) · Lighting — The first channel a light listens to. Two lights with the same number respond together.
 - [**DMX512**](/guides/dmx-lighting/) · Lighting — A lighting control protocol. Match each device’s mode and address to the console patch.
+- [**Dongle**](/guides/no-signal/) · Video — A small adapter, often from USB-C to HDMI. Test it with the laptop it will be used with.
 - [**EDID**](/guides/hdmi-vs-sdi/) · Video — A message a display sends to a source to say which formats it accepts. If it goes missing, the screen can stay black.
 - [**Encoder**](/guides/live-streaming/) · Video — A device or program that turns video into a stream. Keep a spare ready.
 - [**Equalizer (EQ)**](/guides/feedback/) · Audio — A control that raises or lowers part of the sound, such as bass or treble. Make small changes and listen.
@@ -119,6 +121,7 @@ These definitions describe common live event usage. Follow each term to a practi
 - [**PTZ camera**](/guides/imag/) · Video — A camera that pans, tilts, and zooms by remote control. One operator can run several.
 - [**Public address system (PA)**](/guides/pa-system/) · Audio — The system that reinforces sound for listeners. Check speech at the outer seats.
 - [**Radio frequency (RF)**](/guides/microphone-choice/) · Audio — The radio waves that wireless microphones use. Scan for clashes once every device in the building is on.
+- [**RCA**](/guides/av-cables/) · Audio — A small round plug on home players and DJ gear, often in a red and white pair. Keep the cable short.
 - [**Rear projection**](/guides/projection-screen-size/) · Video — A setup with the projector behind the screen, so nobody walks through the beam. Leave enough depth behind the stage.
 - [**Receiver**](/guides/microphone-choice/) · Audio — The box that picks up a wireless microphone and passes it to the mixer. Keep a clear view between it and the stage.
 - [**Request for proposal (RFP)**](/guides/av-rfp/) · Production — A document that tells several vendors the same thing so you can compare their answers. Send everyone the same version.
@@ -135,6 +138,7 @@ These definitions describe common live event usage. Follow each term to a practi
 - [**Sightline**](/guides/projection-screen-size/) · Production — The view from a seat to the stage or screen. Sit in the worst seat before you approve the layout.
 - [**Signal flow**](/guides/signal-flow/) · Production — The path from a source, through each device, to the place it’s seen or heard. Follow it in order to find a fault.
 - [**Soundcheck**](/guides/run-of-show/) · Audio — A test of every microphone and source before the audience arrives. Ask people to talk the way they will on stage.
+- [**speakON**](/guides/av-cables/) · Audio — A round plug that twists to lock and carries power from an amplifier to a speaker. Never use it for mains power.
 - [**Spill**](/guides/stage-lighting/) · Lighting — Light that lands where you don’t want it, such as on a screen. Move the fixture or narrow its beam.
 - [**Stage box**](/guides/signal-flow/) · Audio — A box on stage that collects microphone cables and sends them to the mixer together. Number both ends.
 - [**Stage left and stage right**](/guides/stage-plot/) · Production — Left and right as seen by a person on stage facing the audience. Label both on every drawing.
@@ -153,15 +157,17 @@ These definitions describe common live event usage. Follow each term to a practi
 - [**Terminator**](/guides/dmx-lighting/) · Lighting — A small plug that ends a DMX line so the signal doesn’t bounce back. Fit one on the last light.
 - [**Throw ratio**](/guides/led-vs-projection/) · Video — Lens-to-screen distance divided by image width. It tells you if a projector fits the room.
 - [**Truss**](/guides/stage-lighting/) · Lighting — Metal framework that holds lights, screens, or speakers. Ask who approves the weight.
+- [**TS and TRS**](/guides/av-cables/) · Audio — Two kinds of quarter-inch plug. TS has one black ring for an instrument. TRS has two, for balanced sound or stereo.
 - [**Universe**](/guides/dmx-lighting/) · Lighting — One group of 512 lighting control channels. Add up what your lights use before you add more.
 - [**Uplight**](/guides/uplighting/) · Lighting — A fixture aimed upward, often to color a wall. Check the effect on the actual surface.
 - [**Upload speed**](/guides/live-streaming/) · Video — How fast a connection sends data out. Test it with a cable, at the spot where the encoder will sit.
 - [**Upstage and downstage**](/guides/stage-plot/) · Production — Upstage is away from the audience. Downstage is toward it.
+- [**USB-C**](/guides/av-cables/) · Video — A small oval socket on newer laptops. Some send a picture and some only charge or move data.
 - [**Walk-in**](/guides/run-of-show/) · Production — The time between doors opening and the show starting. Plan the music, the screen, and the lights for it.
 - [**Wash**](/guides/stage-lighting/) · Lighting — Light spread across a performance area. Walk the route between speaking positions to check consistency.
 - [**Watt**](/guides/event-power/) · Production — The unit for how much power a device uses. Add them up for each circuit, and don’t forget the coffee.
 - [**White balance**](/guides/color-temperature/) · Video — The camera setting that decides what counts as white. Set it under the show lighting.
-- [**XLR**](/guides/audio-mixers/) · Audio — The round three-pin connector on most microphone cables. It locks in place.
+- [**XLR**](/guides/av-cables/) · Audio — The round three-pin connector on most microphone cables. It locks in place.
 
 ## At the Front of the Room
 

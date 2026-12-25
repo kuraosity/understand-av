@@ -8,8 +8,8 @@ from openpyxl.chart import BarChart,Reference
 from openpyxl.chart.label import DataLabelList
 from openpyxl.chart.shapes import GraphicalProperties
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','public')
-S,D,B,F,P,K,G,L,W='1255A8','0D4488','8FD0FF','EFF7FF','B9DCF8','1B2430','4F5D6D','D8E3EE','FFFFFF'
-RED,BLUSH,GREEN,MINT='B4401F','FDF0EC','1B2430','EFF7FF'
+S,D,B,F,P,K,G,L,W='0B5AE8','0843B3','7CCAFF','F1F7FF','C2E0FF','0F1B36','4A5A75','DAE5F3','FFFFFF'
+RED,BLUSH,GREEN,MINT='B4401F','FDF0EC','0F1B36','F1F7FF'
 font=lambda size=10,bold=False,color=K,italic=False:Font(name='Arial',size=size,bold=bold,color=color,italic=italic)
 fill=lambda c:PatternFill('solid',start_color=c,end_color=c)
 line=Side(style='thin',color=L);strong=Side(style='medium',color=S)

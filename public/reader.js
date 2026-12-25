@@ -46,7 +46,7 @@
     'uplighting':'Switch to the dark curtain. Can extra lights make up for the surface?',
     'stage-lighting':'Turn on only the back light, then only the front. What does each one add?',
     'paths':'Switch between the room and the remote guest. Check where the two audio paths diverge.',
-    'terms':'Search by abbreviation or select a department. Clear restores the full list.',
+    'terms':'Search by abbreviation or select a department. Clear goes back to one letter at a time.',
     'conference-av':'Use the list during your room walk. Print the page before leaving to retain your checks.',
     'run-of-show':'Compare the calls. Decide what the audience should see while the crew confirms readiness.',
     'led-vs-projection':'You cleared the shadow three ways. Which would be easiest in your room?',
@@ -132,6 +132,10 @@ function addPoster(box){
  poster.append(img,name)
  open.before(poster)
  poster.onclick=()=>open.click()
+ const plain=document.createElement('button')
+ plain.type='button';plain.className='plain-form';plain.textContent='Use the form instead'
+ plain.onclick=()=>box.classList.add('plain')
+ poster.after(plain);box.classList.add('posed')
  const wide=matchMedia('(min-width:741px)').matches&&!navigator.connection?.saveData&&document.createElement('canvas').getContext('webgl2')
  if(!wide)return
  const near=new IntersectionObserver(([e])=>{
@@ -236,12 +240,12 @@ function addWorkshopView(box,fields,out){
    const sx=x+b*scale,sy=y-a*scale
    // Only calculated coordinates enter the SVG.
    frame.innerHTML=`<svg viewBox="0 0 360 184" aria-hidden="true">
-    <path d="M${x} ${y} L${x-dx} ${y-dy} A131 131 0 0 1 ${x+dx} ${y-dy}Z" fill="#eff7ff" stroke="#1255a8" stroke-width="1.6"/>
-    <path d="M180 158V12 M180 ${sy}H${sx}" stroke="#1255a8" stroke-dasharray="4 4" fill="none"/>
-    <path d="M180 158L${sx} ${sy}" stroke="#1255a8" stroke-width="2"/>
-    <rect x="169" y="154" width="22" height="12" rx="2" fill="#1255a8"/>
+    <path d="M${x} ${y} L${x-dx} ${y-dy} A131 131 0 0 1 ${x+dx} ${y-dy}Z" fill="#f1f7ff" stroke="#0b5ae8" stroke-width="1.6"/>
+    <path d="M180 158V12 M180 ${sy}H${sx}" stroke="#0b5ae8" stroke-dasharray="4 4" fill="none"/>
+    <path d="M180 158L${sx} ${sy}" stroke="#0b5ae8" stroke-width="2"/>
+    <rect x="169" y="154" width="22" height="12" rx="2" fill="#0b5ae8"/>
     <circle cx="${sx}" cy="${sy}" r="6" fill="#b4401f" stroke="white" stroke-width="2"/>
-    <g font-size="12" fill="#1255a8" font-weight="650"><text x="180" y="181" text-anchor="middle">Speaker</text><text x="${sx+9}" y="${sy-7}">Seat</text></g></svg>`
+    <g font-size="12" fill="#0b5ae8" font-weight="650"><text x="180" y="181" text-anchor="middle">Speaker</text><text x="${sx+9}" y="${sy-7}">Seat</text></g></svg>`
    frame.append(el('div','Top view · The shaded sector shows the nominal angle, not a distance limit.','diagram-note'))
   }else if(topic==='confidence-monitor'){
    for(const [i,name] of ['Audience','Presenter','Recorder'].entries()){
@@ -341,4 +345,37 @@ function addWorkshopView(box,fields,out){
   root.style.scrollBehavior='smooth'
   setTimeout(()=>root.style.scrollBehavior='',1500)
  })
+}
+
+// Rows open when a link points at them, so every link lands on words people can see.
+{
+ const rows=[...document.querySelectorAll('.row')],all=document.querySelector('[data-open-all]')
+ const show=(hash,land)=>{
+  const el=hash.length>1&&document.getElementById(decodeURIComponent(hash.slice(1))),row=el&&el.closest('.row')
+  if(!row)return
+  row.open=true
+  if(row.hidden)reveal()
+  if(land)requestAnimationFrame(()=>row.querySelector('summary').scrollIntoView())
+ }
+ // A long list starts with six rows.
+ const extra=all&&rows.length>7?rows.slice(6):[],more=document.createElement('button')
+ const reveal=()=>{for(const r of extra)r.hidden=false;more.remove()}
+ if(extra.length){
+  for(const r of extra)r.hidden=true
+  more.type='button';more.className='rows-more';more.textContent='Show '+extra.length+' more'
+  more.onclick=()=>{reveal();extra[0].querySelector('summary').focus({preventScroll:true})}
+  rows.at(-1).after(more)
+ }
+ if(all){
+  const name=()=>all.textContent=rows.every(r=>r.open)?'Close all':'Open all'
+  all.hidden=false
+  all.onclick=()=>{const open=!rows.every(r=>r.open);if(open)reveal();for(const r of rows)r.open=open;name()}
+  for(const r of rows)r.addEventListener('toggle',name)
+ }
+ let shut=[]
+ addEventListener('beforeprint',()=>{reveal();shut=rows.filter(r=>!r.open);for(const r of shut)r.open=true})
+ addEventListener('afterprint',()=>{for(const r of shut)r.open=false})
+ addEventListener('hashchange',()=>show(location.hash,true))
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href*="#"]');if(a&&a.pathname===location.pathname&&a.hash===location.hash)show(a.hash,true)})
+ show(location.hash,true)
 }

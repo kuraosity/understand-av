@@ -28,6 +28,8 @@ export const covers:Record<string,string>={
  'projection-screen-size':'A projection screen marked 12 feet wide and 6.75 feet high in front of a row of chairs',
  'run-of-show':'A run of show on a laptop at the control table, with a clock, a crew headset, and the stage beyond',
  'show-calling':'A crew headset connected to a belt pack',
+ 'no-signal':'A laptop and an unplugged HDMI cable in front of a screen that says No Signal',
+ 'av-cables':'An HDMI plug, an XLR plug, a quarter-inch plug, and a BNC plug side by side',
  'signal-flow':'A laptop, a switcher, a screen, and a speaker connected by cables',
  'slide-size':'A 4:3 slide on a 16:9 screen with black bars at the sides',
  'stage-lighting':'A lectern lit by two front lights and one light from behind',

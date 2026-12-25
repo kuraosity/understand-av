@@ -29,7 +29,7 @@ def wedge(loc,yaw):
     # wall light in the shape of the light in our logo
     g=grp(loc,(0,0,yaw));m=emis(hexc('d9efff'),3.2)
     o=mesh('w',lambda bm:[bm.faces.new([bm.verts.new((x,-.0,z)) for x,z in((-.17,.26),(.17,.26),(0,-.26))])],m,0,False);o.parent=g;o.location=(0,.05,0)
-    q=mesh('w2',lambda bm:[bm.faces.new([bm.verts.new((x,0,z)) for x,z in((-.2,.29),(.2,.29),(0,-.31))])],mat('wb',hexc('1b2430'),.5),0,False);q.parent=g;q.location=(0,.03,0)
+    q=mesh('w2',lambda bm:[bm.faces.new([bm.verts.new((x,0,z)) for x,z in((-.2,.29),(.2,.29),(0,-.31))])],mat('wb',hexc('0f1b36'),.5),0,False);q.parent=g;q.location=(0,.03,0)
 def ballroom(W=20,B=5.2,F0=-15,H=6.4,rear=False,dim=1,warm=1):
     global WD
     WD=.75*dim
@@ -52,10 +52,10 @@ def ballroom(W=20,B=5.2,F0=-15,H=6.4,rear=False,dim=1,warm=1):
         for x in(-3,3):
             for k in(-.5,.5):box(.95,.08,2.5,mat('door',hexc('8a6b4d'),.5),(x+k,F0+.05,1.25),bev=.02);box(.05,.06,.5,chrome,(x+k*.25,F0+.13,1.2),bev=.01)
 def stage(sl=s_title,W=9,D=3.6,h=.6,lect=-2.7,seats=True,drapes=True,scr=(4.6,2.59),sx=.5):
-    box(W,D,h,riser,(0,D/2,h/2),bev=.02);box(W+.04,.03,.05,emis(hexc('56a9e8'),5),(0,-.01,h-.03),bev=0)
+    box(W,D,h,riser,(0,D/2,h/2),bev=.02);box(W+.04,.03,.05,emis(hexc('3f9dff'),5),(0,-.01,h-.03),bev=0)
     if drapes:
         dm=mat('dr',hexc('2f6fc0'),.9,spec=.1);drape(13,5.7,dm,(0,D+.7,0),.12,.44)
-        for x in(-5.4,-4.1,-2.7,2.7,4.1,5.4):lamp('SPOT',(x,D+.05,h if abs(x)<4.4 else .1),(x,D+.75,3.6),150,hexc('8fd0ff'),spot_size=1.0,spot_blend=1,shadow_soft_size=.1)
+        for x in(-5.4,-4.1,-2.7,2.7,4.1,5.4):lamp('SPOT',(x,D+.05,h if abs(x)<4.4 else .1),(x,D+.75,3.6),150,hexc('7ccaff'),spot_size=1.0,spot_blend=1,shadow_soft_size=.1)
     g=grp((sx,D-.35,h));screen(g,*scr,slide(sl,1.35),True,scr[1]/2+.55)
     if lect is not None:lectern(grp((lect,1.3,h)))
     if seats:
@@ -113,7 +113,7 @@ def camcorder(g):
     # compact production camera: body, lens and hood, top handle, side screen, pan bar
     sh=mat('sh',(.05,.056,.066),.42);lt=mat('lt',(.16,.18,.21),.4)
     box(.17,.40,.21,sh,(0,0,.13),parent=g,bev=.022);box(.176,.20,.05,lt,(0,.02,.16),parent=g,bev=.01);box(.13,.10,.17,black,(0,-.245,.13),parent=g,bev=.02)
-    cyl(.068,.16,black,(0,.27,.135),(math.pi/2,0,0),parent=g,bev=.01,seg=48);cyl(.078,.06,sh,(0,.33,.135),(math.pi/2,0,0),parent=g,bev=.008,seg=48);torus(.079,.004,mat('rg',hexc('56a9e8'),.4),(0,.30,.135),(math.pi/2,0,0),g);box(.24,.13,.17,black,(0,.43,.135),parent=g,bev=.02)
+    cyl(.068,.16,black,(0,.27,.135),(math.pi/2,0,0),parent=g,bev=.01,seg=48);cyl(.078,.06,sh,(0,.33,.135),(math.pi/2,0,0),parent=g,bev=.008,seg=48);torus(.079,.004,mat('rg',hexc('3f9dff'),.4),(0,.30,.135),(math.pi/2,0,0),g);box(.24,.13,.17,black,(0,.43,.135),parent=g,bev=.02)
     box(.035,.27,.03,sh,(0,.03,.31),parent=g,bev=.012);box(.03,.03,.09,sh,(0,.14,.27),parent=g,bev=.008);box(.03,.03,.09,sh,(0,-.08,.27),parent=g,bev=.008)
     cyl(.018,.16,black,(.0,.24,.325),(math.pi/2,0,0),parent=g,bev=.006);ball(.03,mat('fm',(.03,.03,.035),.95),(0,.33,.325),(1,1.6,1),g);ball(.011,emis((1,.12,.06),18),(0,-.12,.327),parent=g)
     rod((.05,-.12,-.03),(.2,-.62,-.14),.012,satin,g);cyl(.02,.13,black,(.186,-.58,-.13),(math.pi/2-.2,0,.29),parent=g,bev=.006)
@@ -126,7 +126,7 @@ def cam_on_sticks(g,h=1.35):
     c=grp((0,0,h+.02),parent=g);camcorder(c);return c
 def tag(t,loc,w=None,s=1,bg=BL,fg='white',yaw=0,tilt=math.pi/2):
     W=w or int(90+58*len(t));m=tex('tag'+str(abs(hash(t))%9999),W,150,lambda im,d,F:(d.rectangle((0,0,W,150),fill=bg),d.text((W/2,72),t,font=F(92),fill=fg,anchor='mm')),1.0)
-    g=grp(loc,(tilt-math.pi/2,0,yaw));k=.0026*s;box(W*k+.03,.02,150*k+.03,mat('tb',hexc('1255a8') if bg==BL else (.9,.93,.97),.4),(0,.014,0),parent=g,bev=.01);panel(W*k,150*k,m,(0,0,0),(math.pi/2,0,0),g);return g
+    g=grp(loc,(tilt-math.pi/2,0,yaw));k=.0026*s;box(W*k+.03,.02,150*k+.03,mat('tb',hexc('0b5ae8') if bg==BL else (.9,.93,.97),.4),(0,.014,0),parent=g,bev=.01);panel(W*k,150*k,m,(0,0,0),(math.pi/2,0,0),g);return g
 def tri(w,h,m,loc,rot,parent=None):pass
 def key(loc,at,p,s=1.6):lamp('AREA',loc,at,p,(1,.98,.95),size=s)
 # ---- pictures ----
@@ -180,7 +180,7 @@ def _():
     key((.3,3.6,4.2),(0,1,1),130,2);shoot((.12,4.35,2.35),(-.05,-1.2,1.05),35,f=6,focus=3.9)
 @cover('venue-walkthrough')
 def _():
-    ballroom(W=18.3,B=6,F0=-12);bl=emis(hexc('1255a8'),1.0)
+    ballroom(W=18.3,B=6,F0=-12);bl=emis(hexc('0b5ae8'),1.0)
     def arrow(a,b):
         a,b=Vector(a),Vector(b);d=(b-a).normalized();rod(a,b,.022,bl)
         for p,s in((a,1),(b,-1)):c=cyl(.085,.24,bl,p+d*s*.12,r2=0);c.rotation_mode='QUATERNION';c.rotation_quaternion=(-d*s).to_track_quat('Z','Y')
@@ -194,7 +194,7 @@ def _():
             y=210+i*132;d.rounded_rectangle((60,y,126,y+66),12,outline=BL,width=7,fill=BL if ok else 'white');d.text((165,y+2),t,font=F(54,500),fill=NAVY)
             if ok:d.line([(76,y+34),(90,y+50),(112,y+18)],fill='white',width=9)
     paper(grp((-.42,.02,.88),(.32,0,.12),.5,g),1.25,1.2,'wk2',f,True)
-    m=grp((.42,.02,.80),(0,0,-.35),1,g);box(.17,.17,.08,mat('tm',hexc('1255a8'),.4),(0,0,.045),parent=m,bev=.03);cyl(.05,.005,white,(0,0,.088),parent=m);box(.5,.026,.003,mat('tp',(.9,.92,.95),.5),(.32,-.05,.02),parent=m,bev=0)
+    m=grp((.42,.02,.80),(0,0,-.35),1,g);box(.17,.17,.08,mat('tm',hexc('0b5ae8'),.4),(0,0,.045),parent=m,bev=.03);cyl(.05,.005,white,(0,0,.088),parent=m);box(.5,.026,.003,mat('tp',(.9,.92,.95),.5),(.32,-.05,.02),parent=m,bev=0)
     key((-.6,-8.6,2.6),(0,-6.6,.8),40,1.4);shoot((0,-8.75,2.05),(.02,-4.2,1.02),27,f=7,focus=3.2,level=True)
 @cover('in-house-av')
 def _():
@@ -203,9 +203,9 @@ def _():
     for i in range(9):
         z=.29+i*.19;box(.74,.03,.165,black,(0,-.405,z),parent=g,bev=.008)
         if i in(2,5):panel(.3,.12,imgmat('mt','meters.png',1.3),(-.18,-.424,z),(math.pi/2,0,0),g);[cyl(.022,.03,chrome,(.1+k*.075,-.43,z),(math.pi/2,0,0),parent=g,seg=24) for k in range(3)]
-        else:[cyl(.018,.03,chrome if i%2 else mat('kk',hexc('56a9e8'),.4),(-.28+k*.08,-.43,z),(math.pi/2,0,0),parent=g,seg=24) for k in range(8)]
-    a=grp((.45,.75,0),(0,0,-.1));rcase(a,1.35,.75,.78);b=grp((.45,.75,.915),(0,0,.06),.85);rcase(b,1.0,.65,.5,'8fd0ff')
-    c=grp((2.35,1.0,0),(0,0,-.3));rcase(c,.9,.7,1.25,'1255a8');mark(.2,.25,(0,-.4,.85),parent=c)
+        else:[cyl(.018,.03,chrome if i%2 else mat('kk',hexc('3f9dff'),.4),(-.28+k*.08,-.43,z),(math.pi/2,0,0),parent=g,seg=24) for k in range(8)]
+    a=grp((.45,.75,0),(0,0,-.1));rcase(a,1.35,.75,.78);b=grp((.45,.75,.915),(0,0,.06),.85);rcase(b,1.0,.65,.5,'7ccaff')
+    c=grp((2.35,1.0,0),(0,0,-.3));rcase(c,.9,.7,1.25,'0b5ae8');mark(.2,.25,(0,-.4,.85),parent=c)
     for k in range(5):torus(.3-.004*k,.016,black,(-.35+.012*k,-.55,.02+.03*k))
     box(.62,.4,.1,linen,(1.5,-.5,.02),bev=.02) if 0 else None
     key((-3,-4.5,3.6),(0,.6,1),160,2.2);shoot((-.35,-5.3,1.75),(.45,.9,1.08),36,f=6)
@@ -230,9 +230,9 @@ def _():
         d.rectangle((0,0,900,170),fill=BL);d.text((60,50),'Request for Proposal',font=F(64),fill='white');y=225
         for h in('1. Event and dates','2. Rooms','3. Equipment','4. Crew','5. How to reply'):
             d.text((60,y),h,font=F(50),fill=NAVY);[d.rounded_rectangle((60,y+78+i*30,60+w,y+90+i*30),6,fill=HL) for i,w in enumerate((760,560))];y+=182
-    q=grp((-.22,.02,.80),(.38,0,.05),1,g);box(.76,.98,.014,mat('bd2',hexc('1255a8'),.5),(0,0,-.012),parent=q,bev=.005);box(.5,.03,.3,mat('ez',hexc('26364a'),.5),(0,.36,-.16),(-.2,0,0),parent=q,bev=.01)
+    q=grp((-.22,.02,.80),(.38,0,.05),1,g);box(.76,.98,.014,mat('bd2',hexc('0b5ae8'),.5),(0,0,-.012),parent=q,bev=.005);box(.5,.03,.3,mat('ez',hexc('26364a'),.5),(0,.36,-.16),(-.2,0,0),parent=q,bev=.01)
     for i,(x,r) in enumerate(((.06,-.1),(-.03,.04))):paper(grp((x*.2,0,.0+i*.006),(0,0,r*.25),.56,q),1.2,1.6,'bk%d'%i,lambda im,d,F:None)
-    paper(grp((0,0,.02),(0,0,0),.56,q),1.2,1.55,'rfp2',f);p=grp((.27,-.05,.815),(0,math.pi/2,.9),.55,g);cyl(.028,.8,mat('pen',hexc('1255a8'),.25,.3),(0,0,0),parent=p,bev=.006);cyl(.028,.1,chrome,(0,0,.45),r2=.006,parent=p)
+    paper(grp((0,0,.02),(0,0,0),.56,q),1.2,1.55,'rfp2',f);p=grp((.27,-.05,.815),(0,math.pi/2,.9),.55,g);cyl(.028,.8,mat('pen',hexc('0b5ae8'),.25,.3),(0,0,0),parent=p,bev=.006);cyl(.028,.1,chrome,(0,0,.45),r2=.006,parent=p)
     m=grp((.72,-.05,.82),(0,math.pi/2,.5),.55,g);handheld(m);key((-1,-10,2.6),(0,-8,.8),45,1.6);shoot((-.05,-9.72,2.0),(-.0,-6.7,1.2),27,f=5,focus=2.0)
 def bird(tags):
     # the room from above, like a model with one side open
@@ -273,12 +273,12 @@ def _():
 def _():
     ballroom(W=18,B=6,F0=-9);g=grp((0,0,0));box(3.3,2.0,.06,linen,(0,0,.74),bev=.02);Z=.77
     def badge(x,y,ok=True):
-        cyl(.075,.012,mat('bg',hexc('1255a8'),.5) if ok else white,(x,y,Z+.008),bev=.003,seg=48)
+        cyl(.075,.012,mat('bg',hexc('0b5ae8'),.5) if ok else white,(x,y,Z+.008),bev=.003,seg=48)
         if ok:rod((x-.035,y,Z+.018),(x-.01,y-.028,Z+.018),.008,white);rod((x-.01,y-.028,Z+.018),(x+.038,y+.03,Z+.018),.008,white)
-        else:torus(.075,.008,mat('bg2',hexc('1255a8'),.5),(x,y,Z+.012))
+        else:torus(.075,.008,mat('bg2',hexc('0b5ae8'),.5),(x,y,Z+.012))
     for i in range(2):handheld(grp((-1.12+i*.26,.18,Z+.06),(math.pi/2,0,math.pi),.5))
     laptop(grp((.0,.28,Z),(0,0,0),.62),tex('lp',1030,620,lambda im,d,F:s_title(im.resize((1600,900)),d,F) or d.rectangle((0,0,1030,620),fill=BL) or d.text((70,200),'Keynote',font=F(150),fill='white') or uv(im,70,480,70),1.1))
-    r=grp((.86,.38,Z),(0,0,-.1),1);box(.17,.42,.05,satin,(0,0,.03),parent=r,bev=.03);cyl(.045,.012,mat('bb',hexc('56a9e8'),.4),(0,.08,.06),parent=r);cyl(.03,.012,white,(0,-.04,.06),parent=r)
+    r=grp((.86,.38,Z),(0,0,-.1),1);box(.17,.42,.05,satin,(0,0,.03),parent=r,bev=.03);cyl(.045,.012,mat('bb',hexc('3f9dff'),.4),(0,.08,.06),parent=r);cyl(.03,.012,white,(0,-.04,.06),parent=r)
     headset(grp((-.95,-.48,Z+.02),(-math.pi/2+.15,0,.2),.42),True)
     for k in range(5):torus(.17-.003*k,.011,black,(.0+.006*k,-.52,Z+.015+.018*k));
     x=grp((.17,-.7,Z+.04),(0,0,-1.1),.55);xlr(x)
@@ -292,7 +292,7 @@ def _():
     cm=chair();rt=random.Random(4)
     for r in range(3):
         for i in range(4):
-            x=(i-1.5)*4.0+(r%2)*.0;y=-3.4-r*3.5;cyl(.92,.04,linen,(x,y,.75),bev=.01,seg=64);cyl(.90,.74,linen,(x,y,.37),r2=.88,seg=64);cyl(.085,.2,mat('vs',hexc('1255a8'),.25),(x,y,.87),bev=.012);cyl(.055,.09,emis((1,.80,.52),3),(x,y,.985),bev=.01)
+            x=(i-1.5)*4.0+(r%2)*.0;y=-3.4-r*3.5;cyl(.92,.04,linen,(x,y,.75),bev=.01,seg=64);cyl(.90,.74,linen,(x,y,.37),r2=.88,seg=64);cyl(.085,.2,mat('vs',hexc('0b5ae8'),.25),(x,y,.87),bev=.012);cyl(.055,.09,emis((1,.80,.52),3),(x,y,.985),bev=.01)
             for k in range(8):
                 a=k*math.pi/4+.2;o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(x+1.28*math.cos(a),y+1.28*math.sin(a),0);o.rotation_euler=(0,0,a+math.pi/2)
                 cyl(.13,.01,white,(x+.66*math.cos(a),y+.66*math.sin(a),.777),seg=32)

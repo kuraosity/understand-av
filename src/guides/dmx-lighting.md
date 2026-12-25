@@ -9,7 +9,7 @@ source: "ETC, DMX512 information"
 url: "https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/DMX512-Info"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [stage-lighting, uplighting, color-temperature]
@@ -62,3 +62,8 @@ Document the mode alongside each start address. If the remaining six fixtures mo
 ## Hand Over the Patch
 
 List the fixture location, model, mode, universe, and start address. During rehearsal, have the lighting operator bring up each position separately and compare it with the drawing. Save a copy after any changes so that tomorrow’s crew can reproduce the [stage look](/guides/stage-lighting/).
+
+## Words You’ll Hear
+
+- **[DMX address](/guides/av-glossary/#term-dmx-address):** the first channel a light listens to.
+- **[Moving head](/guides/av-glossary/#term-moving-head):** a light that turns and tilts by remote control, so it uses many channels.

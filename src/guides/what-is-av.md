@@ -107,3 +107,5 @@ Take a familiar television and laptop. Without changing any settings, write down
 Now compare your predictions with what happens. If the two screens match when you wanted different pictures, check the computer’s display mode. If the television has a picture but the laptop still plays sound, look at the selected audio output. Change one setting and repeat the same test.
 
 That exercise scales to a conference room. Name the source, identify the route, confirm the destination, and describe what happened. The person supporting the room can often solve a precise observation much faster than a general report that the AV failed.
+
+If the screen says No Signal, go to [No Signal? Get a Picture on the Screen](/guides/no-signal/). To learn the plugs, see [AV Cables by Picture](/guides/av-cables/). To see who picks the picture and who says go, read about [video switchers](/guides/video-switchers/) and [show calling](/guides/show-calling/).

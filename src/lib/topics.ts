@@ -3,7 +3,7 @@
 // "search" is the title people see in Google. "icon" is drawn at 24 by 24.
 export const topics = [
   {key:'fundamentals',label:'Fundamentals',search:'AV Basics for Beginners',meta:'New to AV? Start here. Learn what audiovisual means, how a signal gets from laptop to screen, when to use HDMI or SDI, and the words crews use.',intro:'New to AV? A familiar laptop presentation is a good place to begin.',pillar:'what-is-av',
-   path:['what-is-av','signal-flow','hdmi-vs-sdi','av-glossary'],icon:'M4 5h16v11H4zM2 20h20'},
+   path:['what-is-av','signal-flow','no-signal','av-cables','hdmi-vs-sdi','av-glossary'],icon:'M4 5h16v11H4zM2 20h20'},
   {key:'audio',label:'Audio',search:'Live Event Audio Guides: Mics, Mixers, Speakers',meta:'Learn live event audio: how a PA system works, which microphone to use, what a mixer and a DI box do, and how to stop a mic from squealing.',intro:'A microphone is only the first stop on the way to the back row.',pillar:'pa-system',
    path:['pa-system','microphone-choice','feedback','audio-mixers','di-box'],icon:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4'},
   {key:'video',label:'Video',search:'Event Video Guides: LED Walls, Screens, Streaming',meta:'Compare LED walls and projectors, pick a screen size, match slides to the display, run a video switcher, and plan a live stream.',intro:'From laptop to screen, see what happens to the picture along the way.',pillar:'led-vs-projection',

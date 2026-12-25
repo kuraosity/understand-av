@@ -4,9 +4,9 @@
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {pathToFileURL} from 'node:url'
-import {stories,gameArt,castArt} from '../src/lib/stories.js'
+import {stories,gameArt,castArt,toolArt} from '../src/lib/stories.js'
 export const picks={feedback:4,'color-temperature':3,'event-power':4,'signal-flow':1,'led-pixel-pitch':0,'show-calling':3}
-export const lock=()=>Object.fromEntries(Object.entries(picks).map(([s,i])=>[s,createHash('sha256').update(stories[s][1][i][0]).digest('hex').slice(0,16)]).concat(Object.entries({...gameArt,...castArt}).map(([k,v])=>[k,createHash('sha256').update(v).digest('hex').slice(0,16)])))
+export const lock=()=>Object.fromEntries(Object.entries(picks).map(([s,i])=>[s,createHash('sha256').update(stories[s][1][i][0]).digest('hex').slice(0,16)]).concat(Object.entries({...gameArt,...castArt}).concat(Object.entries(toolArt).map(([k,v])=>['tool-'+k,v])).map(([k,v])=>[k,createHash('sha256').update(v).digest('hex').slice(0,16)])))
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
  const {createRequire}=await import('node:module')
  let chromium,sharp
@@ -15,7 +15,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
  sharp=need('sharp')
  const font=fs.readFileSync(new URL('./inter700.ttf',import.meta.url)).toString('base64')
  const b=await chromium.launch(),p=await b.newPage({viewport:{width:720,height:450}})
- const jobs=Object.entries(picks).map(([slug,i])=>['story-'+slug,stories[slug][1][i][0],720,450]).concat(Object.entries(gameArt).map(([k,v])=>['shot-'+k,`<svg viewBox="0 0 1200 675">${v}</svg>`,960,540]))
+ const jobs=Object.entries(picks).map(([slug,i])=>['story-'+slug,stories[slug][1][i][0],720,450]).concat(Object.entries(gameArt).map(([k,v])=>['shot-'+k,`<svg viewBox="0 0 1200 675">${v}</svg>`,960,540])).concat(Object.entries(toolArt).map(([k,v])=>['tool-'+k,v,800,450]))
  for(const [name,svg,w,h] of jobs){
   await p.setViewportSize({width:w,height:h})
   await p.setContent(`<style>@font-face{font-family:Inter;font-weight:700;src:url(data:font/ttf;base64,${font})}body{margin:0}svg{display:block;width:${w}px;height:${h}px;font-family:Inter,Arial,sans-serif;font-weight:700;letter-spacing:-.03em}</style>${svg}`)

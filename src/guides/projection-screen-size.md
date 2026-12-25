@@ -9,7 +9,7 @@ source: "AVIXA, display image size calculators for different viewing tasks"
 url: "https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [led-vs-projection, slide-size, imag]
@@ -70,3 +70,8 @@ A 10-foot-wide image fits this envelope. Ask the technician to test that smaller
 If heads block the bottom line, try moving essential content higher in the slide. If the entire chart is too small, split it into a summary and a detail view. For a deep room, compare the cost and sightlines of an additional display closer to the back rows.
 
 Finally, have the projection team verify lens distance and image brightness under the planned lighting. Record the agreed image dimensions, bottom height, projector position, and test slide in the room brief.
+
+## Words You’ll Hear
+
+- **[Keystone](/guides/av-glossary/#term-keystone):** the slanted shape a picture takes when the projector isn’t square to the screen.
+- **[Rear projection](/guides/av-glossary/#term-rear-projection):** a setup with the projector behind the screen, so nobody walks through the beam.

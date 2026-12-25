@@ -9,7 +9,7 @@ source: "Shure, Audio Systems Guide for Meetings and Conferences"
 url: "https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: true
 related: [av-rfp, pa-system, what-is-av]
@@ -106,6 +106,8 @@ Time each recovery once. If a two-minute backup procedure needs a host to fill t
 Freeze the technical schedule with a timestamp. Each room lead should be able to name the first file, the first person speaking, the first cue, and the person to contact for help. When a change arrives, update the affected room and the master schedule together.
 
 Before releasing the crew, collect the recorded files, confirm any outstanding delivery dates, and log equipment or staffing changes that could affect the invoice. For the next event, the most useful note may be that Room C needed a dedicated operator twenty-five minutes before the published session start.
+
+<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-general-session"><b>General session</b></a>. It means the part where everyone meets in the main room. It usually needs the most equipment and crew.</p>
 
 ## When a Laptop Can’t Be Shared
 

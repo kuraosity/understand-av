@@ -1,9 +1,9 @@
 // Shared parts for the hands-on tools: layout, progress, and the moment you solve one.
 import {arcs,dot,weight,white} from './logo.js'
 export const calm=matchMedia('(prefers-reduced-motion:reduce)')
-export const TOTAL=36
+export const TOTAL=38
 const KEY='uav.crew.v1'
-const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Operator'],[27,'Show Caller'],[36,'Crew Chief']]
+const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Operator'],[27,'Show Caller'],[38,'Crew Chief']]
 // Solved tools stay on this device. Nothing is written until a visitor solves one.
 export const crew={
  list(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?[...new Set(v.filter(x=>/^[a-z0-9-]{1,60}$/.test(x)))].slice(0,TOTAL):[]}catch{return []}},
@@ -32,7 +32,7 @@ button:disabled{border-color:var(--line);background:var(--mist);color:var(--slat
 .board.night{border-color:var(--ink);background:var(--ink);color:var(--white)}
 canvas{display:block;width:100%}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.row:not(:has(>:not([hidden]))){display:none}
-.say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;border:2px solid #b9dcf8;border-radius:16px;background:var(--mist);min-height:92px}.say .next{flex:none;min-width:132px;min-height:52px;font-size:17px;margin-bottom:4px}
+.say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;border:2px solid #c2e0ff;border-radius:16px;background:var(--mist);min-height:92px}.say .next{flex:none;min-width:132px;min-height:52px;font-size:17px;margin-bottom:4px}
 .say strong{display:block;font-size:19px;line-height:1.35;letter-spacing:-.02em;font-weight:660}
 .say.no{background:var(--blush);border-color:#b4401f}
 .steps{display:flex;gap:6px;align-items:center;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--slate)}

@@ -142,6 +142,15 @@ export const quiz:Record<string,Q[]>={
  'breakout-rooms':[
   [2,'One technician finishes at 9:57. The next room is two minutes away and starts at 10:00. How much time is left to set up?','One minute','Three minutes','Five minutes','Any delay in the first room breaks the plan.'],
   [2,'Three rooms start at 10:00. Which one needs its own operator most?','The one with a live remote guest','The one with the most chairs','The one closest to the lobby','Match the crew to what could go wrong, not to the number of seats.']],
+ 'no-signal':[
+  [1,'The TV says No Signal on HDMI 2. The cable is in the HDMI 1 socket. What do you do?','Change the input to HDMI 1','Restart the laptop','Buy a longer cable','The TV was listening to the wrong socket.','no-signal'],
+  [2,'The big screen shows wallpaper but not your slides. What’s going on?','The laptop is set to Extend','The cable is broken','The screen is switched off','Extend makes a second desktop. Choose Duplicate to show the same picture on both.'],
+  [2,'A laptop works on a small monitor but not on the ballroom screen. What did you learn?','The laptop is fine','The laptop is broken','The slides are damaged','The fault is somewhere after the laptop, so look there next.']],
+ 'av-cables':[
+  [1,'Which plug has three pins and clicks into a microphone?','XLR','HDMI','RCA','The metal shell locks in place, so it’s hard to pull out by accident.'],
+  [2,'Which cable runs from an amplifier to a passive speaker?','A speaker cable','A guitar cable','A microphone cable','An amplifier sends a lot of power, and thin cables can overheat.'],
+  [2,'Which plug has two cut corners at the bottom?','HDMI','DisplayPort','USB-C','DisplayPort has only one cut corner.'],
+  [3,'A three-pin cable came from the lighting case. Can you be sure it’s a microphone cable?','No, it could be DMX','Yes, three pins always means audio','Yes, if it fits','DMX uses its own type of cable. Read the print along the jacket.']],
  'hdmi-vs-sdi':[
   [1,'Which connector twists and locks?','SDI','HDMI','USB-C','An HDMI plug is held in by friction and can be pulled out by a foot.','hdmi-vs-sdi'],
   [2,'The switcher is 200 feet from the laptop. Which cable covers the distance?','SDI','HDMI','USB-C','Put a converter by the laptop and let SDI do the long run.'],

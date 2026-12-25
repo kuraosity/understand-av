@@ -9,7 +9,7 @@ source: "Microsoft Support, Change the size of PowerPoint slides"
 url: "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [led-pixel-pitch, led-vs-projection, imag, signal-flow]
@@ -60,3 +60,8 @@ A guest arrives with 28 slides in 4:3. Two contain dense tables. The session sta
 A presenter might need a close-up for the room but the complete table in the audience handout. Keep those versions separate. Give the operator a cue such as “Show the detail after I say third quarter.”
 
 Confirm the video path from the laptop to the switcher using the [HDMI and SDI guide](/guides/hdmi-vs-sdi/).
+
+## Words You’ll Hear
+
+- **[Letterbox and pillarbox](/guides/av-glossary/#term-letterbox-and-pillarbox):** the black bars above and below a picture, or on its sides.
+- **[Resolution](/guides/av-glossary/#term-resolution):** how many pixels wide and tall a picture is.

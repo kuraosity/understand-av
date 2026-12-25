@@ -1,3 +1,17 @@
+# 2.2.0 | Release 20 | Code Batch 7A | December 25, 2026
+
+The homepage opens on the full stage, edge to edge. The room starts dark, the lights come up, the beams drift slowly and lean a little toward the cursor, and the picture on the video wall never stops moving. Watch it for a while. The wall changes color slowly, and six buttons on the desk change the color of the overhead lights. New shades of blue across the site: a brighter blue for links and buttons, and midnight for the footer and the Now You Try band. The bear is one size in every cartoon and card. The bear is now the star of the six cartoons and the games, with a calm, curious face. He replaces the yellow speaker character. Outside the cartoons and games he stays an Easter egg on the page-not-found screen and a perfect quiz score.
+
+Calmer pages. Tools and Guides open with four picks and a View All button, then show nine cards at a time with arrows, page numbers, topic buttons, and swiping on phones. Cards change in place (public/browse.js), and the back button returns to the same cards. Every link stays in the page. The homepage has three cartoons and three guides at a time.
+
+One look for each job. Guide covers, topics, and the homepage stage are 3D renders. All 38 tool cards are now flat drawings in one style (toolArt in src/lib/stories.js). The two never share a row. The homepage runs in three parts: learn, play, use.
+
+Tidier pages. Guides show the answer, the first section, and the tool. Later sections are rows that open in place, six at a time. Topic questions work the same way, and the glossary shows one letter at a time. The words stay in the page for search engines, printing, and visitors without JavaScript. Links to a closed row open it. Styles are in src/styles/tidy.css.
+
+The logo is off section headings and the Crew Pass. On a page it shows in the header and footer only.
+
+Two new guides with games: No Signal? and AV Cables by Picture. Twelve connector drawings, made by art/plugs.mjs. Six new glossary terms and seven new quiz questions. Glossary terms now lead to guides that use the word.
+
 # 2.1.0 | Release 19 | Code Batch 6A | December 24, 2026
 
 One logo everywhere. The browser tab, Google icon, crew pass, section marks, footer, and 3D rooms now use the exact mark from the header, all drawn from public/logo.js. LOGO.md tracks every place it shows. New header and menu: Guides opens to the six topics, a starting point, and all guides, and the section you’re in stays highlighted. Search now covers guides, tools, downloads, glossary terms, and pages, understands everyday questions, and offers a way on when nothing matches. Every guide ends with the next guide in reading order, a quiz on the same topic, and another tool. Phones get a contents row inside guides and shorter lists. All Guides and Tools can be filtered by topic. Fixed the contents list sliding over the last pictures on guide pages. Clearer titles and descriptions for Google. Second picture story: Why Can I See Dots on the LED Wall? No change to page addresses, ads, consent, or analytics.

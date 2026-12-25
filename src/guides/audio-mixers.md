@@ -9,7 +9,7 @@ source: "Yamaha, Aux Sends and Returns"
 url: "https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [pa-system, signal-flow, di-box]
@@ -61,3 +61,10 @@ On a digital desk, repeat the exercise from a different fader layer. Save a pane
 ## Choosing a Mixer for the Show
 
 For a single microphone and laptop in a room staffed by rotating hosts, prioritize an obvious mute control and a clear signal path. For a ballroom with repeated session changes, weigh recall and routing against the time available to train the operators. Send the proposed [signal diagram](/guides/signal-flow/) to the person mixing the show.
+
+## Words You’ll Hear
+
+- **[High-pass filter](/guides/av-glossary/#term-high-pass-filter):** cuts low rumble from a channel, such as footsteps on a stage.
+- **[Compressor](/guides/av-glossary/#term-compressor):** turns down the loudest moments so speech stays even.
+- **[Decibel (dB)](/guides/av-glossary/#term-decibel-db):** the unit on the meters and faders.
+- **[In-ear monitor (IEM)](/guides/av-glossary/#term-in-ear-monitor-iem):** an earpiece that plays a performer their own mix.

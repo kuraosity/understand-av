@@ -9,7 +9,7 @@ source: "PCMA, AV labor and event budgets"
 url: "https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [event-av-cost, conference-av, venue-walkthrough, breakout-rooms]
@@ -62,6 +62,11 @@ Attach the [room brief](/guides/conference-av/) and its revision date to the sel
 One quote lists two technicians from 8 a.m. to 5 p.m. The other lists two from 7 a.m. to 6 p.m. Before breaks and billing rules, that is 18 versus 22 scheduled person-hours. Mark which four hours cover setup or strike. Ask both vendors to price the same access window and describe any minimum calls.
 
 Keep the answer beside the quoted total. It explains why a total may change once the [venue access schedule](/guides/venue-walkthrough/) is confirmed.
+
+## Words You’ll Hear
+
+- **[Scope of work](/guides/av-glossary/#term-scope-of-work):** the written list of what a vendor will and won’t do.
+- **[Change order](/guides/av-glossary/#term-change-order):** a written change to something already approved.
 
 ## Why Two Totals Can Trade Places
 

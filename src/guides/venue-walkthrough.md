@@ -9,7 +9,7 @@ source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [in-house-av, conference-av, compare-av-quotes, stage-lighting]
@@ -78,6 +78,14 @@ Check the far corner, the closest side seat, and accessible seating positions. P
 ## Close the Loop
 
 Send one annotated plan with dated questions. For example, “Venue to confirm elevator access by Tuesday. Production to revise rehearsal timing by Wednesday if access remains at 7:45.” Each open issue should have an owner and a date before the final room order goes out.
+
+## Words You’ll Hear
+
+- **[Green room](/guides/av-glossary/#term-green-room):** where speakers wait before they go on.
+- **[Cable ramp](/guides/av-glossary/#term-cable-ramp):** a low cover that protects a cable where people walk.
+- **[Gaffer tape](/guides/av-glossary/#term-gaffer-tape):** cloth tape that holds cables down. Ask before you put it on carpet.
+- **[Road case](/guides/av-glossary/#term-road-case):** a tough box on wheels. Ask where the empty ones can go.
+- **[Strike](/guides/av-glossary/#term-strike):** taking everything down and packing it.
 
 ## One Elevator, Two Deliveries
 

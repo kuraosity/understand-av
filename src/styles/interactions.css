@@ -9,7 +9,7 @@
     --hit-tint:var(--mist);
     --hit-line:var(--beam);
     --hit-ring:3px solid var(--hit-accent);
-    --hit-shadow:0 5px 15px #1255a814;
+    --hit-shadow:0 5px 15px #0b5ae814;
     --hit-speed:155ms;
   }
   [data-card], .term-list li:has(>a:only-of-type) {

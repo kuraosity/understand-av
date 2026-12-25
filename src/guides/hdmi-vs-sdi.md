@@ -9,7 +9,7 @@ source: "Blackmagic Design, Micro Converter HDMI to SDI 3G technical specificati
 url: "https://www.blackmagicdesign.com/products/microconverters/techspecs/W-CONU-11"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [av-glossary, signal-flow, slide-size]
@@ -52,6 +52,8 @@ Suppose a guest plugs an HDMI laptop into the lectern. The switcher expects SDI 
 
 Save the tested settings with the [signal diagram](/guides/signal-flow/). A technician taking over at lunch should be able to recreate the test without the original laptop.
 
+For a quick set of first checks, see [No Signal?](/guides/no-signal/). For the other plugs in the case, see [AV Cables by Picture](/guides/av-cables/).
+
 ## Start at the Destination
 
 Write down the switcher input format, then work back toward the laptop. For an SDI input and an HDMI source, choose a converter with HDMI in and SDI out. A unit labeled SDI to HDMI serves the reverse path unless it explicitly supports both directions.
@@ -69,3 +71,9 @@ For a short direct connection to a compatible display, HDMI can simplify the set
 Play a clip with speech. Confirm picture at the switcher and sound on the intended mixer channel. Switch to the second laptop and back. If the picture returns without audio, check which audio output the computer selected when the adapter reconnected.
 
 Label each converter with its input and output, and include its power supply in the [signal flow diagram](/guides/signal-flow/).
+
+## Words You’ll Hear
+
+- **[EDID](/guides/av-glossary/#term-edid):** a message the screen sends back to say which formats it accepts.
+- **[HDCP](/guides/av-glossary/#term-hdcp):** the copy protection that can turn a movie black.
+- **[NDI](/guides/av-glossary/#term-ndi):** a way to send video over a computer network instead of either cable.

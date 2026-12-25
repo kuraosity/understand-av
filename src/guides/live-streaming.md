@@ -67,3 +67,5 @@ Always **record in the room** as well. If the stream breaks up, you still have a
 5. Put up a holding slide with the start time before anyone joins.
 
 If remote guests also need to speak, you’re planning a [hybrid event](/guides/hybrid-events/), which adds a return path for their sound.
+
+<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-stream-key"><b>Stream key</b></a>. It means a private code that links an encoder to a streaming page. Guard it like a password.</p>

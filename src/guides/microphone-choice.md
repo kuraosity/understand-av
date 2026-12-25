@@ -9,7 +9,7 @@ source: "Shure, Audio Systems Guide for Video and Film Production"
 url: "https://content-files.shure.com/Pubs/audio-systems-guide-for-video-and-film-production/audio-systems-guide-for-video-and-film-production-english.pdf#page=13"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [pa-system, feedback, conference-av]
@@ -74,3 +74,12 @@ A moderator introduces a guest, hands over an award, and takes a question. The a
 | Audience asks a question | Handheld carried by a runner | Runner manages the exchange |
 
 Now price a simpler option. If the moderator can repeat the audience question, the runner’s mic may be unnecessary. If the questioner must be heard on a recording, keep that mic and check the recording feed. Add the handoff to the [run of show](/guides/run-of-show/) so the host can rehearse it with the award in hand.
+
+## Words You’ll Hear
+
+- **[Handheld microphone](/guides/av-glossary/#term-handheld-microphone):** the kind you hold, with a round metal grille.
+- **[Headset microphone](/guides/av-glossary/#term-headset-microphone):** worn on the head, close to the mouth.
+- **[Gooseneck microphone](/guides/av-glossary/#term-gooseneck-microphone):** a thin, bendable one, often fixed to a lectern.
+- **[Cardioid](/guides/av-glossary/#term-cardioid):** a pickup pattern that hears the front well and the back poorly.
+- **[Receiver](/guides/av-glossary/#term-receiver):** the box that picks up a wireless microphone and passes it to the mixer.
+- **[Radio frequency (RF)](/guides/av-glossary/#term-radio-frequency-rf):** the radio waves a wireless microphone uses.

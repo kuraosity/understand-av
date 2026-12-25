@@ -9,7 +9,7 @@ source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [dmx-lighting, av-technician, pa-system]
@@ -23,10 +23,6 @@ For a conference, start by marking where people will stand, sit, and walk. A sta
 Each direction of light does a different job. Try them one at a time in the 3D tool.
 
 <figure class="dia"><p class="dia-t">Build the Look One Light at a Time</p><ol class="steps"><li><b>Front</b>Shows the face. Set this first.</li><li><b>Side</b>Adds shape to the face.</li><li><b>Back</b>Separates the speaker from the background.</li></ol><figcaption>Turn them on in this order during setup. You’ll see what each one adds.</figcaption></figure>
-
-- **Front light** shows the face. It comes from the audience side.
-- **Side light** adds shape, so a face doesn’t look flat.
-- **Back light** puts a thin bright edge on the shoulders and hair. It separates a speaker from the background.
 
 A common starting point is two front lights, each about 45 degrees up and 45 degrees to the side. If a light is too high, it puts shadows under the eyes and nose. If it’s too low, it shines in the speaker’s eyes and throws a shadow on the screen or curtain. ETC, a lighting manufacturer, [shows how each angle changes the picture](https://blog.etcconnect.com/stage-lighting-design-part-5).
 
@@ -122,3 +118,14 @@ When a guest leaves the stage for audience questions, the camera operator may wa
 Photograph the approved stage layout with permission, record the lighting preset names and mark any chair that must stay in a specific spot. If the second panel has five guests, add the fifth chair during rehearsal and repeat the seated check. A saved lighting preset reproduces console settings, while the furniture and people determine what the audience sees.
 
 Record each fixture mode in the [DMX patch](/guides/dmx-lighting/).
+
+## Words You’ll Hear
+
+- **[Key light](/guides/av-glossary/#term-key-light):** the main light on the face. Set it first.
+- **[Fill light](/guides/av-glossary/#term-fill-light):** a softer light that lifts the shadows the key light leaves.
+- **[Beam angle](/guides/av-glossary/#term-beam-angle):** how wide a light spreads.
+- **[Dimmer](/guides/av-glossary/#term-dimmer):** the control that makes a light brighter or darker.
+- **[House lights](/guides/av-glossary/#term-house-lights):** the room’s own lights above the audience.
+- **[Gobo](/guides/av-glossary/#term-gobo):** a stencil inside a light that projects a pattern or a logo.
+- **[Haze](/guides/av-glossary/#term-haze):** a fine mist that makes beams visible. Ask the venue about smoke detectors first.
+- **[Truss](/guides/av-glossary/#term-truss):** the metal framework lights hang from.

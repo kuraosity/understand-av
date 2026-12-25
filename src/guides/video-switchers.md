@@ -71,3 +71,10 @@ Then check three things:
 ## Practice without Any Equipment
 
 In the [tool on this page](#workshop), a host talks and you choose the picture. First you tap and it goes live. Then you get the next picture ready before anyone sees it. Last, you decide between a cut and a fade. Open the full desk under it when you want to see how the buttons look on a switcher.
+
+## Words You’ll Hear
+
+- **[Multiviewer](/guides/av-glossary/#term-multiviewer):** one screen that shows the operator every source at once.
+- **[Tally light](/guides/av-glossary/#term-tally-light):** a small lamp that shows which camera is live.
+- **[Lower third](/guides/av-glossary/#term-lower-third):** a name and title near the bottom of the picture.
+- **[Scaler](/guides/av-glossary/#term-scaler):** a device that changes a picture’s size or format to suit a screen.

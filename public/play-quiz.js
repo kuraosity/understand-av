@@ -15,7 +15,7 @@ const icon={
  row:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5.5 13.5H11L10 21l8-11h-5.5z"/></svg>'
 }
 const css=`
-:host{--edge2:#b9dcf8}
+:host{--edge2:#c2e0ff}
 .card{overflow:clip;border:2px solid var(--line);border-radius:22px;background:var(--white)}
 .start{padding:clamp(20px,3.4vw,36px)}
 .start h2,.q,.end h2{margin:0;letter-spacing:-.035em;font-weight:680;text-wrap:balance}
@@ -60,7 +60,7 @@ const css=`
 @media(min-width:820px){.body.pic{grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}.body{min-height:372px;align-content:center}}
 @media(max-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:12px}.tile span{padding:10px 12px;font-size:16px}.dock{display:block;min-height:0;padding-top:14px;padding-bottom:18px}.dock:not(.good,.bad){display:none}.dock button{width:100%;margin-top:12px}.shot{height:clamp(96px,18vh,150px);aspect-ratio:auto}.body{gap:14px;padding-top:12px;padding-bottom:18px}.picks{gap:10px;margin-top:14px}.pick{min-height:56px;font-size:17px}.facts div{min-width:0;flex:1;padding:12px 8px}.again button{width:100%}}
 @media(hover:none){.keys{display:none}}
-dialog{width:min(400px,calc(100vw - 32px));padding:26px;border:0;border-radius:22px;color:var(--ink);text-align:center}dialog::backdrop{background:#1b2430aa}dialog h2{margin:0;font-size:25px;letter-spacing:-.035em}dialog p{margin:8px 0 20px;font-size:17px;color:var(--slate)}dialog button{display:block;width:100%;min-height:54px;margin-top:14px;font-size:18px}`
+dialog{width:min(400px,calc(100vw - 32px));padding:26px;border:0;border-radius:22px;color:var(--ink);text-align:center}dialog::backdrop{background:#0f1b36aa}dialog h2{margin:0;font-size:25px;letter-spacing:-.035em}dialog p{margin:8px 0 20px;font-size:17px;color:var(--slate)}dialog button{display:block;width:100%;min-height:54px;margin-top:14px;font-size:18px}`
 export function mount(host,data){
  const root=shell(host,css),card=document.createElement('div');card.className='card';root.append(card)
  const pool=data.flatMap(g=>g.list.map(([level,q,right,w1,w2,why,pic])=>({level,q,right,wrong:[w1,w2],why,pic,slug:g.slug,topic:g.topic,title:g.title})))

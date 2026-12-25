@@ -9,7 +9,7 @@ source: "ARRI, Lighting Handbook"
 url: "https://www.arri.com/resource/blob/83996/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf#page=10"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [stage-lighting, imag, uplighting]
@@ -65,3 +65,8 @@ A note that says “warm stage” leaves the evening crew guessing. Try recordin
 | Change | Blue cast appeared on chair B when the sponsor backdrop came on |
 
 In this example, repeat the backdrop cue while keeping the camera fixed. If the cast comes and goes with the graphic, try moving the chair forward and compare again. Check the new chair position in the [stage wash](/guides/stage-lighting/) before moving the tape mark. Keep the approved look available for the evening handoff.
+
+## Words You’ll Hear
+
+- **[Gel](/guides/av-glossary/#term-gel):** a thin sheet of colored film in front of a light, often used to match warm and cool sources.
+- **[Color rendering index (CRI)](/guides/av-glossary/#term-color-rendering-index-cri):** a score out of 100 for how natural colors look under a light.

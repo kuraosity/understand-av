@@ -9,7 +9,7 @@ source: "Lewis & Clark, Planning a major or complex event"
 url: "https://www.lclark.edu/offices/conferences_and_events/plan-your-event/major-complex-events/planning-a-major-or-complex-event/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [stage-plot, av-technician, conference-av, imag]
@@ -56,6 +56,14 @@ What happens if the host skips the phrase? Agree that the caller waits for a pau
 ## Control Revisions
 
 Put a timestamp and owner on the shared copy. When a sponsor greeting is inserted after Q02, call it Q02B to preserve existing references. Read the change back to each affected [technician](/guides/av-technician/) and replace printed copies at the desk. Highlight the next unchanged cue where everyone rejoins the original sequence.
+
+## Words You’ll Hear
+
+- **[Walk-in](/guides/av-glossary/#term-walk-in):** the time between doors opening and the first cue.
+- **[Soundcheck](/guides/av-glossary/#term-soundcheck):** a test of every microphone before the audience arrives.
+- **[Sting](/guides/av-glossary/#term-sting):** a few seconds of music as someone walks on.
+- **[Blackout](/guides/av-glossary/#term-blackout):** every stage light off at once.
+- **[Cue sheet](/guides/av-glossary/#term-cue-sheet):** one operator’s own list, taken from the run of show.
 
 ## Stop Recording before the Panel
 

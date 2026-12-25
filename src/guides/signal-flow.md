@@ -9,7 +9,7 @@ source: "Yamaha, Basic audio signal flow"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [di-box, what-is-av, pa-system, slide-size]
@@ -45,6 +45,8 @@ The wall picture is good but the desk is blank. The laptop has produced a usable
 
 Now imagine both screens work and the teacher is audible, but the video is silent. Play a known spoken clip. Does the laptop send sound to the connected device? Does the mixer show activity on channels 5 and 6? Compare that observation to the [PA signal path](/guides/pa-system/).
 
+If a screen says No Signal, start with the [quick checks](/guides/no-signal/) before you trace the rest.
+
 ## Labeling an AV Signal Flow Diagram
 
 When a backup laptop moves to input 3, mark that change while everyone is still in the room. Write the time and the initials of the person who checked each destination. A replacement operator should be able to point to the last working route without unplugging anything.
@@ -65,3 +67,5 @@ Use this sketch for the two-display example above. Each branch names the output 
 Suppose the instructor sees a countdown at the desk but expects the slide. That screen has power and receives a picture. Ask the operator which source is assigned to output B. Check the agreed destination list before changing anything. A countdown might be exactly what the next speaker requested.
 
 Write the intended picture beside each output and update it when the room changes sessions. “B to desk” identifies the cable. “B to desk, slides for workshop, countdown for keynote” also tells the next operator what success looks like.
+
+<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-stage-box"><b>Stage box</b></a>. It means a box on stage that collects microphone cables and sends them to the mixer together.</p>

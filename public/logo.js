@@ -2,7 +2,7 @@
 // To change it: edit this file, run "npm run logo", then build. LOGO.md lists every place it shows.
 export const arcs=['M8.5 8v24.5a23.5 23.5 0 0 0 47 0V15','M20 20v12.5a12 12 0 0 0 24 0V25']
 export const dot=[32,32.5,4.5],weight=7
-export const blue='#1255a8',white='#ffffff'
+export const blue='#0b5ae8',white='#ffffff'
 // Two looks only: blue on a light page, or white on a blue tile. On the tile it shrinks to leave a margin.
 export const inset=.8,corner=14
 export const shape=color=>'<path d="'+arcs.join('')+'" fill="none" stroke="'+color+'" stroke-width="'+weight+'" stroke-linecap="round"/><circle cx="'+dot[0]+'" cy="'+dot[1]+'" r="'+dot[2]+'" fill="'+color+'"/>'

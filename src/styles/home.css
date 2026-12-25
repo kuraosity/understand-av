@@ -15,7 +15,7 @@
 .homePaths>div:nth-child(2){background:var(--mist)}
 .homePaths>div:last-child{background:var(--white)}
 .homePaths a{display:block;padding:15px 0;font-weight:700;line-height:1.45}
-.homePaths a+a{border-top:1px solid #1255a822}
+.homePaths a+a{border-top:1px solid #0b5ae822}
 .homePaths a:last-child{padding-bottom:0}
 .front .homePaths h3{margin-bottom:8px}
 .front section.homeAbout{border-top:1px solid var(--line);padding-top:36px}

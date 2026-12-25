@@ -96,7 +96,7 @@ customElements.define('event-lab',class extends HTMLElement{
   const say=(a,b)=>{const s=document.createElement('strong');s.textContent=a;out.replaceChildren(s,b)}
   // The same pictures as the game.
   const shots=['wide','close','slides','film','soon'].map(k=>{const m=new Image();m.src='/shot-'+k+'.webp';m.onload=()=>paint();return m})
-  const art=(g,k,holding)=>{const m=shots[holding?4:k];if(m.complete&&m.naturalWidth)g.drawImage(m,0,0,480,270);else{g.fillStyle='#1255a8';g.fillRect(0,0,480,270)}}
+  const art=(g,k,holding)=>{const m=shots[holding?4:k];if(m.complete&&m.naturalWidth)g.drawImage(m,0,0,480,270);else{g.fillStyle='#0b5ae8';g.fillRect(0,0,480,270)}}
   const paint=()=>{
    const g=pre.getContext('2d'),p=pgm.getContext('2d')
    art(g,next);p.globalAlpha=1;art(p,from,from===3&&!step&&live===3);p.globalAlpha=mix;if(mix<1||live!==from)art(p,live);p.globalAlpha=1

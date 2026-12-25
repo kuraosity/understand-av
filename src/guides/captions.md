@@ -61,3 +61,8 @@ The number is a starting point for a conversation with your venue. It isn’t le
 7. **Test with the sound system on.** Walk the room with a receiver before doors open.
 
 <p class="tip">Use the microphone every time, even in a small room. “I don’t need one, I’m loud” leaves out everyone who’s depending on the feed.</p>
+
+## Words You’ll Hear
+
+- **[CART captioning](/guides/av-glossary/#term-cart-captioning):** live captions typed by a trained captioner.
+- **[Hearing loop](/guides/av-glossary/#term-hearing-loop):** a wire around a seating area that sends sound straight to many hearing aids.

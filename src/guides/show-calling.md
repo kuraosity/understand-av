@@ -64,3 +64,5 @@ Larger shows split people onto two or more channels, so the video team can talk 
 5. During the show, look at the stage as much as the page. Speakers skip lines.
 
 <p class="tip">If something goes wrong, the caller says what happens next, not who caused it. There’s time for that after the show.</p>
+
+<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-comms"><b>Comms</b></a>. It means the headset system the crew talks on.</p>

@@ -9,7 +9,7 @@ source: "Craft Productions, confidence monitors for presenters"
 url: "https://craft.productions/blog/audio-visual-equipment/what-is-a-confidence-monitor/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [imag, run-of-show, stage-plot]
@@ -91,3 +91,5 @@ Agree on a fallback cue with the stage manager. If presenter view disappears, th
 | The monitor matches the audience screen | The laptop is mirroring its displays | Change the laptop from mirror to extend. |
 | The speaker can’t read it | Text too small or glare from stage light | Enlarge the text, then tilt the screen away from the light. |
 | The picture goes black after a laptop change | The new laptop sends a different format | Check its display settings, then test the backup laptop before the show. |
+
+<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-clicker"><b>Clicker</b></a>. It means the small remote a speaker uses to change slides.</p>

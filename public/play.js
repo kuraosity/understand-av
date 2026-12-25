@@ -1,7 +1,7 @@
 // Adds the hands-on tool, or a challenge, to the top of each guide's tool.
 import {shell,solved,crew,slug} from './play-kit.js'
 const box=document.getElementById('workshop')
-const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds'}
+const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','no-signal':'wake','av-cables':'cables','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds'}
 const $=i=>box.querySelector('#workshop-field-'+i),v=i=>$(i)?.type==='checkbox'?$(i).checked:$(i)?.type==='number'?$(i).valueAsNumber:$(i)?.value.trim()
 const head=()=>box.querySelector('output strong')?.textContent||''
 const room=()=>box.querySelector('.projection-room [role=status]')?.textContent||''
@@ -36,7 +36,7 @@ function steppers(){
   el.dataset.step='yes'
   const pad=document.createElement('av-step'),root=pad.attachShadow({mode:'open'})
   pad.setAttribute('aria-hidden','true')
-  root.innerHTML='<style>:host{position:absolute;right:5px;bottom:5px;display:flex;gap:2px}button{width:38px;height:38px;padding:0;border:0;border-radius:7px;background:var(--mist);color:var(--signal);font:600 21px/1 Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation;user-select:none}button:active{background:var(--beam)}@media(hover:hover){button:hover{background:#b9dcf8}}</style><button type="button" tabindex="-1">−</button><button type="button" tabindex="-1">+</button>'
+  root.innerHTML='<style>:host{position:absolute;right:5px;bottom:5px;display:flex;gap:2px}button{width:38px;height:38px;padding:0;border:0;border-radius:7px;background:var(--mist);color:var(--signal);font:600 21px/1 Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation;user-select:none}button:active{background:var(--beam)}@media(hover:hover){button:hover{background:#c2e0ff}}</style><button type="button" tabindex="-1">−</button><button type="button" tabindex="-1">+</button>'
   const move=way=>{
    const now=Number.isFinite(el.valueAsNumber)?el.valueAsNumber:0,size=Math.abs(way<0?now-1e-9:now),free=el.step==='any'||+el.step<1
    const by=size>=1000?100:size>=100?10:free&&size<3?.1:free&&size<20?.5:1
@@ -57,7 +57,7 @@ function steppers(){
  }
 }
 function challenge([text,test,title,note]){
- const el=document.createElement('av-goal'),root=shell(el,`:host{margin:0 0 18px}.goal{display:flex;gap:14px;align-items:center;padding:12px 16px;border:1px solid #b9dcf8;border-radius:14px;background:var(--mist)}.goal svg{flex:none;width:34px;height:34px;fill:none;stroke:var(--signal);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}.goal b{display:block;font-size:14px;font-weight:600;color:var(--signal)}.goal p{font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.015em;text-wrap:pretty}.done .tick{opacity:1}.tick{opacity:0}.done .aim{opacity:0}.won{margin-top:0}`.replace('2.500','2.5'))
+ const el=document.createElement('av-goal'),root=shell(el,`:host{margin:0 0 18px}.goal{display:flex;gap:14px;align-items:center;padding:12px 16px;border:1px solid #c2e0ff;border-radius:14px;background:var(--mist)}.goal svg{flex:none;width:34px;height:34px;fill:none;stroke:var(--signal);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}.goal b{display:block;font-size:14px;font-weight:600;color:var(--signal)}.goal p{font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.015em;text-wrap:pretty}.done .tick{opacity:1}.tick{opacity:0}.done .aim{opacity:0}.won{margin-top:0}`.replace('2.500','2.5'))
  const line=document.createElement('div'),prize=document.createElement('div')
  line.className='goal'+(crew.list().includes(slug)?' done':'')
  line.innerHTML='<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><g class="aim"><circle cx="18" cy="18" r="7"/><circle cx="18" cy="18" r="1.200"/></g><path class="tick" d="M11.500 18.500l4.500 4.500 9-10"/></svg><p><b></b></p>'.replace(/\.([25])00/g,'.$1')
@@ -80,7 +80,7 @@ function challenge([text,test,title,note]){
  visit();look()
 }
 // One tool at a time. The calculator or 3D room under a game waits behind a button.
-const MORE={'video-switchers':'Try the full desk in 3D','projection-screen-size':'Measure your own room in 3D','led-vs-projection':'Set up a projector in 3D'}
+const MORE={'no-signal':'Look up your own screen','av-cables':'Look up a cable for your job','video-switchers':'Try the full desk in 3D','projection-screen-size':'Measure your own room in 3D','led-vs-projection':'Set up a projector in 3D'}
 function tuck(el){
  const b=document.createElement('button'),name=MORE[slug]||box.querySelector(':scope>h2')?.textContent
  b.type='button';b.className='deeper';b.setAttribute('aria-expanded','false')

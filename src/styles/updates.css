@@ -1,6 +1,6 @@
 /* Homepage screen check */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.fitlab{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 14px 36px -18px #1255a845,inset 0 0 0 1px #1255a814}
+.fitlab{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 14px 36px -18px #0b5ae845,inset 0 0 0 1px #0b5ae814}
 .fitlab-stage{aspect-ratio:16/9;background:var(--mist)}
 .front .fitlab-stage :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
 .fitlab-stage [hidden]{display:none!important}
@@ -31,7 +31,7 @@
 .directory .shelf small{color:var(--slate);font-size:14px;line-height:1.45;font-weight:450;letter-spacing:0;text-transform:none}
 
 /* Analytics choice as a slim bar. Both answers keep equal weight. */
-.analytics-choice{left:0;right:0;bottom:0;width:auto;max-height:50vh;border-width:1px 0 0;border-radius:0;box-shadow:0 -4px 18px #1255a817;
+.analytics-choice{left:0;right:0;bottom:0;width:auto;max-height:50vh;border-width:1px 0 0;border-radius:0;box-shadow:0 -4px 18px #0b5ae817;
  display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 24px;
  padding:10px max(5%,calc(50% - 595px)) max(10px,env(safe-area-inset-bottom))}
 .analytics-choice p{display:inline;margin:0 6px 0 0}

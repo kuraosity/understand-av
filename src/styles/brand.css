@@ -1,18 +1,20 @@
 /* The Understand AV palette. Every other stylesheet uses these names. */
 :root{
- --signal:#1255a8; /* logo blue: links, buttons, equipment */
- --deep:#0d4488;   /* signal blue when pressed or hovered */
- --beam:#8fd0ff;   /* logo triangle: light, projection, sound */
- --mid:#56a9e8;   /* HDMI and middle steps in diagrams */
+ --signal:#0b5ae8; /* logo blue: links, buttons, equipment */
+ --deep:#0843b3;   /* signal blue when pressed or hovered */
+ --night:#0a1a40;  /* large dark areas: the footer and the Now You Try band */
+ --stage:#02040b;  /* the dark room behind the homepage stage */
+ --beam:#7ccaff;   /* logo triangle: light, projection, sound */
+ --mid:#3f9dff;   /* HDMI and middle steps in diagrams */
  --white:#ffffff;
- --mist:#eff7ff;   /* panels */
- --line:#d8e3ee;   /* hairlines */
- --edge:#7c8ea1;   /* outlines of controls */
- --ink:#1b2430;    /* text only */
- --slate:#4f5d6d;  /* quieter text */
+ --mist:#f1f7ff;   /* panels */
+ --line:#dae5f3;   /* hairlines */
+ --edge:#7488a6;   /* outlines of controls */
+ --ink:#0f1b36;    /* text only */
+ --slate:#4a5a75;  /* quieter text */
  --alert:#b4401f;  /* problems only */
  --blush:#fdf0ec;  /* behind a problem */
- --grid:linear-gradient(#1255a817 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,#1255a817 1px,transparent 1px) -1px 0/24px 24px;
+ --grid:linear-gradient(#0b5ae817 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,#0b5ae817 1px,transparent 1px) -1px 0/24px 24px;
 }
 
 /* The bear is an Easter egg. On pages he appears only on the page-not-found screen. */

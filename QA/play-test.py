@@ -80,6 +80,21 @@ def solve(p,slug):
             if slug=='av-glossary' and g.locator('.q').inner_text() not in known:
                 rows=p.locator('.term-list li').evaluate_all("l=>l.map(x=>[x.querySelector('strong').textContent.trim(),x.textContent])")
                 q=g.locator('.q').inner_text();known[q]=next(n for n,t in rows if q.strip('“”') in t)
+    elif slug=='no-signal':
+        for i in range(5):
+            see=g.locator('.board svg').first.get_attribute('aria-label')
+            part=next(b for k,b in (('HDMI 2','TV'),('gap','Adapter'),('menu','Laptop'),('floor','Cable'),('black','TV')) if k in see)
+            if i==0:
+                wrong='Laptop' if part!='Laptop' else 'Cable';g.locator('.parts button',has_text=wrong).click();assert 'is fine' in say.inner_text()
+            g.locator('.parts button',has_text=part).click()
+            if i<4: g.locator('.next').click()
+    elif slug=='av-cables':
+        known={}
+        for _ in range(60):
+            q=g.locator('.job p').inner_text();opts=g.locator('.plugs button');ks=opts.evaluate_all('l=>l.map(x=>x.dataset.k)')
+            opts.nth(ks.index(known[q]) if q in known else 0).click();known[q]=g.locator('.plugs .yes').get_attribute('data-k')
+            if g.locator('.won').is_visible(): break
+            g.locator('.next').click()
     elif slug=='video-switchers':
         quote=g.locator('.host strong');tile=lambda k:g.locator('.tiles [data-k=%s]'%k)
         heard=lambda q:quote.filter(has_text=q).wait_for()

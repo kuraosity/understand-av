@@ -9,7 +9,7 @@ source: "Yamaha, PA Beginners Guide: Speakers"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/equipments/speaker.html"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [audio-mixers, led-vs-projection, stage-lighting]
@@ -127,3 +127,8 @@ Pick three seats and record their locations. Ask listeners to write down an unfa
 If the same area struggles during every test, document the seating location, and whether the listeners heard an echo, a muffled voice, or too little level. A technician can use those distinctions to investigate coverage. If the trainer regularly turns away while using a lapel mic, repeat the test with a different [microphone style](/guides/microphone-choice/) before changing the whole system.
 
 For instrument inputs, trace the connection through a [DI box](/guides/di-box/).
+
+## Words You’ll Hear
+
+- **[Front of house (FOH)](/guides/av-glossary/#term-front-of-house-foh):** the mixing position in the audience, or the sound the audience hears.
+- **[Line array](/guides/av-glossary/#term-line-array):** a tall column of speakers hung as one unit to cover a large room.

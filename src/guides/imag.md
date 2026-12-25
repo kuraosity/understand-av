@@ -9,7 +9,7 @@ source: "Ross Video, Mosaic video processing for IMAG"
 url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-25"
 draft: false
 featured: false
 related: [confidence-monitor, led-vs-projection, stage-lighting, run-of-show]
@@ -64,3 +64,5 @@ A presenter walks through a chart, points to a small figure, then turns to inter
 | “Let’s go back to that number” | Return to the chart | Prepare the two-person shot |
 
 Decide what stays on screen if the camera is still moving when the question starts. A prepared title slide can cover the transition. Give the caller the slide number and rehearse that fallback once. Check the result from an outside seat where the nearest screen and the stage are in different directions.
+
+<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-ptz-camera"><b>PTZ camera</b></a>. It means a camera that pans, tilts, and zooms by remote control.</p>

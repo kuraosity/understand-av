@@ -4,7 +4,7 @@ const LADDER=[260,190,140,100,70,45]
 export function mount(host){
  const ui=game(host,{title:'How Much Delay Can You See?',kick:'Test yourself',
   intro:'The light in the middle is on stage. Both screens show it, but one runs late. Pick the late one. It gets harder each time.',
-  style:`.pickers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pickers button{min-height:62px;border:2px solid #b9dcf8;border-bottom-width:5px;border-radius:14px;color:var(--ink)}`,
+  style:`.pickers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pickers button{min-height:62px;border:2px solid #c2e0ff;border-bottom-width:5px;border-radius:14px;color:var(--ink)}`,
   html:'<div class="board night"><canvas role="img" aria-label="A moving light on stage between two screens that copy it"></canvas></div><div class="pickers"><button type="button">Left screen is late</button><button type="button">Right screen is late</button></div><div class="row"><div class="steps"></div><button type="button" class="main go">Start the test</button></div>'})
  const {$,$$,say}=ui,canvas=$('canvas'),keys=$$('.pickers button')
  let step=0,late=0,marks=[],tries=0,best=0,run=false,t0=0,show=false
@@ -29,8 +29,8 @@ export function mount(host){
   const move=time=>{const p=(time*.8)%1,x=p<.5?p*2:2-p*2;return x*x*(3-2*x)}
   ;[0,1,2].forEach(i=>{
    const x=gap+i*(pw+gap),stage=i===1,side=i===0?0:1,off=stage||(!run&&!show)?0:side===late?(show?Math.max(100,LADDER[Math.min(step,5)]):LADDER[step]):0
-   g.fillStyle=stage?'#4f5d6d':'#1255a8';g.beginPath();g.roundRect(x,y,pw,ph,8);g.fill()
-   g.strokeStyle=stage?'#7c8ea1':'#8fd0ff';g.lineWidth=2;g.stroke()
+   g.fillStyle=stage?'#4a5a75':'#0b5ae8';g.beginPath();g.roundRect(x,y,pw,ph,8);g.fill()
+   g.strokeStyle=stage?'#7488a6':'#7ccaff';g.lineWidth=2;g.stroke()
    const px=x+18+(pw-36)*move(Math.max(0,t-off/1000)),r=Math.max(9,pw*.055)
    const l=g.createRadialGradient(px,y+ph/2,0,px,y+ph/2,r*3);l.addColorStop(0,'#ffffff');l.addColorStop(.3,'#ffffffcc');l.addColorStop(1,'#ffffff00')
    g.save();g.beginPath();g.roundRect(x,y,pw,ph,8);g.clip();g.fillStyle=l;g.fillRect(x,y,pw,ph);g.restore()

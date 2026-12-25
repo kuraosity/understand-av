@@ -26,7 +26,7 @@ export function mount(host){
 .view .top{opacity:0}.view.fading .top{opacity:1;transition:opacity 1s linear}
 .tag{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:8px;background:#b4401f;color:var(--white);font-size:14px;font-weight:650;line-height:1.2}.next-up .tag{background:var(--signal)}
 .empty{position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:var(--white);font-weight:600;text-align:center}
-.host{display:flex;gap:14px;align-items:center;margin:14px 0}.host img{flex:none;width:58px;height:62px}.host p{position:relative;flex:1;padding:12px 18px;border-radius:16px;background:var(--mist);border:2px solid #b9dcf8;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+.host{display:flex;gap:14px;align-items:center;margin:14px 0}.host img{flex:none;width:58px;height:62px}.host p{position:relative;flex:1;padding:12px 18px;border-radius:16px;background:var(--mist);border:2px solid #c2e0ff;min-height:76px;display:flex;flex-direction:column;justify-content:center}
 .host strong{font-size:20px;line-height:1.3;letter-spacing:-.02em;font-weight:680}.host span{color:var(--slate)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles button{position:relative;padding:0 0 9px;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);color:var(--ink);font-size:15px;box-shadow:0 4px 0 var(--line)}
 .tiles img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-bottom:9px}

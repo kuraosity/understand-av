@@ -5,7 +5,9 @@ There is one logo: two rounded lines and a dot. Its shape is written down once, 
 It has two looks, and no others:
 
 - **Blue** on white or light pages.
-- **White** on a blue tile, or on the blue footer.
+- **White** on a blue tile, on the dark blue footer, or in the header over the dark homepage stage.
+
+On a page it shows twice: once in the header and once in the footer. Don't add it to headings, cards, or badges.
 
 Don't redraw it, drop the dot, change its color, add a ring, or stretch it.
 
@@ -21,9 +23,8 @@ Don't redraw it, drop the dot, change its color, add a ring, or stretch it.
 
 | Where people see it | File that draws it |
 | --- | --- |
-| Top of every page | `src/components/SiteHeader.astro` using `public/logo.svg` |
-| Bottom of every page, Crew Pass on the Tools page | `src/pages/[...path].astro` using `public/logo-white.svg` and `public/favicon.svg` |
-| Small mark above section headings | `src/styles/guide.css` using `public/logo.svg` |
+| Top of every page | `src/components/SiteHeader.astro` using `public/logo.svg`. `src/styles/hero.css` turns it white over the homepage stage |
+| Bottom of every page, and the browser tab | `src/pages/[...path].astro` using `public/logo-white.svg` and `public/favicon.svg` |
 | Browser tab, bookmarks, Google results | `public/favicon.ico`, `public/favicon.svg` |
 | Phone home screens, and the logo in the site details Google reads | `public/icon.png` |
 | The moment you solve a tool | `public/play-kit.js` |

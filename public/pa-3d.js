@@ -2,8 +2,8 @@
 import {createRoom,shell,seating,chairs,line,sign,toolbar,moreSettings,T,EYE} from '/room3d.js'
 const D=64,W=64,H=20,deg=Math.PI/180
 const seats=seating(W,8,D,{limit:18}).flat(),FRONT=8
-const colors={in:'#1255a8',edge:'#8fd0ff',out:'#7c8ea1'}
-const loss=[[3,'#1255a8','0 to 3 dB'],[6,'#56a9e8','3 to 6 dB'],[12,'#8fd0ff','6 to 12 dB'],[Infinity,'#b4401f','Over 12 dB']]
+const colors={in:'#0b5ae8',edge:'#7ccaff',out:'#7488a6'}
+const loss=[[3,'#0b5ae8','0 to 3 dB'],[6,'#3f9dff','3 to 6 dB'],[12,'#7ccaff','6 to 12 dB'],[Infinity,'#b4401f','Over 12 dB']]
 
 export function mount(root,sliders){
  const probe=document.createElement('canvas')
@@ -71,7 +71,7 @@ export function mount(root,sliders){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(index)
   pulse.children.forEach(w=>{w.geometry.dispose();w.material.dispose()});pulse.clear()
   for(const at of spots())for(let k=0;k<3;k++){
-   const w=new T.Mesh(g,new T.MeshBasicMaterial({color:'#56a9e8',transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}))
+   const w=new T.Mesh(g,new T.MeshBasicMaterial({color:'#3f9dff',transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}))
    w.position.set(at,+extra[0].value,.9);w.userData.lag=k*.16;pulse.add(w)
   }
   pulse.visible=true
@@ -93,18 +93,18 @@ export function mount(root,sliders){
   const ref=test(0,FRONT,cover).dist,db=d=>20*Math.log10(d/ref)
   const you=test(x,a,cover),drop=db(you.dist),hit=s=>test(s.x,s.z,cover).state
   r.clear()
-  shell(r,W,D,H,'#eff7ff')
-  r.add(new T.BoxGeometry(30,1.2,4.5),r.mat('#1b2430',{roughness:.45}),0,.6,2.25)
-  r.add(new T.BoxGeometry(30,.08,.06),new T.MeshBasicMaterial({color:'#8fd0ff',toneMapped:false}),0,1.14,4.53,false)
+  shell(r,W,D,H,'#f1f7ff')
+  r.add(new T.BoxGeometry(30,1.2,4.5),r.mat('#0f1b36',{roughness:.45}),0,.6,2.25)
+  r.add(new T.BoxGeometry(30,.08,.06),new T.MeshBasicMaterial({color:'#7ccaff',toneMapped:false}),0,1.14,4.53,false)
   const badge=sign(.8);badge.position.set(9,.58,4.52);r.world.add(badge)
   for(const at of spots()){
   // Cabinet on a stand, tilted around its own center.
-  r.add(new T.CylinderGeometry(.13,.13,high-1.2,10),r.mat('#1b2430'),at,(high+1.2)/2-.6,.9)
+  r.add(new T.CylinderGeometry(.13,.13,high-1.2,10),r.mat('#0f1b36'),at,(high+1.2)/2-.6,.9)
   const box=new T.Group();box.position.set(at,high,.9);box.rotation.x=tilt*deg;r.world.add(box)
   const part=(g,c,y,z)=>{const m=new T.Mesh(g,r.mat(c));m.position.set(0,y,z);m.castShadow=true;box.add(m);return m}
-  part(new T.BoxGeometry(1.5,2.5,1.3),'#1b2430',0,0)
-  part(new T.CylinderGeometry(.58,.5,.08,28),'#4f5d6d',-.45,.67).rotation.x=Math.PI/2
-  part(new T.BoxGeometry(1,.55,.08),'#4f5d6d',.72,.67)
+  part(new T.BoxGeometry(1.5,2.5,1.3),'#0f1b36',0,0)
+  part(new T.CylinderGeometry(.58,.5,.08,28),'#4a5a75',-.45,.67).rotation.x=Math.PI/2
+  part(new T.BoxGeometry(1,.55,.08),'#4a5a75',.72,.67)
   // The wedge follows the entered horizontal and vertical angles and stops at the room.
   const point=(az,el)=>{
    const dir=[Math.sin(az)*Math.cos(el),-Math.sin(el),Math.cos(az)*Math.cos(el)]
@@ -122,21 +122,21 @@ export function mount(root,sliders){
   const pos=[]
   for(let i=0;i<ring.length-1;i++)pos.push(at,high,.9,...ring[i],...ring[i+1])
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
-  r.add(g,new T.MeshBasicMaterial({color:'#56a9e8',transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false}),0,0,0,false)
-  line(r,ring,'#1255a8')
-  for(const i of [0,n,n+8,2*n+8])line(r,[[at,high,.9],ring[i]],'#1255a8')
-  line(r,[[at,high,.9],point(0,tilt*deg)],'#1255a8',true)
+  r.add(g,new T.MeshBasicMaterial({color:'#3f9dff',transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false}),0,0,0,false)
+  line(r,ring,'#0b5ae8')
+  for(const i of [0,n,n+8,2*n+8])line(r,[[at,high,.9],ring[i]],'#0b5ae8')
+  line(r,[[at,high,.9],point(0,tilt*deg)],'#0b5ae8',true)
   }
   const mine=seats.find(s=>s.x===x&&s.z===a)
-  chairs(r,seats,s=>s===mine&&(picked||more.open)?'#1b2430':tint?loss.find(l=>db(test(s.x,s.z,cover).dist)<=l[0])[1]:colors[hit(s)])
+  chairs(r,seats,s=>s===mine&&(picked||more.open)?'#0f1b36':tint?loss.find(l=>db(test(s.x,s.z,cover).dist)<=l[0])[1]:colors[hit(s)])
   if(picked||more.open){
   line(r,[[you.at,high,.9],[x,EYE,a]],'#b4401f')
-  const spot=r.add(new T.RingGeometry(1.15,1.5,36),new T.MeshBasicMaterial({color:'#1b2430',side:T.DoubleSide}),x,.08,a,false)
+  const spot=r.add(new T.RingGeometry(1.15,1.5,36),new T.MeshBasicMaterial({color:'#0f1b36',side:T.DoubleSide}),x,.08,a,false)
   spot.rotation.x=-Math.PI/2
   }
   const covered=seats.filter(s=>hit(s)!=='out').length,missed=seats.length-covered
   status.textContent=covered+' of '+seats.length+' seats are covered.'
-  status.style.color=missed/seats.length>.1?'#b4401f':'#1255a8'
+  status.style.color=missed/seats.length>.1?'#b4401f':'#0b5ae8'
   const share=covered/seats.length
   second.textContent=(picked?you.state==='out'?'This seat is not covered. ':'This seat is covered. ':'')+(bestTilt(cover)[0]>covered?'A different tilt would reach more.':share<.9&&!two?'That’s the best one speaker can do here. Add a second one.':share<.9&&cover<90?'That’s the best this pair can do. Try the wide speakers.':share<.9?'A few seats are still missed. Larger rooms use more speakers farther back.':'That’s nearly the whole room.')
   facts.replaceChildren()
