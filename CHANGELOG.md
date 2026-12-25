@@ -1,3 +1,11 @@
+# 2.4.0 | Release 22 | Code Batch 9A | December 25, 2026
+
+Patch Bay is easier to find and nicer to play. The homepage has a banner for it (src/lib/GolfLink.astro, shared with the Tools and Quiz pages). Every full-window view of the game has a Back to Website button: on the title screen, in the top bar during play, and on the result. In full screen on a computer, it returns to the page and the game carries on.
+
+On the game's page, the open game ends above the analytics notice, scrolls into place under the menu, and leaves the Full screen button in view with its label centered. In the game: hole names are easier to read over the scenery, Map and Scores dim while the ball is rolling, the bear's words no longer cover the ball on most small phones, and on a phone held sideways the buttons stack down the right edge and the title and result fit without scrolling.
+
+The homepage's Where to Start line now invites readers to pick whatever interests them.
+
 # 2.3.0 | Release 21 | Code Batch 8A | December 25, 2026
 
 Patch Bay, our first full game: 18 holes of 3D mini golf built from AV gear. It has its own page at /patch-bay/, opens in place on computers, and fills the screen on phones and tablets. Scores stay on the visitor's device. It is linked from the footer, the Tools page, the Quiz page, and search, with notes on the privacy and cookies pages. The game file is as its maker sent it, apart from three small edits: a link back to the site on the title screen, the current logo blue, and a white logo on the truck at hole 17.

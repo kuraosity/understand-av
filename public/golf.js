@@ -12,8 +12,8 @@ play.addEventListener('click',e=>{
  const f=document.createElement('iframe')
  f.src='/patch-bay/play/';f.title='Patch Bay mini golf game';f.allow='fullscreen; clipboard-write'
  // Guide links inside the game open as a normal page, not inside the frame.
- f.onload=()=>{f.contentDocument.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a)a.target='_top'},true);f.focus();f.contentWindow.focus()}
- stage.replaceChildren(f);stage.classList.add('on');stage.scrollIntoView({block:'nearest'})
+ f.onload=()=>{f.contentDocument.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a)a.target='_top'},true);f.focus({preventScroll:true});f.contentWindow.focus()}
+ stage.replaceChildren(f);stage.classList.add('on');stage.scrollIntoView({block:'start'})
  if(document.fullscreenEnabled)full.hidden=false
 })
 full.addEventListener('click',()=>stage.requestFullscreen().then(()=>stage.querySelector('iframe').focus()).catch(()=>{full.hidden=true}))

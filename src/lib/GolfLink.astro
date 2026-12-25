@@ -1,0 +1,5 @@
+---
+// The banner that leads to Patch Bay, the mini golf game: on the homepage, Tools, and Quiz.
+const {home}=Astro.props
+---
+<a class:list={["golf-link",{home}]} href="/patch-bay/"><img src="/patch-bay-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div>{home?<h2>Take a Break: Play Patch Bay</h2>:<b>Take a Break: Play Patch Bay</b>}<span>Eighteen holes of free mini golf on a course built from AV gear.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
