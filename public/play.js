@@ -1,7 +1,7 @@
 // Adds the hands-on tool, or a challenge, to the top of each guide's tool.
 import {shell,solved,crew,slug} from './play-kit.js'
 const box=document.getElementById('workshop')
-const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','no-signal':'wake','av-cables':'cables','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds'}
+const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','how-to-use-a-microphone':'mic','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','no-signal':'wake','av-cables':'cables','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds'}
 const $=i=>box.querySelector('#workshop-field-'+i),v=i=>$(i)?.type==='checkbox'?$(i).checked:$(i)?.type==='number'?$(i).valueAsNumber:$(i)?.value.trim()
 const head=()=>box.querySelector('output strong')?.textContent||''
 const room=()=>box.querySelector('.projection-room [role=status]')?.textContent||''

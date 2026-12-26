@@ -1,0 +1,14 @@
+# Accounts
+
+Visitors can play both games as a guest, or sign in to save their progress. Sign-in uses Firebase Authentication and Cloud Firestore in the `understand-av` project.
+
+- `public/account.js` is the sign-in window and the saving. It loads on /mini-golf/ and /gaff-roll/.
+- `public/account-sdk.js` is Google's Firebase code, bundled from `account/sdk.js` so the site serves its own copy. The browser fetches it only when someone opens the sign-in window or has signed in before.
+- `account/firestore.rules` is the text to paste into Firebase, under Firestore, then Rules. People can reach only their own save.
+
+To update the bundle, run this in an empty folder that holds a copy of `sdk.js`, then copy the result into `public`:
+
+    npm install firebase@13.5.1 esbuild@0.28.2
+    npx esbuild sdk.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=account-sdk.js
+
+`QA/account-test.py` runs against the Firebase emulators, never the live project. See the top of that file.

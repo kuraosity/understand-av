@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-24"
 draft: false
 featured: false
-related: [pa-system, microphone-choice, stage-lighting]
+related: [pa-system, how-to-use-a-microphone, microphone-choice]
 credit: Understand AV
 ads: false
 flow: Mic / Speaker / Mic
@@ -51,7 +51,7 @@ The audio operator should promptly reduce or mute the affected channel. Have the
 
 ## Change the Relationship between Voice and Speaker
 
-A handheld held near the chest may require more amplification than one held consistently near the mouth. Have the presenter repeat the same sentence in a comfortable position while the operator resets the level. The goal is more direct voice at the microphone.
+A handheld held near the chest may require more amplification than one held consistently near the mouth. Have the presenter repeat the same sentence in a comfortable position while the operator resets the level. [How to Hold and Use a Microphone](/guides/how-to-use-a-microphone/) shows how close to hold it. The goal is more direct voice at the microphone.
 
 Check where the loudspeakers point relative to the presenter. A route that passes directly in front of a loudspeaker deserves special attention. Ask the technician to check microphone pickup patterns and coverage before adjusting equipment placement.
 

@@ -1,3 +1,13 @@
+# 2.7.0 | Release 25 | Code Batch 12A | December 26, 2026
+
+A new guide, How to Hold and Use a Microphone (src/guides/how-to-use-a-microphone.md): five habits, distances for each kind of microphone, lectern, clip-on, and headset tips, a sound check, and a table of quick fixes. It has its own 3D cover and a hands-on tool, Fix the Bear’s Mic (public/play-mic.js), with four short rounds and no sound. The bear drawings are cast-talk.svg and cast-unheard.svg.
+
+Choosing a Microphone for a Speaker opens with a table, Which Microphone Should I Pick?, and is shorter. Four new quiz questions, one new answer on the Audio page, and links between the microphone and feedback guides.
+
+Both games can save progress to an optional account, with Google or an email and password (public/account.js, notes in account/README.md). Guests play exactly as before and nothing is sent. Progress from two devices is combined, people can sign out or delete their account, and accounts are for ages 13 and over. The Privacy, Cookies, and Terms pages explain it. Neither game file changed.
+
+The old Patch Bay files, public/patch-bay/ and public/patch-bay-cover.webp, are no longer part of the site. AV Mini Golf replaced them in 11A.
+
 # 2.6.0 | Release 24 | Code Batch 11A | December 26, 2026
 
 The glossary grows from 145 terms to 222, with 25 new lighting terms, 20 audio, 20 video, and 12 production. Each has a plain meaning, a tip, and a link to a guide. Twenty-four terms have a small drawing (src/lib/term-art.ts). A new table, Words People Mix Up, compares ten pairs. The introduction is shorter, so the search box sits higher on the page. HDMI and SDI have clearer meanings. Two new quiz questions. Visitors no longer see the total number of terms.

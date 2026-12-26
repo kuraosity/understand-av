@@ -2,7 +2,7 @@
 export const golf={
  title:'AV Mini Golf',search:'AV Mini Golf: Free 3D Game With Three Courses',
  intro:'54 holes on three courses: a garden, a desert, and a snowy mountain. Free to play.',
- desc:'Play free 3D mini golf in your browser: 54 holes on three courses, with a short AV tip at every hole. Works on phones, tablets, and computers, with no sign-up.',
+ desc:'Play free 3D mini golf in your browser: 54 holes on three courses, with a short AV tip at every hole. Works on phones, tablets, and computers. Play as a guest, or sign in to save your scores.',
  alt:'Three mini golf courses side by side: a garden hole with a video switcher, a desert hole under a rock arch, and a snowy hole that ends on a stage'
 }
 // Each course, then its areas, then each hole with its idea and the guide that explains it. Order and wording follow the game.

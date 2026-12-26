@@ -1,7 +1,7 @@
 // Shared parts for the hands-on tools: layout, progress, and the moment you solve one.
 import {arcs,dot,weight,white} from './logo.js'
 export const calm=matchMedia('(prefers-reduced-motion:reduce)')
-export const TOTAL=38
+export const TOTAL=39
 const KEY='uav.crew.v1'
 const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Operator'],[27,'Show Caller'],[38,'Crew Chief']]
 // Solved tools stay on this device. Nothing is written until a visitor solves one.

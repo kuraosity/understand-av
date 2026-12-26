@@ -105,11 +105,11 @@ Each term links to a guide that explains more.
 - [**General session**](/guides/conference-av/) · Production — The part of a conference where everyone meets in the main room. It usually needs the most equipment and crew.
 - [**Genlock**](/guides/video-switchers/) · Video — A shared timing signal that keeps cameras and other video gear in step. Big multi-camera shows often use it.
 - [**Gobo**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A small stencil inside a light that projects a pattern or logo. Order a custom one early.
-- [**Gooseneck microphone**](/guides/microphone-choice/) · Audio — A thin, bendable microphone often fixed to a lectern. Aim it at the speaker’s mouth.
+- [**Gooseneck microphone**](/guides/how-to-use-a-microphone/) · Audio — A thin, bendable microphone often fixed to a lectern. Aim it at the speaker’s mouth.
 - [**Green room**](/guides/venue-walkthrough/) · Production — A waiting room for speakers near the stage. A screen showing the stage helps them come out on time.
 - [**Ground lift**](/guides/di-box/) · Audio — A switch on a DI box that can stop a hum. Try it when a laptop buzzes on its charger.
 - [**Ground plan**](/guides/stage-plot/) · Production — A scale drawing of the room from above. Make sure everyone works from the same version.
-- [**Handheld microphone**](/guides/microphone-choice/) · Audio — The kind you hold, with a round metal grille. Keep it close to the mouth and pointed at it.
+- [**Handheld microphone**](/guides/how-to-use-a-microphone/) · Audio — The kind you hold, with a round metal grille. Keep it close to the mouth and pointed at it.
 - [**Haze**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A fine mist that makes light beams visible. Ask the venue about smoke detectors before you order it.
 - [**HDCP**](/guides/hdmi-vs-sdi/) · Video — Copy protection that can block some video from a screen or recorder. Test the same laptop and clip you’ll use on the day.
 - [**HDMI**](/guides/hdmi-vs-sdi/) · Video — The plug most laptops and TVs use to carry picture and sound together. It can slip out, so tape or tie the cable in place.
@@ -174,7 +174,7 @@ Each term links to a guide that explains more.
 - [**Preview**](/guides/video-switchers/) · Video — The next picture, seen only by the operator. Check it before sending it to the screen.
 - [**Program**](/guides/video-switchers/) · Video — The picture the audience sees right now. Record this output.
 - [**Projection mapping**](/guides/led-vs-projection/) · Video — Projecting onto a building or object with the picture shaped to fit it. It needs a dark space and careful setup.
-- [**Proximity effect**](/guides/microphone-choice/) · Audio — The extra bass you hear when a directional microphone gets very close. Moving back a little thins the sound out.
+- [**Proximity effect**](/guides/how-to-use-a-microphone/) · Audio — The extra bass you hear when a directional microphone gets very close. Moving back a little thins the sound out.
 - [**PTZ camera**](/guides/imag/) · Video — A camera that pans, tilts, and zooms by remote control. One operator can run several.
 - [**Public address system (PA)**](/guides/pa-system/) · Audio — The system that reinforces sound for listeners. Check speech at the outer seats.
 - [**Radio frequency (RF)**](/guides/microphone-choice/) · Audio — The radio waves that wireless microphones use. Scan for clashes once every device in the building is on.

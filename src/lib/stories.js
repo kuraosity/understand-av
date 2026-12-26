@@ -19,7 +19,7 @@ const arm=(p,side,c,d)=>{const [a,b,q,w,e,f]=ARMS[p],path=`M${a} ${b}Q${q} ${w} 
 const BROWS={soft:'M56 79C61 74 68 73 75 76M144 79C139 74 132 73 125 76',up:'M56 74C61 67 68 66 75 69M144 74C139 67 132 66 125 69',curious:'M56 80C62 77 69 77 75 80M144 71C139 63 131 62 125 67',worry:'M56 80C61 75 68 71 75 70M144 80C139 75 132 71 125 70'}
 const LIPS={smile:line('M100 129v7m0 0c-4 7-13 7-17 1m17-1c4 7 13 7 17 1',NOSE,4),grin:fill('M80 133Q100 139 120 133Q117 151 100 151T80 133Z',NOSE)+fill('M89 146Q100 139 111 146Q107 151 100 151T89 146Z',C),oh:line('M100 129v5',NOSE,4)+oval(100,141,6.5,6,NOSE),hmm:line('M100 129v7M91 137Q101 143 112 135',NOSE,4)}
 // The head, drawn on the same 200 by 200 square as the badge.
-const bearHead=({look:[a,b]=[.4,0],mouth='smile',brow='soft',eyes='open',ear=B})=>{
+const bearHead=({look:[a,b]=[.4,0],mouth='smile',brow='soft',eyes='open',ear=B,boom=true})=>{
  const see=c=>eyes==='happy'||eyes==='wink'&&c>99?line(`M${c-9} 97Q${c} 86 ${c+9} 97`,NOSE,5):eyes==='squint'?line(`M${c-9} 97Q${c} 90 ${c+9} 97`,NOSE,5):act('eye',dot(c+a*7,95+b*5,8.4,NOSE)+dot(c+a*7+2.6,92+b*5,2.7,W))
  return [48,152].map(c=>dot(c,52,23,EAR)+dot(c+(c<99?1:-1),54,12,PAW)).join('')
   +fill('M100 30c40 0 68 24 72 62l8 12-9 5 4 12-11 3c-8 24-32 40-64 40s-56-16-64-40l-11-3 4-12-9-5 8-12c4-38 32-62 72-62z',FUR)
@@ -27,7 +27,7 @@ const bearHead=({look:[a,b]=[.4,0],mouth='smile',brow='soft',eyes='open',ear=B})
   +put(`translate(${n(a*4)} ${n(b*3)})`,oval(100,126,36,28,MUZZLE),fill('M86 108h28c5 0 7 5 4 9l-12 11c-3 3-9 3-12 0l-12-11c-3-4-1-9 4-9z',NOSE),oval(94,112,6,2.4,W,'opacity=".28"'),LIPS[mouth],line(BROWS[brow],EAR,5))
   +see(68)+see(132)
   +line('M24 98C22 46 56 17 100 17s78 29 76 81',K,9)+[11,167].map(c=>rect(c,82,22,42,K,11)+rect(c+(c<99?5:10),93,7,20,ear,3.5)).join('')
-  +line('M22 122c2 24 14 33 34 35',K,5)+rect(52,150,22,13,K,6.5)}
+  +(boom?line('M22 122c2 24 14 33 34 35',K,5)+rect(52,150,22,13,K,6.5):'')}
 // He comes in three sizes. cartoon: every scene and card. close: his face fills a camera shot. file: the loose drawings the games place.
 export const BEAR={cartoon:.86,close:1.75,file:1}
 function bear({x,y,size='file',turn=1,tilt=0,left='down',right='down',light=false,k='bob',...face}){
@@ -36,7 +36,7 @@ function bear({x,y,size='file',turn=1,tilt=0,left='down',right='down',light=fals
  const [c,d,e]=light?[B,M,F]:[S,D,B]
  return put(`translate(${x} ${y}) scale(${n(s*turn)} ${s})`,oval(0,2,118,15,K,'opacity=".18"'),act(k,
   ...[-38,38].map(q=>rect(q-29,-62,58,58,d,20)+oval(q*1.12,-9,38,17,FUR)),
-  right==='think'?'':arm(right,-1,c,d),
+  right==='think'||right==='none'?'':arm(right,-1,c,d),
   fill('M-72 -118Q-68 -168 0 -168T72 -118L80 -54Q80 -34 58 -34H-58Q-80 -34 -80 -54Z',c),rect(-44,-92,88,42,d,16,'opacity=".55"'),line('M-15 -136V-108M15 -136V-108',W,5),
   arm(left,1,c,d),put(`translate(-155 -388) scale(1.55) rotate(${tilt} 100 150)`,bearHead({ear:e,...face})),right==='think'?arm(right,-1,c,d):''))}
 // ---- a loudspeaker. Plain equipment, no face. The side with the cone is the front.
@@ -367,6 +367,9 @@ const cast=(box,k)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${
 export const castArt={
  'cast-bear':cast('-210 -400 400 420',bear({x:0,y:0,look:[-.6,-.5],mouth:'smile',brow:'up',k:'still'})),
  'cast-oops':cast('-210 -400 400 420',bear({x:0,y:0,left:'cheer',right:'cheer',mouth:'oh',brow:'worry',eyes:'squint',k:'still'})),
+ // The microphone tool draws his other arm, because it moves with the mic.
+ 'cast-talk':cast('-210 -400 400 420',bear({x:0,y:0,look:[.6,.3],right:'none',boom:false,mouth:'grin',brow:'up',k:'still'})),
+ 'cast-unheard':cast('-210 -400 400 420',bear({x:0,y:0,look:[.6,.3],right:'none',boom:false,mouth:'oh',brow:'worry',k:'still'})),
  // For the video wall on the homepage. They float past now and then, and wink.
  'cast-head':cast('0 14 200 168',bearHead({look:[0,0],mouth:'smile',brow:'soft'})),
  'cast-wink':cast('0 14 200 168',bearHead({look:[0,0],mouth:'grin',brow:'up',eyes:'wink'})),
@@ -410,6 +413,7 @@ export const toolArt={
  'hdmi-vs-sdi':tile(cord('M-20 340H190',K)+rect(180,276,170,128,K,24)+rect(340,298,110,84,Y,6)+rect(340,298,110,22,O,6)+dot(600,340,64,S)+word(600,356,46,W,'or?')+cord('M1220 340H1010',S)+rect(960,302,70,76,EDGE,14)+rect(840,276,128,128,PALE,16)+[0,1,2,3].map(i=>rect(856+i*27,276,11,128,EDGE)).join('')+rect(764,292,82,96,EDGE,10)+rect(792,270,24,24,K,6)+rect(740,332,28,16,Y,6)),
  'av-glossary':tile(rect(300,130,600,440,K,26)+fill('M320 146H600V552H320Z',W)+fill('M600 146H880V552H600Z',F)+line('M600 150V550',PALE,8)+word(460,300,130,S,'A')+line('M370 372H550M370 414H550M370 456H490',P,16)+word(740,300,130,S,'V')+line('M650 372H830M650 414H830M650 456H770',P,16)+fill('M800 130H850V250L825 226L800 250Z',C)),
  'pa-system':tile(beam('M300 330L1130 180V560H420Z',W,.7)+[0,1,2].map(i=>line(`M${430+i*62} ${300-i*30}Q${480+i*70} 400 ${430+i*62} ${490+i*16}`,S,12)).join('')+spk(230,612,1.12)+chairs(560,600,5)),
+ 'how-to-use-a-microphone':tile(rect(0,64,1200,14,K)+light(300,104,-24,Y)+light(900,104,24,Y)+bear({x:560,y:640,size:'close',look:[.6,.3],right:'none',boom:false,mouth:'grin',brow:'up',k:'still'})+line('M664 424Q742 566 838 470',D,78)+line('M664 424Q742 566 838 470',S,70)+put('translate(742 398) rotate(-62) scale(1.05)',put('translate(0 262)',mic(0,0,1)))+dot(838,450,40,'#865331')+dot(838,454,19,'#b57f55')),
  'microphone-choice':tile(mic(330,600,1.35)+calm({x:640,y:618,s:.95,lid:.34,mouth:'smile',k:'still'})+headset(930,440,1)),
  feedback:tile(spk(870,612,1.25)+[0,1,2].map(i=>line(`M${700-i*62} ${330-i*34}Q${660-i*62} 440 ${700-i*62} ${550+i*14}`,C,16)).join('')+calm({x:330,y:618,s:1.12,look:[.8,0],mouth:'oh',lid:.1,k:'still'})),
  'video-switchers':tile(tv(330,70,540,250,`<svg x="330" y="70" width="540" height="250" viewBox="0 60 1200 555">${gameArt.wide}</svg>`),rect(230,450,740,170,K,26)+[0,1,2,3,4,5].map(i=>rect(266+i*114,480,98,50,i==1?C:SLATE,12)+rect(266+i*114,546,98,50,i==3?G:SLATE,12)).join('')),

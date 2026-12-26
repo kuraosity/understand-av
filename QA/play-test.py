@@ -80,6 +80,12 @@ def solve(p,slug):
             if slug=='av-glossary' and g.locator('.q').inner_text() not in known:
                 rows=p.locator('.term-list li').evaluate_all("l=>l.map(x=>[x.querySelector('strong').textContent.trim(),x.textContent])")
                 q=g.locator('.q').inner_text();known[q]=next(n for n,t in rows if q.strip('“”') in t)
+    elif slug=='how-to-use-a-microphone':
+        r=g.locator('input');near=lambda key:[r.press(key) for _ in range(30) if r.is_enabled()]
+        assert 'Too soft' in r.get_attribute('aria-valuetext');near('ArrowLeft');b('Next').click()
+        assert 'Popping' in r.get_attribute('aria-valuetext');near('ArrowRight');b('Next').click()
+        b('Handle').click();b('Next').click()
+        b('At his mouth').click();assert 'Muffled' in say.inner_text();b('Handle').click();assert 'Too soft' in say.inner_text();near('ArrowLeft')
     elif slug=='no-signal':
         for i in range(5):
             see=g.locator('.board svg').first.get_attribute('aria-label')

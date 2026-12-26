@@ -95,6 +95,11 @@ export const workshops:Record<string,[string,string,string]>={
   "Play",
   "projection-screen-size"
  ],
+ "how-to-use-a-microphone": [
+  "Microphone technique",
+  "Practice",
+  "microphone-choice"
+ ],
  "microphone-choice": [
   "Microphone selection",
   "Practice",
@@ -189,6 +194,7 @@ export const questions:Record<string,string>={
  "in-house-av": "What does the venue handle, and what is yours?",
  "led-pixel-pitch": "How many pixels is the wall, and do slides fit?",
  "led-vs-projection": "Can you get the camera out of the light?",
+ "how-to-use-a-microphone": "Can you help the back row hear the bear?",
  "microphone-choice": "Which microphone suits a moving presenter?",
  "pa-system": "Is a seat inside the speaker’s angle?",
  "projection-screen-size": "How big a screen fits under the ceiling?",

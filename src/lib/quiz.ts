@@ -2,6 +2,11 @@
 // Order: level (1 easy, 2 medium, 3 hard), question, right answer, two wrong answers, why, and an optional picture.
 type Q=[1|2|3,string,string,string,string,string,string?]
 export const quiz:Record<string,Q[]>={
+ 'how-to-use-a-microphone':[
+  [1,'Where should you point a handheld mic?','At your mouth','At the ceiling','At the audience','Most handheld mics hear best straight into the top of the grille.','how-to-use-a-microphone'],
+  [1,'What’s the best way to test a mic?','Talk the way you will on stage','Blow into it','Tap it a few times','The operator needs your voice to set the level. Taps and breath only make loud bumps.'],
+  [2,'Every P you say makes a thump. What helps?','Move the mic back a little','Hold the metal part','Talk louder','Those thumps are puffs of air. A little distance, or a slight angle, lets them miss the mic.'],
+  [2,'Why keep your hand off the metal grille?','It muffles your voice and invites feedback','It drains the battery','It mutes the mic','Covering the grille changes what the mic hears, so your voice sounds boxed in and the mic rings sooner.']],
  'microphone-choice':[
   [1,'Which microphone leaves both hands free and stays next to the mouth on every turn?','A headset','A handheld','A lectern mic','A headset moves with the head, so the voice stays even while the speaker turns.','microphone-choice'],
   [1,'What’s the fastest fix when a wireless mic goes silent on stage?','Hand over a tested spare handheld','Restart the mixer and wait a minute','Ask the speaker to stand closer','Keep one handheld switched on, tested, and within reach of the stage.'],

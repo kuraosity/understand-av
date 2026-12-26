@@ -19,6 +19,10 @@ customElements.define('audio-lab',class extends HTMLElement{
  ['Raise the main mix','Adding room level may make the problem worse. Keep the main mix down.'],
  ['Change the recorder input','The recorder has no return to the wedge in this example. Follow the monitor path.'],
  ['Reduce the monitor send','Ask the monitor operator to reduce the affected feed. Then inspect the send point and microphone position at low level.']],2],
+ 'how-to-use-a-microphone':['Help a Guest on a Panel','A guest answers a question, and the back row can’t hear. The mic is resting on their knee, pointed at the ceiling. What do you try first?',[
+ ['Turn the mic up','That lifts the room noise too, and the mic may start to ring. Bring the voice closer first.'],
+ ['Ask them to bring it to their mouth','A few inches away, pointed at the mouth. The voice gets stronger and nothing else has to change.'],
+ ['Give them a different mic','A new mic on the same knee will sound just as soft.']],1],
  'microphone-choice':['Choose for the Movement','A trainer uses both hands, turns repeatedly, and agrees to a fitting. A jacket rubs against the lavalier. Which option would you test next?',[
  ['Handheld','A handheld needs a free hand or stand. Try an option that follows the trainer during the demonstration.'],
  ['Fitted headset','The capsule moves with the head. Check comfort, placement, and speech during the turn.'],

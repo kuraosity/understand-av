@@ -23,6 +23,7 @@ export const covers:Record<string,string>={
  'led-pixel-pitch':'A close view of an LED wall showing its separate pixels',
  'led-vs-projection':'An LED wall beside a projection screen with a projector in front',
  'live-streaming':'A video camera and a laptop running a live stream at the back of a ballroom, facing the stage',
+ 'how-to-use-a-microphone':'A handheld microphone tilted on a stand beside a slim lectern microphone on a bendable neck',
  'microphone-choice':'A handheld microphone, a clip-on lavalier, and a headset microphone side by side',
  'pa-system':'A loudspeaker on a subwoofer beside a conference stage',
  'projection-screen-size':'A projection screen marked 12 feet wide and 6.75 feet high in front of a row of chairs',

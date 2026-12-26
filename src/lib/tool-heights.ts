@@ -1,6 +1,6 @@
 // Made by QA/tool-heights.py. Phone tool, phone hands-on part, desktop tool, desktop hands-on part, in pixels.
 export const toolHeights:Record<string,number[]>={
- "audio-mixers": [981, 803, 895, 713],
+ "audio-mixers": [959, 781, 895, 713],
  "av-cables": [913, 736, 769, 587],
  "av-glossary": [350, 667, 274, 500],
  "av-rfp": [1036, 0, 819, 0],
@@ -16,8 +16,9 @@ export const toolHeights:Record<string,number[]>={
  "dmx-lighting": [856, 679, 952, 770],
  "event-av-cost": [1738, 0, 1184, 0],
  "event-power": [945, 768, 767, 585],
- "feedback": [1073, 896, 870, 689],
- "hdmi-vs-sdi": [816, 639, 663, 481],
+ "feedback": [1032, 855, 816, 635],
+ "hdmi-vs-sdi": [794, 617, 663, 481],
+ "how-to-use-a-microphone": [1008, 831, 744, 562],
  "hybrid-events": [1173, 0, 989, 0],
  "imag": [822, 645, 950, 768],
  "in-house-av": [1121, 0, 769, 0],
@@ -28,7 +29,7 @@ export const toolHeights:Record<string,number[]>={
  "no-signal": [805, 627, 882, 700],
  "pa-system": [619, 0, 749, 0],
  "projection-screen-size": [800, 623, 960, 778],
- "run-of-show": [794, 617, 663, 481],
+ "run-of-show": [816, 639, 663, 481],
  "show-calling": [1061, 860, 1118, 936],
  "signal-flow": [980, 802, 620, 438],
  "slide-size": [961, 0, 845, 0],
@@ -37,5 +38,5 @@ export const toolHeights:Record<string,number[]>={
  "uplighting": [593, 0, 749, 0],
  "venue-walkthrough": [1241, 0, 938, 0],
  "video-switchers": [1051, 874, 1059, 878],
- "what-is-av": [803, 0, 581, 0]
+ "what-is-av": [827, 0, 581, 0]
 }
