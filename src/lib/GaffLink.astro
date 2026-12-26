@@ -1,5 +1,5 @@
 ---
-// The banner that leads to Gaff Roll, the tape rolling game: on the homepage and Tools, next to the one for Patch Bay.
-const {home}=Astro.props
+// Gaff Roll, the tape rolling game: a card next to Mini Golf on the homepage, Tools, and Quiz, and a banner on the Mini Golf page.
+const {banner}=Astro.props
 ---
-<a class:list={["golf-link",{home}]} href="/gaff-roll/"><img src="/gaff-roll-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div>{home?<h2>Let It Roll: Play Gaff Roll</h2>:<b>Let It Roll: Play Gaff Roll</b>}<span>Launch a runaway roll of tape and smash through a free 3D load-in.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+{banner?<a class="golf-link" href="/gaff-roll/"><img src="/gaff-roll-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Gaff Roll Next</b><span>Launch a runaway roll of tape and smash through load-in.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>:<a class="golf-link game" href="/gaff-roll/"><span class="game-pic"><img src="/gaff-roll-cover.webp" width="1280" height="720" alt="" loading="lazy"/></span><div><h3>Gaff Roll</h3><span>Launch a runaway roll of tape and smash through load-in.</span></div><b class="game-go" data-game="gaff">Play</b></a>}

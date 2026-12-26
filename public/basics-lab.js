@@ -25,7 +25,7 @@ customElements.define('basics-lab',class extends HTMLElement{
  else delete li.dataset.letter
  }
  for(const a of bar?.children||[]){const first=entries.find(li=>li.id[5].toUpperCase()===a.textContent&&(!looking||!li.hidden));a.toggleAttribute('data-off',!first);if(first)a.href='#'+first.id;else a.removeAttribute('href');if(!looking&&a.textContent===at)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}
- this.querySelector('output').textContent=total?looking?total+' of '+entries.length+' terms':entries.length+' terms. Pick a letter or search.':'No matches. Try another term or clear the filters.'
+ this.querySelector('output').textContent=total?looking?total+(total===1?' match':' matches'):'Pick a letter or search.':'No matches. Try another term or clear the filters.'
  }
  this.oninput=this.onchange=refresh
  this.querySelector('button').onclick=()=>{query.value='';dept.selectedIndex=0;refresh();query.focus()}

@@ -42,7 +42,7 @@ export const words:Record<string,string>={
 // Titles for Google. The guide keeps its own heading, and pages without an entry use that heading in both places.
 export const searchTitles:Record<string,string>={
 'audio-mixers':'Digital vs. Analog Mixers: What’s the Difference?',
-'av-glossary':'AV Glossary: 130+ Live Event Terms Explained',
+'av-glossary':'AV Glossary: Live Event Terms Explained',
 'av-rfp':'How to Write an AV RFP (Free Word Template)',
 'av-technician':'What Does an AV Technician Do at an Event?',
 'breakout-rooms':'Breakout Room Staffing: How Many AV Techs?',

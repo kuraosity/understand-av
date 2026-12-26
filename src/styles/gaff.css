@@ -1,11 +1,17 @@
 /* Gaff Roll shares the game page and banner styles in golf.css. These are the parts it adds. */
-.games{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:64px 0 0}
-.games.home{margin:24px 0 56px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.games-more{margin:64px 0 0}
+main .games-more .hp-head :is(h2,p){grid-column:1;margin:0;max-width:none}
+.game div span{text-wrap:balance}
 main .games .golf-link{grid-template-columns:1fr auto;align-content:start;gap:16px 20px;margin:0;padding:16px 16px 22px}
-.games .golf-link img{grid-column:1/-1}
+.game-pic{grid-column:1/-1;display:block;overflow:hidden;border-radius:10px}
+.game-pic img{transition:scale .4s}
 .games .golf-link>div{padding-left:6px}
-.games .golf-link svg{margin-right:6px}
-.games .golf-link :is(b,h2){font-size:24px}
+main .games .game h3{margin:0;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
+main .games .game-go{align-self:center;margin-right:6px;padding:12px 26px;border-radius:100px;background:var(--signal);color:var(--white);font-size:17px;font-weight:600;line-height:1.3;letter-spacing:0;white-space:nowrap;box-shadow:0 4px 0 var(--deep)}
+main .games .golf-link:hover .game-go{background:var(--deep)}
+main .games .golf-link:active .game-go{translate:0 3px;box-shadow:0 1px 0 var(--deep)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.game:hover .game-pic img{scale:1.04}}
 /* In full screen, a slim bar above the game leads back to the page. */
 .gaff-top{display:none}
 .golf-stage:fullscreen .gaff-top{display:flex;align-items:center;height:48px;padding:0 12px;background:var(--night)}
@@ -13,7 +19,8 @@ main .gaff-top button{display:inline-flex;align-items:center;min-height:36px;pad
 main .gaff-top button:hover{background:#ffffff1f}
 .golf-stage:fullscreen .gaff-top+iframe{height:calc(100% - 48px)}
 @media(max-width:759px){
- .games,.games.home{grid-template-columns:1fr;gap:16px;margin-top:44px}
- .games.home{margin-top:20px}
+ .games{grid-template-columns:1fr;gap:16px}
+ .games-more{margin-top:44px}
+ main .games .game-go{margin:0 6px 4px;text-align:center}
  main .games .golf-link{grid-template-columns:1fr;gap:14px;padding:12px 12px 18px}
 }

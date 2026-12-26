@@ -18,6 +18,6 @@ const c=await b.newContext({javaScriptEnabled:false}),q=await c.newPage();await 
 // Glossary: one letter at a time, search looks everywhere, and a link to a word shows it.
 const g=await b.newPage(),shown=()=>g.locator('.term-list li:visible').count();await g.goto(U+'/guides/av-glossary/');const a=await shown(),all=await g.locator('.term-list li').count();ok(a>0&&a<20,'one letter '+a)
 await g.locator('.letters a',{hasText:'S'}).click();ok((await g.locator('.term-list li:visible').first().getAttribute('id')).startsWith('term-s'),'letter S')
-await g.locator('basics-lab input').fill('monitor');ok(await shown()>1,'search '+await shown());await g.locator('basics-lab button').first().click();ok(await shown()<30,'clear')
+await g.locator('basics-lab input').fill('monitor');ok(await shown()>1,'search '+await shown());await g.locator('basics-lab button').first().click();ok(await shown()<40,'clear')
 await g.goto('about:blank');await g.goto(U+'/guides/av-glossary/#term-xlr');await g.waitForTimeout(500);ok(await g.locator('#term-xlr').isVisible()&&await g.evaluate(()=>{const y=document.getElementById('term-xlr').getBoundingClientRect().top;return y>40&&y<500}),'word link');console.log(all+' terms, '+n+' pages')
 await b.close();console.log(bad?bad+' failed':'rows passed');process.exit(bad?1:0)})()

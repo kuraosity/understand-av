@@ -21,6 +21,19 @@ for = "/gaff-roll/play/*"
   [headers.values]
   X-Robots-Tag = "noindex"
 
+# Mini golf started as one course, Patch Bay. Its old addresses lead to the page and the game with every course.
+[[redirects]]
+from = "/patch-bay/"
+to = "/mini-golf/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/patch-bay/play/"
+to = "/mini-golf/play/"
+status = 301
+force = true
+
 [[redirects]]
 from = "/guides/"
 to = "/articles/"

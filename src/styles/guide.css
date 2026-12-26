@@ -164,3 +164,10 @@ main .more small{display:block;margin-bottom:3px;font-size:14px;font-weight:450;
 .reading .plugs p{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;margin:0 0 6px;font-size:16px;line-height:1.45}
 .reading .plugs b{color:var(--slate);font-weight:600;font-size:15px;line-height:1.55}
 @media(max-width:560px){.reading .plugs{grid-template-columns:1fr;gap:14px}}
+
+/* Small drawings beside glossary terms. */
+.term-art{float:right;width:84px;height:56px;margin:2px 0 6px 16px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.term-art .f{fill:var(--mist)}
+.term-art .b{fill:var(--signal)}
+.term-art .w{fill:var(--white)}
+.term-art .n{fill:none}

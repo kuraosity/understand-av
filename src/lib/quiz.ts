@@ -176,5 +176,7 @@ export const quiz:Record<string,Q[]>={
  'av-glossary':[
   [2,'On a quote, what does FOH usually mean?','The control position in the audience area','The lobby and the ticket desk','The first row of seats','It can also mean the mix sent to the audience, so ask which one.'],
   [1,'What does “strike” mean at the end of a show?','Take everything down','Turn everything up','Run it all again','Check when the last case must leave the building.'],
+  [2,'You hear “house left.” Whose left is it?','The audience’s, facing the stage','The presenter’s, facing the audience','The camera operator’s','House left is the same side as stage right.'],
+  [1,'What is a “hot mic”?','A microphone that’s on','A microphone that needs new batteries','A microphone too close to a light','Mute it before the person leaves the stage.'],
   [2,'Which connector is on most microphone cables?','XLR','HDMI','BNC','It’s round, has three pins, and locks in place.']]
 }

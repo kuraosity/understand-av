@@ -1,3 +1,13 @@
+# 2.6.0 | Release 24 | Code Batch 11A | December 26, 2026
+
+The glossary grows from 145 terms to 222, with 25 new lighting terms, 20 audio, 20 video, and 12 production. Each has a plain meaning, a tip, and a link to a guide. Twenty-four terms have a small drawing (src/lib/term-art.ts). A new table, Words People Mix Up, compares ten pairs. The introduction is shorter, so the search box sits higher on the page. HDMI and SDI have clearer meanings. Two new quiz questions. Visitors no longer see the total number of terms.
+
+Gaff Roll is updated to its maker’s latest version, with new skies and scenery, clearer scores, a streak counter, and new result cards. Saved progress carries over.
+
+Patch Bay is now part of AV Mini Golf, with two new courses, Dry Run and White Balance: 54 holes in all. The game moves to /mini-golf/, the old Patch Bay addresses lead there, and saved scores carry over.
+
+The games have their own section on the homepage, Take a Break, with a Play button on each card. The button says Keep Playing when the device has saved progress (public/games.js). Tools and Quiz show the same section, and each game’s page links to the other game. The sample questions on the Quiz page line up with their arrows again.
+
 # 2.5.0 | Release 23 | Code Batch 10A | December 26, 2026
 
 Three guides rewritten in plainer words. What Is AV? has six sections instead of 11, covers sound, video, and lighting in turn, and links each one to the guides that go further. How Does a PA System Work? and Stage Lighting for Speakers and Panels have seven sections each instead of 13 and 14. The PA guide now names every kind of speaker, compares line arrays with regular speakers, and explains front of house, gain, fader, and master. The lighting guide names the common lights and gear, and lights one speaker and then a panel.

@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read=f=>fs.readFileSync(f,'utf8')
-// The games fill the window and have their own markup. Their pages on the site, /patch-bay/ and /gaff-roll/, are checked like the rest.
-const files=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&!/^(patch-bay|gaff-roll)\/play\/index\.html$/.test(f)).sort()
+// The games fill the window and have their own markup. Their pages on the site, /mini-golf/ and /gaff-roll/, are checked like the rest.
+const files=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&!/^(mini-golf|patch-bay|gaff-roll)\/play\/index\.html$/.test(f)).sort()
 const production=process.env.CONTEXT==='production'&&process.env.PUBLIC_LAUNCH!=='no'
 const cmp=production&&process.env.UAV_GOOGLE_CMP==='enabled'
 const analytics=production&&process.env.UAV_ANALYTICS!=='disabled'

@@ -1,18 +1,20 @@
-// Run: node patch-bay-test.mjs public/patch-bay/play/index.html 7   (7 is the hole to test, 1 to 18. Leave it out to test them all.)
+// Run: node QA/golf-test.mjs public/mini-golf/play/index.html dry-run 7   (7 is the hole to test, 1 to 18. Leave it out to test them all. The courses are patch-bay and dry-run and white-balance.)
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const FILES={},ART={},game=fs.readFileSync(process.argv[2],'utf8').match(/<script id="game">([\s\S]*?)<.script>/)[1];new Function('FILES','ART',game)(FILES,ART)
-const P=FILES.physics({}),{PLACES}=FILES.map({chart:{}}),H=FILES.holes({physics:P}),{HOLES,PORTS,FACE}=H
+const id=process.argv[3],P=FILES.physics({}),{PLACES}=FILES[id+'/map']({chart:{}}),H=FILES[id+'/holes']({physics:P}),{HOLES,PORTS,FACE}=H
 P.use(H)
 for(const h of HOLES){const p=PLACES[h.no-1];assert.deepEqual([p.key,p.name,p.par],[h.key,h.name,h.par],'map and holes agree on '+h.name)}
 assert.equal(PLACES.filter(p=>p.key).length,HOLES.length)
-const only=+process.argv[3]
+const only=+process.argv[4]
 let rnd=1;const r=()=>(rnd=rnd*16807%2147483647)/2147483647,bell=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(6.2832*r())
-const inside=(h,x,z)=>h.land&&Math.abs(x)<3.5&&Math.abs(z)<2.6||h.course.some(({pts})=>{let c=false;pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];if((p[1]>z)!==(q[1]>z)&&x<(q[0]-p[0])*(z-p[1])/(q[1]-p[1])+p[0])c=!c});return c})
+const inside=(h,x,z)=>h.land&&Math.abs(x)<3.5&&Math.abs(z)<2.7||h.course.some(({pts})=>{let c=false;pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];if((p[1]>z)!==(q[1]>z)&&x<(q[0]-p[0])*(z-p[1])/(q[1]-p[1])+p[0])c=!c});return c})
 function run(b,h,right,tap=h.loop?.best){
  for(let i=0;i<240*60;i++){const e=P.step(b,h);if(e?.type==='port'){P.leavePort(b,e.port,e.port===right,e.speed,e.angle);b.port=e.port}else if(e&&(e.type==='cup'||e.type==='stop'))return e.type;else if(e?.type==='hop')P.leavePit(b,h,e);else if(e?.type==='splash'){P.rescue(b,h);run.wet++;return 'splash'}if(b.loop===1&&P.speed(b)>=tap)P.mute(b)}
  throw Error('ball never stopped')
 }
+// On ice and powder, players read the dots: this is the pull that rolls a distance over the ground along the line.
+const pull=(h,b,a,d)=>{if(!h.ice&&!h.fade)return d;const open={...h,walls:[],rails:0,slides:null,knock:0,doors:[],posts:[],buttons:[],mark:null,tiles:null,cases:h.cases&&[],cup:[1e3,1e3]};let lo=0,hi=P.FAR;for(let i=0;i<9;i++){const m=(lo+hi)/2,g=P.newBall(h,b.t);g.x=b.x;g.z=b.z;P.putt(g,a,m);for(let k=0;k<9e3&&g.moving;k++)P.step(g,open);if(Math.hypot(g.x-b.x,g.z-b.z)<d)lo=m;else hi=m}return hi}
 HOLES.forEach((h,n)=>{
  if(only&&only!==n+1)return
  console.log(`\n${n+1}. ${h.name}, par ${h.par}`)
@@ -39,7 +41,8 @@ HOLES.forEach((h,n)=>{
     s++;const t=h.goal(b,right),cup=t[0]===h.cup[0]&&t[1]===h.cup[1],d=Math.hypot(t[0]-b.x,t[1]-b.z),port=h.ports&&b.x<0&&b.z<1.5
     // Three players in four watch the dots and wait while they show a splash.
     if(h.key==='ratio'&&r()<.75)for(let w=0;w<90&&P.preview(b,Math.atan2(t[1]-b.z,t[0]-b.x),d+.2,h).end==='splash';w++)if(P.wait(b,h,1/30)?.type==='splash')P.rescue(b,h)
-    P.putt(b,Math.atan2(t[1]-b.z,t[0]-b.x)+bell()*deg*Math.PI/180,(d+(cup?.4:port?2:h.rooms.length?1.2:h.rise?.2+3.6*Math.max(0,h.rise(t[0],t[1],b)-h.rise(b.x,b.z,b)):.2))*Math.max(.1,1+bell()*off));end=run(b,h,right,h.loop&&h.loop.best+bell()*off*7)
+    if(h.ready&&r()<.75)for(let w=0;w<400&&!h.ready(b);w++)P.wait(b,h,1/30) // and most wait for a green light
+    const line=Math.atan2(t[1]-b.z,t[0]-b.x);P.putt(b,line+bell()*deg*Math.PI/180,pull(h,b,line,d+(cup?.4:port?2:h.rooms.length?1.2:h.rise&&!h.ice?.2+3.6*Math.max(0,h.rise(t[0],t[1],b)-h.rise(b.x,b.z,b)):.2))*Math.max(.1,1+bell()*off));end=run(b,h,right,h.loop&&h.loop.best+bell()*off*7)
     if(end!=='cup')for(let w=r()*100;w>0;w--)if(P.wait(b,h,1/30)?.type==='splash')P.rescue(b,h);else if(b.moving){end=run(b,h,right);if(end==='cup')break}
    }while(end!=='cup'&&s<30)
    total+=s;spread[Math.min(s,9)]=(spread[Math.min(s,9)]||0)+1}
