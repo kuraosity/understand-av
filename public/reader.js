@@ -45,7 +45,7 @@
     'stage-plot':'Stand in the room and point to stage left. Then switch to the stage view. Were you right?',
     'uplighting':'Switch to the dark curtain. Can extra lights make up for the surface?',
     'stage-lighting':'Turn on only the back light, then only the front. What does each one add?',
-    'paths':'Switch between the room and the remote guest. Check where the two audio paths diverge.',
+    'paths':'Switch between the room and the remote guest. See where the two sound paths split.',
     'terms':'Search by abbreviation or select a department. Clear goes back to one letter at a time.',
     'conference-av':'Use the list during your room walk. Print the page before leaving to retain your checks.',
     'run-of-show':'Compare the calls. Decide what the audience should see while the crew confirms readiness.',

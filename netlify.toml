@@ -15,6 +15,12 @@ for = "/search-index.json"
   [headers.values]
   X-Robots-Tag = "noindex"
 
+# The full-window game. Search engines should show its page, /gaff-roll/, instead.
+[[headers]]
+for = "/gaff-roll/play/*"
+  [headers.values]
+  X-Robots-Tag = "noindex"
+
 [[redirects]]
 from = "/guides/"
 to = "/articles/"

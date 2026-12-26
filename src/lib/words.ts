@@ -26,18 +26,18 @@ export const words:Record<string,string>={
 'microphone-choice':'mic mics lav lapel lavalier handheld headset wireless clip on tie panel q&a',
 'no-signal':'black screen blank dark tv projector laptop wont connect not working hdmi input source duplicate extend mirror display adapter dongle troubleshooting no picture',
 'av-cables':'cable cables plug plugs connector connectors cord cords jack jacks adapter xlr rca speakon trs usb-c usb displayport aux headphone ethernet identify types',
-'pa-system':'public address loudspeaker loudspeakers sound system amplifier amp coverage back row cannot hear',
+'pa-system':'public address loudspeaker loudspeakers sound system amplifier amp coverage back row cannot hear subwoofer monitor wedge front fill delay speaker line array foh front of house gain fader master sound check',
 'projection-screen-size':'projector tv display screen how big large ceiling height view back row',
 'run-of-show':'ros rundown cue sheet show flow schedule timeline template timing script',
 'show-calling':'headset comms intercom clearcom clear-com standby go stage manager radio walkie cue call',
 'signal-flow':'diagram drawing schematic routing no picture no sound troubleshooting patch',
 'slide-size':'powerpoint keynote slides black bars stretched cropped aspect ratio widescreen 16:9 4:3 format',
-'stage-lighting':'spotlight spotlights lights key light front light back light side light shadow shadows dark face lectern podium',
+'stage-lighting':'spotlight spotlights lights key light front light back light side light shadow shadows dark face lectern podium fill light wash gobo haze truss house lights dimmer cue spill',
 'stage-plot':'stage left stage right upstage downstage input list drawing layout band diagram',
 'uplighting':'uplights uplight wedding wall wash color ballroom decor reception how many',
 'venue-walkthrough':'site visit site survey loading dock elevator load in ceiling walk through checklist',
 'video-switchers':'switcher vision mixer program preview cut fade dissolve atem multiview camera switching',
-'what-is-av':'av mean av stand for audiovisual audio visual meaning beginner basics introduction start here new'
+'what-is-av':'av mean av stand for audiovisual audio visual meaning beginner basics introduction start here new crew jobs setup load in strike'
 }
 // Titles for Google. The guide keeps its own heading, and pages without an entry use that heading in both places.
 export const searchTitles:Record<string,string>={

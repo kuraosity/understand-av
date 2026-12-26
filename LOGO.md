@@ -36,6 +36,8 @@ Don't redraw it, drop the dot, change its color, add a ring, or stretch it.
 | Where people see it | File that draws it |
 | --- | --- |
 | Patch Bay mini golf: the title screen, hole sign, flags, and ball | `public/patch-bay/play/index.html`. The game carries its own copies |
+| Gaff Roll: the start screen, the tab icon, and signs and screens in the shows | `public/gaff-roll/play/index.html`. The game carries its own copies |
+| Gaff Roll cover picture, partly behind the tape | `public/gaff-roll-cover.webp`, taken from the game’s start screen |
 
 ## Needs Rendering Again
 
@@ -44,6 +46,7 @@ Rendered with Blender from `art/rooms.py`, `art/covers.py`, `art/scene.py`, and 
 - Guide and topic pictures: `public/av-rfp-cover.webp`, `public/compare-av-quotes-cover.webp`, `public/conference-av-cover.webp`, `public/conference-av-equipment-checklist-cover.webp`, `public/event-av-cost-cover.webp`, `public/event-planning.webp`, `public/hybrid-events-cover.webp`, `public/imag-cover.webp`, `public/in-house-av-cover.webp`, `public/live-streaming-cover.webp`, `public/pa-system-cover.webp`, `public/run-of-show-cover.webp`, `public/what-is-av-cover.webp`
 - Their small versions: `public/av-rfp-card.webp`, `public/compare-av-quotes-card.webp`, `public/conference-av-card.webp`, `public/conference-av-equipment-checklist-card.webp`, `public/event-av-cost-card.webp`, `public/event-planning-thumb.webp`, `public/hybrid-events-card.webp`, `public/imag-card.webp`, `public/in-house-av-card.webp`, `public/live-streaming-card.webp`, `public/pa-system-card.webp`, `public/run-of-show-card.webp`, `public/what-is-av-card.webp`
 - Stage pictures: `public/home-house.webp`, `public/home-phone.webp`, `public/home-show.webp`, `public/home-still.webp`, `public/play-show.webp`, `public/stage-house.webp`, `public/stage-show.webp`
+- Inside a guide, from `art/guides.py`: `public/av-room.webp`, `public/pa-parts.webp`
 
 ## Needs a New Screenshot
 

@@ -1,0 +1,19 @@
+/* Gaff Roll shares the game page and banner styles in golf.css. These are the parts it adds. */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:64px 0 0}
+.games.home{margin:24px 0 56px}
+main .games .golf-link{grid-template-columns:1fr auto;align-content:start;gap:16px 20px;margin:0;padding:16px 16px 22px}
+.games .golf-link img{grid-column:1/-1}
+.games .golf-link>div{padding-left:6px}
+.games .golf-link svg{margin-right:6px}
+.games .golf-link :is(b,h2){font-size:24px}
+/* In full screen, a slim bar above the game leads back to the page. */
+.gaff-top{display:none}
+.golf-stage:fullscreen .gaff-top{display:flex;align-items:center;height:48px;padding:0 12px;background:var(--night)}
+main .gaff-top button{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;line-height:1;border:1px solid #ffffff59;border-radius:100px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+main .gaff-top button:hover{background:#ffffff1f}
+.golf-stage:fullscreen .gaff-top+iframe{height:calc(100% - 48px)}
+@media(max-width:759px){
+ .games,.games.home{grid-template-columns:1fr;gap:16px;margin-top:44px}
+ .games.home{margin-top:20px}
+ main .games .golf-link{grid-template-columns:1fr;gap:14px;padding:12px 12px 18px}
+}

@@ -14,7 +14,7 @@ await Promise.all([0,1,2,3].map(async()=>{let job;while(job=jobs.shift()){const 
   const id=await p.locator('details.row h2').last().getAttribute('id');await p.goto('about:blank');await p.goto(U+u+'#'+id);await p.waitForTimeout(500)
   const at=await p.evaluate(id=>{const h=document.getElementById(id);return {open:h.closest('details.row').open,y:h.getBoundingClientRect().top,end:innerHeight+scrollY>=document.documentElement.scrollHeight-4}},id);ok(at.open&&at.y>0&&(at.y<260||at.end&&at.y<900),T('link lands '+JSON.stringify(at)))
  }n++;await p.close()}}))
-const c=await b.newContext({javaScriptEnabled:false}),q=await c.newPage();await q.goto(U+'/guides/stage-lighting/');ok(await q.locator('details.row:visible').count()===13,'without scripts');await q.locator('details.row>summary').last().click();await q.waitForTimeout(400);ok(await q.locator('.row-in').last().isVisible(),'opens without scripts')
+const c=await b.newContext({javaScriptEnabled:false}),q=await c.newPage();await q.goto(U+'/guides/av-technician/');ok(await q.locator('details.row:visible').count()===11,'without scripts');await q.locator('details.row>summary').last().click();await q.waitForTimeout(400);ok(await q.locator('.row-in').last().isVisible(),'opens without scripts')
 // Glossary: one letter at a time, search looks everywhere, and a link to a word shows it.
 const g=await b.newPage(),shown=()=>g.locator('.term-list li:visible').count();await g.goto(U+'/guides/av-glossary/');const a=await shown(),all=await g.locator('.term-list li').count();ok(a>0&&a<20,'one letter '+a)
 await g.locator('.letters a',{hasText:'S'}).click();ok((await g.locator('.term-list li:visible').first().getAttribute('id')).startsWith('term-s'),'letter S')

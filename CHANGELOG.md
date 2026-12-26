@@ -1,3 +1,13 @@
+# 2.5.0 | Release 23 | Code Batch 10A | December 26, 2026
+
+Three guides rewritten in plainer words. What Is AV? has six sections instead of 11, covers sound, video, and lighting in turn, and links each one to the guides that go further. How Does a PA System Work? and Stage Lighting for Speakers and Panels have seven sections each instead of 13 and 14. The PA guide now names every kind of speaker, compares line arrays with regular speakers, and explains front of house, gain, fader, and master. The lighting guide names the common lights and gear, and lights one speaker and then a panel.
+
+Each guide has a new picture: a small event with its six main parts numbered (public/av-room.webp), a room with every kind of speaker numbered (public/pa-parts.webp), and one lectern under front, side, back, and all three lights (public/lit-*.webp). They come from art/guides.py. The numbers are page text over the picture, so they stay readable on phones.
+
+Nine new quiz questions. Sixteen glossary terms now lead to the section that explains the word. Links to the old sections open the section that covers the same idea. Tables with two columns fit a phone without sliding sideways.
+
+Gaff Roll, our second full game: launch a roll of tape through four shows, smash the gear, and spend coins on upgrades. It has its own page at /gaff-roll/, opens in place on computers, and fills the screen on phones and tablets. In full screen on a computer, a slim bar above the game leads back to the page. The homepage and Tools page show both games side by side. It is linked from the footer and search, with notes on the privacy and cookies pages. The game file is exactly as its maker sent it. Patch Bay is unchanged.
+
 # 2.4.0 | Release 22 | Code Batch 9A | December 25, 2026
 
 Patch Bay is easier to find and nicer to play. The homepage has a banner for it (src/lib/GolfLink.astro, shared with the Tools and Quiz pages). Every full-window view of the game has a Back to Website button: on the title screen, in the top bar during play, and on the result. In full screen on a computer, it returns to the page and the game carries on.

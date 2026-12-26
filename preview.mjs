@@ -2,7 +2,7 @@ import fs from 'node:fs'
 const pages={},titles={}
 let shell=''
 const safeJson=x=>JSON.stringify(x).replace(/</g,'\\u003c')
-for(const file of fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&f!=='patch-bay/play/index.html')){
+for(const file of fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&!/^(patch-bay|gaff-roll)\/play\/index\.html$/.test(f))){
  const html=fs.readFileSync('dist/'+file,'utf8')
  if(file==='index.html')shell=html.split(/<body[^>]*>/)[0].replace(/<script[^>]*src="\/(?:choices|search|reader|fit-lab)\.js"[^>]*><\/script>/g,'')
  const path='/'+file.replace('index.html','')

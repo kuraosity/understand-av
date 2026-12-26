@@ -13,6 +13,7 @@ export function GET(){
   ['/tools/','AV Tools and Calculators','Every hands-on tool, 3D room, and calculator.','tool games game play interactive simulator calculator calculators 3d'],
   ['/quiz/','The AV Quiz','Ten quick questions on sound, video, and lighting.','test trivia questions game score'],
   ['/patch-bay/','Patch Bay Mini Golf','Eighteen holes of free mini golf built from AV gear.','game games golf putt putt putting play fun minigolf 3d bear'],
+  ['/gaff-roll/','Gaff Roll','Launch a runaway roll of tape and smash through a 3D load-in.','game games gaff gaffer tape roll rolling smash play fun arcade 3d load in'],
   ['/downloads/','Free AV Downloads','Templates and checklists you can type in and print.','download template templates pdf excel word spreadsheet printable form forms checklist file files free'],
   ['/contact/','Contact Us','Ask a question or report a problem.','email message help support question correction'],
   ['/about/','About Understand AV','Who publishes this site and why.','who author company kuraosity'],

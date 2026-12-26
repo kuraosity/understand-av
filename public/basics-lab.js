@@ -36,9 +36,9 @@ customElements.define('basics-lab',class extends HTMLElement{
  refresh();land();return
  }
  const paths=[
- ['Room speakers','Laptop audio','Mixer','Room speakers','Play the clip and listen from the back row. Check the playback channel if the trainer’s microphone works but the clip is silent.'],
+ ['Room speakers','Laptop audio','Mixer','Room speakers','Play the clip and listen from the back row. Check the playback channel if the presenter’s microphone works but the clip is silent.'],
  ['Audience screen','Slide deck','Video switcher','Audience screen','Show a slide with numbered corners. If one is missing, check the picture framing before editing the deck.'],
- ['Remote guest','Laptop audio','Call audio share','Guest headphones','Ask the guest to repeat a phrase from the clip. If only the trainer is audible, check the computer audio sharing option.'],
+ ['Remote guest','Laptop audio','Call audio share','Guest headphones','Ask the guest to repeat a phrase from the clip. If only the presenter is audible, check the computer audio sharing option.'],
  ['Recording','Speech and clip','Recording mix','Saved audio track','Play the recorded file through headphones. Confirm that you hear both the question and the reply.']]
  this.innerHTML='<small>Signal path explorer</small><label>Who needs the signal?<select>'+paths.map(([name])=>'<option>'+name+'</option>').join('')+'</select></label><output aria-live="polite"></output>'
  const select=this.querySelector('select')

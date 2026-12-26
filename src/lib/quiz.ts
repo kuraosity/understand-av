@@ -17,7 +17,10 @@ export const quiz:Record<string,Q[]>={
   [2,'What does a delay speaker do?','Helps the back of a long room hear clearly','Records the show a few seconds late','Adds an echo to the music as an effect','It sits partway down the room, so the front doesn’t have to be too loud.'],
   [3,'About how long does sound take to travel 60 feet?','53 milliseconds','5 seconds','Less than 1 millisecond','Sound covers close to one foot each millisecond, so far speakers are timed to match.'],
   [2,'Walk-in music plays, but the lectern mic is silent. What does that tell you?','The speakers are working','The speakers are broken','The power is off','One source gets through, so check the lectern channel before you touch the main level.'],
-  [2,'What are front fills?','Small speakers for the first rows','Lights along the edge of the stage','Large speakers for the low notes','The main speakers often miss the first rows. Front fills cover them.']],
+  [2,'What are front fills?','Small speakers for the first rows','Lights along the edge of the stage','Large speakers for the low notes','The main speakers often miss the first rows. Front fills cover them.'],
+  [1,'A singer can’t hear themselves on stage. Which speaker helps?','A monitor','A subwoofer','A delay speaker','Monitors point at the people on stage. The others point at the audience.'],
+  [2,'A voice sounds rough, even when it’s quiet. What do you turn down?','The gain','The master','The house music','Too much gain makes the sound rough as it enters the mixer. The master only makes the rough sound quieter.'],
+  [3,'Why would a big hall use a line array?','More of the sound reaches the back rows','The sound travels through the air faster','It works well under a low ceiling','A line array sends sound in a wide, flat shape, so less of it hits the ceiling.']],
  'audio-mixers':[
   [1,'What can a digital mixer do that a simple analog mixer can’t?','Save a whole setup and recall it','Make a quiet microphone louder','Accept more than one microphone','Saved scenes help when sessions change all day.','audio-mixers'],
   [2,'A musician’s monitor should stay steady when the room is turned down. Which send do you use?','Pre-fader','Post-fader','No send at all','A pre-fader send takes its copy before the channel fader, so moving the fader doesn’t change it.'],
@@ -69,7 +72,10 @@ export const quiz:Record<string,Q[]>={
   [1,'Which light do you set first?','Front light','Back light','Side light','Front light shows the face, and that’s what the audience came to see.','stage-lighting'],
   [2,'What does back light do?','Separates the speaker from the background','Helps the back row see the screen','Makes the speaker’s notes easier to read','It puts a thin bright edge on the shoulders and hair.'],
   [2,'A light is too high. What do you see?','Shadows under the eyes','A shadow on the ceiling','A bright patch on the floor','If it’s too low, it shines in the speaker’s eyes.'],
-  [2,'What’s a common starting angle for front light?','About 45 degrees up and to the side','Straight up from the front of the stage','Directly overhead, pointing down','Start there, then adjust for the ceiling, the screen, and the cameras.']],
+  [2,'What’s a common starting angle for front light?','About 45 degrees up and to the side','Straight up from the front of the stage','Directly overhead, pointing down','Start there, then adjust for the ceiling, the screen, and the cameras.'],
+  [1,'What’s a gobo?','A stencil that projects a pattern','A clamp that holds a light','A switch for the room lights','It sits inside the light, so the beam makes a shape or a logo.'],
+  [2,'What does haze do on a stage?','Makes the light beams easy to see','Keeps the lights from overheating','Makes the screen look brighter','It’s a fine mist. Ask the venue about smoke detectors first.'],
+  [2,'Stage light is landing on the screen. What’s that called?','Spill','Fill light','A wash','Spill makes slides look faded. Move the light or trim its beam.']],
  'dmx-lighting':[
   [1,'What does DMX do?','Controls lights','Carries microphone sound','Measures how bright a room is','A controller sends each light values for brightness, color, and movement.','dmx-lighting'],
   [2,'How many channels are in one DMX universe?','512','100','1,080','Every light uses some of them, so count before you add more.'],
@@ -163,7 +169,10 @@ export const quiz:Record<string,Q[]>={
  'what-is-av':[
   [1,'What does AV stand for?','Audiovisual','All venues','Active video','It covers the systems that help people hear, see, and join in.','what-is-av'],
   [1,'Every AV system has a source, a control, and what else?','A destination','A sponsor','A stage','A speaker, a screen, and a stream are all destinations.'],
-  [2,'Which report helps a technician most?','“The clip moves, but there’s no sound”','“The AV is broken again, please hurry”','“Something is wrong with the video”','Say what works and what doesn’t.']],
+  [2,'Which report helps a technician most?','“The clip moves, but there’s no sound”','“The AV is broken again, please hurry”','“Something is wrong with the video”','Say what works and what doesn’t.'],
+  [1,'What does an audio mixer do?','Sets how loud each sound is','Chooses the picture on the screen','Turns the stage lights on and off','Every microphone and laptop goes through it on the way to the speakers.'],
+  [2,'Two laptops share one big screen. What picks which one the audience sees?','A video switcher','An audio mixer','A lighting desk','The operator can change the picture without unplugging anything.'],
+  [1,'What does a show caller do?','Tells the crew when to go','Announces the speakers on stage','Phones the venue before the event','One voice gives every cue, so the crew moves together.']],
  'av-glossary':[
   [2,'On a quote, what does FOH usually mean?','The control position in the audience area','The lobby and the ticket desk','The first row of seats','It can also mean the mix sent to the audience, so ask which one.'],
   [1,'What does “strike” mean at the end of a show?','Take everything down','Turn everything up','Run it all again','Check when the last case must leave the building.'],

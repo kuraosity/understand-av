@@ -1,0 +1,5 @@
+---
+// The banner that leads to Gaff Roll, the tape rolling game: on the homepage and Tools, next to the one for Patch Bay.
+const {home}=Astro.props
+---
+<a class:list={["golf-link",{home}]} href="/gaff-roll/"><img src="/gaff-roll-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div>{home?<h2>Let It Roll: Play Gaff Roll</h2>:<b>Let It Roll: Play Gaff Roll</b>}<span>Launch a runaway roll of tape and smash through a free 3D load-in.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>

@@ -53,6 +53,18 @@
 .steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;margin-bottom:10px;border-radius:100px;background:var(--signal);color:var(--white);font-size:14px;font-weight:650}
 .steps b{display:block;color:var(--ink);font-size:16px}
 .tip{margin:26px 0!important;padding:18px 22px;border-radius:14px;background:var(--mist);font-size:18px;line-height:1.5!important;color:var(--ink)!important}
+/* A room picture with numbered parts, and one subject shown several ways */
+.numbered{margin:28px 0 34px}
+.numbered .shot{position:relative;display:block}
+.numbered img,.looks img{display:block;width:100%;height:auto;margin:0;border-radius:14px}
+.numbered .shot i{position:absolute;display:grid;place-items:center;width:30px;height:30px;transform:translate(-50%,-50%);border:2px solid var(--white);border-radius:100px;background:var(--signal);color:var(--white);font-size:15px;font-style:normal;font-weight:650;line-height:1}
+.numbered ol{display:grid;gap:12px;margin:20px 0 0!important;padding:0!important;list-style:none!important;counter-reset:n}
+.numbered li{position:relative;margin:0!important;padding-left:42px;counter-increment:n}
+.numbered li::before{content:counter(n);position:absolute;left:0;top:1px;display:grid;place-items:center;width:28px;height:28px;border-radius:100px;background:var(--signal);color:var(--white);font-size:14px;font-weight:650}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin:26px 0 30px!important;padding:0!important;list-style:none!important}
+.looks li{margin:0!important;font-size:16px;line-height:1.45;color:var(--slate)}
+.looks b{display:block;margin-top:12px;color:var(--ink);font-size:17px}
+@media(max-width:600px){.numbered .shot i{width:24px;height:24px;font-size:13px}.looks{gap:18px 12px}.looks li{font-size:15px}}
 /* Tables */
 .g4 .table-wrap{border:1px solid var(--line);border-radius:14px;background:var(--white)}
 .g4 .table-wrap table{border:0;border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}
@@ -86,6 +98,8 @@ main .more small{display:block;margin-bottom:3px;font-size:14px;font-weight:450;
  .path .hdmi::after{background:repeating-linear-gradient(var(--mid) 0 8px,transparent 8px 13px)}
  .path .off::after{background:repeating-linear-gradient(var(--alert) 0 3px,transparent 3px 8px)}
  .g4 .table-wrap table{min-width:540px}
+ /* Two columns fit a phone without sliding sideways */
+ .g4 .table-wrap table:not(:has(th:nth-child(3))){min-width:0}
  .g4 .table-wrap table :is(td,th){padding:12px;font-size:15px}
  .more>div{grid-template-columns:1fr;gap:14px}
  main .more a{display:grid;grid-template-columns:112px 1fr;gap:0 14px;align-content:center;font-size:17px}
