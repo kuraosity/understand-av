@@ -1,7 +1,7 @@
 """Tests game accounts against the Firebase emulators. It never touches the live project.
 In a folder with firebase-tools, account/firestore.rules, and a firebase.json that puts auth on 9099 and firestore on 8085, run:
   firebase emulators:start --only auth,firestore --project understand-av
-Then run this from the project root after `npm run build`. Google sign-in needs Google's own window, so check that one on the live site. Run it again with the word edges for lost connections and phones."""
+Then run this from the project root after `npm run build`. Google sign-in needs Google's own window, so check that one on the live site. Run it again with the word games (the header and the button inside a game), phones (signing in inside a game on a phone), and edges (lost connections)."""
 import json, os, sys, threading, time, urllib.request, urllib.error
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -32,7 +32,7 @@ def device(b,seed={},page='mini-golf',block=None,**o):
         r=route.fetch(url=u);route.fulfill(response=r,headers={**r.headers,'access-control-allow-origin':'*'})
     c.route(lambda u:not u.startswith(ROOT) and u.startswith('http'),go)
     c.add_init_script("if(!sessionStorage.t0&&location.pathname!=='blank'){sessionStorage.t0=1;for(const [k,v] of Object.entries(%s))if(localStorage[k]===undefined&&!localStorage['uav.account.seen'])localStorage[k]=JSON.stringify(v)}"%json.dumps(seed))
-    p=c.new_page();p.set_default_timeout(9000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+'/%s/'%page);p.locator('.save-bar').wait_for();p.seen=seen
+    p=c.new_page();p.set_default_timeout(9000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or p.locator('.save-bar').wait_for();p.seen=seen
     return p
 get=lambda p,k:json.loads(p.evaluate('k=>localStorage.getItem(k)',k) or 'null')
 press=lambda p,n:p.locator('.ac').get_by_role('button',name=n,exact=True).click()
@@ -54,11 +54,46 @@ def edges(b,done,shot):
     done('phone')
     for x in (d,ph): assert not x.errors,x.errors
     b.close();print('edges passed')
+PILL='.ac-pill'
+def account(p,email):
+    title(p,'When Were You Born?');p.get_by_label('Month').select_option(label='January');p.get_by_label('Year').fill('1990');press(p,'Continue');title(p,'Create an Account');sign(p,email);press(p,'Create account');title(p,'Your Account')
+def games(b,done,shot):
+    # The header: any page opens the window, and Google hears nothing before that.
+    h=device(b,page='guides/feedback');h.wait_for_timeout(600);assert not [u for u in h.seen if 'google' in u];door=h.locator('header .door');assert door.inner_text()=='Sign in';door.click();shot(h,'header');account(h,'head@example.com');h.locator('.ac-games').wait_for();shot(h,'header-in');press(h,'Done');assert door.inner_text()=='Account' and door.evaluate('e=>e===document.activeElement')
+    h.goto(ROOT+'/tools/');h.wait_for_timeout(500);n=len(h.seen);assert door.inner_text()=='Account';h.wait_for_timeout(500);assert len(h.seen)==n,'a plain page contacts nobody';door.click();title(h,'Your Account');h.keyboard.press('Escape');h.locator('.ac').wait_for(state='detached');done('header button')
+    # Inside a game on a computer: the button in the frame opens the window over it, also in full screen.
+    c=device(b,page='mini-golf');c.locator('.golf-play').click();f=c.frame_locator('.golf-stage iframe');f.locator(PILL).wait_for();assert f.locator(PILL).inner_text()=='Sign in to save';c.wait_for_timeout(2500);shot(c,'golf-frame')
+    c.locator('[data-golf-full]').click();c.wait_for_timeout(700);f.locator(PILL).click();title(c,'When Were You Born?');shot(c,'golf-full');account(c,'frame@example.com');press(c,'Back to the game');f.locator(PILL,has_text='Progress saved').wait_for();shot(c,'golf-in');assert not c.errors,c.errors;c.context.close();h.context.close()
+    done('inside a game, and in full screen');b.close();print('games passed')
+def phones(b,done,shot):
+    # A phone: the game fills the window. Typing stays in the window, a round saves by itself, and a second phone gets it.
+    phone=dict(viewport={'width':390,'height':780},has_touch=True,is_mobile=True)
+    p=device(b,page='gaff-roll/play',**phone);p.locator(PILL).wait_for();p.wait_for_timeout(1500);shot(p,'gaff-phone');before=p.evaluate("document.body.className");p.locator(PILL).tap();title(p,'When Were You Born?');p.get_by_label('Month').select_option(label='January');p.get_by_label('Year').press_sequentially('1990');p.keyboard.press('Enter');title(p,'Create an Account');p.get_by_label('Email',exact=True).press_sequentially('phone@example.com');p.locator('#ac-password').press_sequentially('tape and cable 9');shot(p,'gaff-form')
+    assert p.evaluate("document.body.className")==before,'typing never plays the game';press(p,'Create account');title(p,'Your Account');press(p,'Back to the game');p.locator(PILL,has_text='Progress saved').wait_for();shot(p,'gaff-in')
+    p.evaluate("()=>{window.same=1}");p.locator('#play').tap();assert not p.locator(PILL).is_visible()
+    for _ in range(50):
+        p.evaluate("k=>localStorage.setItem(k,JSON.stringify({v:2,shows:[{coins:77,best:90,runs:3}],at:0,notes:[]}))",R);p.wait_for_timeout(500);mine=[x for x in saves().values() if x[1].get(R,{}).get('shows',[{}])[0].get('coins')==77]
+        if mine: break
+    assert mine,(p.url,get(p,R),get(p,'uav.account.v1'),saves());assert p.evaluate('window.same')==1;done('a phone saves while playing');assert not p.errors,p.errors;p.context.close()
+    t=device(b,{G:golf({'stage':2})},page='gaff-roll/play',**phone);t.locator(PILL).tap();title(t,'When Were You Born?');t.get_by_label('Month').select_option(label='January');t.get_by_label('Year').fill('1990');press(t,'Continue');press(t,'I already have an account');sign(t,'phone@example.com','tape and cable 9');press(t,'Sign in')
+    t.wait_for_function("k=>JSON.parse(localStorage.getItem(k)||'{}').shows?.[0].coins===77",arg=R);t.locator(PILL,has_text='Progress saved').wait_for();assert get(t,G)['best']=={'stage':2} and t.evaluate("sessionStorage.getItem('uav.account.next')") is None
+    t.wait_for_timeout(2500);loads=t.evaluate("performance.timeOrigin");t.wait_for_timeout(2500);assert t.evaluate("performance.timeOrigin")==loads,'it starts again once, not over and over';done('a second phone picks it up')
+    # A newer save never stops a round. It waits for the start screen.
+    s=saves();uid=[k for k,v in s.items() if v[1].get(R,{}).get('shows',[{}])[0].get('coins')==77][0]
+    t.locator('#play').tap();t.wait_for_timeout(500);new={**s[uid][1],R:{'v':2,'shows':[{'coins':500,'best':95,'runs':50}],'at':0,'notes':[]}};rev=saves()[uid][0]+1
+    call(DB+'/saves/'+uid,'PATCH',{'fields':{'v':{'integerValue':'1'},'rev':{'integerValue':str(rev)},'at':{'timestampValue':'2026-01-01T00:00:00Z'},'data':{'stringValue':json.dumps(new)}}},'owner')
+    t.evaluate("dispatchEvent(new Event('online'))");t.wait_for_timeout(2500);assert t.evaluate("performance.timeOrigin")==loads and get(t,R)['shows'][0]['coins']!=500
+    t.evaluate("document.body.className='title'");t.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).shows[0].coins===500",arg=R);t.locator(PILL,has_text='Progress saved').wait_for();done('a round is never stopped')
+    t.locator(PILL).tap();title(t,'Your Account');press(t,'Sign out');t.locator(PILL,has_text='Sign in to save').wait_for();t.wait_for_timeout(1000);assert (get(t,R) or {}).get('shows',[{}])[0].get('coins') in (None,0) and saves()[uid][1][R]['shows'][0]['coins']==500;done('sign out inside a game')
+    for x in (t,): assert not x.errors,x.errors
+    b.close();print('phones passed')
 def main(part):
     call(AUTH+'/emulator/v1/projects/understand-av/accounts','DELETE',token='owner');call('http://127.0.0.1:8085/emulator/v1/projects/understand-av/databases/(default)/documents','DELETE')
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader']);done=lambda t:print('ok  ',t,flush=True)
         shot=lambda p,n:os.environ.get('SHOTS') and p.screenshot(path=os.environ['SHOTS']+'/ac-%s.png'%n)
+        if part=='games': return games(b,done,shot)
+        if part=='phones': return phones(b,done,shot)
         if part=='edges': return edges(b,done,shot)
         # A guest: nothing is sent, and a child stays a guest until the tab closes.
         p=device(b,{G:golf({'stage':3})});p.wait_for_timeout(500);google=lambda p:[u for u in p.seen if 'google' in u or 'firebase' in u]

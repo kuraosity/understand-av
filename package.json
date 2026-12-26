@@ -1,9 +1,9 @@
 {
   "name": "understand-av",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "type": "module",
   "scripts": {
-    "build": "astro build && node check.mjs",
+    "build": "astro build && node account/into-games.mjs && node check.mjs",
     "dev": "astro dev",
     "logo": "node art/logo.mjs",
     "test": "node QA/analytics-test.mjs && node search-test.mjs"

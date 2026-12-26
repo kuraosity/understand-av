@@ -3,6 +3,10 @@ command = "npm run build"
 publish = "dist"
 [build.environment]
 NODE_VERSION = "24"
+# Netlify stops a deploy when it finds something shaped like a secret key. Firebase web keys look like one but are public by design:
+# every visitor's browser needs it, and account/firestore.rules does the protecting. This allows that one key. The scan stays on for the rest.
+SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyBl-r7Kb69eSJr12A79viTNsE9Nj2e22Co"
+SECRETS_SCAN_OMIT_PATHS = "public/account.js,dist/account.js"
 
 [[headers]]
 for = "/*"

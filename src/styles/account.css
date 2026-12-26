@@ -37,5 +37,13 @@ main .save-bar button:hover{background:var(--deep)}
 .ac .ac-x{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none}
 .ac .ac-x:hover{background:var(--mist)}
 .ac-x svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.ac-games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ac .ac-games a{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--mist);color:var(--signal);font-weight:600;text-decoration:none}
+.ac .ac-games a:hover{border-color:var(--signal)}
+/* The button on each game's start screen */
+.ac-pill{position:fixed;z-index:1;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--ink);color:var(--white);font:650 15px/1.2 Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.ac-pill[hidden]{display:none}
+.ac-pill:hover{text-decoration:underline;text-underline-offset:3px}
+.ac-pill:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 @media(max-width:560px){.save-bar{padding:16px}main .save-bar button{width:100%}.ac{padding:26px 20px 22px}.ac h2{font-size:25px}}
 @media print{.save-bar{display:none}}

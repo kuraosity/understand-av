@@ -13,6 +13,10 @@
  .find span{flex:1;color:inherit}
  .find kbd{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--slate);font:600 14px/1 Inter,Arial,sans-serif}
 
+ /* The way into your account. Wide enough for both of its words, so nothing moves when it changes. */
+ body>header .door{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:92px;min-height:44px;margin:0 0 0 -8px;padding:0 16px;border:1px solid var(--line);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;letter-spacing:-.01em;cursor:pointer}
+ body>header .door:hover{border-color:var(--signal);background:var(--white);color:var(--signal)}
+
  /* Topics, shared by the laptop menu and the phone menu */
  .nav-topics{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0;padding:0;list-style:none}
  .nav-topics li{margin:0}
@@ -60,6 +64,8 @@
  .bar .menu .menu-pages a{display:flex!important;align-items:center;min-height:56px;padding:0 8px!important;border-bottom:1px solid var(--line);border-radius:0!important;background:none;color:var(--ink);font-size:20px;font-weight:620;letter-spacing:-.025em}
  .menu-pages a::after{content:"";width:9px;height:9px;margin:0 6px 0 auto;border:solid var(--mid);border-width:2.4px 2.4px 0 0;rotate:45deg}
  .bar .menu .menu-pages a[aria-current]{color:var(--signal)}
+ body>header .door{display:none}
+ .bar .menu .menu-pages button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:18px 0 0;padding:0 8px;border:1px solid var(--edge);border-radius:100px;background:var(--white);color:var(--signal);font:620 17px/1 Inter,Arial,sans-serif;cursor:pointer}
 }
 @media screen and (max-width:430px){
  body>header .find{width:44px;padding:0;justify-content:center;border-color:transparent}

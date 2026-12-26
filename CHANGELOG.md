@@ -1,3 +1,11 @@
+# 2.8.0 | Release 26 | Code Batch 13A | December 26, 2026
+
+Every page has a Sign in button in the header, or in the menu on phones and tablets. It says Account for people who are signed in. Both games have the same button on their start screen, and phones and tablets now save to the account during play. The build adds this to the games (account/into-games.mjs), so the game files stay exactly as their maker sent them.
+
+Gaff Roll is updated to its maker’s latest version, with a look at the stage before the first roll, a camera button, and a clearer progress bar. Saved progress carries over.
+
+Netlify scans for secret keys, and the public Firebase key looks like one. That stopped the 12A deploy, so netlify.toml now allows that one key. The scan stays on for everything else.
+
 # 2.7.0 | Release 25 | Code Batch 12A | December 26, 2026
 
 A new guide, How to Hold and Use a Microphone (src/guides/how-to-use-a-microphone.md): five habits, distances for each kind of microphone, lectern, clip-on, and headset tips, a sound check, and a table of quick fixes. It has its own 3D cover and a hands-on tool, Fix the Bear’s Mic (public/play-mic.js), with four short rounds and no sound. The bear drawings are cast-talk.svg and cast-unheard.svg.
