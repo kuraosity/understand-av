@@ -1,7 +1,7 @@
 // Adds the hands-on tool, or a challenge, to the top of each guide's tool.
 import {shell,solved,crew,slug} from './play-kit.js'
 const box=document.getElementById('workshop')
-const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','how-to-use-a-microphone':'mic','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','no-signal':'wake','av-cables':'cables','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds'}
+const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','how-to-use-a-microphone':'mic','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','no-signal':'wake','av-cables':'cables','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds','how-to-mix-sound':'mix','wireless-microphones':'channel','first-day-on-a-crew':'coil','load-in-and-load-out':'build','event-wifi':'rounds','presenting-on-stage':'ready'}
 const $=i=>box.querySelector('#workshop-field-'+i),v=i=>$(i)?.type==='checkbox'?$(i).checked:$(i)?.type==='number'?$(i).valueAsNumber:$(i)?.value.trim()
 const head=()=>box.querySelector('output strong')?.textContent||''
 const room=()=>box.querySelector('.projection-room [role=status]')?.textContent||''
@@ -97,13 +97,15 @@ function start(){
   el.dataset.game=file
   if(slug==='av-glossary')document.querySelector('.term-list')?.after(el);else box.prepend(el)
   box.classList.add('has-play')
-  if(slug!=='av-glossary')tuck(el)
-  import('./play-'+file+'.js').then(m=>{m.mount(el,box,slug);el.dataset.ready='yes';if(box.classList.contains('tucked'))box.setAttribute('aria-label',el.shadowRoot.querySelector('h3').textContent)}).catch(()=>{el.remove();box.classList.remove('has-play','tucked')})
+  // Newer guides have one tool and nothing under it.
+  const only=box.localName==='hands-on'
+  if(slug!=='av-glossary'&&!only)tuck(el)
+  import('./play-'+file+'.js').then(m=>{m.mount(el,box,slug);el.dataset.ready='yes';if(only||box.classList.contains('tucked'))box.setAttribute('aria-label',el.shadowRoot.querySelector('h3').textContent)}).catch(()=>{el.remove();box.classList.remove('has-play','tucked');if(only)box.textContent='This tool couldn’t load. Refresh the page to try again.'})
  }else if(GOALS[slug])challenge(GOALS[slug])
  steppers()
 }
 if(box&&!window.UAV_PREVIEW_INDEX){
  // Tools draw themselves first, then this adds to them.
- if(box.querySelector('output'))start()
+ if(box.querySelector('output')||box.localName==='hands-on')start()
  else document.addEventListener('DOMContentLoaded',start,{once:true})
 }

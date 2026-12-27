@@ -153,6 +153,42 @@ export const quiz:Record<string,Q[]>={
  'breakout-rooms':[
   [2,'One technician finishes at 9:57. The next room is two minutes away and starts at 10:00. How much time is left to set up?','One minute','Three minutes','Five minutes','Any delay in the first room breaks the plan.'],
   [2,'Three rooms start at 10:00. Which one needs its own operator most?','The one with a live remote guest','The one with the most chairs','The one closest to the lobby','Match the crew to what could go wrong, not to the number of seats.']],
+ 'how-to-mix-sound':[
+  [1,'Someone new steps up to a microphone. What do you set first?','The gain','The master fader','The reverb','Gain decides how strong the voice is when it enters the mixer. Everything after that depends on it.'],
+  [1,'The host is a little quiet during the show. What do you move?','The host’s fader','The host’s gain','The master fader','The gain stays where you set it. The fader is for changes during the show.'],
+  [2,'Someone bumps the table and the room hears a low thump. Which button helps?','High-pass filter','Phantom power','Solo','A high-pass filter, or low cut, removes the rumble and leaves the voice.'],
+  [2,'Four guests are on stage and one is talking. What do you do with the other three microphones?','Lower or mute them','Turn them up to match','Leave them wide open','Every open microphone adds more of the room, so the voice sounds hollow.'],
+  [2,'A video is about to play. What do you do with the stage microphones?','Mute them','Turn them up','Unplug them','Nobody’s whisper should end up in the soundtrack.']],
+ 'wireless-microphones':[
+  [1,'A wireless mic cuts out at the same spot on stage every time. What’s the likely cause?','Something blocks the path to the receiver','The speaker is talking too fast','The slides are too large','Walk the path again, and move the receiver where it can see that spot.'],
+  [1,'Where does the receiver belong?','Where it can see the stage','Inside a closed metal case','On the floor behind the LED wall','Metal, walls, and people all weaken the signal.'],
+  [2,'You’re about to scan for a clear channel. What do you do with the mic you’re setting up?','Turn it off','Hold it next to the receiver','Turn it up','Otherwise the scan finds your own mic and thinks that channel is busy.'],
+  [2,'Two wireless mics need to work at the same time. What does each one need?','Its own channel','The same channel','Its own speaker','Two mics on one channel disturb each other, even on opposite sides of the stage.'],
+  [3,'In the US, which range did most wireless mics have to leave by July 13, 2020?','600 MHz','50 Hz','5 GHz','Check the label on older microphones before you use them.']],
+ 'first-day-on-a-crew':[
+  [1,'What’s the usual way to coil a cable on a crew?','Over and under','Around your elbow','Folded in half','Each under loop cancels the twist from the over loop, so it lies flat.'],
+  [1,'Your call time is 7:00. When should you arrive?','Ten to fifteen minutes before','At 7:00 exactly','As soon as the doors open','Call time is when work starts. Use the extra minutes to find the crew chief.'],
+  [1,'Which shoes suit a load-in?','Sturdy closed shoes','Sandals','Socks','Cases are heavy, and they roll.'],
+  [2,'Someone shouts “heads up.” What do you do?','Stop, look up, and move clear','Raise your hand','Keep walking faster','It means something is moving overhead or might fall.'],
+  [2,'You finish a job early. What’s next?','Ask the person who gave it to you for another','Sit on a road case','Go home','The crew chief decides when you’re done.']],
+ 'load-in-and-load-out':[
+  [1,'What usually goes up first at a build?','Whatever hangs from the ceiling','The chairs','The flowers','Nobody may work below something that’s being lifted, so it’s done while the floor is empty.'],
+  [2,'When do the cables go down?','After the big pieces have stopped moving','Before the truck arrives','After the guests sit down','Otherwise a case rolls over them.'],
+  [2,'What is a line check?','A quick test of every connection, one by one','A count of the people waiting outside','A look at whether the chairs are straight','It proves each microphone and screen works before the rehearsal starts.'],
+  [2,'What should go into the truck last?','What you’ll need first next time','The heaviest case','Anything that’s broken','The last thing in is the first thing out.'],
+  [1,'How do you plan the times for a show day?','Backward from when the doors open','Forward from when you wake up','By guessing and adding an hour','Take away the rehearsal, the testing, and the build. What’s left is when the truck arrives.']],
+ 'event-wifi':[
+  [1,'Which of these should get its own cable?','The live stream','Guests’ phones','A smart watch','If the stream loses its connection, the show stops for everyone watching.'],
+  [1,'A video plays from a website and keeps freezing. What would have prevented it?','Saving it on the laptop','A bigger screen','A louder speaker','A video on the laptop doesn’t need the internet.'],
+  [2,'What do you count when you ask about Wi-Fi?','Devices','Chairs','Screens','Many guests bring two or three devices each.'],
+  [2,'Which speed matters most for a live stream?','Upload','Download','Shutter speed','A stream sends video out, and that uses the upload.'],
+  [2,'The Wi-Fi was great when the room was empty. What changes on show day?','Hundreds of devices share it','The walls get thicker','The cables get longer','Leave plenty to spare, because an empty room flatters every network.']],
+ 'presenting-on-stage':[
+  [1,'What should you take off before you go on stage with a clip-on mic?','Your name badge','Your shoes','Your glasses','It knocks against the microphone and shines in photos.'],
+  [2,'Why do crews ask speakers to skip tight stripes?','They can shimmer on camera','They make the voice quieter','They drain the battery','Fine patterns and camera pixels can clash. The effect is called moire.'],
+  [1,'You press the clicker and nothing changes. What do you do?','Wait a moment before pressing again','Press it five times quickly','Leave the stage','There’s often a short delay, and extra presses skip slides.'],
+  [1,'When is your microphone on?','Assume always, until someone takes it off','Only while you’re talking','Only when you look at it','That includes the hallway and the restroom.'],
+  [2,'What does a confidence monitor show?','Slides, notes, or a clock, for the speaker only','The audience’s phones','The name of the next guest, for the audience','Ask the crew which one you’ll get, and read it from your spot.']],
  'no-signal':[
   [1,'The TV says No Signal on HDMI 2. The cable is in the HDMI 1 socket. What do you do?','Change the input to HDMI 1','Restart the laptop','Buy a longer cable','The TV was listening to the wrong socket.','no-signal'],
   [2,'The big screen shows wallpaper but not your slides. What’s going on?','The laptop is set to Extend','The cable is broken','The screen is switched off','Extend makes a second desktop. Choose Duplicate to show the same picture on both.'],

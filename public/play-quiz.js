@@ -1,13 +1,14 @@
 // The AV Quiz: ten questions, one at a time. Missed questions come back before the end.
 import {shell,shuffle} from './play-kit.js'
+import {share} from './share.js'
 const KEY='uav.quiz.v1',LENGTH=10
 const TOPICS=[['fundamentals','Fundamentals'],['audio','Audio'],['video','Video'],['lighting','Lighting'],['production','Production'],['event-planning','Event Planning']]
 // The best score for each topic stays on this device. Nothing is written until a visitor finishes a round.
 const best={
  all(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}},
  get(k){const n=this.all()[k];return Number.isInteger(n)&&n>=0&&n<=LENGTH?n:null},
- set(k,n){const v=this.all();if(!(v[k]>=n)){v[k]=n;try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}return true}return false},
- clear(){try{localStorage.removeItem(KEY)}catch{}}
+ set(k,n){const v=this.all();if(!(v[k]>=n)){v[k]=n;try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}dispatchEvent(new Event('uav-progress'));return true}return false},
+ clear(){try{localStorage.removeItem(KEY)}catch{}dispatchEvent(new Event('uav-progress'))}
 }
 const icon={
  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -145,9 +146,9 @@ export function mount(host,data){
   const record=best.get(topic),fresh=best.set(topic,first)&&record!==null,C=2*Math.PI*52
   const [head,line]=first===LENGTH?['Perfect Show','Ten out of ten on the first try.']:first>7?['Great Show','You’d be welcome on any crew.']:first>4?['Good Rehearsal','You know a lot already. Another round will bring new questions.']:['Good Start','You answered all ten in the end, and that’s how it sticks.']
   const guides=[...new Map(missed.map(x=>[x.slug,x.title]))].slice(0,4)
-  card.innerHTML='<div class="end" tabindex="-1"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rail" cx="60" cy="60" r="52"/><circle class="fill" cx="60" cy="60" r="52" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/>'+(first===LENGTH?'<image href="/bear.svg" x="20" y="20" width="80" height="80"/>':'<text x="60" y="66">'+first+'/'+LENGTH+'</text><text x="60" y="82">first try</text>')+'</svg><h2>'+head+'</h2><p><span class="sr">'+first+' of '+LENGTH+' right on the first try. </span>'+line+(fresh?' That’s a new best for you.':'')+'</p><div class="facts"><div><b>'+top+'</b><span>Best streak</span></div><div><b>'+Math.max(first,record??0)+'/'+LENGTH+'</b><span>Your best</span></div></div><div class="again"><button type="button" class="main more">Play again</button><button type="button" class="other">Choose a topic</button></div>'+(guides.length?'<div class="read"><h3>Read Up on What You Missed</h3>'+guides.map(([s])=>'<a href="/guides/'+s+'/"></a>').join('')+'</div>':'')+'</div>'
+  card.innerHTML='<div class="end" tabindex="-1"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rail" cx="60" cy="60" r="52"/><circle class="fill" cx="60" cy="60" r="52" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/>'+(first===LENGTH?'<image href="/bear.svg" x="20" y="20" width="80" height="80"/>':'<text x="60" y="66">'+first+'/'+LENGTH+'</text><text x="60" y="82">first try</text>')+'</svg><h2>'+head+'</h2><p><span class="sr">'+first+' of '+LENGTH+' right on the first try. </span>'+line+(fresh?' That’s a new best for you.':'')+'</p><div class="facts"><div><b>'+top+'</b><span>Best streak</span></div><div><b>'+Math.max(first,record??0)+'/'+LENGTH+'</b><span>Your best</span></div></div><div class="again"><button type="button" class="main more">Play again</button><button type="button" class="other">Choose a topic</button><button type="button" class="send" aria-live="polite">Share your score</button></div>'+(guides.length?'<div class="read"><h3>Read Up on What You Missed</h3>'+guides.map(([s])=>'<a href="/guides/'+s+'/"></a>').join('')+'</div>':'')+'</div>'
   card.querySelectorAll('.read a').forEach((a,i)=>a.textContent=guides[i][1])
-  $('.more').onclick=begin;$('.other').onclick=()=>start()
+  $('.more').onclick=begin;$('.send').onclick=()=>share($('.send'),{url:'/quiz/'+(topic==='all'?'':'?topic='+topic),text:'I got '+first+' out of '+LENGTH+' on the '+(topic==='all'?'AV':name(topic))+' quiz. Can you beat that?'});$('.other').onclick=()=>start()
   $('.end').focus({preventScroll:true});view()
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('.fill').style.strokeDashoffset=C*(1-first/LENGTH)))
  }

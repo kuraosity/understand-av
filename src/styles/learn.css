@@ -1,0 +1,75 @@
+/* Learning paths: the cards, the map of steps, and the badges */
+.path-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
+.path-cards:has(>:only-child){grid-template-columns:minmax(0,560px)}
+/* Three paths: side by side with the picture on top, or one under another. Never two and a leftover. */
+@media(max-width:999px){.path-cards:has(>:nth-child(3)){grid-template-columns:1fr}}
+main .path-card{position:relative;display:flex;align-items:center;gap:20px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--white);color:var(--ink);text-decoration:none!important;transition:border-color .2s,box-shadow .2s,translate .2s}
+main .path-card>img{flex:none;width:42%;height:auto;margin:0;aspect-ratio:16/10;object-fit:cover;border-radius:13px}
+.path-badge{position:absolute;left:calc(42% - 30px);bottom:18px;width:64px}.path-badge svg{display:block;width:100%;height:auto}
+.path-words{flex:1;min-width:0;padding-left:16px}
+main .path-words :is(h2,h3){margin:0;padding:0;border:0;font-size:clamp(19px,2vw,23px);line-height:1.22;letter-spacing:-.03em;font-weight:660;color:var(--ink);text-wrap:balance}
+main .path-words p{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--slate)}
+main .path-card .path-words small{display:block;margin-top:7px;font-size:15px!important;font-weight:400!important;line-height:1.35;color:var(--slate)}
+.learn-meter{flex:1;height:10px;margin-top:10px;border-radius:9px;background:var(--line);overflow:hidden}.learn-meter[hidden]{display:none}.learn-meter i{display:block;width:0;height:100%;border-radius:9px;background:var(--signal);transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+@media(min-width:1000px){.path-cards:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}main .path-cards:not(.big):has(>:nth-child(3))>.path-card{flex-direction:column;align-items:stretch;gap:0;padding:0 0 22px;overflow:hidden}main .path-cards:not(.big):has(>:nth-child(3))>.path-card>img{width:100%;aspect-ratio:16/8.4;border-radius:0}.path-cards:not(.big):has(>:nth-child(3)) .path-badge{position:static;width:76px;margin:-46px 0 6px 18px}.path-cards:not(.big):has(>:nth-child(3)) .path-words{padding:0 20px}}
+@media(min-width:1000px){.big.path-cards:has(>:nth-child(3)) .path-words{padding:0 20px}main .big.path-cards:has(>:nth-child(3)) .path-games li{padding:5px 10px;font-size:14px}}
+/* A badge fills in as people learn: one piece of the rim for each step, then the middle for the last challenge. */
+.rim{fill:#c2e0ff;stroke:var(--white);stroke-width:1.6;stroke-linejoin:round;transition:fill .5s}.face{transition:fill .5s}:is(.path-badge,.learn-badge,.badge-pop) .face{fill:#7488a6}
+.rim.on{fill:#0843b3}:is(.path-badge,.learn-badge,.badge-pop) .face.on{fill:#0b5ae8}
+.on-path .rim{fill:#0843b3;stroke:none}
+.badge-pop{position:fixed;z-index:60;left:50%;bottom:max(24px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 32px);padding:12px 26px 12px 14px;border:1px solid var(--line);border-radius:100px;background:var(--white);box-shadow:0 14px 44px #0f1b3633;pointer-events:none;transition:opacity .3s,translate .3s}.badge-pop.off{opacity:0;translate:-50% 20px}.badge-pop svg{flex:none;width:64px;height:auto}.badge-pop b{display:block;color:var(--ink);font-size:19px;line-height:1.3;letter-spacing:-.02em}.badge-pop small{display:block;font-size:15px;font-weight:400;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--slate)}.badge-pop .new-rank svg{width:88px;margin:-4px -14px -4px 0}
+/* Steps close at once when the page moves on, so it lands on the next one. */
+.trail.jump ::details-content{transition:none!important}
+@media(prefers-reduced-motion:no-preference){.badge-pop .new{animation:piece .8s .35s cubic-bezier(.2,1.7,.4,1) both;transform-origin:50px 50px}@keyframes piece{from{scale:.4;opacity:0}}}
+@media(hover:hover){main .path-card:hover{border-color:var(--signal);box-shadow:0 10px 30px #0b5ae81f;translate:0 -3px}main .path-card:hover :is(h2,h3){color:var(--signal)}}
+.big .path-card{flex-direction:column;align-items:stretch;padding:0 0 24px;overflow:hidden}main .big .path-card>img{width:100%;aspect-ratio:16/8.4;border-radius:0}.big .path-badge{position:static;width:92px;margin:-66px 0 -8px 22px}.big .path-words{padding:0 24px}main .big .path-words :is(h2,h3){font-size:clamp(23px,2.4vw,29px)}
+
+@media(min-width:600px) and (max-width:999px){main .big .path-card{flex-direction:row;align-items:center;padding:16px}main .big .path-card>img{width:40%;aspect-ratio:16/11;border-radius:13px}.big .path-badge{position:absolute;left:calc(40% - 34px);bottom:24px;width:76px;margin:0}.big .path-words{padding:0 8px 0 34px}}
+
+.learn{max-width:1040px}.learn h1{margin:0}
+main .learn-intro{max-width:60ch;margin:14px 0 0;font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:var(--slate);text-wrap:pretty}
+.learn>.path-cards{margin-top:30px}
+.learn h2{margin:0;padding:0;border:0;letter-spacing:-.03em}
+.learn-how{margin:56px 0 0}.learn-how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 0;padding:0;list-style:none;counter-reset:n}
+.learn-how li{margin:0;padding:18px;border-radius:16px;background:var(--mist);counter-increment:n}.learn-how li::before{content:counter(n);display:grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:50%;background:var(--signal);color:var(--white);font-weight:700}
+.learn-how b{display:block;font-size:19px;letter-spacing:-.02em}.learn-how span{display:block;margin-top:4px;font-size:16px;line-height:1.45;color:var(--slate)}
+.learn-fine{margin:44px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}main .learn-fine p{max-width:70ch;margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--slate)}
+.learn-top{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px 56px;align-items:center}
+.learn-now{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0}.learn-now .learn-meter{flex:0 1 240px;margin:0}.learn-now span{font-size:16px;font-weight:600;color:var(--slate)}
+main .learn-go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin:22px 0 0;padding:0 28px;border:0;border-radius:100px;background:var(--signal);box-shadow:0 5px 0 var(--deep);color:var(--white);font:650 18px/1 Inter,Arial,sans-serif;letter-spacing:-.015em;cursor:pointer}
+main .learn-go[hidden]{display:none}main .learn-go:hover{background:var(--deep);color:var(--white)}main .learn-go:active{translate:0 4px;box-shadow:0 1px 0 var(--deep)}
+.learn-badge{text-align:center}.learn-badge svg{display:block;width:150px;height:auto;margin:0 auto 10px}.learn-badge b{display:block;font-size:20px;letter-spacing:-.02em}.learn-badge small{display:block;margin-top:2px;font-size:15px;color:var(--slate)}
+@media(prefers-reduced-motion:no-preference){.learn-badge.earned svg{animation:badge .7s cubic-bezier(.2,1.6,.4,1)}@keyframes badge{from{scale:.5;rotate:-25deg}}}
+
+/* The map: one line down the side, with a stop for each step */
+main .trail{margin:40px 0 0;padding:0;list-style:none}
+main .trail>.stop{position:relative;margin:0;scroll-margin-top:96px}
+.stop::before{content:"";position:absolute;left:25px;top:44px;bottom:-44px;width:6px;background:var(--line)}.stop.last::before{display:none}.stop.done::before{background:var(--signal)}
+.trail .row{border:0}.trail .row>summary{gap:20px;min-height:88px;padding:0}
+.spot{position:relative;flex:none;display:grid;place-items:center;width:56px;height:56px;border:4px solid var(--line);border-radius:50%;background:var(--white);font-style:normal}.spot b{font-size:21px;font-weight:700;color:var(--slate)}.trail .spot svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.trail .spot b svg{fill:currentColor;stroke:none}.spot>svg{display:none!important}
+.now .spot{border-color:var(--signal);background:var(--signal);box-shadow:0 0 0 6px var(--mist)}.now .spot b{color:var(--white)}
+.done .spot{border-color:var(--signal);background:var(--signal);color:var(--white)}.done .spot b{display:none}.done .spot>svg{display:block!important}
+.stop-name{flex:1;min-width:0}main .trail .row>summary h2{font-size:clamp(20px,2.2vw,25px)!important;font-weight:660;letter-spacing:-.03em}main .stop-name small{display:block;margin-top:2px;font-size:16px;font-weight:400;color:var(--slate)}
+.trail .row-in{padding:0 0 30px 76px}main .trail .row-in>p{max-width:62ch;margin:0 0 16px;font-size:17px;line-height:1.55;color:var(--slate)}
+quick-ask{display:block;scroll-margin:100px 0 24px}quick-ask[hidden]{display:none}.trail av-play{display:block;padding:0;margin:0;border:0}
+/* Space held until each game has drawn. Sizes come from src/lib/tool-heights.ts. */
+@media (scripting:enabled){.stop-play:not(:has([data-ready])){min-height:var(--game,120px)}}@media (scripting:enabled) and (min-width:741px){.stop-play:not(:has([data-ready])){min-height:var(--game-wide,120px)}}
+main .path-games{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}main .path-games li{margin:0;padding:6px 13px;border-radius:99px;background:var(--mist);color:var(--ink);font-size:15px;line-height:1.35}main .path-card .path-games+small{margin-top:14px}
+main .hero+.on-path{margin:0 0 34px}
+main .trail .curious{margin:18px 0 0!important;font-size:16px!important}.curious small{white-space:nowrap}
+.learn-can{margin:52px 0 0}main .learn-can ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;margin:16px 0 0;padding:0;list-style:none}main .learn-can li{position:relative;margin:0;padding-left:32px;font-size:17px;line-height:1.5}.learn-can li::before{content:"";position:absolute;left:3px;top:6px;width:14px;height:7px;border:solid var(--signal);border-width:0 0 3px 3px;rotate:-45deg}.learn-can .path-cards{margin-top:16px}
+
+/* The line at the end of a guide that belongs to a path */
+main .on-path{display:flex;align-items:center;gap:18px;margin:28px 0 0;padding:14px 20px 14px 14px;border-radius:16px;background:var(--mist);color:var(--ink);text-decoration:none!important}
+.on-path>span:first-child{flex:none;width:56px}.on-path>span:first-child svg{display:block;width:100%;height:auto}.on-path>span+span{flex:1}.on-path small{display:block;font-size:15px;color:var(--slate)}.on-path b{font-size:18px;letter-spacing:-.02em}.on-path>svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--signal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+main .on-path:hover b{color:var(--signal)}
+main .learn-share{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:12px 0 0;padding:0 20px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;cursor:pointer}main .learn-share[hidden]{display:none}main .learn-share:hover{background:var(--mist)}
+@media(max-width:820px){.learn-top{grid-template-columns:1fr}.learn-badge{display:grid;grid-template-columns:72px 1fr;gap:0 16px;align-items:center;text-align:left;order:2}.learn-badge div{grid-row:1/3}.learn-badge svg{width:72px;margin:0}.learn-badge b{align-self:end}.learn-badge small{align-self:start}.learn-share{grid-column:1/-1;justify-self:start}}
+@media(max-width:680px){
+ .trail .row-in{padding:0 0 24px}.stop::before{bottom:-30px}main .trail .row>summary{min-height:76px;gap:16px;padding:9px 0}.stop:has([open])::before{display:none}
+ main .learn-can ul{grid-template-columns:1fr}.learn-how ol{grid-template-columns:1fr;gap:10px}main .learn-go{width:100%}
+}
+@media(max-width:520px){main .path-games{gap:6px}main .path-games li{padding:5px 10px;font-size:14px}main .path-card{gap:14px}main .path-card:not(.big *)>img{aspect-ratio:1}.path-badge{width:52px;left:calc(42% - 24px)}.learn-how ol{grid-template-columns:1fr;gap:10px}.learn-how li{display:grid;grid-template-columns:34px 1fr;gap:0 14px;padding:14px}.learn-how li::before{grid-row:1/3;margin:0}}
+@media print{.learn-go,quick-ask{display:none}}
+main :is(.learn-badge,.on-path,.path-words) small{font-weight:400}
+main :is(.curious,.learn-fine,.stop-play) a{color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:.18em}main .trail .curious small{font-size:15px;font-weight:400;color:var(--slate)}

@@ -9,7 +9,7 @@ source: "Cornell University, Location features glossary"
 url: "https://scheduling.cornell.edu/event-scheduling/location-features-glossary"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-26"
+updated: "2026-12-27"
 draft: false
 featured: false
 related: [hdmi-vs-sdi, what-is-av, compare-av-quotes, imag]
@@ -22,6 +22,7 @@ flow: Room / Stage / Control
 Each term links to a guide that explains more.
 
 - [**A1 and A2**](/guides/av-technician/) · Audio — The two main sound jobs on a crew. The A1 mixes, and the A2 fits microphones and looks after the stage.
+- [**Access point**](/guides/event-wifi/) · Production — The box on a wall or ceiling that sends out Wi-Fi. Ask how many cover your room, and how many devices each one can handle.
 - [**Amp**](/guides/event-power/) · Production — The unit for how much electric current flows. Divide watts by volts to find it.
 - [**Art-Net and sACN**](/guides/dmx-lighting/) · Lighting — Two ways to send DMX lighting control over a computer network. Ask which one the console and the lights both speak.
 - [**Aspect ratio**](/guides/slide-size/) · Video — The proportion of image width to height. Check whether the whole picture fits the screen.
@@ -29,16 +30,18 @@ Each term links to a guide that explains more.
 - [**Auxiliary send (aux)**](/guides/audio-mixers/) · Audio — A separate mix path from a channel. Ask whether a house fade should affect the monitor feed.
 - [**Back light**](/guides/stage-lighting/#front-side-and-back-light) · Lighting — Light from behind a person that separates them from the background. Check that it doesn’t shine into the front row.
 - [**Balanced audio**](/guides/di-box/) · Audio — A way to send sound over three wires so noise picked up along the cable cancels out. Use it for long runs.
+- [**Bandwidth**](/guides/event-wifi/) · Production — How much data a connection can carry at once. Everyone on the same network shares it, so ask how much is yours alone.
 - [**Barn doors**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — Metal flaps on the front of a light that block part of the beam. Use them to keep light off a screen.
 - [**Beam angle**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — How wide a light spreads. A narrow beam makes a smaller, brighter spot.
 - [**Bitrate**](/guides/live-streaming/) · Video — How much data a stream uses each second. Compare it with the venue’s upload speed.
 - [**Blackout**](/guides/run-of-show/) · Lighting — Every stage light goes off at once. Warn anyone who’ll be walking on stage in the dark.
 - [**Blinder**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A bright light aimed at the audience for a big moment. Keep it short, and warn guests if it will flash.
 - [**BNC**](/guides/av-cables/) · Video — The round connector used for SDI. It twists and locks so it can’t be pulled out by accident.
+- [**Bodypack**](/guides/wireless-microphones/) · Audio — A small wireless transmitter that clips to a belt or pocket and connects to a clip-on or headset microphone. Check its battery at every break.
 - [**Breaker**](/guides/event-power/) · Production — A safety switch that cuts the power when too much current flows. Find out where the panel is before doors open.
 - [**Breakout room**](/guides/breakout-rooms/) · Production — A smaller room for sessions that run at the same time as others. Give each one its own equipment list.
 - [**Cable ramp**](/guides/venue-walkthrough/) · Production — A low cover that protects a cable where people walk. Plan the route so nobody has to cross it at an exit.
-- [**Call time**](/guides/av-technician/) · Production — When someone must report for work. Confirm access to the room at that time.
+- [**Call time**](/guides/first-day-on-a-crew/) · Production — When someone must report for work. Confirm access to the room at that time.
 - [**Cardioid**](/guides/microphone-choice/) · Audio — A pickup pattern that hears the front well and the back poorly. Point the back of the microphone at the loudspeaker.
 - [**CART captioning**](/guides/captions/) · Production — Live captions typed by a trained captioner. Send names and slides ahead of time.
 - [**Certificate of insurance (COI)**](/guides/in-house-av/) · Production — A document that shows a vendor is insured. Many venues ask for one before load-in.
@@ -46,7 +49,7 @@ Each term links to a guide that explains more.
 - [**Chase**](/guides/dmx-lighting/) · Lighting — A pattern of lights that turn on one after another. Slow it down when someone is speaking.
 - [**Chroma key**](/guides/video-switchers/) · Video — Replacing a solid color, usually green, with another picture. Ask people on camera not to wear that color.
 - [**Circuit**](/guides/event-power/) · Production — A group of outlets that share one breaker. Ask the venue which outlets are on the same one.
-- [**Clicker**](/guides/confidence-monitor/) · Video — The handheld remote a speaker uses to change slides. Test it from every spot on stage.
+- [**Clicker**](/guides/presenting-on-stage/) · Video — The handheld remote a speaker uses to change slides. Test it from every spot on stage.
 - [**Clipping**](/guides/audio-mixers/) · Audio — Distortion from a signal that’s too strong for the equipment. If a channel’s red light comes on, turn down its gain.
 - [**CMY and RGB color mixing**](/guides/color-temperature/) · Lighting — Two ways to make colored light. LED fixtures add red, green, and blue, and CMY fixtures filter colors out of white light.
 - [**Color rendering index (CRI)**](/guides/color-temperature/) · Lighting — A score out of 100 for how natural colors look under a light. Ask about it when faces or products are on camera.
@@ -58,6 +61,7 @@ Each term links to a guide that explains more.
 - [**Contingency**](/guides/event-av-cost/) · Production — Money or time held back for surprises. Keep it on its own line so nobody spends it early.
 - [**Converter**](/guides/hdmi-vs-sdi/) · Video — A small box that changes one signal type into another, such as HDMI to SDI. Pack a spare and its power supply.
 - [**Crew chief**](/guides/av-technician/) · Production — The person who leads the stagehands on site. Bring schedule changes to them first.
+- [**CTS certification**](/guides/av-technician/) · Production — Certified Technology Specialist, a well-known credential for AV professionals from the trade group AVIXA. It has its own exam and renewal rules.
 - [**Cue**](/guides/run-of-show/) · Production — A timed or triggered action. Record the trigger, operator, and fallback.
 - [**Cue sheet**](/guides/run-of-show/) · Production — One operator’s own list of what to do and when. Check that its numbers match the show caller’s copy.
 - [**Cut and dissolve**](/guides/video-switchers/#cut-or-fade) · Video — Two ways to change pictures. A cut is instant, and a dissolve blends one into the next.
@@ -76,6 +80,7 @@ Each term links to a guide that explains more.
 - [**Dongle**](/guides/no-signal/) · Video — A small adapter, often from USB-C to HDMI. Test it with the laptop it will be used with.
 - [**Doors**](/guides/run-of-show/) · Production — The time the audience is let in. Finish sound and screen tests before then.
 - [**Dress rehearsal**](/guides/run-of-show/) · Production — A full run of the show, done just like the event itself. Use the final slides, videos, and microphones.
+- [**Dropout**](/guides/wireless-microphones/) · Audio — A moment when a wireless microphone loses its connection and the sound cuts out. Look for something blocking the path to the receiver.
 - [**Dynamic microphone**](/guides/microphone-choice/) · Audio — A sturdy microphone that needs no power. Many handheld speech and vocal microphones are this kind.
 - [**Edge blending**](/guides/led-vs-projection/) · Video — Overlapping two projectors and fading the join so they look like one wide picture. Allow time to line them up.
 - [**EDID**](/guides/hdmi-vs-sdi/) · Video — A message a display sends to a source to say which formats it accepts. If it goes missing, the screen can stay black.
@@ -93,20 +98,20 @@ Each term links to a guide that explains more.
 - [**Follow spot**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A bright spotlight that an operator turns to follow a person. Rehearse the walk with the operator in place.
 - [**Frame rate**](/guides/hdmi-vs-sdi/) · Video — How many pictures a video shows each second. Match the laptop, the camera, and the switcher.
 - [**Frame sync**](/guides/video-switchers/) · Video — A feature that lines up a picture’s timing with the rest of the system. It can add a small delay.
-- [**Frequency coordination**](/guides/microphone-choice/) · Audio — Choosing wireless channels that don’t clash with each other or with local TV stations. Do it again if you add a microphone.
+- [**Frequency coordination**](/guides/wireless-microphones/) · Audio — Choosing wireless channels that don’t clash with each other or with local TV stations. Do it again if you add a microphone.
 - [**Frequency (Hz)**](/guides/audio-mixers/) · Audio — How high or low a sound is, measured in hertz. Low numbers are bass, and high numbers are treble.
 - [**Fresnel**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A light with a ridged lens and a soft-edged beam. Say it “fruh-NEL.”
 - [**Front fill**](/guides/pa-system/#the-speakers-youll-see) · Audio — A small speaker at the stage edge that covers the first rows. Without it, those seats can miss the main speakers.
 - [**Front light**](/guides/stage-lighting/#front-side-and-back-light) · Lighting — Light from the audience side that shows the face. Look for shadows under the eyes.
 - [**Front of house (FOH)**](/guides/pa-system/#what-front-of-house-means) · Audio — The audience-side control position or the mix sent to the audience. Ask which meaning the drawing uses.
-- [**Gaffer tape**](/guides/venue-walkthrough/) · Production — Cloth tape that holds cables down and usually peels off cleanly. Ask the venue before you stick it to carpet.
+- [**Gaffer tape**](/guides/first-day-on-a-crew/) · Production — Cloth tape that holds cables down and usually peels off cleanly. Ask the venue before you stick it to carpet.
 - [**Gain**](/guides/audio-mixers/) · Audio — An adjustment to signal level. Identify the stage of the signal chain before changing it.
 - [**Gel**](/guides/color-temperature/) · Lighting — A thin sheet of colored film that goes in front of a light. Most LED fixtures mix color without one.
 - [**General session**](/guides/conference-av/) · Production — The part of a conference where everyone meets in the main room. It usually needs the most equipment and crew.
 - [**Genlock**](/guides/video-switchers/) · Video — A shared timing signal that keeps cameras and other video gear in step. Big multi-camera shows often use it.
 - [**Gobo**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A small stencil inside a light that projects a pattern or logo. Order a custom one early.
 - [**Gooseneck microphone**](/guides/how-to-use-a-microphone/) · Audio — A thin, bendable microphone often fixed to a lectern. Aim it at the speaker’s mouth.
-- [**Green room**](/guides/venue-walkthrough/) · Production — A waiting room for speakers near the stage. A screen showing the stage helps them come out on time.
+- [**Green room**](/guides/presenting-on-stage/) · Production — A waiting room for speakers near the stage. A screen showing the stage helps them come out on time.
 - [**Ground lift**](/guides/di-box/) · Audio — A switch on a DI box that can stop a hum. Try it when a laptop buzzes on its charger.
 - [**Ground plan**](/guides/stage-plot/) · Production — A scale drawing of the room from above. Make sure everyone works from the same version.
 - [**Handheld microphone**](/guides/how-to-use-a-microphone/) · Audio — The kind you hold, with a round metal grille. Keep it close to the mouth and pointed at it.
@@ -116,7 +121,7 @@ Each term links to a guide that explains more.
 - [**Headroom**](/guides/audio-mixers/) · Audio — The space between your normal level and the point where sound distorts. Leave some for a loud laugh or a shout.
 - [**Headset microphone**](/guides/microphone-choice/) · Audio — A small microphone worn on the head, close to the mouth. It suits speakers who move a lot.
 - [**Hearing loop**](/guides/captions/) · Audio — A wire around a seating area that sends sound straight to many hearing aids. Ask which seats it covers.
-- [**High-pass filter**](/guides/audio-mixers/) · Audio — A switch or control that removes low rumble from a channel. It helps most speech microphones.
+- [**High-pass filter**](/guides/how-to-mix-sound/) · Audio — A switch or control that removes low rumble from a channel. It helps most speech microphones.
 - [**Hot mic**](/guides/audio-mixers/) · Audio — A microphone that’s on when the person wearing it may not know. Mute it before they leave the stage.
 - [**Hot spot**](/guides/stage-lighting/#check-it-on-camera) · Lighting — A patch that’s much brighter than the area around it. Walk the stage and watch for one on camera.
 - [**House left and house right**](/guides/stage-plot/) · Production — Left and right as seen from the audience, facing the stage. House left is stage right.
@@ -139,8 +144,9 @@ Each term links to a guide that explains more.
 - [**Lighting plot**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A drawing that shows where every light hangs and what kind it is. Check it against the screens and speakers.
 - [**Limiter**](/guides/audio-mixers/) · Audio — A processor that stops sound from going above a set level. It protects speakers and streams from sudden peaks.
 - [**Line array**](/guides/pa-system/#line-array-or-regular-speakers) · Audio — A tall column of speakers hung as one unit to cover a large room. It needs trained riggers.
+- [**Line check**](/guides/load-in-and-load-out/) · Production — A quick test of every microphone, screen, and connection, one at a time. It proves each one works, and the soundcheck comes after it.
 - [**Lip sync**](/guides/imag/) · Video — How well a voice matches the moving mouth on a screen. Check it from the back of the room.
-- [**Load-in and load-out**](/guides/venue-walkthrough/) · Production — Moving equipment into the room before a show and out after it. Get both times in writing.
+- [**Load-in and load-out**](/guides/load-in-and-load-out/) · Production — Moving equipment into the room before a show and out after it. Get both times in writing.
 - [**Lower third**](/guides/video-switchers/) · Video — A name and title shown near the bottom of the picture. Ask each speaker to check the spelling.
 - [**Lumens**](/guides/led-vs-projection/) · Video — How much light a projector puts out. Larger screens and brighter rooms need more.
 - [**Matrix switcher**](/guides/video-switchers/) · Video — A switcher that can send any input to any output. Label every output with the screen it feeds.
@@ -158,6 +164,7 @@ Each term links to a guide that explains more.
 - [**Nits**](/guides/led-vs-projection/) · Video — How bright a screen or LED wall looks. Indoor events rarely need the maximum.
 - [**Noise gate**](/guides/audio-mixers/) · Audio — A processor that closes a channel when it gets quiet. Set it with care, or it cuts off soft words.
 - [**Omnidirectional**](/guides/microphone-choice/) · Audio — A pickup pattern that hears all around evenly. It’s common on lavaliers, because turning the head changes the sound less.
+- [**Over-under**](/guides/first-day-on-a-crew/) · Production — A way to coil cable with one loop over and the next loop under. The twists cancel out, so the cable lies flat and doesn’t knot.
 - [**PAR can**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A simple round light that makes a soft-edged pool. LED versions can change color.
 - [**Patch**](/guides/signal-flow/) · Audio — To connect a source to a chosen input or output. Keep a written list of what goes where.
 - [**Phantom power**](/guides/di-box/) · Audio — 48 volts sent up a microphone cable to power some microphones and DI boxes. Mute the channel before switching it.
@@ -177,11 +184,11 @@ Each term links to a guide that explains more.
 - [**Proximity effect**](/guides/how-to-use-a-microphone/) · Audio — The extra bass you hear when a directional microphone gets very close. Moving back a little thins the sound out.
 - [**PTZ camera**](/guides/imag/) · Video — A camera that pans, tilts, and zooms by remote control. One operator can run several.
 - [**Public address system (PA)**](/guides/pa-system/) · Audio — The system that reinforces sound for listeners. Check speech at the outer seats.
-- [**Radio frequency (RF)**](/guides/microphone-choice/) · Audio — The radio waves that wireless microphones use. Scan for clashes once every device in the building is on.
+- [**Radio frequency (RF)**](/guides/wireless-microphones/) · Audio — The radio waves that wireless microphones use. Scan for clashes once every device in the building is on.
 - [**RCA**](/guides/av-cables/) · Audio — A small round plug on home players and DJ gear, often in a red and white pair. Keep the cable short.
 - [**RDM**](/guides/dmx-lighting/) · Lighting — Remote Device Management. It lets a console and its lights talk both ways over a DMX line, so you can change an address from the ground.
 - [**Rear projection**](/guides/projection-screen-size/) · Video — A setup with the projector behind the screen, so nobody walks through the beam. Leave enough depth behind the stage.
-- [**Receiver**](/guides/microphone-choice/) · Audio — The box that picks up a wireless microphone and passes it to the mixer. Keep a clear view between it and the stage.
+- [**Receiver**](/guides/wireless-microphones/) · Audio — The box that picks up a wireless microphone and passes it to the mixer. Keep a clear view between it and the stage.
 - [**Request for proposal (RFP)**](/guides/av-rfp/) · Production — A document that tells several vendors the same thing so you can compare their answers. Send everyone the same version.
 - [**Resolution**](/guides/slide-size/) · Video — How many pixels wide and tall a picture is. Many event screens use 1920 × 1080.
 - [**Reverb**](/guides/pa-system/#how-many-speakers-a-room-needs) · Audio — Sound that lingers as it bounces around a room. Too much makes speech hard to follow.
@@ -211,11 +218,11 @@ Each term links to a guide that explains more.
 - [**Stage manager**](/guides/show-calling/) · Production — The person who runs things backstage and gets people on at the right time. At some shows, they also call the cues.
 - [**Stage monitor (wedge)**](/guides/feedback/) · Audio — A speaker on the floor that faces the performer. Place it where the microphone hears the least.
 - [**Stage plot**](/guides/stage-plot/) · Production — A drawing that shows where performers and equipment go. Include the viewing direction.
-- [**Stagehand**](/guides/av-technician/) · Production — Someone who moves, builds, and packs equipment. Agree on how many you need for load-out too.
+- [**Stagehand**](/guides/first-day-on-a-crew/) · Production — Someone who moves, builds, and packs equipment. Agree on how many you need for load-out too.
 - [**Standby**](/guides/show-calling/) · Production — The call that tells an operator to get ready. Answer it, then stay quiet.
 - [**Sting**](/guides/run-of-show/) · Production — A few seconds of music or video as someone walks on. Decide who starts it and on which word.
 - [**Stream key**](/guides/live-streaming/) · Video — A private code that links an encoder to a streaming page. Guard it like a password.
-- [**Strike**](/guides/venue-walkthrough/) · Production — Dismantling and removing the setup. Check when the last case must leave.
+- [**Strike**](/guides/load-in-and-load-out/) · Production — Dismantling and removing the setup. Check when the last case must leave.
 - [**Strobe**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — A light that flashes quickly. Flashing can trigger seizures in some people, so warn guests before the show.
 - [**Subwoofer**](/guides/pa-system/#the-speakers-youll-see) · Audio — A speaker for the lowest notes. Music and video need it more than speech does.
 - [**Switcher**](/guides/video-switchers/) · Video — A device that selects video sources for outputs. Check which destinations can show different pictures.
@@ -227,9 +234,11 @@ Each term links to a guide that explains more.
 - [**Terminator**](/guides/dmx-lighting/) · Lighting — A small plug that ends a DMX line so the signal doesn’t bounce back. Fit one on the last light.
 - [**Test pattern**](/guides/projection-screen-size/) · Video — A picture of bars, circles, or grids used to set up a screen. If the circle looks like an egg, the shape setting is wrong.
 - [**Throw ratio**](/guides/led-vs-projection/) · Video — Lens-to-screen distance divided by image width. It tells you if a projector fits the room.
+- [**Timecode**](/guides/show-calling/) · Production — A running clock shared between machines, so lights, video, and music can follow the same moment. Agree on the frame rate before the show.
 - [**Truss**](/guides/stage-lighting/#the-lights-and-gear-youll-see) · Lighting — Metal framework that holds lights, screens, or speakers. Ask who approves the weight.
 - [**TS and TRS**](/guides/av-cables/) · Audio — Two kinds of quarter-inch plug. TS has one black ring for an instrument. TRS has two, for balanced sound or stereo.
 - [**Turnaround**](/guides/event-av-cost/) · Production — The rest time between the end of one shift and the start of the next. Check the crew’s rule before you plan a late night and an early start.
+- [**Unity gain**](/guides/how-to-mix-sound/) · Audio — The 0 mark on a fader, where it neither adds nor takes away level. It’s a good place to leave a fader while you set the gain.
 - [**Universe**](/guides/dmx-lighting/) · Lighting — One group of 512 lighting control channels. Add up what your lights use before you add more.
 - [**Uplight**](/guides/uplighting/) · Lighting — A fixture aimed upward, often to color a wall. Check the effect on the actual surface.
 - [**Upload speed**](/guides/live-streaming/) · Video — How fast a connection sends data out. Test it with a cable, at the spot where the encoder will sit.

@@ -1,15 +1,17 @@
 // Shows progress on the tools page. The list lives in this browser only.
-import {crew,TOTAL,pick,calm} from './play-kit.js'
+import {crew,career,TOTAL,pick} from './play-kit.js'
+import {emblem} from './rank-art.js'
 const box=document.getElementById('crew-pass')
 const slugOf=a=>a.getAttribute('href').split('/')[2]
 const links=[...document.querySelectorAll('.directory :is(.rooms3,.shelf) a')]
 function draw(){
- const done=crew.list().filter(s=>links.some(a=>slugOf(a)===s)),n=done.length,{name,next}=crew.rank(n)
+ const done=crew.list().filter(s=>links.some(a=>slugOf(a)===s)),n=done.length,{at,name,next,left,into,need}=career()
  box.querySelector('b').textContent=name
- box.querySelector('p span').textContent=next?(next[0]-n)+' more to reach '+next[1]+'.':'You solved every tool on the site.'
- box.querySelector('small span').textContent=n+' of '+TOTAL+' solved'
+ box.querySelector('p span').textContent=next?left+' more to reach '+next+'.':'You’ve reached the top rank.'
+ box.querySelector('small span').textContent=n+' of '+TOTAL+' tools solved'
  const bar=box.querySelector('.crew-bar')
- bar.setAttribute('aria-label',n+' of '+TOTAL+' tools solved');bar.firstChild.style.width=n/TOTAL*100+'%'
+ bar.setAttribute('aria-label',next?into+' of '+need+' toward '+next:'Top rank');bar.firstChild.style.width=(next?into/need*100:100)+'%'
+ box.querySelector('.crew-badge').innerHTML=emblem(at)
  box.querySelector('button').hidden=!n
  for(const a of links){
   const on=done.includes(slugOf(a)),old=a.querySelector('.tick')

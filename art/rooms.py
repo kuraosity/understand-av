@@ -1,6 +1,6 @@
 # Covers set in event spaces. usage: rooms.py name=SLUG out=... res=... spp=...
 exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'kit.py')).read())
-NAVY=(27,36,48);BL=(18,85,168);SKY=(143,208,255);MUT=(79,93,109);PALE=(239,247,255);HL=(216,227,238)
+NAVY=(27,36,48);BL=(11,90,232);SKY=(143,208,255);MUT=(79,93,109);PALE=(239,247,255);HL=(216,227,238)
 S={}
 def cover(n):
     def w(f):S[n]=f;return f
@@ -204,7 +204,7 @@ def _():
         z=.29+i*.19;box(.74,.03,.165,black,(0,-.405,z),parent=g,bev=.008)
         if i in(2,5):panel(.3,.12,imgmat('mt','meters.png',1.3),(-.18,-.424,z),(math.pi/2,0,0),g);[cyl(.022,.03,chrome,(.1+k*.075,-.43,z),(math.pi/2,0,0),parent=g,seg=24) for k in range(3)]
         else:[cyl(.018,.03,chrome if i%2 else mat('kk',hexc('3f9dff'),.4),(-.28+k*.08,-.43,z),(math.pi/2,0,0),parent=g,seg=24) for k in range(8)]
-    a=grp((.45,.75,0),(0,0,-.1));rcase(a,1.35,.75,.78);b=grp((.45,.75,.915),(0,0,.06),.85);rcase(b,1.0,.65,.5,'7ccaff')
+    a=grp((.45,.75,0),(0,0,-.1));rcase(a,1.35,.75,.78);b=grp((.45,.75,.835),(0,0,.06),.85);rcase(b,1.0,.65,.5,'7ccaff',False)
     c=grp((2.35,1.0,0),(0,0,-.3));rcase(c,.9,.7,1.25,'0b5ae8');mark(.2,.25,(0,-.4,.85),parent=c)
     for k in range(5):torus(.3-.004*k,.016,black,(-.35+.012*k,-.55,.02+.03*k))
     box(.62,.4,.1,linen,(1.5,-.5,.02),bev=.02) if 0 else None
@@ -277,13 +277,16 @@ def _():
         if ok:rod((x-.035,y,Z+.018),(x-.01,y-.028,Z+.018),.008,white);rod((x-.01,y-.028,Z+.018),(x+.038,y+.03,Z+.018),.008,white)
         else:torus(.075,.008,mat('bg2',hexc('0b5ae8'),.5),(x,y,Z+.012))
     for i in range(2):handheld(grp((-1.12+i*.26,.18,Z+.06),(math.pi/2,0,math.pi),.5))
-    laptop(grp((.0,.28,Z),(0,0,0),.62),tex('lp',1030,620,lambda im,d,F:s_title(im.resize((1600,900)),d,F) or d.rectangle((0,0,1030,620),fill=BL) or d.text((70,200),'Keynote',font=F(150),fill='white') or uv(im,70,480,70),1.1))
+    laptop(grp((.0,.28,Z),(0,0,0),.62),tex('lp',1030,620,lambda im,d,F:s_title(im.resize((1600,900)),d,F) or d.rectangle((0,0,1030,620),fill=(11,90,232)) or d.text((70,200),'Keynote',font=F(150),fill='white') or uv(im,70,480,70),1.1))
     r=grp((.86,.38,Z),(0,0,-.1),1);box(.17,.42,.05,satin,(0,0,.03),parent=r,bev=.03);cyl(.045,.012,mat('bb',hexc('3f9dff'),.4),(0,.08,.06),parent=r);cyl(.03,.012,white,(0,-.04,.06),parent=r)
     headset(grp((-.95,-.48,Z+.02),(-math.pi/2+.15,0,.2),.42),True)
     for k in range(5):torus(.17-.003*k,.011,black,(.0+.006*k,-.52,Z+.015+.018*k));
     x=grp((.17,-.7,Z+.04),(0,0,-1.1),.55);xlr(x)
     p=grp((.86,-.45,Z),(0,0,.12));box(.62,.16,.09,mat('ps',hexc('46566b'),.5),(0,0,.05),parent=p,bev=.02)
-    for k in range(4):cyl(.045,.006,mat('so',(.03,.035,.04),.6),(-.2+k*.13,0,.097),parent=p,seg=32)
+    for k in range(4):
+        X=-.2+k*.13;cyl(.052,.006,white,(X,0,.097),parent=p,seg=32)
+        for s in(-1,1):box(.008,.026,.003,black,(X+s*.018,.01,.1012),parent=p,bev=0)
+        cyl(.009,.003,black,(X,-.024,.1012),parent=p,seg=20)
     for x,y,ok in((-.6,.12,1),(.5,.12,1),(1.13,.4,1),(-.55,-.35,1),(.34,-.5,1),(1.32,-.38,0)):badge(x,y,ok)
     key((-1.4,-1.4,3.2),(0,0,.8),70,2);shoot((0,-1.95,3.35),(0,.0,.74),40,f=9)
 @cover('event-planning')

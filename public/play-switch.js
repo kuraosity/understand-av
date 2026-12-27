@@ -22,15 +22,15 @@ export function mount(host){
  const ui=game(host,{title:'Run the Big Screen',intro:'The host talks. You choose what the crowd sees.',
   style:`.views{display:grid;grid-template-columns:1fr;gap:12px;align-items:end}.views.two{grid-template-columns:1fr 1.75fr}
 .view{position:relative;margin:0;border:4px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--ink);aspect-ratio:16/9}
-.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.view.next-up{border-color:var(--mid)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.view.next-up{border-color:#3cd296}
 .view .top{opacity:0}.view.fading .top{opacity:1;transition:opacity 1s linear}
-.tag{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:8px;background:#b4401f;color:var(--white);font-size:14px;font-weight:650;line-height:1.2}.next-up .tag{background:var(--signal)}
+.tag{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:8px;background:#b4401f;color:var(--white);font-size:14px;font-weight:650;line-height:1.2}.next-up .tag{background:#3cd296;color:var(--ink)}
 .empty{position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:var(--white);font-weight:600;text-align:center}
 .host{display:flex;gap:14px;align-items:center;margin:14px 0}.host img{flex:none;width:58px;height:62px}.host p{position:relative;flex:1;padding:12px 18px;border-radius:16px;background:var(--mist);border:2px solid #c2e0ff;min-height:76px;display:flex;flex-direction:column;justify-content:center}
 .host strong{font-size:20px;line-height:1.3;letter-spacing:-.02em;font-weight:680}.host span{color:var(--slate)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles button{position:relative;padding:0 0 9px;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);color:var(--ink);font-size:15px;box-shadow:0 4px 0 var(--line)}
 .tiles img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-bottom:9px}
-.tiles button.live{border-color:#b4401f;box-shadow:0 4px 0 #b4401f}.tiles button.ready{border-color:var(--signal);box-shadow:0 4px 0 var(--signal)}
+.tiles button.live{border-color:#b4401f;box-shadow:0 4px 0 #b4401f}.tiles button.ready{border-color:#3cd296;box-shadow:0 4px 0 #3cd296}
 .tiles button:active:enabled{translate:0 3px;box-shadow:0 1px 0 var(--line);scale:none}
 @media(hover:hover){.tiles button:enabled:hover{background:var(--mist);border-color:var(--mid);color:var(--ink)}}
 .go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.go:has([hidden]){grid-template-columns:1fr}.go button{min-height:56px;font-size:18px}

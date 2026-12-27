@@ -179,3 +179,7 @@ main .more small{display:block;margin-bottom:3px;font-size:14px;font-weight:450;
 .topic-slips li{margin:0;padding:22px 24px;border-radius:14px;background:var(--mist);font-size:16px;line-height:1.55;color:var(--slate)}.topic-slips b{display:block;margin:0 0 8px;font-size:18px;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
 @media(max-width:860px){.topic-note{grid-template-columns:1fr;margin:0 0 32px;padding:24px 0 0}.topic-note p{font-size:17px}.topic-slips ul{grid-template-columns:1fr;gap:12px}.topic-slips{margin:44px 0 0}.topic-slips li{padding:18px 20px}}
 .topic-slips li span{color:var(--slate)!important;font-size:inherit;font-weight:400}.topic-slips li a{color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* A drawing inside a guide */
+article figure.how{margin:24px 0}article figure.how img{display:block;width:100%;height:auto;border-radius:14px}
+@media(max-width:560px){article figure.how{overflow-x:auto}article figure.how img{min-width:620px}}

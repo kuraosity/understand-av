@@ -1,0 +1,87 @@
+---
+id: AV044
+cat: event-planning
+label: Event Planning
+slug: event-wifi
+title: "Event Wi-Fi: What to Ask the Venue"
+desc: "The questions to ask about event Wi-Fi, who needs a cable, and how to test it before guests arrive. Sort six devices and see who gets which connection."
+source: "BizBash, 7 Ways to Ensure Wi-Fi Connectivity at Events"
+url: "https://www.bizbash.com/production-strategy/strategy/article/13233103/checklist-7-ways-to-ensure-wifi-connectivity-at-events"
+author: Understand AV
+date: "2026-12-27"
+draft: false
+featured: false
+related: [venue-walkthrough, live-streaming, hybrid-events]
+credit: Understand AV
+ads: false
+---
+The Wi-Fi worked perfectly when you visited. Then three hundred people walked in, each with a phone, a watch, and a laptop. Event Wi-Fi rarely fails because it’s missing. It fails because too many things share it, and the important ones share it with everyone’s photo uploads.
+
+## Decide Who Can’t Lose the Connection
+
+You don’t need to know how networks work. You need a list of what has to be online, sorted by what happens if it drops.
+
+| If it drops | Examples | Give it |
+| --- | --- | --- |
+| The show stops | The live stream, a remote guest, slides that load from the web | Its own cable |
+| Things slow down | Check-in tablets, the crew’s laptops, card readers | A private Wi-Fi network for staff |
+| People grumble | Guests’ phones | The guest Wi-Fi |
+
+A cable doesn’t compete with the crowd, and it doesn’t care how many people are in the room. Ask for one at the control desk, one on stage, and one at the check-in table if you can.
+
+<p class="tip">Whatever has to play on stage, save it on the laptop. A video on the desktop can’t buffer.</p>
+
+## Seven Questions for the Venue
+
+1. How many devices can the Wi-Fi in this room handle at once? Ask about devices, not people. Many guests bring two or three.
+2. How much of the connection is ours alone, and how much is shared with the rest of the building?
+3. What are the upload and download speeds? Streaming and video calls need the upload.
+4. Where are the wired connections, and which ones are switched on?
+5. Can staff have a separate network with its own password?
+6. Who looks after it during the event, and how do we reach them?
+7. What’s the backup if it goes down?
+
+Get the answers in writing, with the name of the room. The lobby and the ballroom may be very different. [BizBash has a longer checklist](https://www.bizbash.com/production-strategy/strategy/article/13233103/checklist-7-ways-to-ensure-wifi-connectivity-at-events) if you’re planning something big.
+
+Ask early. Extra lines or equipment can take a venue weeks to arrange.
+
+## Test It Where You’ll Use It
+
+Stand in the exact spot, with the exact laptop, at the same time of day.
+
+- Run a speed test three times and write down the lowest result.
+- Check the upload number, not only the download.
+- Open the actual pages, apps, and video calls you’ll use. Some venue networks block them.
+- Walk to the back corners and the check-in table and try again.
+
+An empty room flatters every network, so leave plenty to spare. For a stream, aim for [at least twice the upload it uses](/guides/live-streaming/).
+
+## Take the Load Off
+
+You can make the Wi-Fi better without buying anything.
+
+- Turn off cloud backup and updates on every show laptop.
+- Send the agenda and big files before the day.
+- Don’t ask the whole room to open a website at the same second. Put the link on screen a minute early.
+- Ask the venue whether nearby rooms have events that day, too.
+- Check whether your wireless microphones use 2.4 GHz. That range is shared with a lot of Wi-Fi, so [test them with the room full](/guides/wireless-microphones/).
+
+## Have a Plan B
+
+Pick one before the day, and practice switching to it once.
+
+- **A mobile hotspot** from a different phone company than most of the crowd uses. It can struggle in a packed room, so keep it for the one laptop that matters.
+- **A saved copy** of every video and slide.
+- **A paper list** of guests at check-in.
+- **A phone line** for the remote guest, so they can still be heard if the picture freezes.
+
+## Tell the Guests
+
+Put the network name and password on the welcome slide, on a sign by the door, and in the program. Keep the password short and easy to type. That simple step saves the check-in team a hundred conversations.
+
+## Words You’ll Hear
+
+- **[Upload speed](/guides/av-glossary/#term-upload-speed):** how fast you can send, which is what a stream needs.
+- **[Bandwidth](/guides/av-glossary/#term-bandwidth):** how much the connection can carry at once.
+- **[Access point](/guides/av-glossary/#term-access-point):** the box on the ceiling or wall that sends out the Wi-Fi.
+- **[Latency](/guides/av-glossary/#term-latency):** the delay before something arrives.

@@ -1,0 +1,64 @@
+/* Save and finish buttons on guides, and the My Profile page */
+.keep{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0}
+.finish[hidden]{display:none}@media(scripting:none){.keep{display:none}}
+main :is(.keep,.finish) button{display:inline-flex;align-items:center;gap:9px;min-height:46px;margin:0;padding:0 20px 0 16px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;cursor:pointer}
+main :is(.keep,.finish) button:hover{background:var(--mist)}
+main :is(.keep,.finish) button[aria-pressed=true],main :is(.keep,.finish) button[aria-pressed=true]:hover{background:var(--mist)!important;border-color:var(--signal)!important;color:var(--signal)!important}
+:is(.keep,.finish) svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.keep button[aria-pressed=true] svg{fill:currentColor}
+.finish button:not([aria-pressed=true]) svg{opacity:.45}
+.keep a{font-size:16px;font-weight:600}.keep a[hidden]{display:none}
+.keep [role=status]{font-size:15px;color:var(--alert)}
+.finish{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;max-width:880px;margin:36px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.finish p{margin:0!important;font-size:17px;color:var(--slate)}
+/* Tall from the start, so the footer doesn't jump when the profile fills in. */
+.me{max-width:1040px;min-height:100vh}
+.me h1{margin:0 0 14px}
+.me-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 28px;padding:0 0 28px;border-bottom:1px solid var(--line)}
+.me-top p{flex:1 1 320px;margin:0;font-size:18px;line-height:1.5;color:var(--slate)}
+main .me button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;cursor:pointer}
+main .me button[hidden]{display:none}
+main .me button:hover{background:var(--mist)}
+.me section{margin:44px 0 0}
+/* Rank: where you are, the blocks to the next one, and what's waiting */
+.me .rank{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 24px;align-items:center;margin:28px 0 0;padding:26px 30px;border-radius:20px;background:var(--night);color:var(--white)}
+.rank-now svg{display:block;width:150px;height:auto}.rank-next svg{display:block;width:84px;height:auto;margin:0 auto 4px;opacity:.55}
+.rank small{display:block;font-size:15px;font-weight:400;line-height:1.35;color:#c2e0ff}.me .rank h2{margin:2px 0 4px;font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.04em;color:var(--white)}.rank-words p{margin:0;font-size:18px;line-height:1.4;color:var(--white)}
+.rank-next{text-align:center}.rank-next[hidden]{display:none}.rank-next b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.rank-bar{grid-column:1/-1;display:flex;gap:5px;height:18px}.rank-bar i{flex:1;border-radius:5px;background:#ffffff26}.rank-bar i.on{background:var(--beam)}
+main .rank .rank-how{grid-column:1/-1;max-width:none;margin:0;font-size:15px;line-height:1.5;color:#c2e0ff}
+@media(prefers-reduced-motion:no-preference){.rank-bar i.on{animation:block .35s calc(var(--i)*55ms + .15s) both}@keyframes block{from{background:#ffffff26;scale:1 .5}}}
+@media(max-width:640px){.me .rank{grid-template-columns:auto minmax(0,1fr);gap:14px 14px;padding:20px 18px}.rank-now svg{width:104px;margin-left:-8px}.rank-words p{font-size:16px}.rank-bar{gap:3px;height:16px}.rank-next{grid-column:1/-1;grid-row:3;display:flex;align-items:center;justify-content:flex-end;gap:8px}.rank-next svg{width:52px;margin:0}.rank-bar{grid-row:2}}
+.me h2{margin:0 0 14px;padding:0;border:0;font-size:clamp(24px,2.4vw,30px);line-height:1.2;letter-spacing:-.03em;outline:0;scroll-margin-top:110px}
+.me #read-count,.me-none{margin:0 0 18px;font-size:17px;line-height:1.55;color:var(--slate)}
+.me-none{margin:20px 0 0}.me-none[hidden]{display:none}
+.me-list{margin:0;padding:0;list-style:none}
+.me-list li{display:flex;align-items:center;gap:20px;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.me-list a{flex:1;display:grid;grid-template-columns:148px minmax(0,1fr);gap:20px;align-items:center;color:var(--ink);text-decoration:none}
+.me-list img{display:block;width:100%;height:auto;margin:0;border-radius:10px}
+.me-list b{display:block;color:var(--ink);font-size:19px;line-height:1.3;letter-spacing:-.02em}.me-list a:hover b{color:var(--signal)}
+.me-list small{display:block;font-weight:400;margin:5px 0 0;font-size:15px;color:var(--slate)}
+main .me .me-list button{flex:none;padding:0 14px;border-color:transparent;font-size:15px}
+main .me .up-big{margin:28px 0 0;padding:14px 26px 14px 14px;gap:26px;border-radius:20px}main .me .up-big img{width:240px;border-radius:12px}
+main .me .up-big b{font-size:clamp(21px,2.3vw,28px);line-height:1.2}.up-big em{font-weight:400;display:block;margin-top:7px;font-style:normal;font-size:16px;color:var(--slate)}
+main .me .row>summary{gap:18px;min-height:78px}
+.me .row>summary>span{position:static}
+.row>summary>svg{flex:none;box-sizing:border-box;width:48px;height:48px;padding:12px;border-radius:13px;background:var(--mist);fill:none;stroke:var(--signal);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.me-name{flex:1;min-width:0}.me-name b{display:block;font-weight:600;font-size:20px;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}.me-name small{display:block;margin-top:2px;font-size:15px;font-weight:400;color:var(--slate)}
+.row>summary>.medal{width:64px;height:73px;padding:0;margin:-4px 0;border-radius:0;background:none;stroke:none;overflow:visible}.medal .disc{fill:var(--mist)}.medal .tails{fill:none}.medal :is(.track,.got){fill:none;stroke:#c2e0ff;stroke-width:5;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:30px 28px}.medal .got{stroke:var(--signal)}.medal .pic{fill:none;stroke:var(--signal);stroke-width:1.9}
+.medal:not(.won){translate:0 6px}.medal.won .disc{fill:#ffbe50}.medal.won .got{stroke:#ffd27a}.medal.won .tails{fill:var(--signal)}.medal.won .pic{stroke:var(--ink)}
+@media(max-width:560px){.row>summary>.medal{width:54px;height:62px}}
+.me-topics ol{margin:0;padding:0 0 18px;list-style:none;counter-reset:n}
+.me-topics li{margin:0;counter-increment:n}
+main .me-topics li a{display:flex;align-items:center;gap:16px;min-height:52px;padding:5px 14px 5px 10px;border-radius:12px;color:var(--ink)!important;font-size:17px;font-weight:500;line-height:1.35;text-decoration:none!important}
+.me-topics li a::before{content:counter(n);flex:none;box-sizing:border-box;display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--line);border-radius:50%;color:var(--slate);font-size:14px;font-weight:600}
+.me-topics .done a::before{content:"✓";border-color:var(--signal);background:var(--signal);color:var(--white)}
+.me-topics .me-quiz:not(.done) a::before{content:"?";border-color:var(--signal);color:var(--signal)}
+.me-topics li span{flex:1}.me-topics li small{flex:none;font-size:15px;font-weight:400;color:var(--slate)}
+@media(hover:hover){main .me-topics li a:hover{background:var(--mist);color:var(--signal)!important}}
+.me-scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin:0}
+.me-scores div{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.me-scores dt{margin:0;font-size:17px;font-weight:600}.me-scores dt a{display:inline-block;padding:3px 0}.me-scores dd{margin:2px 0 0;font-size:16px;color:var(--slate)}
+@media(max-width:560px){main .me .up-big{gap:14px;padding:12px}main .me .up-big img{width:108px}main .me .up-big b{font-size:19px}main .me .row>summary{gap:13px}.me-scores{grid-template-columns:1fr}.me-list li{flex-wrap:wrap;gap:4px}.me-list a{flex:1 1 100%;grid-template-columns:108px minmax(0,1fr);gap:14px}.me-list b{font-size:17px}main .me .me-list button{margin:0 0 0 108px}.me-top button,.finish button{width:100%;justify-content:center}.me section{margin:36px 0 0}}
+@media print{.keep,.finish{display:none}}
+@media(max-width:560px){.keep{gap:8px 10px}main .keep button{padding:0 14px 0 11px;gap:7px}.keep a{font-size:15px}}

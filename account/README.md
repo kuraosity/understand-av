@@ -1,8 +1,9 @@
 # Accounts
 
-Visitors can play both games as a guest, or sign in to save their progress. Sign-in uses Firebase Authentication and Cloud Firestore in the `understand-av` project.
+Visitors can use the whole site as a guest, or sign in to save their progress: guides they saved or finished, quiz scores, solved tools, and both games. Sign-in uses Firebase Authentication and Cloud Firestore in the `understand-av` project.
 
 - `public/account.js` is the sign-in window and the saving. It loads on every page for the Sign in button in the header, but contacts Google only after a click. On the game pages and inside the games, it also saves for people who are signed in.
+- `public/keep.js` holds the saved and finished guides and the two buttons on each guide. `public/profile.js` fills in the My Profile page, which stays out of search engines and shows no ads. On other pages, a signed-in reader’s save goes out only after they change something.
 - `account/into-games.mjs` runs at the end of `npm run build`. It adds sign-in to the built copy of each game, so the game files in `public` stay exactly as their maker sent them. Drop in a new version and build. If a start screen changes its name, the build stops and says so.
 - `public/account-sdk.js` is Google's Firebase code, bundled from `account/sdk.js` so the site serves its own copy. The browser fetches it only when someone opens the sign-in window or has signed in before.
 - `account/firestore.rules` is the text to paste into Firebase, under Firestore, then Rules. People can reach only their own save.

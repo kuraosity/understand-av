@@ -74,8 +74,11 @@ export function mount(root,refresh){
   const head=r.add(new T.CapsuleGeometry(.085,.22,6,16),m('#0f1b36'),X+.57,5.84,Z-.4);head.rotation.x=-.8
   const pad=box(1.1,.75,.06,'#0f1b36',-.5,4.95,-.35);pad.rotation.x=-.35
   // Floor monitor and cable
-  const wedge=box(2.1,1.1,1.2,'#4a5a75',3.6,1.55,1.2);wedge.rotation.x=-.55;wedge.rotation.y=-.35
-  const cone=r.add(new T.CylinderGeometry(.4,.4,.06,36),m('#0f1b36'),0,0,.6);cone.rotation.x=Math.PI/2;wedge.add(cone)
+  // The grille leans back and faces the person at the lectern, so the audience sees the plain side.
+  const wedge=box(1.9,1.15,1.3,'#7488a6',3,1.58,1.5),corner=wedge.geometry.attributes.position;wedge.rotation.y=.78
+  for(let i=0;i<corner.count;i++)if(corner.getY(i)>0&&corner.getZ(i)<0)corner.setY(i,-.35)
+  wedge.geometry.computeVertexNormals()
+  const grille=r.add(new T.PlaneGeometry(1.7,1.4),m('#0f1b36'),0,0,0);grille.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(0,.815,-.58));grille.position.set(0,.125,-.012);wedge.add(grille)
   // Fixtures and soft beams, drawn only for lights that are on.
   if(mode){
    groups.forEach((g,i)=>g.forEach(l=>{

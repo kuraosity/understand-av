@@ -2,6 +2,7 @@
 export const answers:Record<string,[string,string][]>={
 'event-planning':[
 ['How Do You Plan a Hybrid Event?','Plan the return path first. The room must hear the remote guest, and the guest must hear every microphone in the room. <a href="/guides/hybrid-events/">See who hears whom</a>.'],
+['What Should You Ask About Event Wi-Fi?','Ask how many devices the room can handle, how much of the connection is yours alone, and where the wired connections are. <a href="/guides/event-wifi/">Take the seven questions with you</a>.'],
 ['How Much Power Does Event AV Need?','Add up the watts on every label and ask the venue which outlets share a circuit. <a href="/guides/event-power/">Try the circuit check</a>, then let a qualified person confirm the plan.'],
 ['When Should You Start Planning AV?','Start as soon as you have a draft agenda and a venue in mind. The agenda tells a provider how many rooms run at once, who speaks, and what has to appear on screen. <a href="/guides/conference-av/">Our conference guide</a> works through one event room by room.'],
 ['Why Do Two AV Quotes Differ So Much?','They often describe different jobs. One may include setup labor, overtime, and spare equipment that the other leaves out. Match the scope line by line before you compare totals. <a href="/guides/compare-av-quotes/">See how to compare two quotes</a>.'],
@@ -12,6 +13,8 @@ audio:[
 ['How Close Should You Hold a Microphone?','Two to six inches suits most handheld microphones. Point it at your mouth and keep your hand off the metal grille. <a href="/guides/how-to-use-a-microphone/">See how to use each kind</a>.'],
 ['What Causes Microphone Feedback?','A microphone picks up its own sound from a loudspeaker, and the loop builds into a squeal. Moving the microphone closer to the mouth and farther from the speaker usually helps first. <a href="/guides/feedback/">Work through the likely causes</a>.'],
 ['How Many Speakers Does a Room Need?','Count seats, not watts. Each speaker covers an angle, and people outside it hear less detail. Wide or deep rooms often need more than one position. <a href="/guides/pa-system/">Check a layout in 3D</a>.'],
+['How Do You Mix Sound for a Speech?','Set the gain once, then use the fader. Keep only the person who is talking open, and mute the rest. <a href="/guides/how-to-mix-sound/">Follow the simple plan</a>.'],
+['Why Does a Wireless Microphone Cut Out?','Usually something blocks the path to the receiver, another signal is on the channel, or the battery is low. <a href="/guides/wireless-microphones/">Find out which one it is</a>.'],
 ['How Do You Connect a Laptop to a Mixer?','A stereo DI box or a USB audio interface is the usual route. A DI box converts the headphone output to a balanced signal that suits a long cable run. <a href="/guides/di-box/">Find out when you need a DI box</a>.']],
 video:[
 ['What Upload Speed Does a Live Stream Need?','Aim for a tested upload speed of at least twice what the stream uses. <a href="/guides/live-streaming/">Check your numbers</a> before you pay for the venue’s internet.'],
@@ -32,6 +35,8 @@ lighting:[
 ['How Many Uplights Does a Room Need?','It depends on wall length, ceiling height, beam angle, and how much color you want. Measure the walls and test one light before you order a full set. <a href="/guides/uplighting/">Plan the spacing</a>.']],
 production:[
 ['What Does a Show Caller Say?','“Standby,” then the cue, then “go.” The word “go” always comes last. <a href="/guides/show-calling/">Practice calling a cue</a>.'],
+['How Do You Coil a Cable?','Make one loop over and the next loop under, and keep taking turns. The twists cancel out, so the cable lies flat. <a href="/guides/first-day-on-a-crew/#learn-to-coil-a-cable">See the four steps</a>.'],
+['What Happens at Load-In?','The crew unloads the trucks, hangs what goes overhead, builds the stage, and runs the cables last. <a href="/guides/load-in-and-load-out/">Follow the whole day</a>.'],
 ['What Does an AV Technician Do?','Technicians set up equipment, test it, run it during the event, and pack it out. On larger events, separate people look after audio, video, and lighting. <a href="/guides/av-technician/">Follow a technician through the day</a>.'],
 ['What Goes in a Run of Show?','List each cue in order with its time, what happens, and who is responsible. Everyone on the crew should work from the same version. <a href="/guides/run-of-show/">Build one for your event</a>.'],
 ['What Is a Stage Plot?','It’s a simple overhead drawing of what goes on stage and where, along with the microphones, power, and monitors each person needs. <a href="/guides/stage-plot/">See how to draw one</a>.'],

@@ -1,7 +1,7 @@
 """Tests game accounts against the Firebase emulators. It never touches the live project.
 In a folder with firebase-tools, account/firestore.rules, and a firebase.json that puts auth on 9099 and firestore on 8085, run:
   firebase emulators:start --only auth,firestore --project understand-av
-Then run this from the project root after `npm run build`. Google sign-in needs Google's own window, so check that one on the live site. Run it again with the word games (the header and the button inside a game), phones (signing in inside a game on a phone), and edges (lost connections)."""
+Then run this from the project root after `npm run build`. Google sign-in needs Google's own window, so check that one on the live site. Run it again with the word games (the header and the button inside a game), phones (signing in inside a game on a phone), profile (saved guides on two devices), and edges (lost connections)."""
 import json, os, sys, threading, time, urllib.request, urllib.error
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -32,7 +32,7 @@ def device(b,seed={},page='mini-golf',block=None,**o):
         r=route.fetch(url=u);route.fulfill(response=r,headers={**r.headers,'access-control-allow-origin':'*'})
     c.route(lambda u:not u.startswith(ROOT) and u.startswith('http'),go)
     c.add_init_script("if(!sessionStorage.t0&&location.pathname!=='blank'){sessionStorage.t0=1;for(const [k,v] of Object.entries(%s))if(localStorage[k]===undefined&&!localStorage['uav.account.seen'])localStorage[k]=JSON.stringify(v)}"%json.dumps(seed))
-    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or p.locator('.save-bar').wait_for();p.seen=seen
+    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or 'profile' in page or p.locator('.save-bar').wait_for();p.seen=seen
     return p
 get=lambda p,k:json.loads(p.evaluate('k=>localStorage.getItem(k)',k) or 'null')
 press=lambda p,n:p.locator('.ac').get_by_role('button',name=n,exact=True).click()
@@ -59,12 +59,30 @@ def account(p,email):
     title(p,'When Were You Born?');p.get_by_label('Month').select_option(label='January');p.get_by_label('Year').fill('1990');press(p,'Continue');title(p,'Create an Account');sign(p,email);press(p,'Create account');title(p,'Your Account')
 def games(b,done,shot):
     # The header: any page opens the window, and Google hears nothing before that.
-    h=device(b,page='guides/feedback');h.wait_for_timeout(600);assert not [u for u in h.seen if 'google' in u];door=h.locator('header .door');assert door.inner_text()=='Sign in';door.click();shot(h,'header');account(h,'head@example.com');h.locator('.ac-games').wait_for();shot(h,'header-in');press(h,'Done');assert door.inner_text()=='Account' and door.evaluate('e=>e===document.activeElement')
-    h.goto(ROOT+'/tools/');h.wait_for_timeout(500);n=len(h.seen);assert door.inner_text()=='Account';h.wait_for_timeout(500);assert len(h.seen)==n,'a plain page contacts nobody';door.click();title(h,'Your Account');h.keyboard.press('Escape');h.locator('.ac').wait_for(state='detached');done('header button')
+    h=device(b,page='guides/feedback');h.wait_for_timeout(600);assert not [u for u in h.seen if 'google' in u];door=h.locator('header .door:not(.mine)');assert door.inner_text()=='Sign in';door.click();shot(h,'header');account(h,'head@example.com');h.locator('.ac-games').wait_for();shot(h,'header-in');press(h,'Done');assert door.inner_text()=='My Profile' and door.evaluate('e=>e===document.activeElement')
+    h.goto(ROOT+'/tools/');h.wait_for_timeout(500);n=len(h.seen);assert door.inner_text()=='My Profile';h.wait_for_timeout(500);assert len(h.seen)==n,'a plain page contacts nobody';door.click();h.wait_for_url('**/profile/');h.locator('#profile-who',has_text='signed in').wait_for();h.locator('#profile-door').click();title(h,'Your Account');shot(h,'profile-window');h.keyboard.press('Escape');h.locator('.ac').wait_for(state='detached');done('header button')
     # Inside a game on a computer: the button in the frame opens the window over it, also in full screen.
     c=device(b,page='mini-golf');c.locator('.golf-play').click();f=c.frame_locator('.golf-stage iframe');f.locator(PILL).wait_for();assert f.locator(PILL).inner_text()=='Sign in to save';c.wait_for_timeout(2500);shot(c,'golf-frame')
     c.locator('[data-golf-full]').click();c.wait_for_timeout(700);f.locator(PILL).click();title(c,'When Were You Born?');shot(c,'golf-full');account(c,'frame@example.com');press(c,'Back to the game');f.locator(PILL,has_text='Progress saved').wait_for();shot(c,'golf-in');assert not c.errors,c.errors;c.context.close();h.context.close()
     done('inside a game, and in full screen');b.close();print('games passed')
+def profile(b,done,shot):
+    # Saving a guide on one device brings it to another. Two devices apart keep the newest answer, the best scores, and every tool.
+    L='uav.guides.v1';Q='uav.quiz.v1';C='uav.crew.v1';P='uav.learn.v1';keep=lambda p,w:p.locator('[data-keep=%s]'%w);mine=lambda:next((v[1] for v in saves().values() if L in v[1]),{})
+    def until(f,why):
+        for _ in range(60):
+            if f(): return
+            a.wait_for_timeout(250)
+        raise AssertionError((why,saves()))
+    a=device(b,{Q:{'audio':6},C:['feedback','imag'],P:['run-sound/pa-system']},page='guides/feedback');keep(a,'s').click();a.wait_for_timeout(1800);assert not [u for u in a.seen if 'google' in u],'a guest contacts nobody'
+    a.locator('header .door:not(.mine)').click();account(a,'reader@example.com');press(a,'Done');until(lambda:mine().get(L,{}).get('feedback',{}).get('s',0)>0,'first save');assert mine()[Q]=={'audio':6} and mine()[C]==['feedback','imag'] and mine()[P]==['run-sound/pa-system'];done('a guest list joins the account')
+    a.goto(ROOT+'/guides/stage-plot/');keep(a,'s').click();until(lambda:mine()[L].get('stage-plot',{}).get('s',0)>0,'save from a guide');done('a guide saves by itself')
+    z=device(b,{Q:{'audio':4,'video':9},C:['dmx-lighting'],P:['run-sound/feedback','join-a-crew/final']},page='profile');z.locator('#profile-door').click();title(z,'When Were You Born?');z.get_by_label('Month').select_option(label='January');z.get_by_label('Year').fill('1990');press(z,'Continue');press(z,'I already have an account');sign(z,'reader@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done')
+    z.locator('#later-list li').nth(1).wait_for();assert 'Quiz 6 of 10' in z.locator('[data-topic-card=audio] summary').inner_text() and 'Quiz 9 of 10' in z.locator('[data-topic-card=video] summary').inner_text() and '3 of 45' in z.locator('#tools-count').inner_text() and '2 of 6 steps' in z.locator('[data-path-card=run-sound]').inner_text() and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];shot(z,'profile-in');done('a second device keeps the best of both')
+    z.locator('#later-list button').first.click();until(lambda:mine()[L]['stage-plot']['s']<0,'remove');a.goto(ROOT+'/profile/');a.wait_for_function("()=>document.querySelectorAll('#later-list li').length===1");done('removing it carries over')
+    a.goto(ROOT+'/guides/feedback/');keep(a,'d').click();until(lambda:mine()[L]['feedback'].get('d',0)>0 and mine()[L]['feedback']['s']<0,'finish');a.goto(ROOT+'/profile/');a.locator('#profile-who',has_text='signed in').wait_for();a.locator('#profile-door').click();title(a,'Your Account');press(a,'Sign out');a.locator('#profile-who',has_text='this device').wait_for()
+    a.wait_for_function("()=>document.querySelector('#read-count').textContent.startsWith('Finish')");assert not get(a,L) and not get(a,Q) and not get(a,P) and mine()[L]['feedback']['d']>0;done('sign out clears this device only')
+    for x in (a,z): assert not x.errors,x.errors
+    b.close();print('profile passed')
 def phones(b,done,shot):
     # A phone: the game fills the window. Typing stays in the window, a round saves by itself, and a second phone gets it.
     phone=dict(viewport={'width':390,'height':780},has_touch=True,is_mobile=True)
@@ -94,12 +112,13 @@ def main(part):
         shot=lambda p,n:os.environ.get('SHOTS') and p.screenshot(path=os.environ['SHOTS']+'/ac-%s.png'%n)
         if part=='games': return games(b,done,shot)
         if part=='phones': return phones(b,done,shot)
+        if part=='profile': return profile(b,done,shot)
         if part=='edges': return edges(b,done,shot)
         # A guest: nothing is sent, and a child stays a guest until the tab closes.
         p=device(b,{G:golf({'stage':3})});p.wait_for_timeout(500);google=lambda p:[u for u in p.seen if 'google' in u or 'firebase' in u]
         assert not google(p) and 'guest' in p.locator('.save-bar').inner_text();shot(p,'guest')
         year=time.localtime().tm_year
-        age(p,year-10);title(p,'Keep Playing as a Guest');shot(p,'young');press(p,'Back to the game');p.reload();p.locator('.save-bar button').click();title(p,'Keep Playing as a Guest')
+        age(p,year-10);title(p,'Keep Going as a Guest');shot(p,'young');press(p,'Back to the game');p.reload();p.locator('.save-bar button').click();title(p,'Keep Going as a Guest')
         assert not google(p) and str(year-10) not in p.evaluate('JSON.stringify([localStorage,sessionStorage])');p.context.close()
         p=device(b);age(p,1200);p.locator('.ac-say',has_text='Check the year').wait_for();p.context.close();done('guest and age check')
         # A new account takes the progress already on the device.

@@ -4,6 +4,7 @@ import {topics} from '../lib/topics'
 import {shelves} from '../lib/downloads'
 import {terms} from '../lib/glossary'
 import {words} from '../lib/words'
+import {paths} from '../lib/paths'
 // Everything site search can find. Data is fetched only when visitors open search. No query goes to a server.
 // k is the kind: guide, tool, file, term, or page. "also" holds words people may type that the page itself doesn't use.
 const plain=(s:string)=>s.replace(/\]\([^)]+\)/g,']').replace(/<[^>]*>/g,' ').replace(/[\[\]*#|]+/g,' ').replace(/\s+/g,' ')
@@ -11,10 +12,13 @@ export function GET(){
  const pages:[string,string,string,string][]=[
   ['/articles/','All Guides','Every guide on the site, grouped by topic.','articles list browse library'],
   ['/tools/','AV Tools and Calculators','Every hands-on tool, 3D room, and calculator.','tool games game play interactive simulator calculator calculators 3d'],
+  ['/learn/','Learning Paths','Pick a goal and learn it step by step.','learn learning path paths course courses class classes training lesson lessons beginner start study teach badge'],
+  ...paths.map(p=>['/learn/'+p.slug+'/',p.title,p.steps.length+' quick games, then a show of your own.','learn learning path course training lesson beginner badge '+(p.slug==='light-a-stage'?'lights lighting theater theatre school talent show spotlight designer operator':p.slug==='run-sound'?'sound audio volunteer church wedding dj engineer mixer':'crew stagehand technician job career roadie become first gig')] as [string,string,string,string]),
   ['/quiz/','The AV Quiz','Ten quick questions on sound, video, and lighting.','test trivia questions game score'],
   ['/mini-golf/','AV Mini Golf','54 holes on three courses, free to play.','game games golf putt putt putting play fun minigolf 3d bear patch bay dry run white balance desert snow'],
   ['/gaff-roll/','Gaff Roll','Launch a runaway roll of tape and smash through a 3D load-in.','game games gaff gaffer tape roll rolling smash play fun arcade 3d load in'],
   ['/downloads/','Free AV Downloads','Templates and checklists you can type in and print.','download template templates pdf excel word spreadsheet printable form forms checklist file files free'],
+  ['/profile/','My Profile','Your saved guides, finished guides, scores, and games.','account login sign in saved save read later bookmark bookmarks progress finished member'],
   ['/contact/','Contact Us','Ask a question or report a problem.','email message help support question correction'],
   ['/about/','About Understand AV','Who publishes this site and why.','who author company kuraosity'],
   ...topics.map(t=>['/'+t.key+'/',t.label+' Guides',t.intro,t.search] as [string,string,string,string])]

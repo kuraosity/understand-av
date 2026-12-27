@@ -287,11 +287,13 @@ def projector(g):
     for s in(-1,1):box(.05,.3,.02,black,(s*.35,0,.03),parent=g)
     cyl(.15,.12,black,(.2,-.44,.21),(math.pi/2,0,0),parent=g,bev=.015,seg=64);torus(.13,.012,chrome,(.2,-.5,.21),(math.pi/2,0,0),g);cyl(.105,.01,emis((.75,.88,1),30),(.2,-.495,.21),(math.pi/2,0,0),parent=g,seg=48)
     for k in range(7):box(.28,.01,.012,black,(-.22,-.402,.12+k*.026),parent=g,bev=0)
-def rcase(g,w=1.0,d=.6,h=.7,c='0b5ae8'):
+# A case stacked on another one leaves its casters off, so it can't roll away.
+def rcase(g,w=1.0,d=.6,h=.7,c='0b5ae8',wheels=True):
     al=mat('alu',(.55,.57,.6),.3,1);box(w,d,h,mat('ply',hexc(c),.5),(0,0,h/2+.12),parent=g,bev=.01)
     for x in(-1,1):
         for y in(-1,1):
-            box(.045,.045,h+.02,al,(x*w/2,y*d/2,h/2+.12),parent=g,bev=.006);cyl(.05,.035,black,(x*(w/2-.09),y*(d/2-.09),.05),(math.pi/2,0,0),parent=g)
+            box(.045,.045,h+.02,al,(x*w/2,y*d/2,h/2+.12),parent=g,bev=.006)
+            if wheels:cyl(.05,.035,black,(x*(w/2-.09),y*(d/2-.09),.05),(math.pi/2,0,0),parent=g)
             for z in(.12,h+.12):ball(.036,al,(x*w/2,y*d/2,z),parent=g)
     for z in(.12,h*.72+.12,h+.12):
         for y in(-1,1):box(w,.04,.04,al,(0,y*d/2,z),parent=g,bev=.006)

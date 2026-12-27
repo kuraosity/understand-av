@@ -22,7 +22,7 @@ export function mount(root,pre,pgm){
  // Video desk: preview on the left, program on the right.
  r.add(new T.BoxGeometry(9,.25,3.2),m('#ffffff'),4,2.5,46)
  for(const x of [0,8])r.add(new T.BoxGeometry(.2,2.4,2.8),m('#7488a6'),x,1.2,46)
- for(const [x,map,edge] of [[2,a,'#3f9dff'],[6,b,'#b4401f']]){
+ for(const [x,map,edge] of [[2,a,'#3cd296'],[6,b,'#b4401f']]){
   const g=new T.Group();g.position.set(x,4.15,45.2);g.rotation.x=-.06
   const back=new T.Mesh(new T.BoxGeometry(3.7,2.25,.14),m('#0f1b36')),pic=new T.Mesh(new T.PlaneGeometry(3.45,1.94),lit(map)),tag=new T.Mesh(new T.BoxGeometry(3.7,.12,.16),new T.MeshBasicMaterial({color:edge,toneMapped:false}))
   pic.position.z=.08;tag.position.y=-1.2;g.add(back,pic,tag);r.world.add(g)

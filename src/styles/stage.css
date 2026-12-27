@@ -7,9 +7,7 @@ main :is(small,.edition,.rail>small),#workshop>small,.kit>small,guide-tool small
 /* The homepage opening lives in hero.css. */
 
 /* Homepage sections */
-.front .hp-paths>div{background:none!important;border:0!important;border-radius:0!important;padding:0 28px 0 0!important}
-.front .hp-paths>div+div{border-left:1px solid var(--line)!important;padding-left:28px!important}
-.front .hp .hp-paths h3{font-size:24px}
+
 .front .hp-head h2,.hp-duo h2{font-size:clamp(28px,3vw,40px)!important;letter-spacing:-.04em;line-height:1.1;margin:0}
 .hp-read{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:start}
 .front .hp-lead img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:18px}
@@ -19,12 +17,7 @@ main :is(small,.edition,.rail>small),#workshop>small,.kit>small,guide-tool small
 .front .hp-read .hp-list a{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .front .hp-read .hp-list a:first-child{border-top:0;padding-top:0}
 .front .hp-read .hp-list img{display:block;width:100%;height:auto;border-radius:8px}
-.front .hp .hp-topics{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.front .hp .hp-topics a{position:relative;display:block;padding:0;border:0!important;border-radius:14px!important;aspect-ratio:16/10;background:var(--signal)!important}
-.front .hp#topics .hp-topics img{width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;transition:scale .5s ease}
-.front .hp .hp-topics div{position:absolute;inset:auto 0 0;padding:44px 20px 16px;background:linear-gradient(0deg,#0b5ae8f2,#0b5ae8b3 55%,transparent)}
-.front .hp .hp-topics :is(h3,a:hover h3){color:var(--white);font-size:20px}
-.front .hp .hp-topics small{color:var(--line);font-size:14px}
+
 .hp-duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .hp-duo>section{margin:0!important;padding:0!important}
 .front .hp-duo section>p{margin:8px 0 22px;font-size:17px;color:var(--slate)}
@@ -32,15 +25,9 @@ main :is(small,.edition,.rail>small),#workshop>small,.kit>small,guide-tool small
 .front .hp-duo .hp-files>a{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0!important}
 .front .hp-duo .hp-terms>a{display:block;border:0;border-top:1px solid var(--line);padding:17px 0}
 .front.front #downloads .hp-more,.front.front #terms .hp-more{display:inline-block;margin:6px 0 0;padding:12px 0!important}
-@media(hover:hover){.front .hp .hp-topics a:hover img{scale:1.04}}
 @media(max-width:1000px){.hp-lab,.hp-read{grid-template-columns:1fr}.hp-read{gap:26px}}
 @media(max-width:760px){
- .front .hp-paths>div{padding:0!important}
- .front .hp-paths>div+div{border-left:0!important;border-top:1px solid var(--line)!important;padding:22px 0 0!important}
- .front .hp .hp-topics{grid-template-columns:1fr 1fr;gap:10px}
- .front .hp .hp-topics a{aspect-ratio:1/1}
- .front .hp .hp-topics div{padding:36px 13px 12px}
- .front .hp .hp-topics :is(h3,a:hover h3){font-size:17px}
+
  .hp-duo{grid-template-columns:1fr;gap:44px}
  .front .hp-read .hp-list a{grid-template-columns:104px 1fr;gap:14px}
 }
@@ -110,7 +97,6 @@ body main#main-content :is(.guide-nav>a:first-child,.file-links a[download]):hov
 .r3{background:var(--signal)}
 #workshop .r3-answer{border:0;border-left:4px solid var(--signal);border-radius:8px 14px 14px 8px}
 #workshop .list-title{font-size:17px;font-weight:620;margin:18px 0 10px}
-@media(prefers-reduced-motion:reduce){.front .hp .hp-topics img{transition:none!important}}
 #workshop :is(.room-views,.projection-room .pa-compare,.result-tools) button{border-radius:100px;padding-inline:18px}
 #workshop .room-views button[aria-pressed=true]:before{margin-right:6px}
 
@@ -150,7 +136,7 @@ body main#main-content :is(.guide-nav>a:first-child,.file-links a[download]):hov
  .directory .rooms3 a:first-child h3{font-size:34px;line-height:1.1}
  .directory .rooms3 a:first-child p{font-size:18px}
 }
-.front .hp .hp-topics div{background:linear-gradient(0deg,#0b5ae8,#0b5ae8e6 55%,transparent)}
+
 @media(max-width:900px){.directory .rooms3 a:first-child{grid-column:1/-1}}
 
 /* Wide screens: the page grows with the window, and text columns stay readable. */
@@ -159,10 +145,8 @@ body main#main-content :is(.guide-nav>a:first-child,.file-links a[download]):hov
  .wrap,body>header .bar{width:var(--page)!important;max-width:none!important}
  .hp-lab{grid-template-columns:1.12fr 1fr;gap:22px}
  .hp-read{grid-template-columns:1.12fr 1fr}
- .front .hp .hp-topics{grid-template-columns:repeat(6,minmax(0,1fr))}
- .front .hp .hp-topics a{aspect-ratio:1}
- .front .hp .hp-topics a:first-child img{object-position:20% 50%}
- .front .hp-head h2,.hp-duo h2,.hp-host h2{font-size:clamp(34px,2.7vw,54px)!important}
+
+ .front .hp-head h2,.hp-duo h2{font-size:clamp(34px,2.7vw,54px)!important}
  .front .hp .hp-lead h3{font-size:clamp(28px,2vw,40px)}
 }
 /* Tools band in midnight */
@@ -184,11 +168,3 @@ body main#main-content :is(.guide-nav>a:first-child,.file-links a[download]):hov
  .front .hp .hp-list h3{font-size:clamp(18px,1.15vw,22px)}
 }
 
-.hp-host h2{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.04em}
-.front .hp-paths>.hp-host p{margin:12px 0 0;max-width:28ch;font-size:18px;line-height:1.5}
-@media(min-width:1100px){
- .front .hp-paths{grid-template-columns:1.15fr 1fr 1fr 1fr;gap:0}
- .front .hp .hp-paths h3{font-size:clamp(22px,1.4vw,27px)}
- .front .hp-paths li a{font-size:17px;padding:16px 0}
-}
-@media(min-width:761px) and (max-width:1099px){.front .hp-paths{grid-template-columns:repeat(3,1fr)}.front .hp-paths>.hp-host{grid-column:1/-1;padding-bottom:24px!important}.front .hp-paths>.hp-host+div{border-left:0!important;padding-left:0!important}}

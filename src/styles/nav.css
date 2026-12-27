@@ -15,6 +15,7 @@
 
  /* The way into your account. Wide enough for both of its words, so nothing moves when it changes. */
  body>header .door{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:92px;min-height:44px;margin:0 0 0 -8px;padding:0 16px;border:1px solid var(--line);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;letter-spacing:-.01em;cursor:pointer}
+ body>header .door[hidden],.bar .menu .menu-pages a[hidden]{display:none!important}body>header a.door{text-decoration:none}
  body>header .door:hover{border-color:var(--signal);background:var(--white);color:var(--signal)}
 
  /* Topics, shared by the laptop menu and the phone menu */
@@ -258,3 +259,7 @@ main .browse-open{text-decoration:none!important}
  .hp-stories.browse-grid,.hp-three{grid-template-columns:1fr}
 }
 .hp-try .front .hp-tools a:first-child img{object-position:26% 50%}
+
+@media(max-width:899px){.menu-pages a[hidden]{display:none!important}}
+/* On a phone the guides are short rows, so the homepage stays quick to scroll. */
+@media(max-width:640px){.hp-stories.hp-three{gap:14px}.hp-three a{display:grid;grid-template-columns:140px 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:16px}.hp-three a::after{content:""}.hp-three img{grid-row:1/5;margin:0}.hp-three small{grid-column:2;grid-row:2}.hp-three h3{grid-column:2;grid-row:3}}

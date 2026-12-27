@@ -24,7 +24,7 @@ for(const f of fs.readdirSync('src/guides').filter(f=>f.endsWith('.md'))){
  if(get('draft')==='false')published.set('/guides/'+get('slug')+'/',{lastmod:updated,cat:get('cat')})
 }
 for(const file of files){
- const html=read('dist/'+file),r=route(file),error=file==='404.html',expectedIndex=production&&!error
+ const html=read('dist/'+file),r=route(file),error=file==='404.html',own=r==='/profile/',expectedIndex=production&&!error&&!own
  const title=html.match(/<title>(.+?)<\/title>/)?.[1],description=html.match(/name="description" content="([^"]+)"/)?.[1]
  assert(title&&!titles.has(title),file+' duplicate or missing title');titles.add(title)
  assert(description&&!descriptions.has(description),file+' duplicate or missing description');descriptions.add(description)
@@ -35,7 +35,7 @@ for(const file of files){
  assert.equal((html.match(/src="\/choices\.js"/g)||[]).length,1,file+' consent script count')
  assert(head.includes('src="/choices.js"'),file+' consent bootstrap absent from head')
  assert(head.includes('data-analytics="'+(analytics&&!error?'enabled':'disabled')+'"'),file+' analytics launch gate')
- assert(head.includes('data-cmp="'+(cmp&&!error?'enabled':'disabled')+'"'),file+' CMP launch gate')
+ assert(head.includes('data-cmp="'+(cmp&&!error&&!own?'enabled':'disabled')+'"'),file+' CMP launch gate')
  assert(!/<script[^>]+src="https?:\/\//.test(html),file+' direct external script (must use guarded loader)')
  assert(!html.includes('GTM-K8VWCZT7'),file+' duplicate GTM container')
  assert(!html.includes('data-search="'),file+' repeated full-text index')
@@ -55,7 +55,7 @@ for(const file of files){
     const hero=html.match(/<img[^>]*fetchpriority="high"[^>]*>/)?.[0]||''
     assert(/alt="[^"]{20,160}"/.test(hero),file+' cover needs a picture description')
    }
-   urls.push({url,lastmod:published.get(r)?.lastmod,image:published.has(r)?image:undefined})
+   if(!own)urls.push({url,lastmod:published.get(r)?.lastmod,image:published.has(r)?image:undefined})
  }
  const links=new Set()
  for(const [,raw] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)){

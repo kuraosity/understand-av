@@ -1,17 +1,26 @@
 // Shared parts for the hands-on tools: layout, progress, and the moment you solve one.
 import {arcs,dot,weight,white} from './logo.js'
 export const calm=matchMedia('(prefers-reduced-motion:reduce)')
-export const TOTAL=39
+export const TOTAL=45
 const KEY='uav.crew.v1'
-const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Operator'],[27,'Show Caller'],[38,'Crew Chief']]
+// How many finished things each rank takes. Every solved tool, finished guide, topic quiz, and step on a learning path counts once. A game played as a step counts as the step. The two arcade games are for breaks, so they don't count.
+export const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Operator'],[27,'Show Caller'],[38,'Crew Chief'],[60,'Technical Director']]
 // Solved tools stay on this device. Nothing is written until a visitor solves one.
 export const crew={
  list(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?[...new Set(v.filter(x=>/^[a-z0-9-]{1,60}$/.test(x)))].slice(0,TOTAL):[]}catch{return []}},
- add(slug){const v=this.list();if(v.includes(slug))return false;v.push(slug);try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}return true},
- clear(){try{localStorage.removeItem(KEY)}catch{}},
- rank(n=this.list().length){const at=RANKS.findLastIndex(r=>n>=r[0]);return {name:RANKS[at][1],next:RANKS[at+1]}}
+ add(slug){const v=this.list();if(v.includes(slug))return false;v.push(slug);try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}dispatchEvent(new Event('uav-progress'));return true},
+ clear(){try{localStorage.removeItem(KEY)}catch{}dispatchEvent(new Event('uav-progress'))}
 }
-export const slug=location.pathname.split('/')[2]||''
+const saved=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
+export function career(){
+ const v=saved('uav.learn.v1'),steps=Array.isArray(v)?[...new Set(v)]:[],n=steps.length+crew.list().filter(s=>!steps.some(x=>String(x).endsWith('/'+s))).length+Object.values(saved('uav.guides.v1')).filter(x=>x?.d>0).length+['fundamentals','audio','video','lighting','production','event-planning'].filter(t=>Number.isInteger(saved('uav.quiz.v1')[t])).length
+ const at=RANKS.findLastIndex(r=>n>=r[0]),next=RANKS[at+1]
+ return {n,at,name:RANKS[at][1],next:next&&next[1],into:n-RANKS[at][0],need:next?next[0]-RANKS[at][0]:0,left:next?next[0]-n:0}
+}
+export let slug=location.pathname.split('/')[2]||''
+// A learning path opens one tool at a time on its own page. A tool made only for a path doesn't count on the crew pass.
+let guest=null
+export const playAs=(name,counts)=>{slug=name;guest={counts}}
 
 const css=`
 :host{display:block;color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;letter-spacing:-.005em}
@@ -20,6 +29,7 @@ h3,p{margin:0}
 .kick{display:block;font-size:14px;color:var(--slate)}
 .head{margin-bottom:16px}
 .head h3{margin:4px 0 6px;font-size:clamp(23px,3.2vw,29px);line-height:1.18;letter-spacing:-.035em;font-weight:680;text-wrap:balance}
+:host([data-path]) .head :is(.kick,h3){display:none}:host([data-path]) .head p{font-size:18px}
 .head p{max-width:60ch;color:var(--slate);text-wrap:pretty}
 button{font:600 16px/1.2 Inter,Arial,sans-serif;letter-spacing:-.01em;min-height:46px;padding:11px 20px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);cursor:pointer;touch-action:manipulation;transition:background-color .16s,border-color .16s,color .16s,scale .1s}
 button.main{box-shadow:0 4px 0 var(--deep)}button.main:active:enabled{translate:0 3px;box-shadow:0 1px 0 var(--deep)}button:active:enabled{scale:.98}
@@ -72,16 +82,23 @@ export function shell(host,extra=''){
  }catch{const s=document.createElement('style');s.textContent=css+extra;root.append(s)}
  return root
 }
-// The banner for a solved tool. It also fills in the crew pass on the Tools page.
-export function solved(box,title,text,which=slug){
- const fresh=crew.add(which),n=crew.list().length,rank=crew.rank(n),up=fresh&&n&&crew.rank(n-1).name!==rank.name
+// The blue banner. Learning paths use it too.
+export function banner(box,title,text,href,label){
  const el=document.createElement('div')
  el.className='won';el.setAttribute('role','status')
- el.innerHTML=mark+'<p><strong></strong><span></span> <a href="/tools/#crew-pass"></a></p>'
- el.querySelector('strong').textContent=up?title+' You’re now: '+rank.name:title
+ el.innerHTML=mark+'<p><strong></strong><span></span></p>'
+ el.querySelector('strong').textContent=title
  el.querySelector('span').textContent=text
- el.querySelector('a').textContent='Crew pass: '+n+' of '+TOTAL
+ if(href){const a=document.createElement('a');a.href=href;a.textContent=label;el.querySelector('p').append(' ',a)}
  box.replaceChildren(el);box.hidden=false
+}
+// The banner for a solved tool. It also fills in the crew pass on the Tools page. Readers who came from a learning path get a way back to it.
+export function solved(box,title,text,which=slug){
+ if(guest){if(guest.counts)crew.add(which);banner(box,title,text);return void dispatchEvent(new CustomEvent('uav-solved',{detail:which}))}
+ const was=career().at;crew.add(which)
+ const rank=career(),up=rank.at>was
+ const back=document.referrer.startsWith(location.origin+'/learn/')&&document.querySelector('.on-path')
+ banner(box,up?title+' You’re now: '+rank.name:title,text,back?back.getAttribute('href'):'/profile/#rank',back?'Back to your path':rank.next?rank.left+' more to '+rank.next:'See your rank')
 }
 export function game(host,{title,intro,html,style='',kick='Hands-on tool'}){
  const root=shell(host,style)

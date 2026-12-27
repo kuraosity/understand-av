@@ -1,11 +1,12 @@
-// Saved progress for the games. Anyone can play as a guest. People who sign in keep their progress on every device.
+// Saved progress: guides, quiz scores, solved tools, and the games. Everything works as a guest. People who sign in keep it on every device.
 // Nothing here contacts Google until someone opens the sign-in window, or has signed in on this device before.
 // These values are public by design. The rules in account/firestore.rules decide who can read what.
 const CONFIG={apiKey:'AIzaSyBl-r7Kb69eSJr12A79viTNsE9Nj2e22Co',authDomain:'understand-av.firebaseapp.com',projectId:'understand-av',appId:'1:453229545738:web:77946d53cd92ced573d2f3'}
-const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance'],GAFF='uav.gaff.v1',KEYS=[...COURSES,'av-golf:course',GAFF]
+const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance'],GAFF='uav.gaff.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',KEYS=[...COURSES,'av-golf:course',GAFF,GUIDES,QUIZ,CREW,LEARN]
 const NOTE='uav.account.v1',MINOR='uav.account.guest',NEXT='uav.account.next',LEAST=8
 const bar=document.querySelector('.save-bar'),stage=document.querySelector('.golf-stage')
 // This file runs in three places: on every page for the header button, on the two game pages, and inside the games, where the build adds it.
+const profile=location.pathname==='/profile/'
 const inGame=/^\/(mini-golf|gaff-roll)\/play\//.test(location.pathname),framed=self!==top
 const outer=()=>{try{return inGame&&framed&&parent.document.querySelector('.golf-stage')?parent:null}catch{return null}}
 const host=outer(),alone=inGame&&!framed
@@ -14,7 +15,9 @@ const parse=t=>{try{const v=JSON.parse(t);return v&&typeof v==='object'&&!Array.
 
 // ---- The progress on this device, always written in the same order so two copies can be compared.
 const pack=o=>JSON.stringify(Object.fromEntries(KEYS.filter(k=>o?.[k]&&typeof o[k]==='object').map(k=>[k,o[k]])))
-const local=()=>pack(Object.fromEntries(KEYS.map(k=>[k,parse(store.get(k))])))
+// Solved tools and learning paths are lists. Everything else is a set of named values.
+const list=t=>{try{const v=JSON.parse(t);return Array.isArray(v)?v:null}catch{return null}}
+const local=()=>pack(Object.fromEntries(KEYS.map(k=>[k,([CREW,LEARN].includes(k)?list:parse)(store.get(k))])))
 const has=t=>t!=='{}'
 const count=o=>Object.keys(o||{}).length
 // Two devices played apart. Keep the best of both.
@@ -33,6 +36,11 @@ export function merge(aText,bText){
  // Coins get spent, so a mix of two saves would not add up. Keep the one that has been played more.
  const played=s=>[].concat(s?.shows||[]).reduce((n,x)=>n+(x?.runs||0),0),gx=a[GAFF],gy=b[GAFF]
  if(gx&&gy){const [more,less]=played(gx)>=played(gy)?[gx,gy]:[gy,gx];out[GAFF]={...more,notes:[...new Set([...(more.notes||[]),...(less.notes||[])])]}}
+ // Guides keep the newest answer, quizzes the best score, and tools and learning paths everything that was finished.
+ const g=GUIDES,q=QUIZ
+ if(a[g]&&b[g]){const all={};for(const s of new Set([...Object.keys(a[g]),...Object.keys(b[g])])){const x=a[g][s]||{},y=b[g][s]||{};all[s]={};for(const w of ['s','d']){const n=Math.abs(x[w]||0)>=Math.abs(y[w]||0)?x[w]:y[w];if(n)all[s][w]=n}}out[g]=all}
+ if(a[q]&&b[q]){out[q]={...b[q]};for(const [k,n] of Object.entries(a[q]))if(!(out[q][k]>=n))out[q][k]=n}
+ for(const k of [CREW,LEARN])if(Array.isArray(a[k])&&Array.isArray(b[k]))out[k]=[...new Set([...b[k],...a[k]])]
  return pack(out)
 }
 const mark=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h+'.'+t.length}
@@ -100,10 +108,12 @@ addEventListener('storage',e=>{if(e.key===NOTE)paint();if(user&&KEYS.includes(e.
 document.addEventListener('visibilitychange',()=>{if(user&&!busy&&(document.visibilityState==='visible'||differs()))sync()})
 addEventListener('pageshow',e=>{if(e.persisted&&user)sync()})
 addEventListener('online',()=>{if(user)sync()})
+// A guide, a quiz, or a tool on this page changed. Someone who is signed in gets it saved. For a guest, nothing is sent.
+addEventListener('uav-progress',()=>{if(!user)paint();if(user)later(1200);else if(parse(store.get(NOTE)))load().catch(()=>{state='bad';paint()})})
 
 // ---- The line under the game, and the buttons in the header, the phone menu, and the games
 const inside=()=>!!user||!ready&&!!parse(store.get(NOTE))
-const lead=bar?.querySelector('b'),more=bar?.querySelector('span'),open=bar?.querySelector('button'),doors=document.querySelectorAll('[data-account]')
+const lead=bar?.querySelector('b'),more=bar?.querySelector('span'),open=bar?.querySelector('button'),doors=document.querySelectorAll('[data-account]'),mine=document.querySelectorAll('[data-mine]')
 let pill
 function paint(){
  const on=inside()
@@ -112,7 +122,9 @@ function paint(){
   more.textContent=!on?'Your progress stays on this device.':state==='bad'?'We couldn’t save just now. We’ll keep trying.':!user||state==='saving'?'Saving your progress…':'Your progress is saved to your account.'
   open.textContent=on?'My account':'Sign in to save'
  }
- doors.forEach(d=>{d.textContent=on?'Account':'Sign in'})
+ doors.forEach(d=>{d.textContent=on?'My Profile':'Sign in';on?d.removeAttribute('aria-haspopup'):d.setAttribute('aria-haspopup','dialog')})
+ // Guests get a link to their profile too: always in the phone menu, and in the header once there's something in it. Signed in, the button is the link.
+ mine.forEach(a=>{a.hidden=on||a.dataset.mine==='saved'&&!has(local())})
  document.documentElement.dataset.account=!on?'':state==='bad'?'bad':'in'
  pill?.()
  dispatchEvent(new Event('uav-account-changed'))
@@ -124,7 +136,7 @@ const WORDS={
  'invalid-credential':'That email and password don’t match. Try again, or reset your password.','wrong-password':'That password isn’t right. Try again.','user-not-found':'That email and password don’t match. Try again, or reset your password.',
  'email-already-in-use':'You already have an account with this email. Sign in instead.','invalid-email':'Check the email address.','weak-password':'Choose a longer password.','password-does-not-meet-requirements':'Choose a longer password.',
  'too-many-requests':'Too many tries. Wait a few minutes, then try again.','popup-blocked':'Your browser blocked the Google window. Allow pop-ups for this site, then try again.','network-request-failed':'We can’t reach the sign-in service. Check your connection.',
- 'user-disabled':'This account is turned off. Contact us for help.','user-mismatch':'That’s a different account. Choose the one you signed in with.','operation-not-allowed':'Sign-in isn’t ready yet. You can keep playing as a guest.','configuration-not-found':'Sign-in isn’t ready yet. You can keep playing as a guest.','unauthorized-domain':'Sign-in isn’t ready yet. You can keep playing as a guest.'
+ 'user-disabled':'This account is turned off. Contact us for help.','user-mismatch':'That’s a different account. Choose the one you signed in with.','operation-not-allowed':'Sign-in isn’t ready yet. You can carry on as a guest.','configuration-not-found':'Sign-in isn’t ready yet. You can carry on as a guest.','unauthorized-domain':'Sign-in isn’t ready yet. You can carry on as a guest.'
 }
 const said=e=>{const c=String(e?.code||'').replace('auth/','');return ['popup-closed-by-user','cancelled-popup-request'].includes(c)?'':WORDS[c]||'Something went wrong. Try again in a moment.'}
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December']
@@ -134,15 +146,15 @@ const back=()=>'<button type="button" class="ac-main" data-do="close">'+(bar||in
 const usesGoogle=()=>user.providerData.some(p=>p.providerId==='google.com'),usesPassword=()=>user.providerData.some(p=>p.providerId==='password')
 const VIEWS={
  age:()=>['When Were You Born?','We ask everyone, and we don’t keep your answer.','<form data-do="age"><div class="ac-two"><div><label for="ac-month">Month</label><select id="ac-month" name="month" required><option value="">Choose</option>'+MONTHS.map((m,i)=>'<option value="'+i+'">'+m+'</option>').join('')+'</select></div><div><label for="ac-year">Year</label><input id="ac-year" name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="YYYY" autocomplete="off" required></div></div><button class="ac-main">Continue</button></form>'],
- guest:()=>['Keep Playing as a Guest','Accounts aren’t available for you right now. Both games work the same without one, and your progress stays on this device.',back()],
- enter:()=>['Sign In to Save','Keep your progress in both games, on any device.',google('Continue with Google')+'<p class="ac-or"><span>or</span></p><form data-do="enter">'+field('email','Email','email','email')+field('password','Password','password','current-password')+'<button class="ac-main">Sign in</button></form><div class="ac-links"><button type="button" data-go="create">Create an account</button><button type="button" data-go="reset">Forgot password?</button></div>'],
+ guest:()=>['Keep Going as a Guest','Accounts aren’t available for you right now. Everything works the same without one, and your progress stays on this device.',back()],
+ enter:()=>['Sign In to Save','Keep your saved guides, scores, and game progress on any device.',google('Continue with Google')+'<p class="ac-or"><span>or</span></p><form data-do="enter">'+field('email','Email','email','email')+field('password','Password','password','current-password')+'<button class="ac-main">Sign in</button></form><div class="ac-links"><button type="button" data-go="create">Create an account</button><button type="button" data-go="reset">Forgot password?</button></div>'],
  create:()=>['Create an Account','We’ll use your email only for your account.',google('Continue with Google')+'<p class="ac-or"><span>or</span></p><form data-do="create">'+field('email','Email','email','email')+field('password','Password, at least '+LEAST+' characters','password','new-password').replace('required>','minlength="'+LEAST+'" required>')+'<button class="ac-main">Create account</button></form><p class="ac-small">By creating an account, you agree to our <a href="/terms/">Terms</a>. Our <a href="/privacy/#game-accounts">Privacy page</a> explains what we keep.</p><div class="ac-links"><button type="button" data-go="enter">I already have an account</button></div>'],
  wait:()=>['One Moment','We’re opening your account.',''],
  reset:()=>['Reset Your Password','We’ll email you a link to choose a new one.','<form data-do="reset">'+field('email','Email','email','email')+'<button class="ac-main">Send the link</button></form><div class="ac-links"><button type="button" data-go="enter">Back to sign in</button></div>'],
  sent:()=>['Check Your Email','If that address has an account, a link is on its way. Look in your spam folder too.','<button type="button" class="ac-main" data-go="enter">Back to sign in</button>'],
- home:()=>['Your Account','<b class="ac-who"></b>'+(user.emailVerified||usesGoogle()?'':'<br>We sent a link to confirm your email. Open it when you can.'),(bar||inGame?'':'<div class="ac-games"><a href="/mini-golf/">Mini Golf</a><a href="/gaff-roll/">Gaff Roll</a></div>')+back()+'<div class="ac-links"><button type="button" data-do="out">Sign out</button><button type="button" data-go="drop">Delete my account</button></div><p class="ac-small">Signing out removes your game progress from this device. It stays in your account.</p>'],
+ home:()=>['Your Account','<b class="ac-who"></b>'+(user.emailVerified||usesGoogle()?'':'<br>We sent a link to confirm your email. Open it when you can.'),(bar||inGame?'':profile?'':'<div class="ac-games"><a href="/profile/">Open my profile</a></div>')+back()+'<div class="ac-links"><button type="button" data-do="out">Sign out</button><button type="button" data-go="drop">Delete my account</button></div><p class="ac-small">Signing out removes your progress and saved guides from this device. They stay in your account.</p>'],
  drop:()=>['Delete Your Account?','This deletes your account and the progress saved in it. You can’t undo it. The progress on this device stays.',usesPassword()?'<form data-do="drop">'+field('password','Your password','password','current-password')+'<button class="ac-main ac-stop">Delete my account</button></form><div class="ac-links"><button type="button" data-go="home">Keep my account</button></div>':'<button type="button" class="ac-main ac-stop" data-do="drop">Confirm with Google and delete</button><div class="ac-links"><button type="button" data-go="home">Keep my account</button></div>'],
- gone:()=>['Account Deleted','You can keep playing as a guest.',back()]
+ gone:()=>['Account Deleted','You can keep using everything as a guest.',back()]
 }
 function show(name){
  // Every way to a new account goes through the age question first.
@@ -259,10 +271,12 @@ if(inGame){if(host||alone)join()}
 else{
  if(bar){open.addEventListener('click',()=>start(open));addEventListener('uav-account-open',()=>start(stage.querySelector('iframe')));bar.hidden=false}
  // The phone menu closes first, so its button isn’t left behind the window.
- doors.forEach(d=>d.addEventListener('click',()=>{const m=d.closest('details.menu');if(m)m.open=false;start(m?m.querySelector('summary'):d)}))
+ if(profile)addEventListener('uav-account-open',e=>start(e.detail))
+ // Signed in, the header button leads to the profile. On a game page it opens the window, so a game in progress stays open.
+ doors.forEach(d=>d.addEventListener('click',()=>{if(inside()&&!bar&&!profile)return void(location.href='/profile/');const m=d.closest('details.menu');if(m)m.open=false;start(m?m.querySelector('summary'):d)}))
 }
 if(!host){
  paint()
- // Other pages wait for a click. Only the games keep saving on their own.
- if((bar||alone)&&parse(store.get(NOTE)))load().catch(()=>{state='bad';paint()})
+ // The games and the profile keep in step on their own. Other pages wait for a click, unless this device has something new to save.
+ if((bar||alone||profile)&&parse(store.get(NOTE))||!inGame&&parse(store.get(NOTE))&&differs())load().catch(()=>{state='bad';paint()})
 }

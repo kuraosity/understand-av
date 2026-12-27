@@ -81,9 +81,8 @@
  main :is(.hp-lead,.hp-list>a,.more a,.hero,.guideRow):hover{translate:none!important;box-shadow:none!important;background:none!important;text-decoration:none!important}
  main :is(.hp-lead,.hp-list>a,.more a,.hero,.guideRow) img{transition:box-shadow var(--quick) var(--ease)}
  main :is(.hp-lead,.hp-list>a,.more a,.hero,.guideRow):hover img{box-shadow:var(--card-ring)}
- main .hp-topics a:hover{border-color:var(--beam)!important;box-shadow:var(--card-ring)!important}
- .front .hp .hp-topics a:hover img{scale:none}
- main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.hp-topics,.shelf,.rooms3,.more) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2{text-decoration:none!important}
+
+ main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.shelf,.rooms3,.more) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2{text-decoration:none!important}
  main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.shelf) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2,main .more a:hover{color:var(--signal)!important;text-decoration:none!important}
 
  :is(input:not([type=range],[type=checkbox]),select,textarea):enabled:hover:not(:focus){border-color:var(--signal)!important}

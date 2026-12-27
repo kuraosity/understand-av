@@ -1,3 +1,31 @@
+# 2.10.0 | Release 28 | Code Batch 15A | December 27, 2026
+
+My Profile, at /profile/: guides saved for later, finished guides by topic, best quiz scores, solved tools, and progress in both games. It works as a guest and stays on the device. For people who sign in, all of it is now saved to their account along with their game progress, so it follows them to other devices. The Firebase rules stay the same. The page is kept out of search engines and the sitemap, and shows no ads.
+
+Every guide has a Save for later button near the top and a Mark as finished button at the end (public/keep.js). A finished guide leaves the Read Later list. When someone is signed in, the header button now says My Profile. Sign out and Delete my account are under Account settings on that page.
+
+The homepage has one picture section under the hero in place of Where to Start and Explore by Topic. On a computer, pointing at a topic changes the large picture and shows a guide to start with and a game to try. On phones and tablets, the topics are picture tiles. Under it, new visitors see where to start, and readers who have saved or finished a guide see where they left off (public/home.js).
+
+My Profile opens with one suggestion for what to read next, the same one the homepage gives. Each topic opens to its guides in order, with a check mark on the finished ones and its quiz at the end.
+
+The Privacy, Cookies, Terms, and About pages describe what is saved. The Production and Audio topic pictures show their equipment in full.
+
+Six new guides, each with its own picture, hands-on tool, quiz questions, and search words: How to Mix Sound, Wireless Microphones, Your First Day on a Crew, Load-In and Load-Out, Event Wi-Fi, and Presenting on Stage. That makes 45. The glossary has nine new terms.
+
+Learning Paths, at /learn/: Run Sound for a Small Event and Join a Show Crew. Each path is six quick games on one page, two fast choices after each game, and a last challenge that takes about a minute. Reading the guides is optional. People can start anywhere, and everything works as a guest. The badge says it is for learning and isn’t a professional certification. The paths are in src/lib/paths.ts, the page is public/learn.js, and the last challenge is public/play-final.js. Two games were made for the paths, public/play-cover.js and public/play-marks.js. Finished steps are saved under uav.learn.v1 on the device, and in the account for people who sign in.
+
+Guides that belong to a path link back to their step. The homepage, the footer, the Guides menu, and My Profile link to the paths. My Profile is in the phone menu for everyone, and in the computer header once something is saved. Search finds more everyday words.
+
+Every picture was checked against how the equipment looks and gets built. In Stage Lighting, the front lights now hang in front of the lectern, seen from the side. In Stage Plot and the lighting room, floor monitors face the person on stage. The plug goes straight into the DI box, the power plug has its ground pin, the power strip has outlets, the preview button on the switcher is green, the earpiece cord lies on the table, the desk stand is straight, and a case stacked on another one has no wheels.
+
+The learning paths and My Profile hold their layout while they load. Each path opens at the reader’s next step straight away, with room held for the game (src/lib/tool-heights.ts). The Learning Paths page names every game, and each card names its badge. The Audio and Production pages link to their path. Guides on a path have one less link at the end. On phones, the homepage guides are short rows.
+
+My Profile shows a rank, from First Day to Technical Director, with a block for every tool, guide, topic quiz, or path step on the way to the next one. The Tools page shows the same rank. A learning path badge fills in one piece for each step, then the middle for the last challenge. Finishing a step now lands on the next one. Mini Golf and Gaff Roll stay separate, for a break any time.
+
+Guides, quiz scores, and finished badges have a Share button (public/share.js). A phone opens its share sheet, and a computer copies the link. The homepage, Quiz, Tools, Downloads, and Learning Paths pages each have their own picture for shared links, drawn by art/share.cjs. The homepage and My Profile now bring people back to the learning path they were on. A game played as a path step counts toward a rank once. The list of sections beside a guide no longer overlaps its cover picture on laptops.
+
+A third learning path, Light a Stage, has six quick games and a final show called Curtain Up. Three games are new: Light the Host (public/play-light.js), Paint the Wall (public/play-wash.js), and Share the Power (public/play-circuit.js). They belong to the path, so they don’t count on the crew pass. On My Profile, each topic icon is now a medal. Its ring gains a piece for every finished guide and one for the topic’s quiz, and it turns gold when the ring is full.
+
 # 2.9.0 | Release 27 | Code Batch 14A | December 27, 2026
 
 Eight guide pictures corrected after a full-size check of all 39. Show Calling has a cue sheet, a cue light, and a headset plugged into a belt pack with Call, Talk, and volume. AV Technician and Run of Show have a headset that rests on the table. The clip-on microphone plugs into its transmitter pack. LED Walls vs. Projection and Projection Screen Size show a cloth projection screen on a frame. The middle stage light hangs from a truss, and the power box has outlets with slots. The scenes are in art/covers.py, with the new equipment in art/kit.py. Run of Show keeps its earlier render, with only the headset area replaced from art/rooms.py.

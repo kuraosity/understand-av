@@ -19,7 +19,7 @@ export function mount(host){
  const ui=game(host,{title:'Get Out of the Light!',intro:'Anything between a projector and its screen makes a shadow. Move it and watch the picture.',
   style:`svg{display:block;width:100%;height:auto;user-select:none;touch-action:pan-y}.grab{cursor:grab;touch-action:none;outline:none}.grab:active{cursor:grabbing}.grab:focus-visible .halo{stroke:var(--ink);stroke-width:5}.halo{fill:var(--white);opacity:.85}.arrows{fill:none;stroke:var(--signal);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .free .arrows,.free .halo{animation:nudge 1.5s ease-in-out infinite}@keyframes nudge{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.free *{animation:none!important}}`,
-  html:'<div class="steps"></div><div class="board"><svg viewBox="0 0 1000 600" role="img"><g class="room"></g><g class="light"></g><g class="near"></g></svg></div><button type="button" class="main next" hidden></button>'})
+  html:'<div class="steps"></div><div class="board"><svg viewBox="0 0 1000 600" role="group"><g class="room"></g><g class="light"></g><g class="near"></g></svg></div><button type="button" class="main next" hidden></button>'})
  const {$,say}=ui,svg=$('svg'),next=$('.next')
  let at=0,marks=[],x=0,z=12,L=5,done=false,used=false,held=false
  const lost=()=>{if(z>=D-.5)return false;const k=D/(D-z);return Math.abs(x*k)-HALF*k<SW/2&&L+(TALL-L)*k>SB}

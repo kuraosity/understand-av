@@ -2,7 +2,17 @@
 import {game,steps,shuffle} from './play-kit.js'
 import {mics} from './visuals.js'
 const MIC=['Handheld','Lavalier','Headset']
+const NET=['Own cable','Staff Wi-Fi','Guest Wi-Fi']
+const box=(k,c)=>'<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f1f7ff"/>'+k+'</svg>',arcs=(x,y,c)=>'<g fill="none" stroke="'+c+'" stroke-width="6" stroke-linecap="round"><path d="M'+(x-11)+' '+(y-12)+'a16 16 0 0 1 22 0M'+(x-22)+' '+(y-24)+'a32 32 0 0 1 44 0"/></g><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'
+const LINES=[box('<path d="M0 44H44" stroke="#0b5ae8" stroke-width="9"/><rect x="40" y="26" width="42" height="36" rx="6" fill="#0f1b36"/><rect x="80" y="32" width="18" height="24" rx="3" fill="#c2e0ff" stroke="#7488a6" stroke-width="3"/><path d="M84 38h10M84 44h10M84 50h10" stroke="#ffbe50" stroke-width="3"/>'),box(arcs(42,58,'#0b5ae8')+'<rect x="76" y="42" width="26" height="20" rx="4" fill="#0f1b36"/><path d="M81 42v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#0f1b36" stroke-width="5"/>'),box(arcs(38,58,'#0b5ae8')+[74,94].map(x=>'<rect x="'+x+'" y="30" width="16" height="30" rx="4" fill="#0f1b36"/><rect x="'+(x+3)+'" y="34" width="10" height="20" fill="#7ccaff"/>').join(''))]
 const SETS={
+ 'event-wifi':{title:'Who Gets the Cable?',intro:'Six things want to be online. Think about what happens if each one drops.',win:'The show stays online.',same:NET,icons:LINES,plain:true,total:6,style:'.picks.pics button{white-space:nowrap}@media(max-width:600px){.picks.pics button{font-size:14px;letter-spacing:-.03em}}',rounds:[
+  ['The laptop that sends the live stream',0,'If it drops, everyone watching from home loses the show.'],
+  ['A guest speaker who joins by video call',0,'The whole room waits if the call freezes. Give it a cable.'],
+  ['Three hundred phones in the audience',2,'They share the guest Wi-Fi, away from anything the show needs.'],
+  ['Tablets at the check-in table',1,'They move around and use very little. Keep them off the busy guest network.'],
+  ['The crew’s laptops, for the schedule and messages',1,'Useful, but the show goes on if one drops for a moment.'],
+  ['The slide laptop, because the deck opens from a website',0,'Give it a cable, and keep a copy saved on the laptop too.']]},
  'microphone-choice':{title:'Pick the Mic',intro:'Five moments from a show day. Choose the microphone you’d hand over first.',win:'You’re ready for the mic table.',same:MIC,rounds:[
   ['A trainer demonstrates a product with both hands and turns around constantly.',2,'A headset stays next to the mouth on every turn, and both hands stay free.'],
   ['Audience questions are next. A runner will carry the mic from person to person.',0,'Nothing passes along a row faster than a handheld.'],

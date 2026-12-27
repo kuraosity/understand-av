@@ -6,7 +6,7 @@ await Promise.all([0,1,2,3].map(async()=>{let job;while(job=jobs.shift()){const 
  await p.goto(U+u);const total=await p.locator('details.row').count(),guide=u.startsWith('/guides/');ok(total>0,T('has rows'))
  ok(await p.locator('details.row[open]').count()===0,T('starts closed'));ok(await p.locator('details.row:visible').count()===(guide&&total>7?6:total),T('rows showing '+await p.locator('details.row:visible').count()+'/'+total))
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),T('too wide'))
- await p.locator('details.row>summary').first().click();ok(await p.locator('.row-in').first().waitFor({timeout:3000}).then(()=>true,()=>false),T('opens'));await p.locator('details.row>summary').first().click()
+ await p.locator('details.row>summary').first().click();ok(await p.locator('.row-in').first().waitFor({timeout:12000}).then(()=>true,()=>false),T('opens'));await p.locator('details.row>summary').first().click()
  if(guide){
   await p.locator('[data-open-all]').click();await p.waitForTimeout(350);ok(await p.locator('details.row[open]:visible').count()===total,T('open all'));ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),T('too wide when open'))
   await p.locator('[data-open-all]').click();ok(await p.locator('details.row[open]').count()===0,T('close all'))

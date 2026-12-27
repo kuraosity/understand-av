@@ -65,7 +65,7 @@ def solve(p,slug):
               s.value=at;s.dispatchEvent(new Event('input'));return at}""")
             b('Lock it in').click()
             if r<2: b('Next light').click()
-    elif slug in ('microphone-choice','di-box','run-of-show','hdmi-vs-sdi','av-glossary'):
+    elif slug in ('microphone-choice','di-box','run-of-show','hdmi-vs-sdi','av-glossary','event-wifi'):
         known={}
         for _ in range(60):
             q=g.locator('.q').inner_text();picks=g.locator('.picks button')
@@ -134,6 +134,48 @@ def solve(p,slug):
                 if not grab.count(): break
                 grab.press(key)
             if key=='ArrowUp': b('Next').click()
+    elif slug=='how-to-mix-sound':
+        row=lambda n:g.get_by_role('group',name=n,exact=True)
+        def to(n,want):
+            r=row(n).locator('input')
+            for _ in range(60):
+                t=r.get_attribute('aria-valuetext')
+                if not r.is_enabled() or want in t: break
+                r.press('ArrowLeft' if 'too loud' in t else 'ArrowRight')
+        r=row('Host').locator('input');assert 'too soft' in r.get_attribute('aria-valuetext');r.press('End');assert 'Too much' in say.inner_text();to('Host',', clear');b('Next').click()
+        b('Mute Host').click();assert 'muted the host' in say.inner_text();b('Unmute Host').click();b('Mute Guest').click();b('Mute Video').click();b('Next').click()
+        row('Host').locator('input').press('ArrowRight');row('Host').locator('input').press('ArrowRight');assert 'host’s fader' in say.inner_text()
+        [row('Host').locator('input').press('ArrowLeft') for _ in range(2)];to('Guest',', clear');b('Next').click()
+        for n in ('Mute Host','Unmute Video','Mute Guest'): b(n).click()
+        b('Next').click()
+        r=row('Guest').locator('input')
+        for _ in range(60):
+            if not r.is_enabled(): break
+            r.press('ArrowLeft')
+    elif slug=='wireless-microphones':
+        r=g.locator('input');b('Use this channel').click();assert 'already there' in say.inner_text()
+        for i in range(3):
+            for _ in range(140):
+                if 'quiet' in r.get_attribute('aria-valuetext'): break
+                r.press('ArrowRight')
+            b('Use this channel').click();b('Next').click()
+        b('Behind the LED wall').click();assert 'can’t see' in say.inner_text();b('On a stand by the control desk').click()
+    elif slug=='first-day-on-a-crew':
+        over,under=b('Over',exact=True),b('Under',exact=True)
+        for x in (over,over,under,over): x.click()
+        b('Coil it again').click()
+        for n,first in ((4,0),(6,0),(6,1)):
+            for i in range(n): (under if (i+first)%2 else over).click()
+            if n!=6 or not first: b('Next cable').click()
+    elif slug=='load-in-and-load-out':
+        for i in range(9):
+            for _ in range(3):
+                g.locator('.picks button:enabled').first.click()
+                if g.locator('.picks .yes').count(): break
+            if i<8: g.locator('.next').click()
+    elif slug=='presenting-on-stage':
+        b('Clicker').click();assert 'That’s fine' in say.inner_text()
+        for n in ('Name badge','Clip-on microphone','Phone in his pocket','Dangling cable','Where he’s standing'): b(n).click()
     elif slug=='av-rfp':
         for i in range(5): f(i,'Hall B test')
     elif slug=='av-technician':

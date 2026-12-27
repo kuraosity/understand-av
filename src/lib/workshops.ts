@@ -170,7 +170,13 @@ export const workshops:Record<string,[string,string,string]>={
  "event-power": ["Circuit load check", "Calculate", "venue-walkthrough"],
  "video-switchers": ["Run the big screen", "Play", "show-calling"],
  "show-calling": ["Call a cue", "Explore", "video-switchers"],
- "captions": ["Receiver count", "Calculate", "conference-av-equipment-checklist"]
+ "captions": ["Receiver count", "Calculate", "conference-av-equipment-checklist"],
+ "how-to-mix-sound": ["Mix the panel", "Practice", "audio-mixers"],
+ "wireless-microphones": ["Find a clear channel", "Play", "microphone-choice"],
+ "first-day-on-a-crew": ["Coil the cable", "Practice", "load-in-and-load-out"],
+ "load-in-and-load-out": ["Build the show", "Play", "run-of-show"],
+ "event-wifi": ["Who gets the cable", "Play", "live-streaming"],
+ "presenting-on-stage": ["Get the bear stage-ready", "Play", "confidence-monitor"]
 }
 export const tools = Object.fromEntries(Object.entries(workshops).map(([slug,[label]])=>[slug,label]))
 // One plain question per workshop for the tools directory.
@@ -214,4 +220,10 @@ export const questions:Record<string,string>={
  "video-switchers": "What should the crowd see next?",
  "show-calling": "Can you call the cue at the right moment?",
  "captions": "How many listening receivers does the room need?",
+ "how-to-mix-sound": "Can you keep a panel clear?",
+ "wireless-microphones": "Where is there room for one more mic?",
+ "first-day-on-a-crew": "Will your cable lie flat?",
+ "load-in-and-load-out": "What goes into the room next?",
+ "event-wifi": "Which devices need their own cable?",
+ "presenting-on-stage": "What should he fix before he walks on?",
 }
