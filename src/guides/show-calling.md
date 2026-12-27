@@ -37,6 +37,19 @@ For the same reason, **nobody says “go” on the headset for any other reason.
 
 Several departments can share a call: “Standby lights 12, sound 7, and video 3.” Each one answers. Then a single “go” moves all of them together.
 
+## What a Cue Sheet Looks Like
+
+The caller works from a page like this one. The words that trigger each cue matter more than the clock, because speakers run early and late.
+
+| When | The caller says |
+| --- | --- |
+| Host walks to the lectern | “Standby lights 12 and video 3.” Both operators answer. |
+| Host says “please welcome” | “Lights 12, go.” The stage gets brighter. |
+| Applause starts | “Video 3, go.” The speaker’s name appears. |
+| Speaker reaches the lectern | “Standby sound 7.” The sound operator answers. |
+
+Leave space between the lines. You’ll write notes there during rehearsal, usually in pencil.
+
 ## Headset Manners
 
 - **Say who you are** when you join, and announce when you’re taking the headset off.
@@ -54,6 +67,20 @@ Several departments can share a call: “Standby lights 12, sound 7, and video 3
 - **Phone apps.** Useful for small events, but they depend on the network.
 
 Larger shows split people onto two or more channels, so the video team can talk without interrupting the caller.
+
+A wired belt pack usually has a **Talk** button that turns your microphone on, a **Call** button that lights a signal on the other packs on your channel, and a **volume** knob for your ears only. If someone has taken the headset off, the Call light can get their attention.
+
+### When Someone Can’t Wear a Headset
+
+A **cue light** does the same job without sound. It suits someone waiting next to an open microphone, or a presenter about to walk on. Systems differ. Some have one light for standby and another for go. On others, the light comes on for standby and goes off for go. Agree on the meaning before the show, and test it from where the person will stand.
+
+## Check the Headsets Before Doors Open
+
+1. Put on every headset and have each person say their name and position.
+2. Press Call and make sure the other packs light up.
+3. Check the far spots, such as backstage and the back of the room, with the doors closed.
+4. Turn every microphone off and listen. If you still hear the room, someone’s is on.
+5. Agree on what to do if the headsets fail. A hand signal or a phone group is enough for a small show.
 
 ## Calling Your First Show
 

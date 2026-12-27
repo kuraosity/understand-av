@@ -315,7 +315,7 @@ function addWorkshopView(box,fields,out){
    root.classList.toggle('reading-now',at>=0&&box.bottom>innerHeight*.3)
    done.style.scale=Math.max(0,Math.min(1,(innerHeight*.35-box.top)/Math.max(1,box.height-innerHeight*.65)))+' 1'
    if(at===last)return
-   last=at;now.textContent=at<0?'':heads[at].textContent
+   last=at;now.textContent=at<0?'':links[at].textContent.trim()
    for(const set of [links,copies])set.forEach((a,i)=>i===at?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
   }
   addEventListener('scroll',()=>{wait||=requestAnimationFrame(mark)},{passive:true});mark()

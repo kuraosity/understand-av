@@ -199,6 +199,34 @@ def headset(g,mic=True,pads=True):
     for s in(-1,1):
         cyl(.155,.07,satin,(s*.37,0,.4),(0,math.pi/2,0),parent=g,bev=.02,seg=64);cyl(.15,.09,mat('pad2',(.02,.022,.027),.92),(s*.30,0,.4),(0,math.pi/2,0),parent=g,bev=.035,seg=64);cyl(.1,.012,mat('bl',hexc('1f66d8'),.3,.5),(s*.41,0,.4),(0,math.pi/2,0),parent=g,seg=64)
     if mic:tube([(-.4,-.02,.36),(-.42,-.16,.22),(-.34,-.34,.14),(-.16,-.42,.14)],.014,satin,g);ball(.045,mat('foam2',(.012,.012,.014),.95),(-.14,-.42,.14),(1.5,1,1),g)
+def headset_flat(g):
+    # The same headset resting on a table. The band points away from the camera and the microphone toward it.
+    h=grp((0,0,.156),(-math.pi/2,0,0),parent=g);headset(h,False)
+    tube([(-.41,-.02,.34),(-.47,-.02,.16),(-.43,.02,-.02),(-.28,.06,-.12),(-.12,.07,-.14)],.014,satin,h);ball(.045,mat('foam2',(.012,.012,.014),.95),(-.09,.07,-.14),(1.5,1,1),h)
+def label(s,size,loc,parent,c='f4f9ff',rot=(0,0,0)):return text(s,size,mat('lb',hexc(c),.5),loc,rot,.001,parent)
+def plugend(g,d=1):
+    # a round cable plug pushed into a box: shell, ring, and rubber boot, pointing along +y
+    cyl(.05,.13,chrome,(0,-.05,0),(math.pi/2,0,0),parent=g,bev=.006,seg=48);cyl(.036,.12,black,(0,-.16,0),(math.pi/2,0,0),r2=.024,parent=g,bev=.004)
+def beltpack(g):
+    # A wired intercom belt pack on its back: volume knob, Call and Talk buttons, a talk light, and plugs in the end.
+    W,D,H=.46,.58,.17;box(W,D,H,satin,(0,0,H/2),parent=g,bev=.022);box(W-.05,D-.05,.012,black,(0,0,H+.002),parent=g,bev=.004);T=H+.008
+    cyl(.062,.075,satin,(.1,.16,T+.035),parent=g,bev=.012,seg=48);box(.008,.045,.004,white,(.1,.185,T+.074),parent=g,bev=0);label('VOLUME',.036,(.1,.065,T+.001),g)
+    for x,n,c in((-.105,'CALL','7ccaff'),(.105,'TALK','0b5ae8')):box(.15,.1,.035,mat('bt'+n,hexc(c),.4),(x,-.06,T+.014),parent=g,bev=.014);label(n,.036,(x,-.145,T+.001),g)
+    cyl(.02,.014,emis(hexc('4fe39a'),5),(-.105,.16,T+.004),parent=g,bev=.003);label('ON',.036,(-.105,.095,T+.001),g)
+    for x in(-.11,.11):cyl(.07,.02,black,(x,-D/2-.004,H/2),(math.pi/2,0,0),parent=g,bev=.004,seg=48);plugend(grp((x,-D/2-.02,H/2),parent=g))
+def bodypack(g,h=.36):
+    # a wireless transmitter standing up, with its antenna and a small plug for the microphone cable on top
+    box(.24,.1,h,satin,(0,0,h/2),parent=g,bev=.022);panel(.15,.08,tex('bpk',300,160,lambda im,d,F:(d.rectangle((0,0,300,160),fill=(143,208,255)),d.text((150,80),'MIC 2',font=F(78),fill=(18,40,80),anchor='mm')),.9),(0,-.0515,h*.68),(math.pi/2,0,0),g)
+    cyl(.012,.004,emis(hexc('4fe39a'),8),(.07,-.05,h*.4),(math.pi/2,0,0),parent=g);rod((.08,0,h),(.08,0,h+.26),.009,black,g);cyl(.02,.05,chrome,(-.06,0,h+.02),parent=g,bev=.004);cyl(.013,.05,black,(-.06,0,h+.06),parent=g,bev=.004)
+def fastfold(g,W,H,m,z):
+    # a projection screen on its frame: matte white cloth, a black border, and two legs with long feet
+    fr=mat('ff',(.42,.45,.5),.35,.8);box(W+.2,.03,H+.2,mat('ffb',(.012,.013,.016),.9),(0,.02,z),parent=g,bev=.004);panel(W,H,m,(0,0,z),(math.pi/2,0,0),g)
+    for s in(-1,1):
+        x=s*(W/2-.02);box(.045,.045,z+H/2,fr,(x,.07,(z+H/2)/2),parent=g,bev=.006);box(.05,.8,.04,fr,(x,.05,.02),parent=g,bev=.008);rod((x,.4,.03),(x,.08,z*.75),.014,fr,g)
+def projected(im,d,F):
+    # the picture as light on cloth: softer and paler than a screen that glows
+    from PIL import Image
+    a=Image.open('wall.png').convert('RGB').resize(im.size);im.paste(Image.blend(a,Image.new('RGB',im.size,(214,232,255)),.34),(0,0))
 def speaker(g,w=.62,d=.55,h=1.05,sub=False):
     box(w,d,h,black,(0,0,h/2),parent=g,bev=.03);box(w*.92,.02,h*.93,holes(34),(0,-d/2-.012,h/2),parent=g,bev=.012)
     box(.1,.012,.03,emis(hexc('4b9bff'),4),(0,-d/2-.026,h*.07),parent=g,bev=.004)

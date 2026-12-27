@@ -171,3 +171,11 @@ main .more small{display:block;margin-bottom:3px;font-size:14px;font-weight:450;
 .term-art .b{fill:var(--signal)}
 .term-art .w{fill:var(--white)}
 .term-art .n{fill:none}
+/* topic pages: a short introduction above the guides, and mistakes to avoid below them */
+.topic-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:16px clamp(32px,5vw,88px);margin:8px 0 48px;padding:36px 0 0;border-top:1px solid var(--line)}
+.topic-note h2,.topic-slips h2{margin:0;padding:0;border:0;font-size:clamp(24px,2.4vw,32px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.topic-note p{max-width:68ch;margin:0 0 14px;font-size:18px;line-height:1.6;color:var(--slate)}.topic-note p:last-child{margin:0}
+.topic-slips{margin:56px 0 0}.topic-slips ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 0;padding:0;list-style:none}
+.topic-slips li{margin:0;padding:22px 24px;border-radius:14px;background:var(--mist);font-size:16px;line-height:1.55;color:var(--slate)}.topic-slips b{display:block;margin:0 0 8px;font-size:18px;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
+@media(max-width:860px){.topic-note{grid-template-columns:1fr;margin:0 0 32px;padding:24px 0 0}.topic-note p{font-size:17px}.topic-slips ul{grid-template-columns:1fr;gap:12px}.topic-slips{margin:44px 0 0}.topic-slips li{padding:18px 20px}}
+.topic-slips li span{color:var(--slate)!important;font-size:inherit;font-weight:400}.topic-slips li a{color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:3px}

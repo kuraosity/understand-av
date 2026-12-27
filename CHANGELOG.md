@@ -1,3 +1,13 @@
+# 2.9.0 | Release 27 | Code Batch 14A | December 27, 2026
+
+Eight guide pictures corrected after a full-size check of all 39. Show Calling has a cue sheet, a cue light, and a headset plugged into a belt pack with Call, Talk, and volume. AV Technician and Run of Show have a headset that rests on the table. The clip-on microphone plugs into its transmitter pack. LED Walls vs. Projection and Projection Screen Size show a cloth projection screen on a frame. The middle stage light hangs from a truss, and the power box has outlets with slots. The scenes are in art/covers.py, with the new equipment in art/kit.py. Run of Show keeps its earlier render, with only the headset area replaced from art/rooms.py.
+
+Each topic page has a short introduction above its guides and three mistakes to avoid below them (src/lib/topic-notes.ts). The About page explains who the site is for, what is here, how a guide is made, and what we don’t do. The Show Calling guide adds a sample cue sheet, what the belt pack buttons do, cue lights, and a headset check before doors open.
+
+On phones, the “In this guide” bar shows the name of the section again when you reach the rows at the end of a guide.
+
+Gaff Roll is updated to its maker’s latest version, with new slingshots and tapes to work up to, power-ups that improve, and crew ranks. Saved progress carries over.
+
 # 2.8.0 | Release 26 | Code Batch 13A | December 26, 2026
 
 Every page has a Sign in button in the header, or in the menu on phones and tablets. It says Account for people who are signed in. Both games have the same button on their start screen, and phones and tablets now save to the account during play. The build adds this to the games (account/into-games.mjs), so the game files stay exactly as their maker sent them.

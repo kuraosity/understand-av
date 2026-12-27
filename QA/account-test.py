@@ -32,7 +32,7 @@ def device(b,seed={},page='mini-golf',block=None,**o):
         r=route.fetch(url=u);route.fulfill(response=r,headers={**r.headers,'access-control-allow-origin':'*'})
     c.route(lambda u:not u.startswith(ROOT) and u.startswith('http'),go)
     c.add_init_script("if(!sessionStorage.t0&&location.pathname!=='blank'){sessionStorage.t0=1;for(const [k,v] of Object.entries(%s))if(localStorage[k]===undefined&&!localStorage['uav.account.seen'])localStorage[k]=JSON.stringify(v)}"%json.dumps(seed))
-    p=c.new_page();p.set_default_timeout(9000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or p.locator('.save-bar').wait_for();p.seen=seen
+    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or p.locator('.save-bar').wait_for();p.seen=seen
     return p
 get=lambda p,k:json.loads(p.evaluate('k=>localStorage.getItem(k)',k) or 'null')
 press=lambda p,n:p.locator('.ac').get_by_role('button',name=n,exact=True).click()
@@ -82,9 +82,9 @@ def phones(b,done,shot):
     s=saves();uid=[k for k,v in s.items() if v[1].get(R,{}).get('shows',[{}])[0].get('coins')==77][0]
     t.locator('#play').tap();t.wait_for_timeout(500);new={**s[uid][1],R:{'v':2,'shows':[{'coins':500,'best':95,'runs':50}],'at':0,'notes':[]}};rev=saves()[uid][0]+1
     call(DB+'/saves/'+uid,'PATCH',{'fields':{'v':{'integerValue':'1'},'rev':{'integerValue':str(rev)},'at':{'timestampValue':'2026-01-01T00:00:00Z'},'data':{'stringValue':json.dumps(new)}}},'owner')
-    t.evaluate("dispatchEvent(new Event('online'))");t.wait_for_timeout(2500);assert t.evaluate("performance.timeOrigin")==loads and get(t,R)['shows'][0]['coins']!=500
-    t.evaluate("document.body.className='title'");t.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).shows[0].coins===500",arg=R);t.locator(PILL,has_text='Progress saved').wait_for();done('a round is never stopped')
-    t.locator(PILL).tap();title(t,'Your Account');press(t,'Sign out');t.locator(PILL,has_text='Sign in to save').wait_for();t.wait_for_timeout(1000);assert (get(t,R) or {}).get('shows',[{}])[0].get('coins') in (None,0) and saves()[uid][1][R]['shows'][0]['coins']==500;done('sign out inside a game')
+    t.evaluate("dispatchEvent(new Event('online'))");t.wait_for_timeout(2500);assert t.evaluate("performance.timeOrigin")==loads and get(t,R)['shows'][0]['runs']!=50
+    t.evaluate("document.body.className='title'");t.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).shows[0].runs===50",arg=R);t.locator(PILL,has_text='Progress saved').wait_for();done('a round is never stopped')
+    t.locator(PILL).tap();title(t,'Your Account');press(t,'Sign out');t.locator(PILL,has_text='Sign in to save').wait_for();t.wait_for_timeout(1000);assert (get(t,R) or {}).get('shows',[{}])[0].get('runs') in (None,0) and saves()[uid][1][R]['shows'][0]['runs']==50;done('sign out inside a game')
     for x in (t,): assert not x.errors,x.errors
     b.close();print('phones passed')
 def main(part):

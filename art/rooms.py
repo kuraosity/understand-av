@@ -219,7 +219,7 @@ def _():
             y=112+i*100
             if i==2:d.rounded_rectangle((16,y-6,1014,y+88),12,fill=SKY)
             d.text((40,y+14),q,font=F(50),fill=BL);d.text((190,y+14),t,font=F(50,500),fill=NAVY);d.text((400,y+14),x,font=F(50,500),fill=NAVY)
-    laptop(grp((-.18,.05,.79),(0,0,.05),.92,g),tex('cue',1030,620,f,1.1));h=grp((.88,.05,.80),(-.35,0,-.5),.5,g);headset(h)
+    laptop(grp((-.18,.05,.79),(0,0,.05),.92,g),tex('cue',1030,620,f,1.1));headset_flat(grp((.92,-.14,.775),(0,0,-.35),.55,g))
     c=grp((-.98,-.02,.79),(0,0,.3),1,g);box(.4,.12,.24,black,(0,0,.13),parent=c,bev=.03);panel(.35,.17,tex('clk',700,340,lambda im,d,F:(d.rectangle((0,0,700,340),fill=(12,22,38)),d.text((350,165),'9:03',font=F(230),fill=SKY,anchor='mm')),1.3),(0,-.0615,.13),(math.pi/2,0,0),c)
     key((-1,-11,2.8),(0,-9,1),55,1.6);shoot((.05,-11.15,1.92),(.03,-7.5,1.12),36,f=3.2,focus=2.3)
 @cover('av-rfp')
