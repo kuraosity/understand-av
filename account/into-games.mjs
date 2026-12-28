@@ -1,7 +1,7 @@
 // Runs after the site builds. Adds sign-in to the built copy of each game, so the files in public/ stay exactly as their maker sent them.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const GAMES=['mini-golf','gaff-roll','rug-roll']
+const GAMES=['mini-golf','gaff-roll','rug-roll','truck-pack','room-flip']
 // A save that arrived from another device goes in before the game reads its storage. public/account.js writes it.
 const early="<script>try{const k='uav.account.next',n=JSON.parse(sessionStorage.getItem(k));if(n){sessionStorage.removeItem(k);for(const [a,b] of Object.entries(n))b===null?localStorage.removeItem(a):localStorage.setItem(a,b)}}catch{}</script>"
 // Whose game it is, and where to find the notices for the fonts and code inside it.

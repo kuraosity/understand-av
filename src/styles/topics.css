@@ -1,0 +1,26 @@
+/* Topic colors. data-tone names the topic, and the colors are in brand.css.
+   Keep them small: a dot, a line, an icon, or a pale box. Never on buttons, links, the logo, or the hero. The topic's name always sits beside the color. */
+[data-tone]{--solid:var(--signal);--tint:var(--mist);--word:var(--signal);--on:var(--white)}
+[data-tone=audio]{--solid:var(--audio);--tint:var(--audio-tint);--word:var(--audio-word);--on:var(--ink)}
+[data-tone=video]{--solid:var(--video);--tint:var(--video-tint);--word:var(--video-word);--on:var(--ink)}
+[data-tone=lighting]{--solid:var(--lighting);--tint:var(--lighting-tint);--word:var(--lighting-word);--on:var(--ink)}
+[data-tone=production]{--solid:var(--production);--tint:var(--production-tint);--word:var(--production-word);--on:var(--ink)}
+[data-tone=event-planning]{--solid:var(--planning);--tint:var(--planning-tint);--word:var(--planning-word);--on:var(--white)}
+
+/* A dot beside each topic name */
+main :is(.hp-stories a,.guideRow,.quiz-samples .row)[data-tone] small::before,.filter button[data-tone]::before{content:"";display:inline-block;flex:none;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--solid)}
+.filter button[aria-pressed=true]::before{background:var(--white)}
+
+/* The homepage list, where the topics sit side by side */
+@media(min-width:960px) and (hover:hover){.ex-one[data-tone] .ex-topic svg{background:var(--tint);stroke:var(--word)}.front .ex-one[data-tone].on .ex-topic{background:var(--tint)}.ex-one[data-tone].on .ex-topic svg{background:var(--solid);stroke:var(--on)}}
+
+/* Topic pages: a line under the header, and the Easy Mistakes cards */
+.topic-head[data-tone]::after{content:"";grid-column:1/-1;height:4px;margin-top:4px;border-radius:9px;background:var(--solid)}
+main .topic-slips[data-tone] li{background:linear-gradient(var(--solid) 4px,transparent 0),var(--tint)}
+.topic-head[data-tone]+.topic-note{border-top:0;padding-top:8px}
+
+/* Guides: the short answer */
+main .answer[data-tone]{border-color:var(--solid);background:var(--tint)}main .answer[data-tone] strong{color:var(--word)}
+
+/* Learning paths: a line on top of each card */
+main .path-card[data-tone]{overflow:clip}main .path-card[data-tone]::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:4px;background:var(--solid)}

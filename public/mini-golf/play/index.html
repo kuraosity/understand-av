@@ -967,7 +967,7 @@ function course(h,base,edges,look={}){
 }
 function cupAndFlag(h){
  const [x,z]=h.cup,Y=h.y+(h.rise?h.rise(x,z):0)
- lay(new T.CircleGeometry(CUP+.07,40),flat('#e8f4ff'),x,Y+.012,z);lay(new T.CircleGeometry(CUP,40),flat('#02060e'),x,Y+.02,z);glow(2.6,2.6,'#8fd0ff',x,Y+.03,z,.18)
+ lay(new T.CircleGeometry(CUP+.07,40),flat('#e8f4ff'),x,Y+.03,z);lay(new T.CircleGeometry(CUP,40),flat('#02060e'),x,Y+.036,z);glow(2.6,2.6,'#8fd0ff',x,Y+.042,z,.18)
  return group(x,Y,z,0,()=>{
   add(new T.CylinderGeometry(.035,.035,2.7,12),std('#f4f8ff',{emissive:'#667'}),0,1.35,0,false)
   const g=new T.PlaneGeometry(1.25,.83,16,1),a=g.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,Math.sin((a.getX(i)+.6)*4)*.07);g.computeVertexNormals()

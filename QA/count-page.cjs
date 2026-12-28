@@ -25,7 +25,7 @@ async function main(){
   async 'finished things count once'(){
    const v=await visit(b);await v.go('/guides/feedback/');v.sent.length=0
    await v.p.evaluate(async()=>{const {crew}=await import('/play-kit.js'),{learn}=await import('/learn.js');crew.add('feedback');crew.add('feedback');learn.add('run-sound/feedback')})
-   await v.p.locator('[data-keep=d],.finish button').first().click();await v.p.waitForTimeout(300);assert.deepEqual(v.sent.map(x=>x.done),['tool/feedback','step/run-sound/feedback','guide/feedback'])
+   await v.p.waitForTimeout(300);assert.deepEqual(v.sent.map(x=>x.done),['tool/feedback','guide/feedback','step/run-sound/feedback'])
    await v.go('/downloads/');v.sent.length=0;await v.p.locator('a[download$=".pdf"]').first().click();await v.go('/mini-golf/');await v.p.locator('.golf-play').click({noWaitAfter:true});await v.p.waitForTimeout(300);const done=v.sent.filter(x=>x.done).map(x=>x.done);assert.match(done[0],/^file\/[a-z0-9-]+\.pdf$/);assert.equal(done[1],'game/mini-golf')
   },
   async 'opting out'(){

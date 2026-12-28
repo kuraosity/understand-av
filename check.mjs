@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read=f=>fs.readFileSync(f,'utf8')
-// The games fill the window and have their own markup. Their pages on the site, /mini-golf/, /gaff-roll/, and /rug-roll/, are checked like the rest.
-const files=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&!/^(mini-golf|patch-bay|gaff-roll|rug-roll)\/play\/index\.html$/.test(f)).sort()
+// The games fill the window and have their own markup. Their pages on the site, /mini-golf/, /gaff-roll/, /rug-roll/, /truck-pack/, and /room-flip/, are checked like the rest.
+const files=fs.readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&!/^(mini-golf|patch-bay|gaff-roll|rug-roll|truck-pack|room-flip)\/play\/index\.html$/.test(f)).sort()
 const production=process.env.CONTEXT==='production'&&process.env.PUBLIC_LAUNCH!=='no'
 const cmp=production&&process.env.UAV_GOOGLE_CMP==='enabled'
 const analytics=production&&process.env.UAV_ANALYTICS!=='disabled'
@@ -226,3 +226,14 @@ for(const {slug,list} of quiz15){
  }
 }
 console.log(asked15.size+' quiz questions checked')
+// Badges grow with the site. A new guide joins its topic's medal by itself, so these make sure nothing is left behind.
+const all=JSON.parse(read('dist/me.json')),counted=all.topics.flatMap(t=>t.guides),learnJs=read('public/learn.js'),faces=read('public/avatars.js'),finals=read('public/play-final.js'),caseHtml=read('dist/badges/index.html'),kit=read('public/play.js')+learnJs
+assert.deepEqual([...counted].sort(),[...published.keys()].map(r=>r.split('/')[2]).sort(),'every guide counts toward one topic medal')
+for(const slug of counted)assert(new RegExp("['\\s,{]"+slug+"'?:").test(kit)||read('dist/guides/'+slug+'/index.html').includes('id="workshop"'),slug+' needs a tool, because solving it finishes the guide')
+for(const p of all.paths){
+ for(const s of p.steps)assert(counted.includes(s)&&new RegExp("[{,]'?"+s+"'?:'").test(learnJs.split('const PLAY=')[1].split('\n')[0]),p.slug+': '+s+' needs a game in PLAY in learn.js')
+ assert(faces.includes("earn:'"+p.slug+"'"),p.slug+' needs a profile picture in avatars.js');assert(finals.includes("'"+p.slug+"'"),p.slug+' needs a last challenge in play-final.js')
+}
+for(const b of [...all.topics.map(t=>'data-medal="'+t.key),...all.paths.map(p=>'data-badge="'+p.slug)])assert(caseHtml.includes(b+'"'),b+' is missing from the Badge Case')
+{const {RANKS}=await import('./public/levels.js'),{emblem}=await import('./public/rank-art.js');RANKS.forEach((r,i)=>assert(emblem(i).length>200,r[1]+' needs an emblem in rank-art.js'));assert(RANKS.at(-1)[0]<=counted.length+all.topics.length+all.paths.length,'the top rank can be reached')}
+console.log('Every guide, path, and rank has its badge pieces')

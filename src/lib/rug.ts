@@ -10,6 +10,6 @@ export const modes:[string,string,string][]=[
  ['4 Player','1:30','Everyone for themselves. Start here.'],
  ['Giant 4','2:30','The same four players on a much bigger rug.'],
  ['Giant 8','2:00','Eight players on the biggest rug.'],
- ['2v2','1:15','You and a teammate against two rivals.'],
- ['4v4','2:00','Two teams of four on the biggest rug.']
+ ['2v2','1:15','You and a teammate are red. Two rivals are blue.'],
+ ['4v4','2:00','Red team against blue team, four on each side, on the biggest rug.']
 ]

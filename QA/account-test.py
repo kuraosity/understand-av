@@ -68,23 +68,23 @@ def games(b,done,shot):
     done('inside a game, and in full screen');b.close();print('games passed')
 def profile(b,done,shot):
     # Saving a guide on one device brings it to another. Two devices apart keep the newest answer, the best scores, and every tool.
-    L='uav.guides.v1';Q='uav.quiz.v1';C='uav.crew.v1';P='uav.learn.v1';keep=lambda p,w:p.locator('[data-keep=%s]'%w);mine=lambda:next((v[1] for v in saves().values() if L in v[1]),{})
+    L='uav.guides.v1';Q='uav.quiz.v1';C='uav.crew.v1';P='uav.learn.v1';B='uav.badges.v1';keep=lambda p,w:p.locator('[data-keep=%s]'%w);mine=lambda:next((v[1] for v in saves().values() if L in v[1]),{})
     def until(f,why):
         for _ in range(60):
             if f(): return
             a.wait_for_timeout(250)
         raise AssertionError((why,saves()))
-    a=device(b,{Q:{'audio':6},C:['feedback','imag'],P:['run-sound/pa-system']},page='guides/feedback');keep(a,'s').click();a.wait_for_timeout(1800);assert not [u for u in a.seen if 'google' in u],'a guest contacts nobody'
+    a=device(b,{Q:{'audio':6},C:['feedback','imag'],P:['run-sound/pa-system'],B:{'medal/audio':[2,900],'medal/video':[1,500]}},page='guides/feedback');keep(a,'s').click();a.wait_for_timeout(1800);assert not [u for u in a.seen if 'google' in u],'a guest contacts nobody'
     a.locator('header .door:not(.mine)').click();account(a,'reader@example.com');press(a,'Done');until(lambda:mine().get(L,{}).get('feedback',{}).get('s',0)>0,'first save');assert mine()[Q]=={'audio':6} and mine()[C]==['feedback','imag'] and mine()[P]==['run-sound/pa-system'];done('a guest list joins the account')
     a.goto(ROOT+'/guides/stage-plot/');keep(a,'s').click();until(lambda:mine()[L].get('stage-plot',{}).get('s',0)>0,'save from a guide');done('a guide saves by itself')
-    z=device(b,{Q:{'audio':4,'video':9},C:['dmx-lighting'],P:['run-sound/feedback','join-a-crew/final']},page='profile');z.locator('#profile-door').click();title(z,'Sign In to Save');sign(z,'reader@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done')
-    z.locator('#later-list li').nth(1).wait_for();assert 'Quiz 6 of 10' in z.locator('[data-topic-card=audio] summary').inner_text() and 'Quiz 9 of 10' in z.locator('[data-topic-card=video] summary').inner_text() and z.locator('[data-stat=tools]').get_attribute('aria-label').startswith('3 of 52') and '4 more steps for Bronze' in z.locator('[data-badge=run-sound] em').inner_text() and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];shot(z,'profile-in');done('a second device keeps the best of both')
+    z=device(b,{B:{'medal/audio':[1,300],'medal/video':[1,400],'path/run-sound':[3,700]},Q:{'audio':4,'video':9},C:['dmx-lighting'],P:['run-sound/feedback','join-a-crew/final']},page='profile');z.locator('#profile-door').click();title(z,'Sign In to Save');sign(z,'reader@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done')
+    z.locator('#later-list li').nth(1).wait_for();assert z.locator('[data-score=audio]').text_content()=='Best: 6 of 10' and z.locator('[data-score=video]').text_content()=='Best: 9 of 10' and z.locator('[data-stat=guides]').get_attribute('aria-label').startswith('4 of 52') and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];won=get(z,B);assert won['medal/audio']==[2,900] and won['medal/video']==[1,400] and won['path/run-sound']==[3,700],won;shot(z,'profile-in');done('a second device keeps the best of both')
     # The picture and name: picked on one device, shown on the other, and gone from a device after signing out
     z.locator('#me-edit').click();z.locator('input[value=platypus]').check();z.locator('#me-name').fill('Sam');z.locator('.me-box .ac-main').click();assert z.locator('h1').inner_text()=='Sam’s Profile';until(lambda:mine().get('uav.me.v1',{}).get('n')=='Sam','name');z.locator('header .door:not(.mine) .door-pic svg').wait_for();shot(z,'header-pic')
     a.goto(ROOT+'/profile/');a.locator('h1',has_text='Sam’s Profile').wait_for();a.locator('#me-edit').click();a.locator('input[value=robot]').check();a.locator('.me-box .ac-main').click();until(lambda:mine()['uav.me.v1']['a']=='robot' and mine()['uav.me.v1']['n']=='Sam','newest picture');z.reload();z.wait_for_function("()=>JSON.parse(localStorage.getItem('uav.me.v1')).a==='robot'");done('the picture and name follow the account')
     z.locator('#later-list button').first.click();until(lambda:mine()[L]['stage-plot']['s']<0,'remove');a.goto(ROOT+'/profile/');a.wait_for_function("()=>document.querySelectorAll('#later-list li').length===1");done('removing it carries over')
-    a.goto(ROOT+'/guides/feedback/');keep(a,'d').click();until(lambda:mine()[L]['feedback'].get('d',0)>0 and mine()[L]['feedback']['s']<0,'finish');a.goto(ROOT+'/profile/');a.locator('#profile-who',has_text='signed in').wait_for();a.locator('#profile-door').click();title(a,'Your Account');press(a,'Sign out');a.locator('#profile-who',has_text='this device').wait_for()
-    a.wait_for_function("()=>document.querySelector('#read-count').textContent.startsWith('Choose')");assert not get(a,L) and not get(a,Q) and not get(a,P) and not get(a,'uav.me.v1') and a.locator('h1').inner_text()=='My Profile' and mine()[L]['feedback']['d']>0;done('sign out clears this device only')
+    a.goto(ROOT+'/guides/uplighting/');keep(a,'s').click();a.evaluate("()=>import('/play-kit.js').then(m=>m.crew.add('uplighting'))");until(lambda:'uplighting' in mine()[C] and mine()[L]['uplighting']['s']<0,'finish');a.goto(ROOT+'/profile/');a.locator('#profile-who',has_text='signed in').wait_for();a.locator('#profile-door').click();title(a,'Your Account');press(a,'Sign out');a.locator('#profile-who',has_text='this device').wait_for()
+    a.wait_for_function("()=>document.querySelector('#read-count').textContent.startsWith('Choose')");assert not get(a,L) and not get(a,Q) and not get(a,P) and not get(a,B) and not get(a,'uav.me.v1') and a.locator('h1').inner_text()=='My Profile' and mine()[B]['medal/audio']==[2,900];done('sign out clears this device only')
     for x in (a,z): assert not x.errors,x.errors
     b.close();print('profile passed')
 def rug(b,done,shot):
@@ -98,6 +98,26 @@ def rug(b,done,shot):
     s=[*saves().values()][0][1];assert s[K]['n']==1 and s[K]['met']==['whale'] and s[W]['best']['dock']==5;assert not p.errors,p.errors;p.context.close();done('a round is saved from the game')
     q=device(b,{K:o(3,1,45,['duck']),W:golf({'dock':4})},page='rug-roll');sign_in(q,'rug@example.com');q.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).met.length===2",arg=K);m=get(q,K);assert m['n']==3 and m['modes']['classic']['best']==45,m;assert get(q,W)['best']=={'dock':4,'sting':7},get(q,W)
     q.goto(ROOT+'/profile/');q.locator('[data-played=rug] .mg-top').wait_for();assert q.locator('[data-played=rug] .mg-top dd').all_inner_texts()[:2]==['1','3'];assert not q.errors,q.errors;done('two devices join');b.close();print('rug passed')
+def truck(b,done,shot):
+    # Truck Pack: sign in from inside the game, save a level, and find it on another device. Coins come from the save played more, so nothing is paid for twice.
+    K='uav.truckpack.v1';o=lambda runs,coins,stars,flips:{'v':1,'runs':runs,'coins':coins,'open':len(stars),'trucks':['red'],'up':{'aim':runs%3},'stars':stars,'tally':{'flips':flips,'perfect':1,'gold':0}}
+    p=device(b,{K:o(9,50,{'0':[1,0,1],'1':[1,0,0]},3)},page='truck-pack/play');p.locator(PILL).wait_for();p.evaluate("()=>{window.requestAnimationFrame=()=>0}");p.locator(PILL).click();title(p,'Sign In to Save');press(p,'Create an account');title(p,'Create an Account');sign(p,'truck@example.com');press(p,'Create account');title(p,'Your Account');press(p,'Back to the game');p.locator(PILL,has_text='Progress saved').wait_for()
+    for i in range(20):
+        if saves(): break
+        p.wait_for_timeout(250)
+    assert [*saves().values()][0][1][K]['coins']==50;assert not p.errors,p.errors;p.context.close();done('a level is saved from the game')
+    q=device(b,{K:o(2,400,{'0':[0,1,0],'4':[1,1,1]},8)},page='truck-pack');sign_in(q,'truck@example.com');q.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).runs===9",arg=K);m=get(q,K);assert m['coins']==50 and m['stars']=={'0':[1,1,1],'1':[1,0,0],'4':[1,1,1]} and m['tally']['flips']==8 and m['open']==2,m
+    q.goto(ROOT+'/profile/');q.locator('[data-played=truck] .mg-top').wait_for();assert q.locator('[data-played=truck] .mg-top dd').all_inner_texts()[0].startswith('3');assert not q.errors,q.errors;done('two devices join');b.close();print('truck passed')
+def flip(b,done,shot):
+    # Room Flip: sign in from inside the game, save, and find it on another device. The save with more rounds leads, and every beaten level, star, best time, and award stays.
+    K='uav.roomflip.v1';o=lambda n,xp,levels,awards:{'n':n,'wins':n-1,'streak':1,'topStreak':n,'xp':xp,'levels':{k:{'n':2,'w':1,'stars':v[0],'best':v[1],'on':[v[2]]} for k,v in levels.items()},'awards':awards}
+    p=device(b,{K:o(9,300,{'ballroom-1':(1,40,'easy'),'ballroom-2':(3,50,'easy')},['first'])},page='room-flip/play');p.locator(PILL).wait_for();p.evaluate("()=>{window.requestAnimationFrame=()=>0}");p.locator(PILL).click();title(p,'Sign In to Save');press(p,'Create an account');title(p,'Create an Account');sign(p,'flip@example.com');press(p,'Create account');title(p,'Your Account');press(p,'Back to the game');p.locator(PILL,has_text='Progress saved').wait_for()
+    for i in range(20):
+        if saves(): break
+        p.wait_for_timeout(250)
+    assert [*saves().values()][0][1][K]['xp']==300;p.wait_for_timeout(1500);assert not p.errors,p.errors;p.context.close();done('a level is saved from the game')
+    q=device(b,{K:o(2,400,{'ballroom-1':(2,30,'hard'),'theater-1':(3,20,'easy')},['three'])},page='room-flip');sign_in(q,'flip@example.com');q.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).n===9",arg=K);m=get(q,K);l=m['levels'];assert m['xp']==400 and sorted(m['awards'])==['first','three'] and len(l)==3 and l['ballroom-1']['stars']==2 and l['ballroom-1']['best']==30 and sorted(l['ballroom-1']['on'])==['easy','hard'],m
+    q.goto(ROOT+'/profile/');q.locator('[data-played=flip] .mg-top').wait_for();assert q.locator('[data-played=flip] .mg-top dd').all_inner_texts()[0].startswith('3');assert not q.errors,q.errors;done('two devices join');b.close();print('flip passed')
 def phones(b,done,shot):
     # A phone: the game fills the window. Typing stays in the window, a round saves by itself, and a second phone gets it.
     phone=dict(viewport={'width':390,'height':780},has_touch=True,is_mobile=True)
@@ -146,6 +166,8 @@ def main(part):
         shot=lambda p,n:os.environ.get('SHOTS') and p.screenshot(path=os.environ['SHOTS']+'/ac-%s.png'%n)
         if part=='games': return games(b,done,shot)
         if part=='rug': return rug(b,done,shot)
+        if part=='truck': return truck(b,done,shot)
+        if part=='flip': return flip(b,done,shot)
         if part=='phones': return phones(b,done,shot)
         if part=='profile': return profile(b,done,shot)
         if part=='stay': return stay(b,done,shot)

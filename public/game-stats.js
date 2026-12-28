@@ -2,6 +2,7 @@
 const COURSES=[['patch-bay','Patch Bay'],['white-balance','White Balance'],['dry-run','Dry Run'],['wavelength','Wavelength']]
 const SHOWS=['Convention Hotel','Summer Festival','TV Studio','Stadium Show']
 const MODES=[['classic','4 Player'],['giant4','Giant 4'],['giant8','Giant 8'],['duos','2v2'],['squads','4v4']]
+const LEVELS=['School Gym','Beach Wedding','Desert Festival','Snowy Lodge','City Rooftop','Moon Base','Candy Land','Jungle Temple','Haunted Mansion','Coral Reef','Volcano','Cloud Castle']
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
 const n=x=>Math.max(0,Math.round(Number(x))||0),say=x=>n(x).toLocaleString('en-US'),size=x=>Array.isArray(x)?x.length:0
 function golf(){
@@ -20,9 +21,22 @@ function rug(){
  return {top:[[say(r.wins),'Wins'],[say(r.n),'Rounds'],[say(r.topStreak),'Best win streak'],[size(r.met),'Creatures met']],
   head:['Mode','Won','Most rug'],rows:MODES.map(([k,name])=>{const m=r.modes?.[k]||{};return [name,say(m.w)+' of '+say(m.n),n(m.n)?n(m.best)+'%':'–']})}
 }
+function truck(){
+ const t=read('uav.truckpack.v1');if(!n(t.runs))return
+ const stars=LEVELS.map((_,i)=>[].concat(t.stars?.[i]||[]).filter(Boolean).length)
+ return {top:[[stars.filter(Boolean).length,'Levels beaten','of 12'],[stars.reduce((a,b)=>a+b,0),'Stars','of 36'],[say(t.tally?.flips),'Flips'],[say(t.tally?.perfect),'Perfect landings']],
+  head:['Level','Stars'],rows:LEVELS.map((name,i)=>[name,stars[i]?stars[i]+' of 3':'–'])}
+}
+const VENUES=[['ballroom','Hotel'],['theater','Theater'],['expo','Expo Hall'],['studio','TV Studio'],['festival','Festival'],['arena','Arena']]
+function flip(){
+ const f=read('uav.roomflip.v1');if(!n(f.n))return
+ const all=Object.entries(f.levels||{}).map(([id,l])=>[id,l||{}]),at=v=>all.filter(([id])=>!v||id.startsWith(v+'-')).map(x=>x[1]),stars=v=>at(v).reduce((t,l)=>t+n(l.stars),0),beat=v=>at(v).filter(l=>n(l.w)).length
+ return {top:[[beat(),'Levels beaten','of 60'],[stars(),'Stars','of 180'],[say(f.wins),'Wins'],[say(f.topStreak),'Best win streak']],
+  head:['Venue','Beaten','Stars'],rows:VENUES.map(([id,name])=>[name,beat(id)+' of 10',stars(id)+' of 30'])}
+}
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
 export function paintGames(){
- for(const [key,get] of Object.entries({golf,gaff,rug})){
+ for(const [key,get] of Object.entries({golf,gaff,rug,truck,flip})){
   const card=document.querySelector('[data-played='+key+']'),s=get();card.classList.toggle('new',!s)
   card.querySelector('.mg-none').hidden=!!s;card.querySelector('.mg-top').hidden=card.querySelector('details').hidden=!s;const go=card.querySelector('.mg-play');go.textContent=s?'Keep playing':'Play';go.setAttribute('aria-label',go.textContent+' '+card.querySelector('h3').textContent)
   if(!s)continue

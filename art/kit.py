@@ -61,7 +61,7 @@ def lamp(kind,loc,target,power,color,**k):
     if target is not None:o.rotation_mode='QUATERNION';o.rotation_quaternion=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y')
     return o
 ON=True
-BLUE=hexc('0b5ae8');CYAN=hexc('7ccaff');AMBER=hexc('0b5ae8');WARM=(1,.86,.7);SH=0;WD=1;EX=0
+BLUE=hexc('0b5ae8');CYAN=hexc('7ccaff');AMBER=hexc('0b5ae8');WARM=(1,.86,.7);SH=0;WD=1;EX=0;WT=(.86,.93,1)
 def carpet():
     m=mat('carpet',(.02,.024,.034),.95,spec=.15);n=m.node_tree;b=n.nodes['Principled BSDF']
     t=n.nodes.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=3;t.inputs['Detail'].default_value=8;r=n.nodes.new('ShaderNodeValToRGB')
@@ -142,7 +142,40 @@ def grp(loc=(0,0,0),rot=(0,0,0),s=1,parent=None):
     if parent:e.parent=parent
     return e
 def emis(c,e):return mat('em',(0,0,0),.4,emit=c,es=e)
-def studio(glow=None,gp=0,key=0,rim=0,amber=0,floor=.3,back=6,gz=0,dim=1):
+def wood(name='oak',a='c89a68',b='a87443',run=0,rough=.45,k=1):
+    # Planks with a soft grain. run is the direction the boards lie: 0 for left to right, 1 for front to back.
+    m=mat(name,(1,1,1),rough,spec=.3);n=m.node_tree;P=n.nodes['Principled BSDF'];c=n.nodes.new('ShaderNodeTexCoord');q=n.nodes.new('ShaderNodeMapping');q.inputs['Rotation'].default_value=(0,0,math.pi/2*run)
+    K=k;k=n.nodes.new('ShaderNodeTexBrick');k.inputs['Scale'].default_value=1;k.inputs['Brick Width'].default_value=1.9*K if K<4 else 90;k.inputs['Row Height'].default_value=.19*K;k.inputs['Mortar Size'].default_value=.003;k.offset=.37
+    k.inputs['Color1'].default_value=(*hexc(a),1);k.inputs['Color2'].default_value=(*hexc(b),1);k.inputs['Mortar'].default_value=(*[v*.5 for v in hexc(b)],1)
+    g=n.nodes.new('ShaderNodeTexNoise');z=n.nodes.new('ShaderNodeMapping');z.inputs['Scale'].default_value=(1.2,26,1);g.inputs['Scale'].default_value=2;g.inputs['Detail'].default_value=6
+    x=n.nodes.new('ShaderNodeMixRGB');x.blend_type='MULTIPLY';x.inputs[0].default_value=.32
+    L=n.links.new;L(c.outputs['Object'],q.inputs['Vector']);L(q.outputs[0],k.inputs['Vector']);L(q.outputs[0],z.inputs['Vector']);L(z.outputs[0],g.inputs['Vector']);L(k.outputs['Color'],x.inputs[1]);L(g.outputs['Fac'],x.inputs[2]);L(x.outputs[0],P.inputs['Base Color']);return m
+def plant(g,h=1.5,seed=3):
+    rn=random.Random(seed);cyl(.2,.38,mat('pot',hexc('f4efe6'),.5),(0,0,.19),r2=.25,parent=g,bev=.02,seg=64);cyl(.22,.02,mat('soil',(.05,.03,.02),.95),(0,0,.36),parent=g)
+    lf=mat('leaf',(.045,.16,.06),.5)
+    for k in range(17):
+        a=k*2.4;r=.18+.4*rn.random();z=.38+h*(.45+.55*rn.random());top=Vector((r*math.cos(a),r*math.sin(a),z));tube([(0,0,.36),(top.x*.25,top.y*.25,z*.72),tuple(top)],.007,lf,g)
+        def f(bm):
+            V=[[bm.verts.new((s*.085*math.sin(math.pi*min(1,(t+.02)/1.02)**.8),t*.36,.06*math.sin(t*3)-abs(s)*-.02)) for s in(-1,0,1)] for t in [i/8 for i in range(9)]]
+            for p,q in zip(V,V[1:]):
+                for i in(0,1):bm.faces.new((p[i],p[i+1],q[i+1],q[i]))
+        o=mesh('leaf',f,lf,0,True);o.parent=g;o.location=top;o.rotation_euler=(rn.uniform(-.7,.1),rn.uniform(-.3,.3),a-math.pi/2)
+def place(kind,back=2.6,dim=1.0):
+    # Somewhere for the gear to be. Big things look lost on a plain white sweep, so they get a floor, a wall, and warm light.
+    global WT
+    WT=(1,.95,.87);sweep(dim=dim)
+    for o in [o for o in bpy.data.objects if o.name.startswith('sweep') or o.type=='LIGHT']:bpy.data.objects.remove(o)
+    lamp('AREA',(-4.2,-2.2,4.2),(0,.8,.6),420*dim,(1,.92,.8),size=3);lamp('AREA',(3.6,-2.6,3.6),(0,.6,.6),130*dim,(1,.95,.88),size=3)
+    if kind=='meeting':
+        w=mat('mw',hexc('efe6d8'),.9,spec=.1);tr=mat('mt',hexc('fbf7f0'),.6);box(30,30,.02,wood(run=1),(0,0,-.01),bev=0);box(30,.2,6,w,(0,back,3),bev=0);box(30,.04,.18,tr,(0,back-.11,.09),bev=.008)
+        for x in range(-4,5):
+            for a,b,c,d in((0,.02,1.5,.03),(0,2.5,1.5,.03),(-.75,1.26,.03,2.5),(.75,1.26,.03,2.5)):box(c,.025,d,tr,(x*1.75+a,back-.11,b+.42),bev=.006)
+    if kind.startswith('desk'):desk(kind[5:] or 'room',dim)
+    if kind in('stage','hall','deck'):
+        box(30,30,.02,wood('deckf','cf9f6d','bd8a58') if kind=='deck' else mat('hall',hexc('5a4c40'),.9),(0,0,-.01),bev=0);dr=mat('dr0',hexc('1f56b8'),.9);drape(26,13,dr,(0,back,0),.12,.46)
+        for q in(-1,1):drape(16,13,dr,(q*11.5,back-7.9,0),.12,.46).rotation_euler=(0,0,math.pi/2)
+        lamp('AREA',(0,back-1.8,5.2),(0,back,1.6),230*dim,(1,.86,.68),size=4)
+def sweep(glow=None,gp=0,key=0,rim=0,amber=0,floor=.3,back=6,gz=0,dim=1):
     global WD
     WD=dim
     # Brand studio: a white sweep with a pale blue fall-off and soft daylight.
@@ -155,6 +188,16 @@ def studio(glow=None,gp=0,key=0,rim=0,amber=0,floor=.3,back=6,gz=0,dim=1):
     lamp('AREA',(-3.4,-2.6,4.6),(0,0,.4),235*dim,(1,.985,.96),size=3.0)
     lamp('AREA',(3.8,-1.6,3.2),(0,0,.4),70*dim,hexc('cfe8ff'),size=3.4)
     lamp('AREA',(1.5,3.6,3.8),(0,0,.4),120*dim,hexc('7ccaff'),size=2.4)
+def studio(**k):
+    # Each cover's place is listed in SET, in covers.py. A cover that isn't listed gets the plain sweep.
+    p=SET.get(A['name'])
+    if not p:return sweep(**k)
+    p=dict(p);kind=p.pop('at');place(kind,**p)
+SET={}
+def desk(view,dim=1,edge=1.75,far=7):
+    # A wooden table with a room out of focus behind it. bg-room.jpg and bg-stage.jpg are renders of the places themselves.
+    box(16,edge+9,.12,wood('top','e2bd8d','d3a975',k=4.6,rough=.42),(0,(edge-9)/2,-.06),bev=.02)
+    im=imgmat('bg'+view,'bg-%s.jpg'%view,1.0*dim+.1);w=26;panel(w,w*9/16,im,(0,far,.4),(math.pi/2,0,0))
 def tex(name,W,H,fn,strength=None,rough=.6):
     from PIL import Image,ImageDraw,ImageFont
     im=Image.new('RGB',(W,H),'white');d=ImageDraw.Draw(im);F=lambda s,w=700:ImageFont.truetype(f'inter{w}.ttf',s);fn(im,d,F);p=f'tx_{name}.png';im.save(p)
@@ -371,7 +414,7 @@ def shoot(pos,at,lens=50,focus=None,f=2.8,ev=.6,bloom=.22,level=False):
     if level:  # keep walls and doors upright: aim flat and shift the frame instead
         v=Vector(at)-Vector(pos);h=math.hypot(v.x,v.y);co.rotation_euler=Vector((v.x,v.y,0)).to_track_quat('-Z','Y').to_euler();cam.shift_y=v.z/h*cam.lens/36
     cam.dof.use_dof=True;cam.dof.focus_distance=focus or (Vector(at)-Vector(pos)).length;cam.dof.aperture_fstop=f
-    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.86,.93,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.56*WD
+    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(*WT,1);w.node_tree.nodes['Background'].inputs[1].default_value=.56*WD
     sc.render.engine='CYCLES';c=sc.cycles;c.samples=SPP;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=5;c.diffuse_bounces=2;c.glossy_bounces=3;c.transparent_max_bounces=24;c.sample_clamp_indirect=4;c.caustics_reflective=False;c.use_adaptive_sampling=True;c.adaptive_threshold=.04
     sc.render.resolution_x=RX;sc.render.resolution_y=RY;sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=-.08+ev*0+EX
     sc.use_nodes=True;n=sc.node_tree;rl=n.nodes.get('Render Layers') or n.nodes.new('CompositorNodeRLayers');cp=n.nodes.get('Composite') or n.nodes.new('CompositorNodeComposite');g=n.nodes.new('CompositorNodeGlare');g.glare_type='BLOOM'

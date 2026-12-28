@@ -150,6 +150,7 @@ main .next-card img{display:block;width:100%;height:auto;margin:0;aspect-ratio:1
 .next-card b{display:block;font-size:clamp(20px,1.9vw,26px);font-weight:680;line-height:1.18;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
 .next-card i{display:block;margin-top:7px;font-size:15px;font-style:normal;font-weight:450;line-height:1.4;color:var(--slate)}
 .next-card svg{width:52px;height:52px;margin-right:8px;padding:14px;border-radius:50%;background:var(--signal);fill:none;stroke:var(--white);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:background-color var(--quick) var(--ease)}
+main .related{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;margin:22px 0 0;font-size:16px;line-height:1.4}.related b{font-weight:600;color:var(--slate)}main .related a{display:inline-flex;align-items:center;min-height:44px;color:var(--signal);font-weight:560;text-underline-offset:4px}
 .next-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 main .next-more a,.lost :is(a,button){display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1.2 Inter,Arial,sans-serif;letter-spacing:-.01em;text-decoration:none!important}
 @media(hover:hover){

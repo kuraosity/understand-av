@@ -1,5 +1,6 @@
 /* Gaff Roll and Rug Roll share the game page and banner styles in golf.css. These are the parts it adds. */
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+/* Five games: one row on wide screens, three and two on tablets. */
+.games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}@media(max-width:1099px){.games{grid-template-columns:repeat(6,minmax(0,1fr))}.games>*{grid-column:span 2}.games>:nth-child(n+4){grid-column:span 3}}
 .games-more{margin:64px 0 0}
 main .games-more .hp-head :is(h2,p){grid-column:1;margin:0;max-width:none}
 .game div span{text-wrap:balance}
@@ -19,7 +20,7 @@ main .gaff-top button{display:inline-flex;align-items:center;min-height:36px;pad
 main .gaff-top button:hover{background:#ffffff1f}
 .golf-stage:fullscreen .gaff-top+iframe{height:calc(100% - 48px)}
 @media(max-width:759px){
- .games{grid-template-columns:1fr;gap:16px}
+ .games{grid-template-columns:1fr;gap:16px}.games>:nth-child(n){grid-column:auto}
  .games-more{margin-top:44px}
  main .games .game-go{margin:0 6px 4px;text-align:center}
  main .games .golf-link{grid-template-columns:1fr;gap:14px;padding:12px 12px 18px}
@@ -46,8 +47,10 @@ main .rug-modes a{color:var(--signal);text-decoration:underline;text-underline-o
  main .games .game-go{justify-self:start;align-self:end;margin:0 0 5px;padding:9px 20px;font-size:16px}
 }
 .golf-how.all li{display:block}
+.rug-modes dt small{white-space:nowrap}@media(min-width:561px) and (max-width:999px){.flip-venues dl>div{grid-template-columns:168px 1fr}}
+@media(min-width:1000px){.flip-venues dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Keep the whole title of each cover when a narrow screen trims the sides. */
-img[src="/rug-roll-cover.webp"]{object-position:4% 50%}img[src="/mini-golf-cover.webp"]{object-position:62% 50%}
+img:is([src="/rug-roll-cover.webp"],[src="/room-flip-cover.webp"]){object-position:4% 50%}img[src="/truck-pack-cover.webp"]{object-position:92% 50%}img[src="/mini-golf-cover.webp"]{object-position:62% 50%}
 /* The Games page, and the line under every game */
 main .games-page .golf-intro{margin-bottom:28px}main .games-page .hp-quiz{margin:48px 0 0}main .games-page .rows{margin-top:56px}
 main .game-own{max-width:none;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--slate)}main .game-own a{color:var(--signal);text-decoration:underline;text-underline-offset:3px}

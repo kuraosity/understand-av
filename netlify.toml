@@ -19,7 +19,7 @@ for = "/search-index.json"
   [headers.values]
   X-Robots-Tag = "noindex"
 
-# The full-window games. Search engines should show their pages, /gaff-roll/ and /rug-roll/, instead.
+# The full-window games. Search engines should show their pages, /gaff-roll/, /rug-roll/, /truck-pack/, and /room-flip/, instead.
 [[headers]]
 for = "/gaff-roll/play/*"
   [headers.values]
@@ -27,6 +27,16 @@ for = "/gaff-roll/play/*"
 
 [[headers]]
 for = "/rug-roll/play/*"
+  [headers.values]
+  X-Robots-Tag = "noindex"
+
+[[headers]]
+for = "/truck-pack/play/*"
+  [headers.values]
+  X-Robots-Tag = "noindex"
+
+[[headers]]
+for = "/room-flip/play/*"
   [headers.values]
   X-Robots-Tag = "noindex"
 

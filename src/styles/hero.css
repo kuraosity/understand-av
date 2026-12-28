@@ -2,7 +2,7 @@
 .show{--h:max(560px,min(calc(100svh - 86px),58vw));position:relative;overflow:hidden;overflow:clip;background:var(--stage);color:var(--white)}
 .show h1{margin:0;font-weight:640;letter-spacing:-.058em;color:var(--white);text-wrap:balance}
 /* "Explained" is a window onto two beams that cross it. stage-live.js moves them and passes on the desk's color.
-   Without script, or with less motion, it stays a still blue gradient. */
+   Without script, or with less motion, it stays a still blue gradient. The starting spots, 20% and 300%, are the ones stage-live.js starts from. */
 .show h1 em{--a:rgb(var(--w0,80 148 233));--b:rgb(var(--w1,136 202 255));display:block;width:fit-content;padding:0 .07em .16em 0;margin-bottom:-.16em;font-style:normal;color:transparent;
  background:linear-gradient(112deg,transparent 34%,var(--white) 50%,transparent 66%) var(--ax,20%) 0/62% 100% no-repeat,linear-gradient(66deg,transparent 24%,var(--b) 50%,transparent 76%) var(--bx,300%) 0/90% 100% no-repeat,linear-gradient(96deg,var(--b),var(--a) 45%,var(--a) 70%,var(--b));
  -webkit-background-clip:text;background-clip:text}

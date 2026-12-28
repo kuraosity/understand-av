@@ -20,6 +20,12 @@
  --silver-fold:#8fa1b8;
  --gold:#ffbe50;
  --gold-fold:#c97f1c;
+ /* One accent for each topic: a solid for lines and dots, a pale tint for boxes, a readable word color, and the icon color on the solid. Buttons and links stay blue. */
+ --audio:#ffc928;--audio-tint:#fff6db;--audio-word:#7a5200;
+ --video:#ff5a36;--video-tint:#fff2e4;--video-word:#b5300f;
+ --lighting:#16b8d4;--lighting-tint:#e2f7fa;--lighting-word:#00606f;
+ --production:#2fb57c;--production-tint:#e6f7ef;--production-word:#0b6b43;
+ --planning:#8b6cf0;--planning-tint:#f1edff;--planning-word:#5a36c9;
  --grid:linear-gradient(#0b5ae817 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,#0b5ae817 1px,transparent 1px) -1px 0/24px 24px;
 }
 

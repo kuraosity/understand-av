@@ -1,32 +1,27 @@
 import {share} from './share.js'
-import {LEVELS,medalHint,medalLevel,paintMedal} from './levels.js'
-// Guides a reader saved for later or finished. The list stays on this device. If they sign in, account.js saves it to their account too.
+import {finished,medal} from './progress.js'
+import {LEVELS,medalPieces,paintMedal} from './levels.js'
+// Guides a reader saved for later. The list stays on this device. If they sign in, account.js saves it to their account too.
 const KEY='uav.guides.v1',ok=/^[a-z0-9-]{1,60}$/
-// Each guide keeps two times: s for saved, d for finished. A plus time means yes, a minus time means they changed their mind.
-// Two devices can then agree on the newest answer.
+// Each guide keeps a time in s. A plus time means saved, a minus time means they changed their mind, so two devices can agree on the newest answer. d is a finished guide from before progress.js.
 export const keep={
  all(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).filter(([k,x])=>ok.test(k)&&x&&typeof x==='object')):{}}catch{return {}}},
- is(slug,what){return this.all()[slug]?.[what]>0},
+ is(slug){return this.all()[slug]?.s>0},
  // Newest first
- list(what){const v=this.all();return Object.keys(v).filter(k=>v[k][what]>0).sort((a,b)=>v[b][what]-v[a][what])},
- set(slug,what,on){
-  const v=this.all(),now=Date.now(),x=v[slug]||{}
-  x[what]=on?now:-now
-  // A finished guide leaves the Read Later list.
-  if(what==='d'&&on&&x.s>0)x.s=-now
-  v[slug]=x
+ list(){const v=this.all();return Object.keys(v).filter(k=>v[k].s>0).sort((a,b)=>v[b].s-v[a].s)},
+ set(slug,on){
+  const v=this.all(),now=Date.now();v[slug]={...v[slug],s:on?now:-now}
   try{localStorage.setItem(KEY,JSON.stringify(v))}catch{return false}
-  dispatchEvent(new Event('uav-progress'));if(what==='d'&&on)dispatchEvent(new CustomEvent('uav-done',{detail:'guide/'+slug}))
-  return true
+  dispatchEvent(new Event('uav-progress'));return true
  }
 }
 
-// What to read next: the newest guide they saved, or the next one in the topic they last finished a guide in. null means they haven't started.
+// What to do next: the newest guide they saved, or the next one in the topic they last finished a guide in. null means they haven't started.
 export function upNext(guides){
- const find=s=>guides.find(g=>g.slug===s),saved=keep.list('s').map(find).find(Boolean),read=new Set(keep.list('d')),last=keep.list('d').map(find).find(Boolean)
+ const find=s=>guides.find(g=>g.slug===s),done=finished(),saved=keep.list().map(find).find(Boolean),last=[...done].reverse().map(find).find(Boolean)
  if(saved)return {...saved,why:'From your Read Later list'}
  if(!last)return null
- const next=guides.find(g=>g.cat===last.cat&&!read.has(g.slug))||guides.find(g=>!read.has(g.slug))
+ const next=guides.find(g=>g.cat===last.cat&&!done.has(g.slug))||guides.find(g=>!done.has(g.slug))
  return next?{...next,why:'Next in '+next.label}:{all:true}
 }
 
@@ -43,32 +38,22 @@ export function pathNext(paths){
  return null
 }
 
-// The buttons on each guide
-const save=document.querySelector('[data-keep=s]'),done=document.querySelector('[data-keep=d]')
-if(save&&done){
- const slug=location.pathname.split('/')[2],look=document.querySelector('.keep a'),say=document.querySelector('.keep [role=status]'),end=document.querySelector('.finish'),medal=end.querySelector('.medal'),team=end.dataset.slugs.split(' ')
- let was
+// The end of a guide loads a little more only for readers who have finished one.
+if(document.querySelector('[data-next-guide]')){if(finished().size)import('./next.js');else addEventListener('uav-progress',()=>import('./next.js'),{once:true})}
+// Save for later, and whether this guide is finished
+const save=document.querySelector('[data-keep=s]')
+if(save){
+ const slug=location.pathname.split('/')[2],look=document.querySelector('.keep a'),say=document.querySelector('.keep [role=status]'),chip=document.querySelector('.keep .done'),end=document.querySelector('.finish'),art=end.querySelector('.medal'),topic={key:end.dataset.key,guides:end.dataset.slugs.split(' ')},ask=end.querySelector('b').textContent,how=end.querySelector('p span').textContent
  const paint=()=>{
-  const s=keep.is(slug,'s'),d=keep.is(slug,'d')
-  save.setAttribute('aria-pressed',String(s));save.querySelector('span').textContent=s?'Saved':'Save for later'
-  done.setAttribute('aria-pressed',String(d));done.querySelector('span').textContent=d?'Finished':'Mark as finished'
-  look.hidden=!s;
-  // The topic's medal, with a piece for this guide
-  let score;try{score=JSON.parse(localStorage.getItem('uav.quiz.v1'))?.[end.dataset.key]}catch{}
-  const n=team.filter(x=>keep.is(x,'d')).length,took=Number.isInteger(score),level=medalLevel(n,team.length,score),hint=medalHint(n,team.length,score)
-  paintMedal(medal,n+(took?1:0),team.length+1,level)
-  end.querySelector('b').textContent=was!==undefined&&level>was?'You earned '+LEVELS[level]+'!':(level?LEVELS[level]+' ':'')+end.dataset.topic+' medal'
-  end.querySelector('p span').textContent=d?hint||'That’s the top level.':'Finish this guide to fill in a piece.'
-  if(was!==undefined&&d&&!medal.classList.contains('pop'))medal.classList.add('pop');if(!d)medal.classList.remove('pop')
-  was=level;document.querySelector('#guide-save').hidden=!d
+  const s=keep.is(slug),d=finished().has(slug),m=medal(topic)
+  save.setAttribute('aria-pressed',String(s));save.querySelector('span').textContent=s?'Saved':'Save for later';look.hidden=!s;chip.hidden=!d
+  paintMedal(art,medalPieces(m.n,m.score),m.level)
+  end.querySelector('b').textContent=d?'You finished this guide':ask
+  end.querySelector('p span').textContent=d?(m.level?LEVELS[m.level]+' ':'')+end.dataset.topic+' medal: '+(m.hint||'that’s the top level')+'.':how
+  end.querySelector('[data-play]').hidden=d;end.querySelector('[data-case]').hidden=!d;document.querySelector('#guide-save').hidden=!d
  }
- const flip=(b,what)=>b.addEventListener('click',()=>{
-  const on=!keep.is(slug,what)
-  say.textContent=keep.set(slug,what,on)?'':'Your browser couldn’t save this.'
-  paint()
- })
+ save.addEventListener('click',()=>{say.textContent=keep.set(slug,!keep.is(slug))?'':'Your browser couldn’t save this.';paint()})
  const send=document.querySelector('[data-share]');send.addEventListener('click',()=>share(send,{url:location.pathname}))
- flip(save,'s');flip(done,'d');paint()
- for(const b of [save.parentElement,end])b.hidden=false
- for(const e of ['pageshow','storage','uav-account-changed'])addEventListener(e,paint)
+ paint();for(const b of [save.parentElement,end])b.hidden=false
+ for(const e of ['pageshow','storage','uav-progress','uav-account-changed'])addEventListener(e,paint)
 }

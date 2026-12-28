@@ -2,12 +2,12 @@
 // Nothing here contacts Google until someone opens the sign-in window, or has signed in on this device before.
 // These values are public by design. The rules in account/firestore.rules decide who can read what.
 const CONFIG={apiKey:'AIzaSyBl-r7Kb69eSJr12A79viTNsE9Nj2e22Co',authDomain:'understand-av.firebaseapp.com',projectId:'understand-av',appId:'1:453229545738:web:77946d53cd92ced573d2f3'}
-const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance','av-golf:wavelength'],GAFF='uav.gaff.v1',RUG='uav.rugroll.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',ME='uav.me.v1',KEYS=[...COURSES,'av-golf:course',GAFF,RUG,GUIDES,QUIZ,CREW,LEARN,ME]
+const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance','av-golf:wavelength'],GAFF='uav.gaff.v1',RUG='uav.rugroll.v1',TRUCK='uav.truckpack.v1',FLIP='uav.roomflip.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',ME='uav.me.v1',BADGES='uav.badges.v1',KEYS=[...COURSES,'av-golf:course',GAFF,RUG,TRUCK,FLIP,GUIDES,QUIZ,CREW,LEARN,ME,BADGES]
 const NOTE='uav.account.v1',SHORT='uav.account.short',NEXT='uav.account.next',LEAST=8
 const bar=document.querySelector('.save-bar'),stage=document.querySelector('.golf-stage')
 // This file runs in three places: on every page for the header button, on the game pages, and inside the games, where the build adds it.
 const profile=location.pathname==='/profile/'
-const inGame=/^\/(mini-golf|gaff-roll|rug-roll)\/play\//.test(location.pathname),framed=self!==top
+const inGame=/^\/(mini-golf|gaff-roll|rug-roll|truck-pack|room-flip)\/play\//.test(location.pathname),framed=self!==top
 const outer=()=>{try{return inGame&&framed&&parent.document.querySelector('.golf-stage')?parent:null}catch{return null}}
 const host=outer(),alone=inGame&&!framed
 const store={get(k,s=localStorage){try{return s.getItem(k)}catch{return null}},set(k,v,s=localStorage){try{s.setItem(k,v);return true}catch{return false}},cut(k){try{localStorage.removeItem(k)}catch{}}}
@@ -43,10 +43,27 @@ export function merge(aText,bText){
   for(const [k,m] of Object.entries(less.modes||{}))if(more.modes?.[k])modes[k]={...modes[k],best:Math.max(modes[k].best||0,m.best||0)}
   out[RUG]={...more,modes,topStreak:Math.max(more.topStreak||0,less.topStreak||0),met:[...new Set([...(more.met||[]),...(less.met||[])])]}
  }
+ // Truck Pack. Coins, upgrades, and trucks come from the save that has been played more, so nothing is paid for twice. Stars, open levels, and counts keep the best of both.
+ const tx=a[TRUCK],ty=b[TRUCK]
+ if(tx&&ty){
+  const [more,less]=(tx.runs||0)>=(ty.runs||0)?[tx,ty]:[ty,tx],stars={...less.stars,...more.stars},tally={...more.tally}
+  for(const [k,s] of Object.entries(less.stars||{}))if(more.stars?.[k])stars[k]=more.stars[k].map((v,i)=>v||s[i]||0)
+  for(const [k,n] of Object.entries(less.tally||{}))tally[k]=Math.max(tally[k]||0,n||0)
+  out[TRUCK]={...more,stars,tally,open:Math.max(more.open||0,less.open||0)}
+ }
+ // Room Flip keeps the save with more rounds, plus every beaten level, the most stars, the best times, and every award from both.
+ const fx=a[FLIP],fy=b[FLIP]
+ if(fx&&fy){
+  const [more,less]=(fx.n||0)>=(fy.n||0)?[fx,fy]:[fy,fx],most=(p,q,k)=>Math.max(p[k]||0,q[k]||0),both=(p,q)=>[...new Set([...(p||[]),...(q||[])])],levels={...less.levels,...more.levels}
+  for(const [id,l] of Object.entries(less.levels||{})){const m=more.levels?.[id];if(m){const t=[m.best,l.best].filter(Boolean);levels[id]={...m,n:most(m,l,'n'),w:most(m,l,'w'),stars:most(m,l,'stars'),best:t.length?Math.min(...t):0,on:both(m.on,l.on)}}}
+  out[FLIP]={...more,levels,xp:most(more,less,'xp'),wins:most(more,less,'wins'),topStreak:most(more,less,'topStreak'),awards:both(more.awards,less.awards)}
+ }
  // Guides keep the newest answer, quizzes the best score, and tools and learning paths everything that was finished.
  const g=GUIDES,q=QUIZ
  if(a[g]&&b[g]){const all={};for(const s of new Set([...Object.keys(a[g]),...Object.keys(b[g])])){const x=a[g][s]||{},y=b[g][s]||{};all[s]={};for(const w of ['s','d']){const n=Math.abs(x[w]||0)>=Math.abs(y[w]||0)?x[w]:y[w];if(n)all[s][w]=n}}out[g]=all}
  if(a[q]&&b[q]){out[q]={...b[q]};for(const [k,n] of Object.entries(a[q]))if(!(out[q][k]>=n))out[q][k]=n}
+ // A badge keeps its highest level, and the first day it got there.
+ if(a[BADGES]&&b[BADGES]){const all={...b[BADGES]};for(const [k,x] of Object.entries(a[BADGES])){const y=all[k];if(!y||x[0]>y[0]||x[0]===y[0]&&x[1]&&!(y[1]&&y[1]<=x[1]))all[k]=x}out[BADGES]=all}
  // The newest picture and name win.
  if(a[ME]&&b[ME])out[ME]=(b[ME].t||0)>(a[ME].t||0)?b[ME]:a[ME]
  for(const k of [CREW,LEARN])if(Array.isArray(a[k])&&Array.isArray(b[k]))out[k]=[...new Set([...b[k],...a[k]])]
@@ -285,11 +302,11 @@ function join(){
  const place=()=>{
   if(!document.body.matches('.title,.at-home'))return
   // Small phones get the shorter words, so both buttons fit in one row.
-  const r=exit?.getBoundingClientRect(),seen=r?.width>0,fits=()=>r.left-8-b.offsetWidth>=8
+  const r=exit?.getBoundingClientRect(),seen=r?.width>0,left=seen&&r.left<innerWidth-r.right,fits=()=>left?innerWidth-16-b.offsetWidth>=r.right+8:r.left-8-b.offsetWidth>=8
   b.textContent=words[0];if(seen&&!fits())b.textContent=words[1]
   const beside=seen&&fits()
-  if(exit)b.style.backgroundColor=getComputedStyle(exit).backgroundColor
-  b.style.top=(!seen?14:beside?r.top:r.bottom+8)+'px';b.style.right=(beside?innerWidth-r.left+8:16)+'px'
+  const back=exit?getComputedStyle(exit).backgroundColor:'';b.style.backgroundColor=back==='rgba(0, 0, 0, 0)'?'':back
+  b.style.top=(!seen?14:beside?r.top:r.bottom+8)+'px';b.style.right=(beside&&!left?innerWidth-r.left+8:16)+'px'
  }
  pill=()=>{const now=host?host.document.documentElement.dataset.account:document.documentElement.dataset.account;words=now==='bad'?['Not saved yet','Not saved']:now?['Progress saved','Saved']:['Sign in to save','Sign in'];place()}
  home.append(spot)

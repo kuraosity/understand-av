@@ -2,6 +2,7 @@
 Serve dist first: python3 -m http.server 8640 --directory dist. Then: CHROME=/path/to/chromium python QA/quiz-test.py"""
 import json,os
 from playwright.sync_api import sync_playwright
+SHOTS=os.environ.get('SHOTS')
 ROOT=os.environ.get('ROOT','http://localhost:8640')
 key={r[1]:r[2] for g in json.load(open('dist/quiz.json')) for r in g['list']}
 def play(p,miss):
@@ -23,6 +24,8 @@ with sync_playwright() as pw:
         assert p.evaluate("localStorage.getItem('uav.quiz.v1')") is None,'saved before a round'
         n,score=play(p,{2,4});assert n==12 and '8' in score,(n,score)
         assert not bear(p),'the bear is only for ten out of ten'
+        a=p.locator('av-quiz .end a').first;assert a.get_attribute('href').startswith('/guides/') and 'Read This Next' in p.locator('av-quiz .end').inner_text(),'a missed question leads to its guide'
+        if SHOTS: p.locator('av-quiz').screenshot(path=SHOTS+'/quiz-end-'+name+'.png')
         assert json.loads(p.evaluate("localStorage.getItem('uav.quiz.v1')"))=={'all':8}
         p.reload();p.locator('av-quiz .big').wait_for();n,score=play(p,set());assert n==10,n
         assert bear(p),'a perfect round shows the bear'

@@ -164,7 +164,9 @@ export async function start(show,hold){
  function glow(){
   const soft=(c,k)=>c.map(v=>Math.round(v+(255-v)*k)).join(' '),set=(k,v)=>word.style.setProperty(k,v)
   set('--w0',soft(lit[0],.26));set('--w1',soft(lit[1],.12))
-  set('--ax',(50+150*Math.sin(t*.55+3.75)).toFixed(1)+'%');set('--bx',(50-480*Math.sin(t*.4+3.6)).toFixed(1)+'%')
+  // The page opens with the beams standing still at 20% and 300%, set in hero.css. They start from there and pick up speed over three seconds, so nothing jumps.
+  const go=t<3?t*t/6:t-1.5
+  set('--ax',(50+150*Math.sin(go*.55-.2014)).toFixed(1)+'%');set('--bx',(50-480*Math.sin(go*.4+3.6894)).toFixed(1)+'%')
  }
  const run=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
  size();addEventListener('resize',size)

@@ -52,7 +52,7 @@ def run(b,path,phone):
                 f.get_by_role('button',name=first,exact=True).click()
             f.get_by_role('button',name=fixes[0],exact=True).click()
     assert re.search(r'You earned the .* Ready badge',f.locator('.won').inner_text());assert p.locator('.learn-badge.earned').count()==1
-    assert p.locator('.learn-share').is_visible()
+    assert p.locator('[data-badge-pic]').is_visible() and p.locator('[data-badge-share]').is_visible()
     # Silver takes a clean run. Then the tough show opens, for Gold.
     small=p.locator('.learn-badge small');assert small.inner_text()=='Bronze earned' and p.locator('.levels .on').count()==1
     f.get_by_role('button',name='Go for Silver').click()
@@ -72,22 +72,22 @@ def run(b,path,phone):
     # Coming back keeps the place, and the badge shows everywhere the path does.
     for u in ('/learn/'+path+'/','/learn/','/profile/','/'):
         p.goto(U+u)
-        if u=='/profile/': assert p.locator('[data-badge="%s"].won small'%path).inner_text()=='Gold',u
+        if u=='/profile/': assert p.locator('[data-badge="%s"].won'%path).get_attribute('data-level')=='3',u
         elif u!='/learn/'+path+'/': assert 'Gold earned' in p.locator('[data-path-card="%s"]'%path).inner_text(),u
         else: assert p.locator('.stop.done').count()==7
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),u
     if phone: p.locator('header .menu>summary').click();assert p.locator('.menu-me').is_visible()
     else: assert p.locator('header .door.mine').is_visible()
-    p.goto(U+'/profile/');p.locator('.rank-bar i').first.wait_for();assert p.locator('#rank-name').inner_text()=='Stagehand' and p.locator('.rank-bar i.on').count()==3,'seven steps, and games played on the way count once'
-    p.goto(U+'/tools/');assert 'Stagehand' in p.locator('#crew-pass').inner_text()
+    p.goto(U+'/profile/');p.locator('.rank-bar i').first.wait_for();assert p.locator('#rank-name').inner_text()=='Technician' and p.locator('.rank-bar i.on').count()==1,'six guides and one path, each counted once'
+    p.goto(U+'/tools/');assert 'Technician' in p.locator('#crew-pass').inner_text()
     # With motion on, finishing a step still lands on the next one.
     m=c.browser.new_context(viewport={'width':1280,'height':900}).new_page();m.goto(U+'/learn/'+path+'/');s=info['steps'][1]
     m.evaluate("([a,b])=>{localStorage.setItem('uav.learn.v1',JSON.stringify([a]));localStorage.setItem('uav.crew.v1',JSON.stringify([b]))}",[path+'/'+info['steps'][0],s]);m.reload()
     for q,yes,no,why in data['questions'][s]: m.locator('#step-2 quick-ask').get_by_role('button',name=yes,exact=True).click()
     m.wait_for_timeout(1500);y=m.locator('#step-3').bounding_box()['y'];assert 60<y<260,'the page stops at the next step, not at %d'%y;m.context.close()
     # A guide in a path points back to its step.
-    p.goto(U+'/guides/'+info['steps'][3]+'/');assert p.locator('.on-path').get_attribute('href')=='/learn/'+path+'/#step-4'
-    p.locator('.on-path').click();p.locator('#step-4 av-play').wait_for()
+    p.goto(U+'/guides/'+info['steps'][3]+'/');assert p.locator('[data-path-step]').get_attribute('href')=='/learn/'+path+'/#step-4'
+    p.locator('[data-path-step]').click();p.locator('#step-4 av-play').wait_for()
     assert not bad,bad
     c.close();print('ok  ',tag,flush=True)
 if __name__=='__main__':

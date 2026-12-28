@@ -1,5 +1,6 @@
 // The homepage: topic buttons that change the picture beside them, and a way back to where a reader left off.
 import {keep,pathNext,upNext} from './keep.js'
+import {finished} from './progress.js'
 const all=[...document.querySelectorAll('.ex-one')]
 let wait
 const show=one=>{clearTimeout(wait);for(const x of all)x.classList.toggle('on',x===one)}
@@ -17,7 +18,7 @@ let list
 async function resume(){
  let next=pathNext(paths)
  if(next)next={...next,why:'Pick up where you left off'}
- else if(keep.list('s').length||keep.list('d').length)try{list??=await fetch('/guides.json').then(r=>r.json());next=upNext(list)}catch{}
+ else if(keep.list().length||finished().size)try{list??=await fetch('/guides.json').then(r=>r.json());next=upNext(list)}catch{}
  if(next?.all)next={why:'You’ve finished every guide',title:'Take the Quiz',href:'/quiz/',pic:'/what-is-av-card.webp'}
  const [img,small,b]=['img','small','b'].map(t=>up.querySelector(t)),was=t=>start.querySelector(t)
  up.href=next?next.href||'/guides/'+next.slug+'/':start.getAttribute('href')

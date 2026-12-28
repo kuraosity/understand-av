@@ -1,22 +1,8 @@
 // Shared parts for the hands-on tools: layout, progress, and the moment you solve one.
 import {arcs,dot,weight,white} from './logo.js'
+import {crew,career} from './progress.js'
 export const calm=matchMedia('(prefers-reduced-motion:reduce)')
-export const TOTAL=52
-const KEY='uav.crew.v1'
-// How many finished things each rank takes. Every solved tool, finished guide, topic quiz, and step on a learning path counts once. A game played as a step counts as the step. Badge levels and the two arcade games don't count: a level is its own reward, and the arcade games are for breaks.
-export const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Operator'],[27,'Show Caller'],[38,'Crew Chief'],[60,'Technical Director']]
-// Solved tools stay on this device. Nothing is written until a visitor solves one.
-export const crew={
- list(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?[...new Set(v.filter(x=>/^[a-z0-9-]{1,60}$/.test(x)))].slice(0,TOTAL):[]}catch{return []}},
- add(slug){const v=this.list();if(v.includes(slug))return false;v.push(slug);try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}dispatchEvent(new Event('uav-progress'));dispatchEvent(new CustomEvent('uav-done',{detail:'tool/'+slug}));return true},
- clear(){try{localStorage.removeItem(KEY)}catch{}dispatchEvent(new Event('uav-progress'))}
-}
-const saved=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
-export function career(){
- const v=saved('uav.learn.v1'),steps=Array.isArray(v)?[...new Set(v)].filter(x=>!/\/(clean|gold)$/.test(x)):[],n=steps.length+crew.list().filter(s=>!steps.some(x=>String(x).endsWith('/'+s))).length+Object.values(saved('uav.guides.v1')).filter(x=>x?.d>0).length+['fundamentals','audio','video','lighting','production','event-planning'].filter(t=>Number.isInteger(saved('uav.quiz.v1')[t])).length
- const at=RANKS.findLastIndex(r=>n>=r[0]),next=RANKS[at+1]
- return {n,at,name:RANKS[at][1],next:next&&next[1],into:n-RANKS[at][0],need:next?next[0]-RANKS[at][0]:0,left:next?next[0]-n:0}
-}
+export {crew,career}
 export let slug=location.pathname.split('/')[2]||''
 // A learning path opens one tool at a time on its own page. A tool made only for a path doesn't count on the crew pass.
 let guest=null
@@ -59,6 +45,8 @@ label{display:block;font-size:15px;font-weight:600}label b{float:right;color:var
 .won svg{flex:none;width:52px;height:52px;overflow:visible}
 .won strong{display:block;font-size:19px;letter-spacing:-.02em}
 .won a{color:var(--white);text-underline-offset:.2em}
+.won:has(.go){flex-wrap:wrap}.won .gains{order:3;flex:1 1 100%;box-sizing:border-box}.won .gains a{color:var(--signal)}.won:has(.go)>p{flex:1 1 220px}.won .go{display:flex;align-items:center;justify-content:center;flex:0 1 auto;min-height:56px;padding:10px 26px;border-radius:100px;background:var(--white);color:var(--signal);font-size:18px;font-weight:650;line-height:1.2;letter-spacing:-.015em;text-align:center;text-decoration:none}@media(hover:hover){.won .go:hover{background:var(--mist)}}.won .go:focus-visible{outline-color:var(--white)}@media(max-width:560px){.won .go{order:4;flex:1 1 100%}}
+button.main.after{background:var(--white);color:var(--signal);box-shadow:none}
 .won p{line-height:1.45}
 .won .ring{fill:none;stroke:var(--beam);stroke-width:2;transform-origin:32px 32px;opacity:0}
 .won .ring{animation:ring 1.3s .05s cubic-bezier(.2,.6,.3,1) 2}.won .ring+.ring{animation-delay:.28s}
@@ -83,28 +71,33 @@ export function shell(host,extra=''){
  return root
 }
 // The blue banner. Learning paths use it too.
-export function banner(box,title,text,href,label){
+export function banner(box,title,text,href,label,go){
  const el=document.createElement('div')
  el.className='won';el.setAttribute('role','status')
  el.innerHTML=mark+'<p><strong></strong><span></span></p>'
  el.querySelector('strong').textContent=title
  el.querySelector('span').textContent=text
  if(href){const a=document.createElement('a');a.href=href;a.textContent=label;el.querySelector('p').append(' ',a)}
- box.replaceChildren(el);box.hidden=false
+ // One big button for what comes next
+ if(go){const a=document.createElement('a');a.className='go';a.href=go[0];a.textContent=go[1];el.append(a)}
+ box.replaceChildren(el);box.hidden=false;return el
 }
-// The banner for a solved tool. It also fills in the crew pass on the Tools page. Readers who came from a learning path get a way back to it.
+// The banner for a solved tool: what they did, what it adds up to, and one button to keep going. Readers who came from a learning path get a way back to it.
 export function solved(box,title,text,which=slug){
  if(guest){if(guest.counts)crew.add(which);banner(box,title,text);return void dispatchEvent(new CustomEvent('uav-solved',{detail:which}))}
- const was=career().at;crew.add(which)
- const rank=career(),up=rank.at>was
- const back=document.referrer.startsWith(location.origin+'/learn/')&&document.querySelector('.on-path')
- banner(box,up?title+' You’re now: '+rank.name:title,text,back?back.getAttribute('href'):'/profile/#rank',back?'Back to your path':rank.next?rank.left+' more to '+rank.next:'See your rank')
+ const first=crew.add(which),back=document.referrer.startsWith(location.origin+'/learn/')&&document.querySelector('[data-path-step]')
+ const won=banner(box,title,text+(first?' You finished this guide.':''),'','',back?[back.getAttribute('href'),'Back to your path']:['/tools/','More tools'])
+ import('./gains.js').then(async m=>{const g=await m.gains(which);if(g&&won.isConnected){const s=document.createElement('style');s.textContent=m.css;won.append(s,g)}}).catch(()=>{})
+ // The next tool they haven't solved, from the same topic if there is one
+ if(!back){const go=box.querySelector('.go');import('./next.js').then(m=>m.nextTool(which)).then(g=>{if(g){go.href='/guides/'+g.slug+'/#workshop';go.textContent='Next: '+g.tool}}).catch(()=>{})}
 }
 export function game(host,{title,intro,html,style='',kick='Hands-on tool'}){
  const root=shell(host,style)
  const box=document.createElement('div')
  box.innerHTML='<div class="head"><small class="kick">'+kick+'</small><h3>'+title+'</h3><p>'+intro+'</p></div>'+html+'<div class="say"><div class="txt" role="status"></div></div><div class="prize" hidden></div>'
  root.append(box)
+ // The medal's numbers load on the first tap, so they're ready when someone wins.
+ if(!guest)root.addEventListener('pointerdown',()=>import('./progress.js').then(m=>m.lists()).catch(()=>{}),{once:true})
  const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)],out=$('.say'),text=$('.txt'),prize=$('.prize')
  // Progress always sits at the top, and Next always sits beside the answer.
  const steps=$('.steps'),next=$('.next')
@@ -112,7 +105,8 @@ export function game(host,{title,intro,html,style='',kick='Hands-on tool'}){
  if(next)out.append(next)
  return {root,$,$$,
   say(head,more='',bad=false){const s=document.createElement('strong');s.textContent=head;text.replaceChildren(s,more);out.classList.toggle('no',bad)},
-  win(head,text){solved(prize,head,text)},
+  // After a win the way forward is the main button, so Play again steps back.
+  win(head,text){solved(prize,head,text);if(next&&!guest){next.classList.add('after');next.addEventListener('click',()=>next.classList.remove('after'),{once:true})}},
   unwin(){prize.hidden=true}
  }
 }

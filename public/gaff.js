@@ -1,4 +1,4 @@
-// The Gaff Roll and Rug Roll pages. On a computer, the game opens in place. On phones and tablets, Play is a plain link to the full-window game.
+// The Gaff Roll, Rug Roll, Truck Pack, and Room Flip pages. On a computer, the game opens in place. On phones and tablets, Play is a plain link to the full-window game.
 const stage=document.querySelector('.golf-stage'),play=stage.querySelector('.golf-play'),full=document.querySelector('[data-gaff-full]'),note=document.querySelector('.golf-note')
 const roomy=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)')
 const draws=()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}}

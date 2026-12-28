@@ -5,13 +5,14 @@
 import {posts} from './content'
 import {minutes} from './guide-list'
 import {tools,questions as toolQuestions} from './workshops'
+import {PIECES} from '../../public/levels.js'
 // The moment, the right move, the tempting one, and why.
 type Ask=[string,string,string,string]
 // Guide, name of the step, one line about it, and the choices.
 type Step=[string,string,string,Ask[]]
-export type Path={slug:string,title:string,short:string,search:string,desc:string,intro:string,badge:string,can:string[],steps:Step[],final:{name:string,text:string},cover:string,art:string}
+export type Path={slug:string,title:string,short:string,search:string,desc:string,intro:string,badge:string,means:string,tone:string,can:string[],steps:Step[],final:{name:string,text:string},cover:string,art:string}
 export const paths:Path[]=[
- {slug:'run-sound',title:'Run Sound for a Small Event',short:'Run Sound',search:'How to Run Sound for a Small Event, Step by Step',cover:'how-to-mix-sound',badge:'Sound Ready',
+ {slug:'run-sound',title:'Run Sound for a Small Event',short:'Run Sound',search:'How to Run Sound for a Small Event, Step by Step',cover:'how-to-mix-sound',badge:'Sound Ready',means:'You know how to run sound for a small event.',tone:'audio',
   desc:'Learn to run sound for a small event in six quick games: speakers, microphones, feedback, wireless, and mixing. Free for beginners, with no sign-up.',
   intro:'Saturday’s awards dinner needs someone on sound. You said yes.',
   can:['Name each speaker and say what it’s for','Choose a microphone and coach the person using it','Stop a squeal in seconds','Keep three voices and a film under control'],
@@ -36,7 +37,7 @@ export const paths:Path[]=[
     ['The film is next.','Mute the stage mics','Turn up the master','Now nobody whispers over the movie.']]]],
   final:{name:'Show Night',text:'It’s Saturday. Everything happens at once.'},
   art:'<path d="M33 57V48a17 17 0 0 1 34 0v9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><rect x="27" y="50" width="13" height="21" rx="6" fill="#ffffff"/><rect x="60" y="50" width="13" height="21" rx="6" fill="#ffffff"/><path d="M46 61v3M50 57v11M54 60v5" stroke="#7ccaff" stroke-width="3" stroke-linecap="round"/>'},
- {slug:'join-a-crew',title:'Join a Show Crew',short:'Join a Crew',search:'Join a Show Crew: Free Path for Beginners',cover:'first-day-on-a-crew',badge:'Crew Ready',
+ {slug:'join-a-crew',title:'Join a Show Crew',short:'Join a Crew',search:'Join a Show Crew: Free Path for Beginners',cover:'first-day-on-a-crew',badge:'Crew Ready',means:'You know what to do on your first day with a crew.',tone:'production',
   desc:'Get ready for your first event crew job in six quick games: coiling, cables, stage directions, load-in, cues, and headsets. Free, with no sign-up.',
   intro:'Thursday, 7 a.m., loading dock. It’s your first show.',
   can:['Pack the right things and arrive at the right time','Coil a cable so it lies flat','Find stage left without thinking','Answer a cue on headset'],
@@ -61,7 +62,7 @@ export const paths:Path[]=[
     ['You answered the standby. A minute goes by.','Stay ready','Do it now','The caller is waiting for the right moment.']]]],
   final:{name:'Show Day',text:'It’s Thursday. Everything happens at once.'},
   art:'<path d="M31 59a19 19 0 0 1 38 0" fill="#ffffff"/><path d="M45 38h10v18h-10z" fill="#7ccaff"/><rect x="26" y="58" width="48" height="8" rx="4" fill="#ffffff"/>'},
- {slug:'light-a-stage',title:'Light a Stage',short:'Light a Stage',search:'How to Light a Stage: Free Path for Beginners',cover:'stage-lighting',badge:'Lights Ready',
+ {slug:'light-a-stage',title:'Light a Stage',short:'Light a Stage',search:'How to Light a Stage: Free Path for Beginners',cover:'stage-lighting',badge:'Lights Ready',means:'You know how to light a small stage.',tone:'lighting',
   desc:'Learn to light a stage in six quick games: front and back light, wall color, shadows, cameras, power, and DMX. Free for beginners, with no sign-up.',
   intro:'Friday’s talent show needs someone on lights. Your hand went up.',
   can:['Light a face so everyone can see it','Paint a wall with smooth color','Keep stray light and shadows off the screen','Plan the power and give each light its address'],
@@ -86,7 +87,7 @@ export const paths:Path[]=[
     ['This light starts at 1 and uses 10 channels. And the next?','It starts at 11','It starts at 10','Channels 1 through 10 are taken.']]]],
   final:{name:'Curtain Up',text:'It’s Friday. Everything happens at once.'},
   art:'<path d="M34 27h34" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><path d="M58 27v10" stroke="#ffffff" stroke-width="4.5"/><g transform="rotate(30 58 38)"><path d="M50 54h16l11 26H39z" fill="#7ccaff"/><rect x="50" y="31" width="16" height="13" rx="4" fill="#ffffff"/><path d="M50 40h16l3 10H47z" fill="#ffffff"/></g>'},
- {slug:'run-the-screens',title:'Run the Screens',short:'Run the Screens',search:'How to Run Slides and Screens at an Event, for Free',cover:'video-switchers',badge:'Screen Ready',
+ {slug:'run-the-screens',title:'Run the Screens',short:'Run the Screens',search:'How to Run Slides and Screens at an Event, for Free',cover:'video-switchers',badge:'Screen Ready',means:'You know how to run the screens for a meeting.',tone:'video',
   desc:'Learn to run slides and screens at an event in six quick games: screen size, cables, No Signal, slide shape, private notes, and switching. Free, no sign-up.',
   intro:'Tuesday’s company meeting needs someone on screens. You said you’re good with computers.',
   can:['Choose a screen the back row can read','Fix “No Signal” without panicking','Show slides with nothing cut off','Keep private things off the big screen'],
@@ -115,10 +116,10 @@ export const paths:Path[]=[
 const guide=(slug:string)=>posts.find(p=>p.slug===slug)!
 export const pathSteps=(p:Path)=>p.steps.map(([slug,name,what])=>({slug,name,what,g:guide(slug),min:minutes(guide(slug)),tool:tools[slug],ask:toolQuestions[slug]}))
 export const pathQuestions=(p:Path)=>Object.fromEntries(p.steps.map(([slug,,,ask])=>[slug,ask]))
-export const pathData=paths.map(p=>({slug:p.slug,title:p.title,badge:p.badge,final:p.final.name,cover:p.cover,names:p.steps.map(s=>s[1]),steps:p.steps.map(s=>s[0])}))
+export const pathData=paths.map(p=>({slug:p.slug,title:p.title,badge:p.badge,means:p.means,can:p.can,final:p.final.name,cover:p.cover,names:p.steps.map(s=>s[1]),steps:p.steps.map(s=>s[0])}))
 export const onPath=(slug:string)=>{for(const p of paths){const i=p.steps.findIndex(s=>s[0]===slug);if(i>=0)return {p,i}}return null}
 // The badges. Each path has its own shape and its own blue, with its name on a ribbon.
-// The rim comes in six pieces, one for each step, starting at the top. The middle and the ribbon light up after the last challenge.
+// The rim has one piece for each step, starting at the top. The middle and the ribbon light up after the last challenge.
 const TAU=2*Math.PI
 // How far the edge sits from the middle at each angle
 const poly=(n:number,turn:number,soft:number)=>(a:number)=>{const k=TAU/n,t=(((a+turn)%k)+k)%k-k/2;return soft*Math.cos(k/2)/Math.cos(t)*1.05+(1-soft)}
@@ -133,9 +134,9 @@ const arc=(edge:(a:number)=>number,size:number,from:number,to:number)=>{const n=
 export const ribbon=(word:string,fill='#ffbe50',ink='#0f1b36',fold='#c97f1c')=>'<g class="tag"><path class="fold" d="M3 80h16v17H3l5-8.500z" fill="'+fold+'"/><path class="fold" d="M97 80H81v17h16l-5-8.500z" fill="'+fold+'"/><rect class="band" x="10" y="74" width="80" height="18" rx="2.500" fill="'+fill+'"/><text x="50" y="87.200" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="'+(word.length>11?8.2:word.length>9?9.4:word.length>7?10.5:12)+'" font-weight="800" letter-spacing="'+(word.length>11?.2:.5)+'" fill="'+ink+'">'+word+'</text></g>'
 export const badgeArt=(p:Path)=>{
  const {edge,tone,word}=looks[p.slug]
- return '<svg viewBox="0 0 100 100" style="--tone:'+tone+'" aria-hidden="true">'+Array.from({length:6},(_,i)=>'<path class="rim" d="M50 47L'+arc(edge,46,i*TAU/6,(i+1)*TAU/6)+'Z"/>').join('')+
+ return '<svg viewBox="0 0 100 100" style="--tone:'+tone+'" aria-hidden="true">'+p.steps.map((_,i,{length:n})=>'<path class="rim" d="M50 47L'+arc(edge,46,i*TAU/n,(i+1)*TAU/n)+'Z"/>').join('')+
  '<path class="face" d="M'+arc(edge,37.5,0,TAU)+'Z" fill="'+tone+'"/><path class="shine" d="M'+arc(edge,37.5,-TAU/8,TAU*3/8)+'Z" fill="#ffffff" opacity=".13"/><path d="M'+arc(edge,33.5,0,TAU)+'Z" fill="none" stroke="#ffffff" stroke-width="1" opacity=".5"/><g transform="translate(9.500 2.500) scale(.81)">'+p.art+'</g>'+ribbon(word)+'</svg>'
 }
 
-// A topic medal: a coin in a ring, with one piece of the ring for each guide and one for the quiz
-export const medalArt=(t:{key:string,label:string,icon:string},n:number)=>'<svg class="medal" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="45" r="41" pathLength="'+n+'"/><circle class="got" cx="50" cy="45" r="41" pathLength="'+n+'"/><circle class="disc" cx="50" cy="45" r="35"/><path class="shine" d="M25.25 20.25A35 35 0 0 1 74.75 69.75Z"/><circle class="line" cx="50" cy="45" r="31"/><path class="pic" transform="translate(30.5 21.5) scale(1.62)" d="'+t.icon+'"/>'+ribbon(t.key==='event-planning'?'PLANNING':t.label.toUpperCase(),'#0b5ae8','#ffffff','#0843b3')+'</svg>'
+// A topic medal: a coin in a ring. The rules in public/levels.js say how many pieces the ring has, so it stays the same as a topic grows.
+export const medalArt=(t:{key:string,label:string,icon:string},n=PIECES)=>'<svg class="medal" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="45" r="41" pathLength="'+n+'"/><circle class="got" cx="50" cy="45" r="41" pathLength="'+n+'"/><circle class="disc" cx="50" cy="45" r="35"/><path class="shine" d="M25.25 20.25A35 35 0 0 1 74.75 69.75Z"/><circle class="line" cx="50" cy="45" r="31"/><path class="pic" transform="translate(30.5 21.5) scale(1.62)" d="'+t.icon+'"/>'+ribbon(t.key==='event-planning'?'PLANNING':t.label.toUpperCase(),'#0b5ae8','#ffffff','#0843b3')+'</svg>'

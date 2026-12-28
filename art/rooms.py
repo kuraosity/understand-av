@@ -23,16 +23,16 @@ def s_agenda(im,d,F):
     for i,(t,x) in enumerate((('9:00','Keynote'),('10:15','Panel'),('11:30','Breakouts'),('1:00','Demos'))):y=130+i*175;d.text((650,y),t,font=F(76),fill=BL);d.text((960,y),x,font=F(76,500),fill=NAVY)
 def slide(f,e=1.25):return tex(f.__name__,1600,900,f,e)
 # ---- the room ----
-linen=mat('linen',(.36,.40,.46),.9,spec=.1);wallm=mat('wallm',hexc('efebe4'),.8,spec=.1);trim=mat('trim',hexc('ddd6cb'),.7);ceil=mat('ceil',hexc('f6f4f0'),.9);riser=mat('riser',hexc('26364a'),.6)
+linen=mat('linen',(.60,.56,.50),.9,spec=.1);wallm=mat('wallm',hexc('efebe4'),.8,spec=.1);trim=mat('trim',hexc('ddd6cb'),.7);ceil=mat('ceil',hexc('f6f4f0'),.9);riser=mat('riser',hexc('26364a'),.6)
 WASH=230
 def wedge(loc,yaw):
     # wall light in the shape of the light in our logo
-    g=grp(loc,(0,0,yaw));m=emis(hexc('d9efff'),3.2)
+    g=grp(loc,(0,0,yaw));m=emis(hexc('ffe3b8'),3.2)
     o=mesh('w',lambda bm:[bm.faces.new([bm.verts.new((x,-.0,z)) for x,z in((-.17,.26),(.17,.26),(0,-.26))])],m,0,False);o.parent=g;o.location=(0,.05,0)
     q=mesh('w2',lambda bm:[bm.faces.new([bm.verts.new((x,0,z)) for x,z in((-.2,.29),(.2,.29),(0,-.31))])],mat('wb',hexc('0f1b36'),.5),0,False);q.parent=g;q.location=(0,.03,0)
 def ballroom(W=20,B=5.2,F0=-15,H=6.4,rear=False,dim=1,warm=1):
-    global WD
-    WD=.75*dim
+    global WD,WT
+    WD=1.0*dim;WT=(1,.94,.85)
     cm=mat('bc',hexc('3e4e63'),.95,spec=.06);n=cm.node_tree;b=n.nodes['Principled BSDF'];tc=n.nodes.new('ShaderNodeTexCoord');mp=n.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/9,1/9,1);mp.inputs['Location'].default_value=(.5,.13,0);t=n.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(os.path.abspath('carpet.png'))
     n.links.new(tc.outputs['Object'],mp.inputs[0]);n.links.new(mp.outputs[0],t.inputs[0]);n.links.new(t.outputs[0],b.inputs['Base Color'])
     box(W,B-F0,.1,cm,(0,(B+F0)/2,-.05),bev=0);box(W,.2,H,wallm,(0,B+.1,H/2),bev=0)
@@ -41,12 +41,12 @@ def ballroom(W=20,B=5.2,F0=-15,H=6.4,rear=False,dim=1,warm=1):
         for y in range(int(F0)+1,int(B),3):box(.14,.34,H,trim,(s*(W/2-.12),y,H/2),bev=.01);box(.03,1.9,H*.62,mat('pan',hexc('e3ddd3'),.8),(s*(W/2-.12),y+1.5,H*.5),bev=.01);wedge((s*(W/2-.24),y,2.75),s*math.pi/2)
     box(W,B-F0,.1,ceil,(0,(B+F0)/2,H+.05),bev=0)
     for x in[W*k for k in(-.44,-.36,.36,.44)]:wedge((x,B-.06,2.75),math.pi)
-    lamp('AREA',(0,-1.5,H-.6),(0,B,2.2),WASH*1.0*dim,(1,.97,.93),size=6)
-    for s in(-1,1):lamp('AREA',(-s*W*.2,-4,H-.6),(s*W/2,-3,2.2),WASH*1.1*dim,(1,.97,.93),size=5)
-    pl=emis((1,.965,.91),2.4)
+    lamp('AREA',(0,-1.5,H-.6),(0,B,2.2),WASH*1.0*dim,(1,.9,.76),size=6)
+    for s in(-1,1):lamp('AREA',(-s*W*.2,-4,H-.6),(s*W/2,-3,2.2),WASH*1.1*dim,(1,.9,.76),size=5)
+    pl=emis((1,.93,.82),2.4)
     for x in(-W*.31,0,W*.31):
         for y in range(int(F0)+3,int(B),5):
-            box(3.6,2.6,.1,trim,(x,y,H-.02),bev=.02);box(3.2,2.2,.06,pl,(x,y,H-.07),bev=0);lamp('AREA',(x,y,H-.25),(x,y,0),110*dim,(1,.96,.9),size=2.6)
+            box(3.6,2.6,.1,trim,(x,y,H-.02),bev=.02);box(3.2,2.2,.06,pl,(x,y,H-.07),bev=0);lamp('AREA',(x,y,H-.25),(x,y,0),110*dim,(1,.91,.78),size=2.6)
     if rear:
         box(W,.2,H,wallm,(0,F0-.1,H/2),bev=0)
         for x in(-3,3):
@@ -62,7 +62,7 @@ def stage(sl=s_title,W=9,D=3.6,h=.6,lect=-2.7,seats=True,drapes=True,scr=(4.6,2.
         for i,x in enumerate((.1,1.35,2.6)):
             e=grp((x+.2,1.5,h),(0,0,.25*(1-i)));lchair(e)
         t=grp((2.2,1.2,h));cyl(.25,.03,white,(-1.25,0,.45),parent=t);cyl(.015,.45,chrome,(-1.25,0,.22),parent=t)
-seatf=mat('seatf',hexc('98a5b6'),.92,spec=.15)
+seatf=mat('seatf',hexc('c8b091'),.92,spec=.15)
 def rslab(w,h,t,r,m,loc,rot=(0,0,0)):
     # upright pad with round corners
     def f(bm):
@@ -133,6 +133,10 @@ def key(loc,at,p,s=1.6):lamp('AREA',loc,at,p,(1,.98,.95),size=s)
 @cover('feed')
 def _():
     ballroom();stage(s_title,sx=3.2,seats=False,lect=0);key((-1.5,-2.2,3.4),(0,1.3,1.5),120);shoot((-.55,-2.0,1.95),(.12,1.3,1.62),62,f=2.4)
+@cover('feed-lectern')
+def _():
+    # What the camera sees in the imag cover, where there is no screen behind the lectern
+    ballroom();stage(s_title,scr=(.02,.02),sx=0,seats=False,lect=0);key((-1.5,-2.2,3.4),(0,1.3,1.5),120);shoot((-.35,-2.0,1.95),(0,1.3,1.62),62,f=2.4)
 @cover('conference-av')
 def _():
     ballroom();stage(s_title);seats(9,8)
@@ -153,7 +157,7 @@ def _():
 def _():
     ballroom(W=24);stage(s_title,W=5.6,seats=False,lect=0,scr=(.02,.02),sx=0,drapes=True);seats(8,9)
     for s in(-1,1):
-        g=grp((s*5.0,.6,1.0),(0,0,s*-.16));box(4.4,.1,2.52,black,(0,.06,1.7),parent=g,bev=.02);panel(4.27,2.4,imgmat('fd','feed.png',1.25),(0,0,1.7),(math.pi/2,0,0),g);[(rod((k*1.7,.1,-1),(k*1.7,.1,1.7),.035,satin,g),box(.08,1.0,.05,satin,(k*1.7,.1,-.97),parent=g)) for k in(-1,1)]
+        g=grp((s*5.0,.6,1.0),(0,0,s*-.16));box(4.4,.1,2.52,black,(0,.06,1.7),parent=g,bev=.02);panel(4.27,2.4,imgmat('fd','feed-lectern.png',1.25),(0,0,1.7),(math.pi/2,0,0),g);[(rod((k*1.7,.1,-1),(k*1.7,.1,1.7),.035,satin,g),box(.08,1.0,.05,satin,(k*1.7,.1,-.97),parent=g)) for k in(-1,1)]
     cam_on_sticks(grp((-.05,-7.4,0),(0,0,0)),1.4);key((0,-2,4.5),(0,1.3,1.5),90)
     shoot((-1.5,-12.4,2.5),(.1,0,1.8),31,f=9)
 @cover('pa-system')
@@ -246,7 +250,7 @@ def _():
     for s in(-1,1):q=grp((s*5.6,-.1,0),(0,0,s*-.25));pole(q,1.9);speaker(grp((0,0,1.9),parent=q),.42,.38,.72)
     c=grp((5.4,-6.6,0),(0,0,-.3));rcase(c,1.2,.7,.8)
     bpy.context.view_layer.update();k=.55
-    tag('Main room $3,200',(.5,2.95,4.35),s=1.75,tilt=1.35);tag('Crew $2,400',(0,-8.05,1.75),s=1.15,tilt=1.25);tag('Venue $600',(5.3,-6.3,2.15),s=1.2,tilt=1.25,bg=SKY,fg=NAVY)
+    tag('Main Room',(.5,2.95,4.35),s=1.75,tilt=1.35);tag('Crew',(0,-8.05,1.75),s=1.15,tilt=1.25);tag('Venue',(5.3,-6.3,2.15),s=1.2,tilt=1.25,bg=SKY,fg=NAVY)
     shoot((-1.1,-15.2,6.3),(.35,-3.6,1.3),34,f=11)
 @cover('compare-av-quotes')
 def _():
@@ -268,10 +272,10 @@ def _():
         for (x0,p),(x1,q) in zip(a,a[1:]+a[:1]):
             L=math.hypot(x1-x0,q-p);n=max(3,int(L/.12))
             for i in range(n):u,v=(i+.15)/n,(i+.75)/n;rod((x0+(x1-x0)*u,.5,p+(q-p)*u),(x0+(x1-x0)*v,.5,p+(q-p)*v),.014,dm)
-    text('?',.5,dm,(X,.5,1.6),ext=.02);key((0,-5,3.8),(0,0,.8),190,3);shoot((0,-7.6,2.5),(0,.1,.98),36,f=9)
+    text('?',.5,dm,(X,.5,1.6),ext=.02);key((0,-5,3.8),(0,0,.8),110,3);shoot((0,-7.6,2.5),(0,.1,.98),36,f=9)
 @cover('conference-av-equipment-checklist')
 def _():
-    ballroom(W=18,B=6,F0=-9);g=grp((0,0,0));box(3.3,2.0,.06,linen,(0,0,.74),bev=.02);Z=.77
+    ballroom(W=18,B=6,F0=-9);g=grp((0,0,0));box(3.3,2.0,.06,wood('ctop','bf966a','ad8459',k=4.6,rough=.5),(0,0,.74),bev=.02);Z=.77
     def badge(x,y,ok=True):
         cyl(.075,.012,mat('bg',hexc('0b5ae8'),.5) if ok else white,(x,y,Z+.008),bev=.003,seg=48)
         if ok:rod((x-.035,y,Z+.018),(x-.01,y-.028,Z+.018),.008,white);rod((x-.01,y-.028,Z+.018),(x+.038,y+.03,Z+.018),.008,white)
@@ -288,7 +292,7 @@ def _():
         for s in(-1,1):box(.008,.026,.003,black,(X+s*.018,.01,.1012),parent=p,bev=0)
         cyl(.009,.003,black,(X,-.024,.1012),parent=p,seg=20)
     for x,y,ok in((-.6,.12,1),(.5,.12,1),(1.13,.4,1),(-.55,-.35,1),(.34,-.5,1),(1.32,-.38,0)):badge(x,y,ok)
-    key((-1.4,-1.4,3.2),(0,0,.8),70,2);shoot((0,-1.95,3.35),(0,.0,.74),40,f=9)
+    key((-1.4,-1.4,3.2),(0,0,.8),34,2);shoot((0,-1.95,3.35),(0,.0,.74),40,f=9)
 @cover('event-planning')
 def _():
     ballroom(W=22,B=5.2,F0=-15,H=8);stage(s_title)
@@ -309,4 +313,41 @@ def _():
     ballroom();stage(s_title,W=10,lect=-.0,seats=False,sx=-2.6,scr=(3.9,2.19));screen(grp((2.6,3.25,.6)),3.9,2.19,slide(s_remote,1.3),True,1.65);seats(6,8,-2.0)
     cam_on_sticks(grp((-1.0,-6.6,0),(0,0,-.16)),1.45)
     key((0,-6,4),(0,0,1),90,3);shoot((-1.9,-9.9,2.15),(.15,0,1.62),32,f=8)
+@cover('breakout-rooms')
+def _():
+    # three meeting rooms side by side, full size, with the ceiling off
+    ballroom(W=40,B=12,F0=-14,H=16);wt=mat('brw',hexc('efe6d8'),.85);tp=mat('brt',hexc('fbf7f0'),.6);cf=mat('brf',hexc('6f7f96'),.95,spec=.05);d=mat('door2',hexc('a9825a'),.5);cm=chair()
+    X=5.6
+    for i in range(-2,3):
+        x=i*X;box(X-.2,6.4,.02,cf,(x,0,.01),bev=0)
+        box(X+.2,.2,2.8,wt,(x,3.3,1.4),bev=0);box(X+.24,.24,.06,tp,(x,3.3,2.83),bev=.01)
+        for a,w in((-1.9,1.8),(1.3,3.0)):box(w,.2,2.8 if 0 else .9,wt,(x+a,-3.3,.45),bev=0);box(w+.04,.24,.06,tp,(x+a,-3.3,.93),bev=.01)
+        box(1.0,.05,2.1,d,(x-1.0+.5,-3.75,1.05),(0,0,1.35),bev=.01)
+        m=[slide(s_chart,1.2),imgmat('bw','wall.png',1.5),slide(s_chart,1.2),imgmat('bw2','eq.png',1.5),slide(s_chart,1.2)][i+2]
+        screen(grp((x+.2,2.7,.02)),2.4,1.35,m,True,1.55);lectern(grp((x-1.75,2.0,.02)),False)
+        for r in range(4):
+            for k in range(6):
+                if k==5 and r==3:continue
+                o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(x-1.55+k*.62,.35-r*.92+random.uniform(-.015,.015),.02);o.rotation_euler=(0,0,random.uniform(-.03,.03))
+        lamp('AREA',(x,0,5.4),(x,0,0),150,(1,.92,.8),size=2.6)
+    for i in range(-3,4):box(.2,6.58,2.8,wt,((i-.5)*X,.1,1.4),bev=0);box(.24,6.6,.06,tp,((i-.5)*X,.1,2.83),bev=.01)
+    shoot((2.6,-10.6,9.2),(.15,-.35,.7),46,f=14)
+@cover('stage-plot')
+def _():
+    # a finished stage with the plot's labels lying on the floor, seen from the back of the room
+    ballroom(B=6.4,F0=-15,H=8.5);stage(s_open,W=9,D=4.4,lect=-3.0,seats=False,sx=.9,scr=(4.6,2.59))
+    for k in range(4):lounge(-.75+k*1.12,2.0,0)
+    for o in [o for o in bpy.data.objects if o.type=='EMPTY' and o.name.startswith('e') and abs(o.location.y-2.0)<.01]:o.location.z=.6
+    for x,r in((-1.95,.3),(.93,0)):
+        w=grp((x,.36,.6),(0,0,r),.95);P=[(-.27,0),(.27,0),(.27,.14),(-.1,.46),(-.27,.46)]
+        def f(bm):
+            a=[bm.verts.new((-.36,y,z)) for y,z in P];b=[bm.verts.new((.36,y,z)) for y,z in P];bm.faces.new(a[::-1]);bm.faces.new(b)
+            for i in range(5):bm.faces.new((a[i],a[(i+1)%5],b[(i+1)%5],b[i]))
+            bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+        o=mesh('wedge',f,black,.02);o.parent=w
+    bpy.context.view_layer.update()
+    tag('L1',(-3.0,.55,.78),s=1.05,tilt=.75)
+    for k in range(4):tag('P%d'%(k+1),(-.75+k*1.12,1.36,.76),s=.92,tilt=.75)
+    tag('Stage Right',(-3.1,-.5,.3),s=.9,tilt=1.25,bg=SKY,fg=NAVY);tag('Stage Left',(3.1,-.5,.3),s=.9,tilt=1.25,bg=SKY,fg=NAVY)
+    seats(4,8,-2.9);key((0,-7,5),(0,1,1),190,3);shoot((-.5,-9.4,6.1),(.0,.75,.95),38,f=11)
 S[A['name']]()

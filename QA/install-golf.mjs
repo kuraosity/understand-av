@@ -27,6 +27,8 @@ swap('COURSES.find(c=>c.needs===COURSE.id)','COURSES.find(c=>c.after===COURSE.id
 swap('`${opening.name} is open!`','`Next Up: ${opening.name}`','the message at the end of a course')
 swap("if(!shut&&c.needs&&!mine&&!holesDone(c.id))words.firstChild.append(make('em','New'))\n",'\n','the New label on a course card')
 swap("(full?`Best round ${log.bestRound.strokes}`:t.holes?`${t.holes} of ${c.holes.length} played`:`${c.holes.length} holes`)+`, par ${parOf(c)}`","`${c.level}, par ${parOf(c)}`+(full?`. Best round ${log.bestRound.strokes}`:t.holes?`. ${t.holes} of ${c.holes.length} played`:'')",'the words on a course card')
+// The cup is drawn above the patches of grass on White Balance. Lower than that, the grass hides it on holes 5 and 18.
+if(!game.includes("CUP,40),flat('#02060e'),x,Y+.036,z)"))swap("lay(new T.CircleGeometry(CUP+.07,40),flat('#e8f4ff'),x,Y+.012,z);lay(new T.CircleGeometry(CUP,40),flat('#02060e'),x,Y+.02,z);glow(2.6,2.6,'#8fd0ff',x,Y+.03,z,.18)","lay(new T.CircleGeometry(CUP+.07,40),flat('#e8f4ff'),x,Y+.03,z);lay(new T.CircleGeometry(CUP,40),flat('#02060e'),x,Y+.036,z);glow(2.6,2.6,'#8fd0ff',x,Y+.042,z,.18)",'how the cup is drawn')
 // Understand AV does not give advice about money.
 swap("learn:'Small extras add up on a quote. Read it line by line.',guide:['compare-av-quotes','Comparing AV quotes']","learn:'Small changes add up on show day. Tell the whole crew about each one.',guide:['run-of-show','Run of show']",'the tip at Snowball')
 swap("learn:'A contingency is money held back for surprises. Keep it on its own line, so nobody spends it early.',guide:['event-av-cost','Event AV cost']","learn:'A contingency is a backup plan. Decide who does what before you need it.',guide:['run-of-show','Run of show']",'the tip at Contingency')

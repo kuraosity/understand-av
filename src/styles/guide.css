@@ -77,13 +77,6 @@
 .g4 #workshop output{border:1px solid #c2e0ff;border-left:4px solid var(--signal);border-radius:14px;background:var(--mist)!important;color:var(--ink)!important}
 .g4 #workshop output *{color:var(--ink)!important}
 /* Related guides */
-.more{grid-column:1/-1;margin:64px 0 0;padding:44px 0 0;border-top:1px solid var(--line)}
-.more h2{margin:0 0 22px;font-size:clamp(26px,2.5vw,34px);letter-spacing:-.04em;color:var(--ink)}
-.more>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-main .more a{color:var(--ink)!important;text-decoration:none;font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.02em}
-main .more a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.more img{display:block;width:100%;height:auto;margin-bottom:14px;border-radius:14px}
-main .more small{display:block;margin-bottom:3px;font-size:14px;font-weight:450;letter-spacing:0;text-transform:none;color:var(--slate)!important}
 @media(max-width:640px){
  .g4 article>section{font-size:17px}
  .g4 article>section>h2{margin-top:48px}
@@ -102,12 +95,8 @@ main .more small{display:block;margin-bottom:3px;font-size:14px;font-weight:450;
  /* Two columns fit a phone without sliding sideways */
  .g4 .table-wrap table:not(:has(th:nth-child(3))){min-width:0}
  .g4 .table-wrap table :is(td,th){padding:12px;font-size:15px}
- .more>div{grid-template-columns:1fr;gap:14px}
- main .more a{display:grid;grid-template-columns:112px 1fr;gap:0 14px;align-content:center;font-size:17px}
- .more img{grid-row:1/3;margin:0;border-radius:8px}
- .more small{align-self:end}
 }
-@media print{.toc,.more{display:none}.dia{background:none}}
+@media print{.toc{display:none}.dia{background:none}}
 /* A percentage row gap would push the last row past the grid. */
 .g4.reading{row-gap:0}
 .g4 #workshop .pathsteps :is(small,strong){color:var(--white)!important}

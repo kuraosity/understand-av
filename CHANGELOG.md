@@ -1,3 +1,35 @@
+# 2.14.0 | Release 32 | Code Batch 19A | December 28, 2026
+
+Every guide picture now shows the equipment somewhere it belongs: on a stage, in a meeting room or ballroom, at a loading dock, or on a wooden table with a room behind it. The plain white and gray backgrounds are gone. Several pictures were also corrected. Side screens show what the camera sees, mixers and projectors stand on tables and carts, chairs are the right size for the screen, and the cost guide’s picture no longer shows prices.
+
+Each topic has its own accent color, from the new color style guide: yellow for Audio, orange for Video, teal for Lighting, green for Production, purple for Event Planning, and the site’s blue for Fundamentals. They appear as small dots, lines, icons, and pale boxes. Buttons, links, the logo, and the hero stay as they were.
+
+Badges are one system now. Solving a guide’s tool finishes the guide, so the Mark as Finished button is gone. Guides already marked stay finished. A badge or rank never drops once it’s earned, even when new guides arrive. Silver takes five guides and a passed quiz (7 of 10). Gold takes seven guides and a 9. Rank counts each finished guide, passed quiz, and finished path once.
+
+The Badge Case has its own page at /badges/, with a link in the header, the menu, and the footer. It shows every badge, how to earn the next level, all seven ranks, and the badge you’re closest to, with one button to work on it. The glossary moved into the Guides menu on laptops.
+
+After each win, a tool or quiz shows what it added to your medal and rank, and one button for the next game. Finished guides have a check in every list.
+
+My Profile shows guides finished, quizzes passed, paths finished, and badges earned. Start Over is at the bottom.
+
+Every badge says what it stands for, on the learning paths, in the Badge Case, and beside the badge. Someone who earns one can save it as a picture, with the skills they practiced.
+
+The footer links to Understand AV on Instagram and YouTube.
+
+One clear next step after everything. Solving a tool shows a large button for the next unsolved one. A guide ends with one main suggestion and two small ones, and skips guides already finished. A quiz ends with the guide that covers the first question missed, or another topic’s quiz if nothing was missed.
+
+Truck Pack is the fourth game. Pack road cases into a truck, drive it down a wild road, and sling the gear onto the stage, over 12 levels. It has its own page, a card beside the other games, saving with an account, and numbers on My Profile.
+
+Room Flip is the fifth game. Send crew from room to room and flip a whole venue to your color, over 60 levels in six venues. It has everything Truck Pack has: a page, a card, saving, and numbers on My Profile.
+
+Rug Roll is updated. Team modes are Red vs. Blue: a line-up shows both teams before the round, your team stays on screen, and the results name the winning team.
+
+White Balance in Mini Golf: patches of grass hid the cup on holes 5 and 18. Every cup now sits just above the grass and glows. All 72 were checked by picture.
+
+On the homepage, the light across “Explained” now starts from the spot it is first drawn in and picks up speed gently. Before, it jumped a few seconds after the page opened.
+
+Gaff Roll is updated to its maker’s latest version. One size rule decides what breaks, each power-up explains itself once, every show has three stars, and the sounds are softer. Saved progress carries over. Its page has the new rules.
+
 # 2.13.0 | Release 31 | Code Batch 18A | December 28, 2026
 
 “Explained” on the homepage is lit by the stage. Two soft beams cross the word, in the color picked on the desk. It adds no new files, stops with the pause button, and stays a still gradient for people who ask for less motion.
