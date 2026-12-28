@@ -14,3 +14,9 @@ To update the bundle, run this in an empty folder that holds a copy of `sdk.js`,
     npx esbuild sdk.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=account-sdk.js
 
 `QA/account-test.py` runs against the Firebase emulators, never the live project. See the top of that file.
+
+## Keep me signed in
+
+Ticked, Firebase keeps the sign-in on the device. Unticked, a cookie that ends with the browser (uav_visit) marks the visit, and uav.account.short remembers the choice. When the cookie is gone, finish() in public/account.js saves anything new, clears the device, and signs out. Test it with QA/account-test.py stay.
+
+Accounts are for ages 13 and up, and the sign-in window says so. The site is for a general audience. If it’s ever aimed at children, bring back an age question first.

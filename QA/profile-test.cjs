@@ -31,7 +31,7 @@ srv.listen(0,async()=>{const root='http://localhost:'+srv.address().port,b=await
   // A learning path in progress comes before any guide
   await p.evaluate(()=>localStorage.setItem('uav.learn.v1','["run-sound/pa-system"]'));await p.goto(root+'/');await p.locator('.up[href="/learn/run-sound/#step-2"]',{hasText:'Pick the Right Mic'}).waitFor()
   await p.goto(root+'/profile/');assert.match(await p.locator('#up-next').innerText(),/Pick the Right Mic\s+Run Sound for a Small Event · Step 2 of 6/)
-  await p.locator('#profile-door').click();await p.locator('.ac h2',{hasText:'When Were You Born?'}).waitFor();await p.keyboard.press('Escape')
+  await p.locator('#profile-door').click();await p.locator('.ac h2',{hasText:'Sign In to Save'}).waitFor();await p.keyboard.press('Escape')
   assert.deepEqual(out.filter(u=>/google|firebase/.test(u)),[],'a guest contacts nobody');console.log(name+' ok');await c.close()}
  try{await Promise.all([run(1280,'computer'),run(390,'phone')]);assert.deepEqual(errors,[]);console.log('profile passed')}catch(e){failed=1;console.error(e)}
  await b.close();srv.close();process.exit(failed||0)})

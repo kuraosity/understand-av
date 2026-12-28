@@ -167,11 +167,13 @@ const palette=new Set([...read('src/styles/brand.css').matchAll(/#[0-9a-f]{6}\b/
 // The bear's own colors, used only where he is drawn.
 const fur=new Set(['#865331','#a8734a','#6f4327','#b57f55','#e8c8a2','#1d1512']),bearFiles=/stories\.js|play-(?:beam|mic)\.js|cast-[a-z]+\.svg/
 const natural=new Set(['#3cd296','#ffbe50','#ff5a50','#fff1dc','#ffd27a','#fff4dc','#000000'])
+// The profile pictures are characters with their own colors, and only that file may use them.
+const cast=/avatars\.js$/
 const wide=h=>(h.length<6?[...h].slice(0,3).map(c=>c+c).join(''):h.slice(0,6)).toLowerCase()
 const styled=['src/pages/style.css',...fs.readdirSync('src/styles').map(f=>'src/styles/'+f),...fs.readdirSync('public').filter(f=>f.endsWith('.js')&&!['three.js','account-sdk.js'].includes(f)).map(f=>'public/'+f),'public/logo.svg','public/favicon.svg','public/stage-plot-example.svg']
 for(const f of styled)for(const [,hex] of read(f).matchAll(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g)){
  const c='#'+wide(hex)
- assert(palette.has(c)||natural.has(c)||fur.has(c)&&bearFiles.test(f),f+' uses '+c+', which is not a brand color. See src/styles/brand.css')
+ assert(palette.has(c)||natural.has(c)||fur.has(c)&&bearFiles.test(f)||cast.test(f),f+' uses '+c+', which is not a brand color. See src/styles/brand.css')
 }
 console.log(styled.length+' style and drawing files use brand colors')
 

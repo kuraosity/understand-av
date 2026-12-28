@@ -263,3 +263,7 @@ main .browse-open{text-decoration:none!important}
 @media(max-width:899px){.menu-pages a[hidden]{display:none!important}}
 /* On a phone the guides are short rows, so the homepage stays quick to scroll. */
 @media(max-width:640px){.hp-stories.hp-three{gap:14px}.hp-three a{display:grid;grid-template-columns:140px 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:16px}.hp-three a::after{content:""}.hp-three img{grid-row:1/5;margin:0}.hp-three small{grid-column:2;grid-row:2}.hp-three h3{grid-column:2;grid-row:3}}
+/* A guest with progress has two buttons at the end of the bar, so the search button gives up its key hint. */
+header:has(.door.mine:not([hidden])) .find kbd{display:none}
+/* The narrowest laptops have no room for it. The footer links to the profile too. */
+@media screen and (min-width:1000px) and (max-width:1090px){body>header .door.mine{display:none!important}}

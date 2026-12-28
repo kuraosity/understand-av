@@ -62,3 +62,7 @@ main .me-topics li a{display:flex;align-items:center;gap:16px;min-height:52px;pa
 @media(max-width:560px){main .me .up-big{gap:14px;padding:12px}main .me .up-big img{width:108px}main .me .up-big b{font-size:19px}main .me .row>summary{gap:13px}.me-scores{grid-template-columns:1fr}.me-list li{flex-wrap:wrap;gap:4px}.me-list a{flex:1 1 100%;grid-template-columns:108px minmax(0,1fr);gap:14px}.me-list b{font-size:17px}main .me .me-list button{margin:0 0 0 108px}.me-top button,.finish button{width:100%;justify-content:center}.me section{margin:36px 0 0}}
 @media print{.keep,.finish{display:none}}
 @media(max-width:560px){.keep{gap:8px 10px}main .keep button{padding:0 14px 0 11px;gap:7px}.keep a{font-size:15px}}
+/* Their picture and name */
+.me-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;min-height:104px;margin:0 0 14px}.me .me-head h1{flex:1 1 240px;margin:0;overflow-wrap:anywhere}
+.me-head:not(.on) button{visibility:hidden}
+main .me button#me-pic{flex:none;width:104px;height:104px;min-height:0;padding:0;border:0;border-radius:50%;background:none}#me-pic svg{display:block;width:104px;height:104px}

@@ -86,7 +86,7 @@
     document.querySelectorAll('[data-analytics-open]').forEach(b=>b.hidden=!(production||preview))
     document.querySelectorAll('[data-analytics-panel]').forEach(p=>{
       p.hidden=!(production||preview)||(!expanded&&(dismissed||choice!==null||gpc()))
-      const status=gpc()?'Analytics is off because Global Privacy Control is enabled.':choice==='yes'?'Analytics allowed.':'Analytics is off.'
+      const status=gpc()?'Analytics is off because Global Privacy Control is enabled.':choice==='yes'?'Analytics allowed.':choice==='no'?'Analytics is off.':'Google Analytics is off.'
       p.querySelector('[data-analytics-status]').textContent=gpc()?status:failure||status
       const yes=p.querySelector('[data-analytics-yes]')
       yes.disabled=gpc()

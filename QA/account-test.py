@@ -31,39 +31,40 @@ def device(b,seed={},page='mini-golf',block=None,**o):
         else: return route.abort()
         r=route.fetch(url=u);route.fulfill(response=r,headers={**r.headers,'access-control-allow-origin':'*'})
     c.route(lambda u:not u.startswith(ROOT) and u.startswith('http'),go)
-    c.add_init_script("if(!sessionStorage.t0&&location.pathname!=='blank'){sessionStorage.t0=1;for(const [k,v] of Object.entries(%s))if(localStorage[k]===undefined&&!localStorage['uav.account.seen'])localStorage[k]=JSON.stringify(v)}"%json.dumps(seed))
-    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or 'profile' in page or p.locator('.save-bar').wait_for();p.seen=seen
+    c.add_init_script("if(!sessionStorage.t0&&location.pathname!=='blank'){sessionStorage.t0=1;if(!localStorage.t0)for(const [k,v] of Object.entries(%s))if(localStorage[k]===undefined)localStorage[k]=JSON.stringify(v)}"%json.dumps(seed))
+    c.add_init_script("localStorage.t0=1")
+    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or 'profile' in page or 'learn' in page or p.locator('.save-bar').wait_for();p.seen=seen
     return p
 get=lambda p,k:json.loads(p.evaluate('k=>localStorage.getItem(k)',k) or 'null')
 press=lambda p,n:p.locator('.ac').get_by_role('button',name=n,exact=True).click()
 title=lambda p,t:p.locator('.ac h2',has_text=t).wait_for()
 status=lambda p,t:p.locator('.save-bar span',has_text=t).wait_for()
-def age(p,year,month='January'):
-    p.locator('.save-bar button').click();title(p,'When Were You Born?');p.get_by_label('Month').select_option(label=month);p.get_by_label('Year').fill(str(year));press(p,'Continue')
+def new(p):
+    p.locator('.save-bar button').click();title(p,'Sign In to Save');press(p,'Create an account');title(p,'Create an Account')
 def sign(p,email,pw=PW): p.get_by_label('Email',exact=True).fill(email);p.locator('#ac-password').fill(pw)
 def sign_in(p,email):
-    age(p,1990);title(p,'Create an Account');press(p,'I already have an account');title(p,'Sign In to Save');sign(p,email);press(p,'Sign in');title(p,'Your Account')
+    p.locator('.save-bar button').click();title(p,'Sign In to Save');sign(p,email);press(p,'Sign in');title(p,'Your Account')
 golf=lambda best,rnd={},total=None:{'round':rnd,'best':best,'bestRound':total,'overview':False}
 gaff=lambda runs,coins,notes=[]:{'shows':[{'coins':coins,'best':100,'runs':runs}],'notes':notes,'at':0}
 def edges(b,done,shot):
     # No connection: nobody loses anything, and signing out waits.
-    off=[False];d=device(b,{G:golf({'stage':3})},block=lambda u:off[0]);age(d,1990);sign(d,'three@example.com');press(d,'Create account');title(d,'Your Account');press(d,'Back to the game');status(d,'saved to your account')
+    off=[False];d=device(b,{G:golf({'stage':3})},block=lambda u:off[0]);new(d);sign(d,'three@example.com');press(d,'Create account');title(d,'Your Account');press(d,'Back to the game');status(d,'saved to your account')
     off[0]=True;d.evaluate("k=>{const v=JSON.parse(localStorage[k]);v.best.late=2;localStorage[k]=JSON.stringify(v)}",G);d.locator('.save-bar button').click();press(d,'Sign out');d.locator('.ac-say',has_text='still signed in').wait_for(timeout=40000);assert get(d,G)['best']['late']==2
     off[0]=False;press(d,'Sign out');d.locator('.save-bar',has_text='guest').wait_for();assert any(x[1].get(G,{}).get('best',{}).get('late')==2 for x in saves().values());done('no connection')
-    ph=device(b,{G:golf({'stage':3})},viewport={'width':390,'height':780},has_touch=True,is_mobile=True);ph.locator('.save-bar').scroll_into_view_if_needed();shot(ph,'phone-guest');age(ph,1990);title(ph,'Create an Account');shot(ph,'phone-create');assert ph.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    ph=device(b,{G:golf({'stage':3})},viewport={'width':390,'height':780},has_touch=True,is_mobile=True);ph.locator('.save-bar').scroll_into_view_if_needed();shot(ph,'phone-guest');new(ph);title(ph,'Create an Account');shot(ph,'phone-create');assert ph.evaluate('document.documentElement.scrollWidth<=innerWidth')
     done('phone')
     for x in (d,ph): assert not x.errors,x.errors
     b.close();print('edges passed')
 PILL='.ac-pill'
 def account(p,email):
-    title(p,'When Were You Born?');p.get_by_label('Month').select_option(label='January');p.get_by_label('Year').fill('1990');press(p,'Continue');title(p,'Create an Account');sign(p,email);press(p,'Create account');title(p,'Your Account')
+    title(p,'Sign In to Save');press(p,'Create an account');title(p,'Create an Account');sign(p,email);press(p,'Create account');title(p,'Your Account')
 def games(b,done,shot):
     # The header: any page opens the window, and Google hears nothing before that.
     h=device(b,page='guides/feedback');h.wait_for_timeout(600);assert not [u for u in h.seen if 'google' in u];door=h.locator('header .door:not(.mine)');assert door.inner_text()=='Sign in';door.click();shot(h,'header');account(h,'head@example.com');h.locator('.ac-games').wait_for();shot(h,'header-in');press(h,'Done');assert door.inner_text()=='My Profile' and door.evaluate('e=>e===document.activeElement')
     h.goto(ROOT+'/tools/');h.wait_for_timeout(500);n=len(h.seen);assert door.inner_text()=='My Profile';h.wait_for_timeout(500);assert len(h.seen)==n,'a plain page contacts nobody';door.click();h.wait_for_url('**/profile/');h.locator('#profile-who',has_text='signed in').wait_for();h.locator('#profile-door').click();title(h,'Your Account');shot(h,'profile-window');h.keyboard.press('Escape');h.locator('.ac').wait_for(state='detached');done('header button')
     # Inside a game on a computer: the button in the frame opens the window over it, also in full screen.
     c=device(b,page='mini-golf');c.locator('.golf-play').click();f=c.frame_locator('.golf-stage iframe');f.locator(PILL).wait_for();assert f.locator(PILL).inner_text()=='Sign in to save';c.wait_for_timeout(2500);shot(c,'golf-frame')
-    c.locator('[data-golf-full]').click();c.wait_for_timeout(700);f.locator(PILL).click();title(c,'When Were You Born?');shot(c,'golf-full');account(c,'frame@example.com');press(c,'Back to the game');f.locator(PILL,has_text='Progress saved').wait_for();shot(c,'golf-in');assert not c.errors,c.errors;c.context.close();h.context.close()
+    c.locator('[data-golf-full]').click();c.wait_for_timeout(700);f.locator(PILL).click();title(c,'Sign In to Save');shot(c,'golf-full');account(c,'frame@example.com');press(c,'Back to the game');f.locator(PILL,has_text='Progress saved').wait_for();shot(c,'golf-in');assert not c.errors,c.errors;c.context.close();h.context.close()
     done('inside a game, and in full screen');b.close();print('games passed')
 def profile(b,done,shot):
     # Saving a guide on one device brings it to another. Two devices apart keep the newest answer, the best scores, and every tool.
@@ -76,24 +77,27 @@ def profile(b,done,shot):
     a=device(b,{Q:{'audio':6},C:['feedback','imag'],P:['run-sound/pa-system']},page='guides/feedback');keep(a,'s').click();a.wait_for_timeout(1800);assert not [u for u in a.seen if 'google' in u],'a guest contacts nobody'
     a.locator('header .door:not(.mine)').click();account(a,'reader@example.com');press(a,'Done');until(lambda:mine().get(L,{}).get('feedback',{}).get('s',0)>0,'first save');assert mine()[Q]=={'audio':6} and mine()[C]==['feedback','imag'] and mine()[P]==['run-sound/pa-system'];done('a guest list joins the account')
     a.goto(ROOT+'/guides/stage-plot/');keep(a,'s').click();until(lambda:mine()[L].get('stage-plot',{}).get('s',0)>0,'save from a guide');done('a guide saves by itself')
-    z=device(b,{Q:{'audio':4,'video':9},C:['dmx-lighting'],P:['run-sound/feedback','join-a-crew/final']},page='profile');z.locator('#profile-door').click();title(z,'When Were You Born?');z.get_by_label('Month').select_option(label='January');z.get_by_label('Year').fill('1990');press(z,'Continue');press(z,'I already have an account');sign(z,'reader@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done')
+    z=device(b,{Q:{'audio':4,'video':9},C:['dmx-lighting'],P:['run-sound/feedback','join-a-crew/final']},page='profile');z.locator('#profile-door').click();title(z,'Sign In to Save');sign(z,'reader@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done')
     z.locator('#later-list li').nth(1).wait_for();assert 'Quiz 6 of 10' in z.locator('[data-topic-card=audio] summary').inner_text() and 'Quiz 9 of 10' in z.locator('[data-topic-card=video] summary').inner_text() and '3 of 45' in z.locator('#tools-count').inner_text() and '2 of 6 steps' in z.locator('[data-path-card=run-sound]').inner_text() and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];shot(z,'profile-in');done('a second device keeps the best of both')
+    # The picture and name: picked on one device, shown on the other, and gone from a device after signing out
+    z.locator('#me-edit').click();z.locator('input[value=platypus]').check();z.locator('#me-name').fill('Sam');z.locator('.me-box .ac-main').click();assert z.locator('h1').inner_text()=='Sam’s Profile';until(lambda:mine().get('uav.me.v1',{}).get('n')=='Sam','name');z.locator('header .door:not(.mine) .door-pic svg').wait_for();shot(z,'header-pic')
+    a.goto(ROOT+'/profile/');a.locator('h1',has_text='Sam’s Profile').wait_for();a.locator('#me-edit').click();a.locator('input[value=robot]').check();a.locator('.me-box .ac-main').click();until(lambda:mine()['uav.me.v1']['a']=='robot' and mine()['uav.me.v1']['n']=='Sam','newest picture');z.reload();z.wait_for_function("()=>JSON.parse(localStorage.getItem('uav.me.v1')).a==='robot'");done('the picture and name follow the account')
     z.locator('#later-list button').first.click();until(lambda:mine()[L]['stage-plot']['s']<0,'remove');a.goto(ROOT+'/profile/');a.wait_for_function("()=>document.querySelectorAll('#later-list li').length===1");done('removing it carries over')
     a.goto(ROOT+'/guides/feedback/');keep(a,'d').click();until(lambda:mine()[L]['feedback'].get('d',0)>0 and mine()[L]['feedback']['s']<0,'finish');a.goto(ROOT+'/profile/');a.locator('#profile-who',has_text='signed in').wait_for();a.locator('#profile-door').click();title(a,'Your Account');press(a,'Sign out');a.locator('#profile-who',has_text='this device').wait_for()
-    a.wait_for_function("()=>document.querySelector('#read-count').textContent.startsWith('Finish')");assert not get(a,L) and not get(a,Q) and not get(a,P) and mine()[L]['feedback']['d']>0;done('sign out clears this device only')
+    a.wait_for_function("()=>document.querySelector('#read-count').textContent.startsWith('Finish')");assert not get(a,L) and not get(a,Q) and not get(a,P) and not get(a,'uav.me.v1') and a.locator('h1').inner_text()=='My Profile' and mine()[L]['feedback']['d']>0;done('sign out clears this device only')
     for x in (a,z): assert not x.errors,x.errors
     b.close();print('profile passed')
 def phones(b,done,shot):
     # A phone: the game fills the window. Typing stays in the window, a round saves by itself, and a second phone gets it.
     phone=dict(viewport={'width':390,'height':780},has_touch=True,is_mobile=True)
-    p=device(b,page='gaff-roll/play',**phone);p.locator(PILL).wait_for();p.wait_for_timeout(1500);shot(p,'gaff-phone');before=p.evaluate("document.body.className");p.locator(PILL).tap();title(p,'When Were You Born?');p.get_by_label('Month').select_option(label='January');p.get_by_label('Year').press_sequentially('1990');p.keyboard.press('Enter');title(p,'Create an Account');p.get_by_label('Email',exact=True).press_sequentially('phone@example.com');p.locator('#ac-password').press_sequentially('tape and cable 9');shot(p,'gaff-form')
+    p=device(b,page='gaff-roll/play',**phone);p.locator(PILL).wait_for();p.wait_for_timeout(1500);shot(p,'gaff-phone');before=p.evaluate("document.body.className");p.locator(PILL).tap();title(p,'Sign In to Save');press(p,'Create an account');title(p,'Create an Account');p.get_by_label('Email',exact=True).press_sequentially('phone@example.com');p.locator('#ac-password').press_sequentially('tape and cable 9');shot(p,'gaff-form')
     assert p.evaluate("document.body.className")==before,'typing never plays the game';press(p,'Create account');title(p,'Your Account');press(p,'Back to the game');p.locator(PILL,has_text='Progress saved').wait_for();shot(p,'gaff-in')
     p.evaluate("()=>{window.same=1}");p.locator('#play').tap();assert not p.locator(PILL).is_visible()
     for _ in range(50):
         p.evaluate("k=>localStorage.setItem(k,JSON.stringify({v:2,shows:[{coins:77,best:90,runs:3}],at:0,notes:[]}))",R);p.wait_for_timeout(500);mine=[x for x in saves().values() if x[1].get(R,{}).get('shows',[{}])[0].get('coins')==77]
         if mine: break
     assert mine,(p.url,get(p,R),get(p,'uav.account.v1'),saves());assert p.evaluate('window.same')==1;done('a phone saves while playing');assert not p.errors,p.errors;p.context.close()
-    t=device(b,{G:golf({'stage':2})},page='gaff-roll/play',**phone);t.locator(PILL).tap();title(t,'When Were You Born?');t.get_by_label('Month').select_option(label='January');t.get_by_label('Year').fill('1990');press(t,'Continue');press(t,'I already have an account');sign(t,'phone@example.com','tape and cable 9');press(t,'Sign in')
+    t=device(b,{G:golf({'stage':2})},page='gaff-roll/play',**phone);t.locator(PILL).tap();title(t,'Sign In to Save');sign(t,'phone@example.com','tape and cable 9');press(t,'Sign in')
     t.wait_for_function("k=>JSON.parse(localStorage.getItem(k)||'{}').shows?.[0].coins===77",arg=R);t.locator(PILL,has_text='Progress saved').wait_for();assert get(t,G)['best']=={'stage':2} and t.evaluate("sessionStorage.getItem('uav.account.next')") is None
     t.wait_for_timeout(2500);loads=t.evaluate("performance.timeOrigin");t.wait_for_timeout(2500);assert t.evaluate("performance.timeOrigin")==loads,'it starts again once, not over and over';done('a second phone picks it up')
     # A newer save never stops a round. It waits for the start screen.
@@ -105,6 +109,25 @@ def phones(b,done,shot):
     t.locator(PILL).tap();title(t,'Your Account');press(t,'Sign out');t.locator(PILL,has_text='Sign in to save').wait_for();t.wait_for_timeout(1000);assert (get(t,R) or {}).get('shows',[{}])[0].get('runs') in (None,0) and saves()[uid][1][R]['shows'][0]['runs']==50;done('sign out inside a game')
     for x in (t,): assert not x.errors,x.errors
     b.close();print('phones passed')
+def stay(b,done,shot):
+    # Unticked, a visit lasts until the browser closes. Closing it is copied here by keeping the storage and dropping the visit cookie.
+    P='uav.learn.v1';A='uav.account.v1';S='uav.account.short'
+    def cookies(p): return [c['name'] for c in p.context.cookies() if c['name']=='uav_visit']
+    a=device(b,{P:['run-sound/pa-system']},page='learn/run-sound');a.wait_for_timeout(500);line=a.locator('#path-save');assert line.is_visible();shot(a,'path-guest');line.get_by_role('button').click();title(a,'Sign In to Save');a.get_by_label('Keep me signed in').uncheck();press(a,'Create an account');title(a,'Create an Account');assert not a.get_by_label('Keep me signed in').is_checked();shot(a,'create');sign(a,'shared@example.com');press(a,'Create account');title(a,'Your Account');press(a,'Done');assert not line.is_visible() and cookies(a) and get(a,S)==1
+    for _ in range(40):
+        if saves(): break
+        a.wait_for_timeout(250)
+    a.goto(ROOT+'/profile/');a.locator('#profile-who',has_text='signed in').wait_for();two=a.context.new_page();two.goto(ROOT+'/profile/');two.locator('#profile-who',has_text='signed in').wait_for();two.close();done('unticked: signed in for the whole visit, in every tab')
+    uid=[*saves()][0];a.wait_for_timeout(1500)
+    # Something new that wasn't saved yet gets saved on the way out
+    a.evaluate("k=>localStorage.setItem(k,JSON.stringify(['run-sound/pa-system','run-sound/feedback']))",P);a.context.clear_cookies();a.goto(ROOT+'/tools/');a.wait_for_function("()=>!localStorage['uav.account.short']");assert get(a,P) is None and get(a,A) is None and len(saves()[uid][1][P])==2;assert a.locator('header .door:not(.mine)').inner_text()=='Sign in'
+    a.goto(ROOT+'/profile/');a.wait_for_timeout(1500);assert 'saved on this device' in a.locator('#profile-who').inner_text() and len(saves()[uid][1][P])==2;done('closing the browser signs out, clears the device, and loses nothing')
+    # The same inside a full-window game, and the next person's own progress stays theirs
+    g=a.context.new_page();g.set_default_timeout(25000);g.goto(ROOT+'/mini-golf/');g.locator('.save-bar button').click();title(g,'Sign In to Save');g.get_by_label('Keep me signed in').uncheck();sign(g,'shared@example.com');press(g,'Sign in');title(g,'Your Account');status(g,'saved to your account');assert len(get(g,P))==2
+    g.goto('about:blank');a.close();g.context.clear_cookies();g.goto(ROOT+'/gaff-roll/play/');g.wait_for_function("()=>!localStorage['uav.account.short']");g.locator(PILL,has_text='Sign in to save').wait_for();assert get(g,P) is None and get(g,A) is None and len(saves()[uid][1][P])==2;done('the same inside a game')
+    # Ticked: closing the browser changes nothing
+    k=device(b);sign_in(k,'shared@example.com');status(k,'saved to your account');assert not cookies(k) and get(k,S) is None;k.context.clear_cookies();k.reload();status(k,'saved to your account');done('ticked: still signed in')
+    b.close();print('stay passed')
 def main(part):
     call(AUTH+'/emulator/v1/projects/understand-av/accounts','DELETE',token='owner');call('http://127.0.0.1:8085/emulator/v1/projects/understand-av/databases/(default)/documents','DELETE')
     with sync_playwright() as pw:
@@ -113,21 +136,19 @@ def main(part):
         if part=='games': return games(b,done,shot)
         if part=='phones': return phones(b,done,shot)
         if part=='profile': return profile(b,done,shot)
+        if part=='stay': return stay(b,done,shot)
         if part=='edges': return edges(b,done,shot)
-        # A guest: nothing is sent, and a child stays a guest until the tab closes.
+        # A guest: nothing is sent.
         p=device(b,{G:golf({'stage':3})});p.wait_for_timeout(500);google=lambda p:[u for u in p.seen if 'google' in u or 'firebase' in u]
         assert not google(p) and 'guest' in p.locator('.save-bar').inner_text();shot(p,'guest')
-        year=time.localtime().tm_year
-        age(p,year-10);title(p,'Keep Going as a Guest');shot(p,'young');press(p,'Back to the game');p.reload();p.locator('.save-bar button').click();title(p,'Keep Going as a Guest')
-        assert not google(p) and str(year-10) not in p.evaluate('JSON.stringify([localStorage,sessionStorage])');p.context.close()
-        p=device(b);age(p,1200);p.locator('.ac-say',has_text='Check the year').wait_for();p.context.close();done('guest and age check')
+        p.locator('.save-bar button').click();title(p,'Sign In to Save');assert p.get_by_label('Keep me signed in').is_checked() and 'ages 13 and up' in p.locator('.ac').inner_text() and not p.get_by_text('Born').count();p.context.close();done('guest, and straight to sign in')
         # A new account takes the progress already on the device.
         a=device(b,{G:golf({'stage':3,'lane':5},{'stage':3},{'strokes':50,'holes':18}),R:gaff(4,200,['x'])})
-        age(a,1990);title(a,'Create an Account');shot(a,'create');sign(a,'one@example.com');press(a,'Create account');title(a,'Your Account');shot(a,'home');press(a,'Back to the game');status(a,'saved to your account')
+        new(a);title(a,'Create an Account');shot(a,'create');sign(a,'one@example.com');press(a,'Create account');title(a,'Your Account');shot(a,'home');press(a,'Back to the game');status(a,'saved to your account')
         s=saves();assert len(s)==1;uid=[*s][0];assert s[uid][0]==1 and s[uid][1][G]['best']=={'stage':3,'lane':5} and s[uid][1][R]['shows'][0]['coins']==200;shot(a,'saved');done('create account and first save')
         # A second device with its own progress: wrong password first, then the best of both.
         c=device(b,{G:golf({'stage':2,'final':4},{'a':1,'b':2},{'strokes':44,'holes':18}),R:gaff(9,30,['y'])},page='gaff-roll')
-        age(c,1990);press(c,'I already have an account');sign(c,'one@example.com','wrong-pass-1');press(c,'Sign in');c.locator('.ac-say',has_text='password').wait_for();shot(c,'wrong')
+        c.locator('.save-bar button').click();title(c,'Sign In to Save');sign(c,'one@example.com','wrong-pass-1');press(c,'Sign in');c.locator('.ac-say',has_text='password').wait_for();shot(c,'wrong')
         c.locator('#ac-password').fill(PW);press(c,'Sign in');title(c,'Your Account');status(c,'saved to your account')
         g=get(c,G);assert g['best']=={'stage':2,'lane':5,'final':4} and g['bestRound']['strokes']==44 and len(g['round'])==2,g
         assert get(c,R)['shows'][0]['coins']==30 and sorted(get(c,R)['notes'])==['x','y'];assert saves()[uid][0]==2;done('second device keeps the best of both')
@@ -157,7 +178,7 @@ def main(part):
         assert commit(10,1)==200 and commit(10,5)==403 and commit(50000,2)==403 and commit(10,2)==200;done('rules keep saves private')
         # Reset, sign out, sign back in, delete.
         c.locator('.save-bar button').click();title(c,'Your Account');press(c,'Sign out');c.locator('.save-bar',has_text='guest').wait_for();assert get(c,G) is None and get(c,'uav.account.v1') is None
-        c.locator('.save-bar button').click();title(c,'Sign In to Save');shot(c,'signin');c.reload();c.locator('.save-bar button').click();press(c,'Create an account');title(c,'When Were You Born?');press(c,'Close');c.locator('.save-bar button').click();press(c,'Continue with Google');title(c,'When Were You Born?');press(c,'Close');c.locator('.save-bar button').click();press(c,'Forgot password?');c.get_by_label('Email',exact=True).fill('one@example.com');press(c,'Send the link');title(c,'Check Your Email')
+        c.locator('.save-bar button').click();title(c,'Sign In to Save');shot(c,'signin');c.reload();c.locator('.save-bar button').click();press(c,'Forgot password?');c.get_by_label('Email',exact=True).fill('one@example.com');press(c,'Send the link');title(c,'Check Your Email')
         assert any(x['requestType']=='PASSWORD_RESET' for x in call(AUTH+'/emulator/v1/projects/understand-av/oobCodes')[1]['oobCodes']);press(c,'Back to sign in');sign(c,'one@example.com');press(c,'Sign in');title(c,'Your Account');press(c,'Back to the game');status(c,'saved to your account');assert get(c,G)['best']['extra']==1;done('sign out, reset email, sign back in')
         a.locator('.save-bar button').click();press(a,'Delete my account');title(a,'Delete Your Account?');shot(a,'delete');a.locator('#ac-password').fill('nope-nope-1');press(a,'Delete my account');a.locator('.ac-say',has_text='password').wait_for();assert uid in saves()
         a.locator('#ac-password').fill(PW);press(a,'Delete my account');title(a,'Account Deleted');assert uid not in saves() and get(a,G)['best']['stage']==2;c.reload();c.locator('.save-bar',has_text='guest').wait_for();assert uid not in saves();done('delete account')

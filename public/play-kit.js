@@ -8,7 +8,7 @@ export const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Opera
 // Solved tools stay on this device. Nothing is written until a visitor solves one.
 export const crew={
  list(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?[...new Set(v.filter(x=>/^[a-z0-9-]{1,60}$/.test(x)))].slice(0,TOTAL):[]}catch{return []}},
- add(slug){const v=this.list();if(v.includes(slug))return false;v.push(slug);try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}dispatchEvent(new Event('uav-progress'));return true},
+ add(slug){const v=this.list();if(v.includes(slug))return false;v.push(slug);try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}dispatchEvent(new Event('uav-progress'));dispatchEvent(new CustomEvent('uav-done',{detail:'tool/'+slug}));return true},
  clear(){try{localStorage.removeItem(KEY)}catch{}dispatchEvent(new Event('uav-progress'))}
 }
 const saved=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}

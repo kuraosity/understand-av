@@ -143,12 +143,14 @@ export function mount(host,data){
  }
  const finish=()=>{
   state='end';play(false)
+  dispatchEvent(new CustomEvent('uav-done',{detail:'quiz/'+topic}))
   const record=best.get(topic),fresh=best.set(topic,first)&&record!==null,C=2*Math.PI*52
   const [head,line]=first===LENGTH?['Perfect Show','Ten out of ten on the first try.']:first>7?['Great Show','You’d be welcome on any crew.']:first>4?['Good Rehearsal','You know a lot already. Another round will bring new questions.']:['Good Start','You answered all ten in the end, and that’s how it sticks.']
   const guides=[...new Map(missed.map(x=>[x.slug,x.title]))].slice(0,4)
   card.innerHTML='<div class="end" tabindex="-1"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rail" cx="60" cy="60" r="52"/><circle class="fill" cx="60" cy="60" r="52" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/>'+(first===LENGTH?'<image href="/bear.svg" x="20" y="20" width="80" height="80"/>':'<text x="60" y="66">'+first+'/'+LENGTH+'</text><text x="60" y="82">first try</text>')+'</svg><h2>'+head+'</h2><p><span class="sr">'+first+' of '+LENGTH+' right on the first try. </span>'+line+(fresh?' That’s a new best for you.':'')+'</p><div class="facts"><div><b>'+top+'</b><span>Best streak</span></div><div><b>'+Math.max(first,record??0)+'/'+LENGTH+'</b><span>Your best</span></div></div><div class="again"><button type="button" class="main more">Play again</button><button type="button" class="other">Choose a topic</button><button type="button" class="send" aria-live="polite">Share your score</button></div>'+(guides.length?'<div class="read"><h3>Read Up on What You Missed</h3>'+guides.map(([s])=>'<a href="/guides/'+s+'/"></a>').join('')+'</div>':'')+'</div>'
   card.querySelectorAll('.read a').forEach((a,i)=>a.textContent=guides[i][1])
   $('.more').onclick=begin;$('.send').onclick=()=>share($('.send'),{url:'/quiz/'+(topic==='all'?'':'?topic='+topic),text:'I got '+first+' out of '+LENGTH+' on the '+(topic==='all'?'AV':name(topic))+' quiz. Can you beat that?'});$('.other').onclick=()=>start()
+  document.querySelector('#quiz-save')?.removeAttribute('hidden')
   $('.end').focus({preventScroll:true});view()
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('.fill').style.strokeDashoffset=C*(1-first/LENGTH)))
  }

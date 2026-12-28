@@ -73,3 +73,6 @@ main .learn-share{display:inline-flex;align-items:center;justify-content:center;
 @media print{.learn-go,quick-ask{display:none}}
 main :is(.learn-badge,.on-path,.path-words) small{font-weight:400}
 main :is(.curious,.learn-fine,.stop-play) a{color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:.18em}main .trail .curious small{font-size:15px;font-weight:400;color:var(--slate)}
+.badge-pop.offer{pointer-events:auto;padding-right:14px}.badge-pop.offer.off{pointer-events:none}
+.learn .path-cards+.save-free{margin-top:18px}.learn-top .save-free{grid-column:1/-1;order:3}.stop .save-free{margin-top:16px}#quiz-save{margin:18px auto 0;max-width:760px}
+@media(max-width:520px){.badge-pop.offer{gap:12px;padding:10px 12px;border-radius:26px}.badge-pop.offer svg{width:50px}.badge-pop.offer b{white-space:nowrap;font-size:17px}.badge-pop.offer small{font-size:14px}.badge-pop.offer button{padding:0 14px;font-size:15px}}

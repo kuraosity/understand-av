@@ -15,9 +15,12 @@ main .save-bar button:hover{background:var(--deep)}
 .ac .ac-text{margin-bottom:22px;color:var(--slate)}
 .ac-who{color:var(--ink);overflow-wrap:anywhere}
 .ac label{display:block;margin:0 0 6px;font-size:15px;font-weight:600}
-.ac :is(input,select){box-sizing:border-box;width:100%;min-height:50px;margin:0 0 16px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:var(--white);color:var(--ink);font:400 17px/1.2 Inter,Arial,sans-serif}
+.ac input:not([type=checkbox]){box-sizing:border-box;width:100%;min-height:50px;margin:0 0 16px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:var(--white);color:var(--ink);font:400 17px/1.2 Inter,Arial,sans-serif}
 .ac :is(button,input,select,a):focus-visible{outline:3px solid var(--signal);outline-offset:2px}
-.ac-two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.ac .ac-keep{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;padding:4px 0;font-weight:600;cursor:pointer}
+.ac-keep input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--signal)}
+.ac .ac-keep span{color:var(--ink)}
+.ac .ac-keep small{display:block;margin-top:1px;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--slate)}
 .ac button{font:600 16px/1.2 Inter,Arial,sans-serif;cursor:pointer}
 .ac button:disabled{opacity:.55;cursor:default}
 .ac .ac-main{width:100%;min-height:52px;border:0;border-radius:100px;background:var(--signal);color:var(--white);font-size:17px}
@@ -47,3 +50,41 @@ main .save-bar button:hover{background:var(--deep)}
 .ac-pill:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 @media(max-width:560px){.save-bar{padding:16px}main .save-bar button{width:100%}.ac{padding:26px 20px 22px}.ac h2{font-size:25px}}
 @media print{.save-bar{display:none}}
+.ac-way{display:grid;gap:12px;margin:18px 0 0;padding:16px;border-radius:14px;background:var(--mist);font-size:15px;line-height:1.45}.ac-way p{overflow-wrap:anywhere}.ac .ac-way button{min-height:44px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal)}
+/* A quiet line for guests where there is something worth keeping */
+.save-free{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;max-width:none;margin:0;padding:12px 14px 12px 20px;border-radius:16px;background:var(--mist)}
+main .save-free p{flex:1 1 220px;max-width:none;margin:0;font-size:16px;line-height:1.45;color:var(--slate)}.save-free b{color:var(--ink);font-weight:650}
+main .save-free button,.badge-pop button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:100px;background:var(--signal);color:var(--white);font:600 16px/1 Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+main .save-free button:hover,.badge-pop button:hover{background:var(--deep)}
+.save-free[hidden],html:not([data-account=""]) .save-free,html:not([data-account=""]) .badge-pop button{display:none}
+/* Invite others */
+.invite{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin:44px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:18px}
+main .invite h2{margin:0;font-size:21px;letter-spacing:-.025em}main .invite p{margin:3px 0 0;font-size:16px;line-height:1.45;color:var(--slate)}
+main button[data-invite],footer.site-foot .wrap button[data-invite]{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+main button[data-invite]:hover{background:var(--mist)}
+footer.site-foot .wrap button[data-invite]{margin-top:18px;border-color:var(--line);background:none;color:var(--white)}footer.site-foot .wrap button[data-invite]:hover{text-decoration:none!important;background:#ffffff21!important}
+footer.site-foot .wrap button[data-invite] span{color:inherit}
+[data-invite] svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html:not([data-account]) [data-invite]{display:none!important}
+@media(max-width:560px){main .save-free{padding:16px}main .save-free button,main button[data-invite]{width:100%}}
+@media print{.save-free,.invite{display:none}}
+/* The Edit Profile window */
+.me-box{width:min(560px,calc(100vw - 24px))}
+.me-top-row{display:flex;align-items:center;gap:18px;margin:0 0 20px}.me-top-row .ac-text{margin:0}.me-now svg{display:block;width:92px;height:92px}
+.ac.ac label i{font-style:normal;font-weight:400;color:var(--slate)}
+.ac fieldset{min-width:0;margin:6px 0 20px;padding:0;border:0}.ac legend{margin:0 0 10px;padding:0;font-size:15px;font-weight:600}
+.me-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.me-gold{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.ac .me-pick{position:relative;display:block;margin:0;cursor:pointer;text-align:center}.me-pick span{display:block;max-width:80px;margin:0 auto;border-radius:50%}.me-pick svg{display:block;width:100%;height:auto}
+.ac .me-grid input[type=radio],.ac .me-colors input[type=radio]{position:absolute;z-index:1;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.me-pick input:checked+span,.me-colors input:checked+span{outline:4px solid var(--signal);outline-offset:3px}
+.me-pick input:focus-visible+span,.me-colors input:focus-visible+span{box-shadow:0 0 0 3px var(--white),0 0 0 10px var(--beam)}
+.ac a.me-shut{color:var(--signal);text-decoration:none}.me-shut span{opacity:.6;filter:grayscale(.35)}.ac .me-earn{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--slate)}.ac .me-shut small{display:block;margin-top:7px;font-size:14px;font-weight:600;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--signal);text-decoration:underline;text-underline-offset:3px}
+.me-colors{display:flex;gap:16px;padding:4px}.ac .me-colors label{position:relative;width:44px;height:44px;margin:0}.me-colors span{display:block;width:44px;height:44px;border-radius:50%}
+@media(hover:hover){.me-pick:hover span{scale:1.06}.me-shut:hover span{opacity:.75}}
+@media(max-width:560px){.me-grid:not(.me-gold){grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.me-now svg{width:76px;height:76px}}
+/* The picture in the header and the phone menu */
+.door-pic{flex:none;display:block;width:30px;height:30px;margin:0 9px 0 -7px;border-radius:50%;background:var(--mist)}.door-pic svg{display:block;width:30px;height:30px}
+/* A new picture, with the badge */
+.prize{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px}.prize[hidden]{display:none}.prize svg{display:block;width:64px;height:64px}
+main .prize p{flex:1 1 150px;margin:0}main .prize b{display:block;font-size:18px;letter-spacing:-.02em;color:var(--ink)}main .prize small{display:block;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--slate)}
+main .prize :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}main .prize :is(button,a)[hidden]{display:none}main .prize :is(button,a):hover{background:var(--mist)}

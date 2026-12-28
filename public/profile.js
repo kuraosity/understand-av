@@ -2,6 +2,8 @@
 import {keep,pathNext,upNext} from './keep.js'
 import {crew,career,TOTAL} from './play-kit.js'
 import {emblem} from './rank-art.js'
+import {standing} from './learn.js'
+import {edit,me,picture} from './me.js'
 const $=s=>document.querySelector(s),data=JSON.parse($('#profile-data').textContent),guides=new Map(data.guides.map(g=>[g.slug,g])),paths=JSON.parse($('#learn-data').textContent).paths
 const read=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:{}}catch{return {}}}
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
@@ -24,9 +26,18 @@ function rank(){
  bar.setAttribute('aria-label',r.next?full+' of '+total+' blocks filled':'All blocks filled')
  bar.replaceChildren(...Array.from({length:total},(_,i)=>{const b=el('i',i<full?'on':'');b.style.setProperty('--i',i);return b}))
 }
+// Their picture and name
+let shown
+function hello(){
+ const v=me.get(),now=JSON.stringify(v);if(now===shown)return
+ shown=now;$('#me-pic').innerHTML=picture();$('#me-name-top').textContent=v.n?v.n+'’s Profile':'My Profile'
+}
+const change=b=>edit(b,paths.map(p=>({slug:p.slug,badge:p.badge,earned:standing(p).earned})))
+$('#me-edit').addEventListener('click',()=>change($('#me-edit')));$('#me-pic').addEventListener('click',()=>change($('#me-edit')))
+addEventListener('uav-me',hello)
 let opened=false
 function paint(){
- rank()
+ rank();hello()
  const later=keep.list('s').map(s=>guides.get(s)).filter(Boolean),done=new Set(keep.list('d').filter(s=>guides.has(s)))
  // Up next: one guide, always the same one the homepage suggests
  const up=$('#up-next'),next=upNext(data.guides),g=next?.all?null:next||{...guides.get('what-is-av'),why:'New to AV? Start here'}
@@ -67,9 +78,9 @@ $('#later-list').addEventListener('click',e=>{
 // account.js says who is signed in, and whether the last save worked.
 const who=()=>{
  const on=document.documentElement.dataset.account,b=$('#profile-door')
- $('#profile-who').textContent=on==='bad'?'We couldn’t save just now. We’ll keep trying.':on?'You’re signed in. Your progress is saved to your account.':'Everything here is saved on this device. Sign in to have it on your other devices too.'
+ $('#profile-who').textContent=on==='bad'?'We couldn’t save just now. We’ll keep trying.':on?'You’re signed in. Your progress is saved to your account.':'Everything here is saved on this device. Sign in free to keep your badges and progress on every device.'
  b.textContent=on?'Account settings':'Sign in';b.hidden=false
 }
 $('#profile-door').addEventListener('click',()=>dispatchEvent(new CustomEvent('uav-account-open',{detail:$('#profile-door')})))
-paint();who();$('#profile').hidden=false;if(location.hash==='#rank')$('#rank').scrollIntoView()
+paint();who();$('#profile').hidden=false;$('#me-head').classList.add('on');if(location.hash==='#rank')$('#rank').scrollIntoView()
 for(const e of ['pageshow','storage','uav-account-changed'])addEventListener(e,()=>{paint();who()})

@@ -379,3 +379,11 @@ function addWorkshopView(box,fields,out){
  document.addEventListener('click',e=>{const a=e.target.closest?.('a[href*="#"]');if(a&&a.pathname===location.pathname&&a.hash===location.hash)show(a.hash,true)})
  show(location.hash,true)
 }
+// Invite others: a phone opens its share menu, and a computer copies the link.
+{
+ let ready;const get=()=>ready||=import('/share.js')
+ for(const b of document.querySelectorAll('[data-invite]')){
+  for(const e of ['pointerenter','focus','touchstart'])b.addEventListener(e,()=>get().catch(()=>{ready=null}),{once:true,passive:true})
+  b.addEventListener('click',()=>get().then(m=>m.share(b,{url:b.dataset.invite,text:'Learn how live events work with free games and guides.'})).catch(()=>{ready=null}))
+ }
+}

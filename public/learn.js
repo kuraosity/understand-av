@@ -7,7 +7,7 @@ const KEY='uav.learn.v1',ok=/^[a-z0-9-]{1,40}\/[a-z0-9-]{1,60}$/
 export const learn={
  list(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?[...new Set(v.filter(x=>typeof x==='string'&&ok.test(x)))]:[]}catch{return []}},
  has(id){return this.list().includes(id)},
- add(id){const v=this.list();if(v.includes(id))return;v.push(id);try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}dispatchEvent(new Event('uav-progress'))}
+ add(id){const v=this.list();if(v.includes(id))return;v.push(id);try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}dispatchEvent(new Event('uav-progress'));dispatchEvent(new CustomEvent('uav-done',{detail:'step/'+id}))}
 }
 // One path at a glance
 export function standing(p){
@@ -60,6 +60,16 @@ const PLAY={'microphone-choice':'rounds','how-to-use-a-microphone':'mic',feedbac
 function path(p){
  const items=$$('.trail .stop'),bar=$('.learn-now'),go=$('.learn-go'),last=items.length-1
  const goTo=i=>{const el=items[i],trail=el.parentElement;trail.classList.add('jump');setTimeout(()=>trail.classList.remove('jump'),600);for(const x of items)$('details',x).open=x===el;requestAnimationFrame(()=>{el.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});$('summary',el).focus({preventScroll:true})})}
+ // Each badge opens a picture for their profile
+ let had
+ const prize=on=>{
+  const spot=$('#badge-pic');if(!on||had)return;had=true
+  import('./me.js').then(async({me})=>{
+   const {avatars,avatar}=await import('./avatars.js'),a=avatars.find(x=>x.earn===p.slug);if(!a||me.get().a===a.id)return
+   $('span',spot).innerHTML=avatar(a.id,'night');$('small',spot).textContent=a.name;spot.hidden=false
+   $('button',spot).onclick=()=>{if(!me.set({a:a.id,c:'night'}))return;$('b',spot).textContent='That’s your picture now';$('button',spot).hidden=true;$('a',spot).hidden=false;$('a',spot).focus({preventScroll:true})}
+  }).catch(()=>{had=false})
+ }
  const paint=()=>{
   const s=standing(p),next=s.steps.indexOf(false),at=next<0?last:next
   s.steps.forEach((on,i)=>{items[i].classList.toggle('done',on);items[i].classList.toggle('now',i===at)})
@@ -68,17 +78,23 @@ function path(p){
   $('span',bar).textContent=s.earned?'You finished the whole path.':next<0?'One challenge left.':s.n?s.n+' of '+p.steps.length+' steps done':'About two minutes a step'
   go.textContent=s.earned?'Play '+p.final+' again':next<0?'Play '+p.final:s.started?'Continue':'Start playing';go.dataset.at=at;go.href='#'+items[at].id
   const b=$('.learn-badge');b.classList.toggle('earned',s.earned);fill(b,s);$('.learn-share').hidden=!s.earned;$('small',b).textContent=s.earned?'Badge earned':s.final?'Finish every step to earn it':s.n?s.n+' of '+p.steps.length+' pieces filled':'Each step fills in a piece'
+  $('#badge-save').hidden=!s.earned;prize(s.earned)
+  $('#path-save').hidden=s.earned
   return s
  }
  // The step scrolls on to the next one, so the badge comes to the reader for a moment with its new piece.
- let pop,gone
+ let pop,gone,told=false
  const reveal=(i,was)=>{
   const s=standing(p),r=career();clearTimeout(gone);pop?.remove()
   pop=document.createElement('div');pop.className='badge-pop off';pop.setAttribute('role','status');pop.innerHTML='<span></span><span><b></b><small></small></span>'
   pop.firstChild.append($('.learn-badge svg').cloneNode(true));fill(pop,s);$$('.rim',pop)[i]?.classList.add('new')
   if(r.at>was){const up=document.createElement('span');up.className='new-rank';up.innerHTML=emblem(r.at);pop.append(up)}
+  // A guest hears once per visit that this is saved here only.
+  const guest=!document.documentElement.dataset.account&&!told;told=true
+  if(guest){const b=document.createElement('button');b.type='button';b.textContent='Save it free';b.setAttribute('aria-haspopup','dialog');b.onclick=()=>dispatchEvent(new CustomEvent('uav-account-open',{detail:$('summary',items[+go.dataset.at])}));pop.append(b);pop.classList.add('offer')}
   document.body.append(pop);requestAnimationFrame(()=>{pop.classList.remove('off');$('b',pop).textContent=r.at>was?'New rank: '+r.name:s.n+' of '+p.steps.length+' pieces';$('small',pop).textContent=s.earned?'Your '+p.badge+' badge is complete':s.n===p.steps.length?'One challenge left':p.badge+' badge'})
-  gone=setTimeout(()=>{const x=pop;x.classList.add('off');setTimeout(()=>x.remove(),400)},3200)
+  const leave=()=>{const x=pop;if(x.matches(':hover,:focus-within'))return void(gone=setTimeout(leave,1500));x.classList.add('off');setTimeout(()=>x.remove(),400)}
+  gone=setTimeout(leave,guest?7000:3200)
  }
  // One game at a time. It loads when its step opens, and closes when another step takes over.
  let live=-1

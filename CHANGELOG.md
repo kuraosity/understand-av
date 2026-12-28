@@ -1,3 +1,17 @@
+# 2.11.0 | Release 29 | Code Batch 16A | December 27, 2026
+
+The site now keeps its own count of visits, separate from Google Analytics. It uses no cookies, saves nothing on the visitor’s device, and keeps only daily totals: pages opened, phone or computer, the kind of place visits came from, and tools, quizzes, guides, path steps, games, and downloads. Declining analytics or using Global Privacy Control turns it off. The privacy page, cookie page, and analytics notice explain it. The admin page can show the totals.
+
+Signing in is faster. The birthday question is gone, and the first screen is Continue with Google or email. Keep me signed in is ticked by default. Unticked, the visit ends when the browser closes: the next page signs out and clears that person’s progress from the device, after saving it to their account.
+
+Google blocks its sign-in inside apps such as Instagram and TikTok. There, the window puts email first and offers a link to open in a browser.
+
+Guests see a short sign-in line where there is something to keep: on the learning paths, after a first step, when a badge is earned, and after a quiz. Nobody has to sign in to play or earn a badge.
+
+Edit Profile, on My Profile: pick one of 13 characters, one of five backgrounds, and an optional name. Three more characters open with the learning path badges. Only that person sees it. It works as a guest and follows an account to every device.
+
+Invite others, in the footer, on Learning Paths, and on My Profile, opens a phone’s share menu or copies the link on a computer. The top menu and the phone menu now have Learn.
+
 # 2.10.0 | Release 28 | Code Batch 15A | December 27, 2026
 
 My Profile, at /profile/: guides saved for later, finished guides by topic, best quiz scores, solved tools, and progress in both games. It works as a guest and stays on the device. For people who sign in, all of it is now saved to their account along with their game progress, so it follows them to other devices. The Firebase rules stay the same. The page is kept out of search engines and the sitemap, and shows no ads.

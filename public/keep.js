@@ -15,7 +15,8 @@ export const keep={
   if(what==='d'&&on&&x.s>0)x.s=-now
   v[slug]=x
   try{localStorage.setItem(KEY,JSON.stringify(v))}catch{return false}
-  dispatchEvent(new Event('uav-progress'));return true
+  dispatchEvent(new Event('uav-progress'));if(what==='d'&&on)dispatchEvent(new CustomEvent('uav-done',{detail:'guide/'+slug}))
+  return true
  }
 }
 
