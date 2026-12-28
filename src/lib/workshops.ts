@@ -180,6 +180,9 @@ export const workshops:Record<string,[string,string,string]>={
  "types-of-stage-lights": ["Pick the light", "Play", "how-to-focus-stage-lights"],
  "how-to-focus-stage-lights": ["Focus the spotlight", "Practice", "small-stage-lighting"],
  "small-stage-lighting": ["Hang six lights", "Play", "follow-spot"],
+ "connect-laptop-to-projector": ["Get the slides up", "Practice", "no-signal"],
+ "projector-setup": ["Line up the projector", "Practice", "led-vs-projection"],
+ "sound-check": ["Check the lines", "Play", "how-to-mix-sound"],
  "follow-spot": ["Run the follow spot", "Play", "show-calling"]
 }
 export const tools = Object.fromEntries(Object.entries(workshops).map(([slug,[label]])=>[slug,label]))
@@ -233,5 +236,8 @@ export const questions:Record<string,string>={
  "types-of-stage-lights": "Which light is made for this job?",
  "how-to-focus-stage-lights": "Can you keep the light off the screen?",
  "small-stage-lighting": "Where would you hang six lights?",
+ "connect-laptop-to-projector": "Can you get the slides on the big screen?",
+ "projector-setup": "Can you make the picture straight and sharp?",
+ "sound-check": "Which microphone needs fixing?",
  "follow-spot": "Can you keep him in the light?",
 }

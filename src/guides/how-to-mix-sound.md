@@ -43,7 +43,7 @@ Do this with the person who will speak, or with someone at the same volume.
 
 Then leave the gain alone. Yamaha’s [tips for volunteer mixers](https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/10-Essential-Tips-for-Volunteer-Audio-Mixers.pdf) say the same: once the gain is set, use the fader to mix.
 
-Do one microphone at a time, with the others muted. If you open them all at once, you can’t tell which one has the problem.
+Do one microphone at a time, with the others muted. [How to Run a Sound Check](/guides/sound-check/) puts the whole routine in order. If you open them all at once, you can’t tell which one has the problem.
 
 ## Clean Up the Voice
 

@@ -15,6 +15,7 @@ audio:[
 ['What Causes Microphone Feedback?','A microphone picks up its own sound from a loudspeaker, and the loop builds into a squeal. Moving the microphone closer to the mouth and farther from the speaker usually helps first. <a href="/guides/feedback/">Work through the likely causes</a>.'],
 ['How Many Speakers Does a Room Need?','Count seats, not watts. Each speaker covers an angle, and people outside it hear less detail. Wide or deep rooms often need more than one position. <a href="/guides/pa-system/">Check a layout in 3D</a>.'],
 ['How Do You Mix Sound for a Speech?','Set the gain once, then use the fader. Keep only the person who is talking open, and mute the rest. <a href="/guides/how-to-mix-sound/">Follow the simple plan</a>.'],
+['What Do You Check in a Sound Check?','First that each microphone reaches the right channel, then the levels, then how it all sounds from the back row. <a href="/guides/sound-check/">See the order</a>.'],
 ['Why Does a Wireless Microphone Cut Out?','Usually something blocks the path to the receiver, another signal is on the channel, or the battery is low. <a href="/guides/wireless-microphones/">Find out which one it is</a>.'],
 ['How Do You Connect a Laptop to a Mixer?','A stereo DI box or a USB audio interface is the usual route. A DI box converts the headphone output to a balanced signal that suits a long cable run. <a href="/guides/di-box/">Find out when you need a DI box</a>.']],
 video:[
@@ -22,10 +23,12 @@ video:[
 ['What Does a Video Switcher Do?','It takes in cameras and computers and sends one picture to the screen. <a href="/guides/video-switchers/">Try running one yourself</a>.'],
 ['Should You Use an LED Wall or a Projector?','LED walls stay bright in a room with the lights up. A projector needs a darker room and a clear path to the screen. <a href="/guides/led-vs-projection/">Compare both for your event</a>.'],
 ['How Big Should the Screen Be?','Work back from the last row. The farther people sit, the taller the image must be for them to read it, and the ceiling sets the limit. <a href="/guides/projection-screen-size/">See how big you can go</a>.'],
+['How Far Should a Projector Be from the Screen?','Multiply the width of the picture by the projector’s throw ratio. A 10-foot picture at 1.5 needs 15 feet. <a href="/guides/projector-setup/">Line one up yourself</a>.'],
 ['What Pixel Pitch Do You Need?','Pixel pitch is the distance between the centers of neighboring pixels. The closer your front row sits, the smaller the pitch should be. <a href="/guides/led-pixel-pitch/">See how pitch and resolution relate</a>.'],
 ['Why Do Slides Show Black Bars?','The slides and the screen have different shapes. A 4:3 deck on a 16:9 screen leaves empty space on both sides unless you redesign it. <a href="/guides/slide-size/">Fix slide size before the event</a>.']],
 fundamentals:[
 ['What Does AV Mean?','AV stands for audiovisual. At an event it covers the sound, screens, lighting, and cameras, and often the crew who run them. <a href="/guides/what-is-av/">Start with a simple presentation</a>.'],
+['How Do You Connect a Laptop to a TV or Projector?','Use an HDMI cable, with an adapter if the laptop has only USB-C sockets. Then choose the right input on the screen. <a href="/guides/connect-laptop-to-projector/">Follow the steps for Windows and Mac</a>.'],
 ['What Is Signal Flow?','It’s the path a signal takes from its source to the audience, such as microphone, mixer, amplifier, and loudspeaker. If something fails, you follow the path and test each step. <a href="/guides/signal-flow/">Draw your own diagram</a>.'],
 ['When Do You Need SDI Instead of HDMI?','HDMI suits short runs between a laptop and a nearby display. SDI uses a locking connector and handles longer cable runs, so crews often use it for cameras. <a href="/guides/hdmi-vs-sdi/">Compare the two</a>.'],
 ['What Do All the AV Terms Mean?','Crews use a lot of shorthand on site. <a href="/guides/av-glossary/">The glossary explains common terms in plain language</a>.']],

@@ -76,7 +76,7 @@ def run(b,path,phone):
         elif u!='/learn/'+path+'/': assert 'Gold earned' in p.locator('[data-path-card="%s"]'%path).inner_text(),u
         else: assert p.locator('.stop.done').count()==7
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),u
-    if phone: p.locator('header .menu>summary').click();assert p.locator('.menu-pages a[href="/profile/"]').is_visible()
+    if phone: p.locator('header .menu>summary').click();assert p.locator('.menu-me').is_visible()
     else: assert p.locator('header .door.mine').is_visible()
     p.goto(U+'/profile/');p.locator('.rank-bar i').first.wait_for();assert p.locator('#rank-name').inner_text()=='Stagehand' and p.locator('.rank-bar i.on').count()==3,'seven steps, and games played on the way count once'
     p.goto(U+'/tools/');assert 'Stagehand' in p.locator('#crew-pass').inner_text()

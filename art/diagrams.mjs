@@ -134,3 +134,36 @@ const tick=(x,y,ok)=>c(x,y,24,ok?S:A)+line(ok?`M${x-10} ${y}L${x-2} ${y+9}L${x+1
  const w=270,h=240,f=r(0,196,w,44,D),truss=line('M20 34H250M20 54H250M20 34L40 54L60 34L80 54L100 34L120 54L140 34L160 54L180 34L200 54L220 34L240 54',E,4),L=[70,135,200].map(x=>r(x-11,58,22,28,P,5)+r(x-13,84,26,6,O,2)).join(''),st=r(40,168,190,30,G,4),sc=r(88,98,94,58,W,3)+r(93,103,84,48,S,2)+line('M135 156V168',E,5),sp=r(28,120,28,48,E,4)+c(42,150,9,K)+r(214,120,28,48,E,4)+c(228,150,9,K),cb=line('M42 168C42 216 120 214 134 214H262',Y,6),ch=[60,110,160,210].map(x=>r(x-15,204,30,22,B,5)).join('')
  out('build-order',1200,340,[['1. Hang',f+truss+L],['2. Stage and gear',f+truss+L+st+sc+sp],['3. Cables',f+truss+L+st+sc+sp+cb],['4. Chairs',f+truss+L+st+sc+sp+cb+ch]].map(([n,s],i)=>cell(24+i*294,24,w,h,s,n)).join(''),four(312))
 }
+// The four ways a laptop can use a second screen
+{
+ const w=270,h=270,slide=(x,y,k)=>`<svg x="${x}" y="${y}" width="${k}" height="${k*.6}" viewBox="0 0 200 120">${r(0,0,200,120,W)}${r(0,0,200,36,S)}${line('M24 60H136M24 86H164',E,10)}</svg>`,notes=(x,y,k)=>`<svg x="${x}" y="${y}" width="${k}" height="${k*.6}" viewBox="0 0 200 120">${r(0,0,200,120,G)}${line('M20 30H170M20 58H150M20 86H164',O,11)}</svg>`,dark=(x,y,k)=>r(x,y,k,k*.6,'#1b2b4d')
+ const pair=(l,b)=>r(66,22,138,88,E,6)+b(72,28,126)+r(126,110,18,14,E)+r(96,122,78,8,E,4)+r(80,160,110,72,E,6)+l(85,165,100)+p('M66 232H204L216 246H54Z',P)
+ const cells=[['PC screen only',pair(slide,dark)],['Duplicate',pair(slide,slide)],['Extend',pair(notes,slide)],['Second screen only',pair(dark,slide)]]
+ out('display-modes',1200,400,cells.map(([n,s],i)=>cell(24+i*294,36,w,h,s,'').concat(t(24+i*294+w/2,352,n,28))).join(''),four(372))
+}
+// How far back a projector goes, from above
+{
+ const y=214,x0=190,x1=920
+ const body=r(x0-18,y-130,18,260,S,4)+p(`M${x1} ${y-16}L${x0} ${y-126}V${y+126}L${x1} ${y+16}Z`,Y,'opacity=".6"')+r(x1,y-42,96,84,G,14)+c(x1+4,y,17,K)+c(x1+4,y,8,W)+line(`M${x0-52} ${y-124}V${y+124}M${x0-66} ${y-124}h28M${x0-66} ${y+124}h28`,K,5)+line(`M${x0} 382H${x1}M${x0} 368v28M${x1} 368v28`,K,5)
+ file('throw-rule',1200,430,body+t(70,y-8,'10 ft',32)+t(70,y+26,'wide',26,G)+r(430,y-44,270,88,W,44)+t(565,y+11,'10 × 1.5 = 15',34,S)+r(490,360,170,44,F)+t(575,393,'15 ft',34)+t(x1+50,y-62,'Projector',28))
+ const s=(x,yy,q,z,f)=>t(x,yy,q,z,f)
+ file('throw-rule-phone',600,560,r(110,46,380,18,S,4)+p('M284 400L114 64H486L316 400Z',Y,'opacity=".6"')+r(258,400,84,92,G,14)+c(300,404,17,K)+c(300,404,8,W)+line('M112 26H488M112 14v24M488 14v24',K,5)+r(228,8,144,38,F)+s(300,38,'10 ft wide',28)+line('M548 64V400M534 64h28M534 400h28',K,5)+r(176,150,248,80,W,40)+s(300,201,'10 × 1.5 = 15',32,S)+r(502,206,92,44,F)+s(548,239,'15 ft',30)+s(300,532,'Projector',30))
+}
+// Why a picture comes out slanted
+{
+ const w=364,h=300,sc=r(62,40,240,150,'#1b2b4d')+r(62,40,240,150,'none',0,`stroke="${E}" stroke-width="5"`),pr=(x,k='')=>at(x,262,r(-34,-20,68,34,P,8)+r(-13,-28,26,10,E,4),k),pic=d=>p(d,W)
+ const cells=[['Straight on',sc+pic('M62 40H302V190H62Z')+r(62,40,240,36,S)+pr(182)],
+  ['Tilted up',sc+pic('M34 22H330L300 190H64Z')+p('M34 22H330L323 60H41Z',S)+pr(182,'')+line('M236 268V236M224 246l12 -12l12 12',O,6)],
+  ['Off to the left',sc+pic('M66 56L312 22V208L66 174Z')+p('M66 56L312 22V66L66 86Z',S)+pr(76,'rotate(16)')+line('M126 262H172M160 250l12 12l-12 12',O,6)]]
+ out('keystone-shapes',1200,392,cells.map(([n,s],i)=>cell(27+i*391,24,w,h,s,n)).join(''),three(374))
+}
+// The four parts of a sound check, in order
+{
+ const w=270,h=270,mic=(x,y,a)=>at(x,y,r(-9,-4,18,62,E,7)+c(0,-14,20,P),`rotate(${a})`)
+ const mt=(x,k,n=0)=>r(x,54,34,150,'#22345c',6)+(k?r(x+5,200-k,24,k,'#3cd296',3)+(n?r(x+5,200-k-n,24,n,O,3):''):'')
+ const cells=[['1. Lines',mic(62,84,-28)+line('M80 138C96 226 150 224 160 206',B,7)+[142,184,226].map((x,i)=>mt(x-12,i===0?84:0)).join('')],
+  ['2. Levels',mt(64,98,26)+mt(118,84,18)+mt(172,104,30)+line('M52 76H218',Y,5,'stroke-dasharray="4 12"')],
+  ['3. Stage',bear(20,70,150)+r(0,222,w,48,D)+p('M176 222L262 222L262 172L214 160Z',G)+c(222,196,15,K)+line('M170 178Q156 164 158 144M152 194Q130 172 134 138',O,6)],
+  ['4. Room',r(0,222,w,48,D)+r(24,66,40,92,G,7)+c(44,128,13,K)+c(44,92,7,K)+r(39,158,10,64,E)+line('M84 86Q100 112 84 138M108 70Q134 112 108 154M132 54Q168 112 132 170',O,6)+[166,222].map(x=>r(x,150,14,72,P,6)+r(x,182,40,12,P,5)+r(x+28,190,9,32,P,3)).join('')]]
+ out('check-order',1200,400,cells.map(([n,s],i)=>cell(24+i*294,36,w,h,s,'').concat(t(24+i*294+w/2,352,n,30))).join(''),four(372))
+}

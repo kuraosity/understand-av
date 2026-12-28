@@ -1,10 +1,12 @@
 // My Profile: everything a reader saved or finished, from this device. account.js brings in the rest when they sign in.
 import {keep,pathNext,upNext} from './keep.js'
-import {crew,career,TOTAL} from './play-kit.js'
+import {career} from './play-kit.js'
 import {emblem} from './rank-art.js'
 import {standing} from './learn.js'
 import {LEVELS,medalHint,medalLevel,paintMedal,pathHint,pathLevel} from './levels.js'
 import {edit,me,picture} from './me.js'
+import {totals} from './totals.js'
+import {paintGames} from './game-stats.js'
 const $=s=>document.querySelector(s),data=JSON.parse($('#profile-data').textContent),guides=new Map(data.guides.map(g=>[g.slug,g])),paths=JSON.parse($('#learn-data').textContent).paths
 const read=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:{}}catch{return {}}}
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
@@ -61,14 +63,13 @@ function paint(){
  const shown=allLater||later.length<6?later:later.slice(0,4)
  $('#later-list').replaceChildren(...shown.map(row));$('#later-none').hidden=later.length>0;$('#later-all').hidden=shown.length===later.length;$('#later-all').textContent='Show all '+later.length;$('#me-next').classList.toggle('solo',!later.length)
  // Topics, each with its guides in order
- const best=read('uav.quiz.v1');let won=0
+ const best=read('uav.quiz.v1')
  $('#read-count').textContent=(done.size?many(done.size,'guide')+' finished out of '+data.guides.length+'. ':'')+'Choose a topic to see its guides.'
  for(const card of document.querySelectorAll('[data-topic-card]')){
   const key=card.dataset.topicCard,rows=[...card.querySelectorAll('[data-slug]')],n=rows.filter(r=>done.has(r.dataset.slug)).length,score=best[key],took=Number.isInteger(score)
   // The medal: one piece of its ring for each guide, and one for the quiz
   const got=n+(took?1:0),need=rows.length+1,spot=$('[data-medal="'+key+'"]'),level=medalLevel(n,rows.length,score)
   paintMedal(spot.querySelector('.medal'),got,need,level)
-  if(level)won++
   badge(spot,level,medalHint(n,rows.length,score))
   card.querySelector('.me-bar i').style.width=100*got/need+'%'
   card.querySelector('summary small').textContent=(level?LEVELS[level]+' medal · ':'')+(n?n+' of '+rows.length+' finished':rows.length+' guides')+(took?' · Quiz '+score+' of 10':n===rows.length?' · Take the quiz for Silver':'')
@@ -77,18 +78,13 @@ function paint(){
  }
  // Learning path badges, one piece of the rim for each step
  for(const p of paths){
-  const x=standing(p),spot=$('[data-badge="'+p.slug+'"]'),level=pathLevel(x),art=spot.querySelector('svg');if(level)won++
+  const x=standing(p),spot=$('[data-badge="'+p.slug+'"]'),level=pathLevel(x),art=spot.querySelector('svg')
   spot.querySelectorAll('.rim').forEach((q,i)=>q.classList.toggle('on',x.steps[i]));spot.querySelector('.face').classList.toggle('on',x.final);art.dataset.level=level;art.classList.toggle('lit',level>0);badge(spot,level,pathHint(x))
  }
  // Tools and games, once there's something to show
- const solved=crew.list().length,scores=Object.values(best).filter(Number.isInteger),top=Math.max(0,...scores)
- stat('guides',done.size,data.guides.length);stat('tools',solved,TOTAL);stat('badges',won,paths.length+document.querySelectorAll('[data-medal]').length);stat('quiz',top,10,scores.length?'of 10':'not tried yet')
- const holes=['patch-bay','dry-run','white-balance','wavelength'].reduce((n,id)=>n+Object.keys(read('av-golf:'+id).best||{}).length,0)
- $('#golf-count').textContent=holes?many(holes,'hole')+' of 72 finished':'Not played yet'
- const far=Math.round(Math.max(0,...[].concat(read('uav.gaff.v1').shows||[]).map(s=>+s?.best||0)))
- const rug=read('uav.rugroll.v1')
- $('#rug-count').textContent=rug.n?many(+rug.wins||0,'win')+' in '+many(+rug.n,'round'):'Not played yet'
- $('#gaff-count').textContent=far?'Best roll: '+far.toLocaleString('en-US')+' ft':'Not played yet'
+ const t=totals({topics:[...document.querySelectorAll('[data-topic-card]')].map(c=>({key:c.dataset.topicCard,guides:[...c.querySelectorAll('[data-slug]')].map(r=>r.dataset.slug)})),paths})
+ stat('guides',t.guides,t.allGuides);stat('tools',t.tools,t.allTools);stat('badges',t.badges,t.allBadges);stat('quiz',t.quiz,10,t.tried?'of 10':'not tried yet')
+ paintGames()
  // Someone brand new gets three first wins in place of a row of zeros
  const fresh=!career().n;$('#first').hidden=!fresh;$('#stats').hidden=fresh;$('#me-next').hidden=fresh&&!later.length
 }
@@ -107,5 +103,5 @@ $('#later-all').addEventListener('click',()=>{allLater=true;paint();$('#later-li
 // A medal opens its topic
 $('#badges').addEventListener('click',e=>{const a=e.target.closest('[data-medal]');if(a)$('#topic-'+a.dataset.medal).open=true})
 $('#profile-door').addEventListener('click',()=>dispatchEvent(new CustomEvent('uav-account-open',{detail:$('#profile-door')})))
-paint();who();$('#profile').hidden=false;$('#me-head').classList.add('on');if(location.hash==='#rank')$('#rank').scrollIntoView()
+paint();who();$('#profile').hidden=false;$('#me-head').classList.add('on');if(['#rank','#games'].includes(location.hash))$(location.hash).scrollIntoView()
 for(const e of ['pageshow','storage','uav-account-changed'])addEventListener(e,()=>{paint();who()})

@@ -1,3 +1,21 @@
+# 2.13.0 | Release 31 | Code Batch 18A | December 28, 2026
+
+“Explained” on the homepage is lit by the stage. Two soft beams cross the word, in the color picked on the desk. It adds no new files, stops with the pause button, and stays a still gradient for people who ask for less motion.
+
+The homepage links to each guide only once.
+
+Clicking your picture or My Profile in the header opens a small panel with your picture, name, rank, numbers, and shortcuts.
+
+Games has its own page and its own place in the header, where Quiz was. The quiz is still on the Learn and Tools pages and in the menu and footer. Mini Golf, Gaff Roll, and Rug Roll are together, with short answers to common questions.
+
+My Profile has a My Games section with numbers for all three games, and a table by course, show, or mode.
+
+The homepage shows a weekly challenge that changes by itself every Monday. The list has 26 weeks and then starts again.
+
+Every page and game says who made it. A Credits page and licenses.txt list the tools and fonts used, and the Terms page explains what visitors may do with the site’s work.
+
+Three new guides, each with its own cover, drawing, game, and quiz questions: How to Connect a Laptop to a Projector or TV, How to Set Up a Projector, and How to Run a Sound Check. LED Walls vs. Projection is half as long and starts with your room. The glossary has three new terms: Lens shift, Mirror and extend, and Talkback.
+
 # 2.12.0 | Release 30 | Code Batch 17A | December 28, 2026
 
 My Profile has a new design. A card at the top shows the picture, name, and rank. Below it are four numbers (guides, tools, badges, and best quiz score), what to do next beside Read Later, one badge case for every badge, the topics as cards, and all three games. Someone new sees three easy first wins in place of the numbers.

@@ -92,7 +92,7 @@ Turning down the master can’t fix a rough voice. It only makes the rough sound
 
 ## A Quick Sound Check
 
-Do this before the doors open, with the doors closed and the air conditioning on.
+Do this before the doors open, with the doors closed and the air conditioning on. For a band or a bigger show, follow [How to Run a Sound Check](/guides/sound-check/).
 
 1. **Play music you know well** through one side at a time. Each speaker should sound the same.
 2. **Test one microphone at a time.** Have someone talk normally, then as loudly as they will in the show.

@@ -68,7 +68,7 @@ If there’s a converter in the path, check that it has power and that its label
 
 ## Stop It from Happening Again
 
-Most of these surprises can be found before the doors open.
+Most of these surprises can be found before the doors open. [How to Connect a Laptop to a Projector or TV](/guides/connect-laptop-to-projector/) has the full routine.
 
 - Test every speaker’s laptop in the room, with its own adapter and its own charger.
 - Play a video with sound, and watch it from the seats.

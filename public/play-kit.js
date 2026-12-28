@@ -1,7 +1,7 @@
 // Shared parts for the hands-on tools: layout, progress, and the moment you solve one.
 import {arcs,dot,weight,white} from './logo.js'
 export const calm=matchMedia('(prefers-reduced-motion:reduce)')
-export const TOTAL=49
+export const TOTAL=52
 const KEY='uav.crew.v1'
 // How many finished things each rank takes. Every solved tool, finished guide, topic quiz, and step on a learning path counts once. A game played as a step counts as the step. Badge levels and the two arcade games don't count: a level is its own reward, and the arcade games are for breaks.
 export const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Operator'],[27,'Show Caller'],[38,'Crew Chief'],[60,'Technical Director']]

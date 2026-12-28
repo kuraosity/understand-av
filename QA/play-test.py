@@ -223,6 +223,20 @@ def solve(p,slug):
         tap=lambda n:g.get_by_role('button',name=n,exact=True).click();said=lambda t:t in g.locator('.say').inner_text()
         tap('On the floor, left side');assert said('spooky');tap('Behind him, left side');assert said('save it')
         for n in ('Front, far left','Front, right of center','Front, left of center','Front, far right','Behind him, left side','Behind him, right side'): tap(n)
+    elif slug=='connect-laptop-to-projector':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click();said=lambda t:t in g.locator('.say').inner_text()
+        tap('USB drive');assert said('holds files');tap('USB-C to HDMI adapter')
+        for wrong,t,right in (('HDMI 1','plugged in there','HDMI 2'),('Extend','empty desktop','Duplicate'),('Laptop speakers','back row','The TV'),('Duplicate','read your notes','Extend')): tap('Next');tap(wrong);assert said(t);tap(right)
+    elif slug=='projector-setup':
+        put=lambda v:g.locator('input').evaluate("(e,v)=>{e.value=v;for(const t of ['input','change'])e.dispatchEvent(new Event(t))}",v);said=lambda t:t in g.locator('.say').inner_text()
+        for wrong,t,right in ((8,'Too close',15),(-3,'too far left',0),(2,'A bit higher',3),(20,'Still fuzzy',62)): put(wrong);assert said(t);put(right)
+    elif slug=='sound-check':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click();said=lambda t:t in g.locator('.say').inner_text()
+        for i in range(5):
+            seen=g.locator('.scene>svg').get_attribute('aria-label');who=re.search('says (.+?) into',seen)[1];at=re.search('labeled (.+?) moves',seen)
+            call='Nothing arrives' if not at else 'Wrong channel' if at[1]!=who else 'Too loud' if 'red' in seen else 'It works'
+            tap('It works' if call!='It works' else 'Too loud');assert said('Not this time');tap(call);assert said('Good call')
+            if i<4: tap('Next')
     elif slug=='follow-spot':
         tap=lambda n:g.get_by_role('button',name=n,exact=True).click();said=lambda t:t in g.locator('.say').inner_text()
         put=lambda v:g.locator('input').evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))}",v)

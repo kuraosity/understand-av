@@ -1,7 +1,12 @@
 /* Homepage opening: the stage fills the screen and the visitor can run the lights. Only this part of the site is dark. */
 .show{--h:max(560px,min(calc(100svh - 86px),58vw));position:relative;overflow:hidden;overflow:clip;background:var(--stage);color:var(--white)}
 .show h1{margin:0;font-weight:640;letter-spacing:-.058em;color:var(--white);text-wrap:balance}
-.show h1 em{display:block;font-style:normal;color:var(--beam)}
+/* "Explained" is a window onto two beams that cross it. stage-live.js moves them and passes on the desk's color.
+   Without script, or with less motion, it stays a still blue gradient. */
+.show h1 em{--a:rgb(var(--w0,80 148 233));--b:rgb(var(--w1,136 202 255));display:block;width:fit-content;padding:0 .07em .16em 0;margin-bottom:-.16em;font-style:normal;color:transparent;
+ background:linear-gradient(112deg,transparent 34%,var(--white) 50%,transparent 66%) var(--ax,20%) 0/62% 100% no-repeat,linear-gradient(66deg,transparent 24%,var(--b) 50%,transparent 76%) var(--bx,300%) 0/90% 100% no-repeat,linear-gradient(96deg,var(--b),var(--a) 45%,var(--a) 70%,var(--b));
+ -webkit-background-clip:text;background-clip:text}
+@media(forced-colors:active){.show h1 em{background:none;color:CanvasText}}
 .show-text{position:relative;z-index:3}
 .show-text p{margin:0;font-size:clamp(18px,1.25vw,23px);line-height:1.5;color:var(--line);max-width:38ch;text-wrap:balance}
 .show-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -71,6 +76,7 @@ main .cue .tint button:is([aria-pressed],[aria-pressed]:hover):enabled:enabled{b
  .show-frame picture,.show .house{-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
  .show-text{padding:22px 5% 44px;text-align:center}
  .show h1{margin-bottom:16px;font-size:clamp(46px,14vw,104px);line-height:.95}
+ .show h1 em{margin-inline:auto;padding-left:.07em}
  .show-text p{margin:0 auto;font-size:clamp(18px,2.6vw,22px);max-width:36ch}
  .show-go{justify-content:center}
  .cue{position:relative;width:min(92%,340px);margin:-10px auto 0;padding:6px 0 10px;border-radius:12px}

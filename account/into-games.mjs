@@ -4,7 +4,9 @@ import assert from 'node:assert/strict'
 const GAMES=['mini-golf','gaff-roll','rug-roll']
 // A save that arrived from another device goes in before the game reads its storage. public/account.js writes it.
 const early="<script>try{const k='uav.account.next',n=JSON.parse(sessionStorage.getItem(k));if(n){sessionStorage.removeItem(k);for(const [a,b] of Object.entries(n))b===null?localStorage.removeItem(a):localStorage.setItem(a,b)}}catch{}</script>"
-const added=early+'<script type="module" src="/account.js"></script>'
+// Whose game it is, and where to find the notices for the fonts and code inside it.
+const note='<!-- (c) 2026 Understand AV. All rights reserved. Fonts and code by others keep their own licenses: https://understandav.com/licenses.txt -->'
+const added=note+early+'<script type="module" src="/account.js"></script>'
 for(const game of GAMES){
  const file='dist/'+game+'/play/index.html',html=fs.readFileSync(file,'utf8'),at=html.indexOf('</title>')+8
  assert(at>8&&at<html.indexOf('<body')&&!html.slice(0,at).includes('<script'),file+': sign-in goes right after the title, before any script')

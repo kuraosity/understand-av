@@ -22,7 +22,7 @@ main .golf-bar button[hidden]{display:none}
 .golf-course p{max-width:60ch;margin:6px 0 0;font-size:17px;line-height:1.5;color:var(--slate)}
 .golf-how p{margin:0;font-size:16px;line-height:1.55;color:var(--slate)}
 :is(.golf,.quiz) .rows{max-width:none}
-:is(.golf .row>summary h3,.quiz .row>summary span){position:static;flex:1;margin:0;font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+:is(.golf .row>summary h3,.games-page .row>summary h3,.quiz .row>summary span){position:static;flex:1;margin:0;font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
 :is(.golf,.quiz) .row>summary small{font-size:15px;font-weight:450;color:var(--slate);white-space:nowrap}
 .golf .row ol{margin:0;padding-left:30px;font-size:17px;line-height:1.6}
 .golf .row li{margin:0 0 8px}

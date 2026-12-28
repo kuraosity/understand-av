@@ -152,6 +152,7 @@ function face(d,on){
  const now=store.get(ME)||'-';if(f.dataset.now===now)return
  f.dataset.now=now;import('/me.js').then(m=>{f.innerHTML=m.picture()}).catch(()=>{delete f.dataset.now})
 }
+function card(a,on){if(on){face(a,true);a.querySelector('b').textContent=(parse(store.get(ME))||{}).n||'My Profile'}}
 addEventListener('uav-me',()=>paint())
 function paint(){
  const on=inside()
@@ -160,9 +161,10 @@ function paint(){
   more.textContent=!on?'Your progress stays on this device.':state==='bad'?'We couldn’t save just now. We’ll keep trying.':!user||state==='saving'?'Saving your progress…':'Your progress is saved to your account.'
   open.textContent=on?'My account':'Sign in to save'
  }
- doors.forEach(d=>{face(d,on);d.lastChild.textContent=on?'My Profile':'Sign in';on?d.removeAttribute('aria-haspopup'):d.setAttribute('aria-haspopup','dialog')})
- // Guests get a link to their profile too: always in the phone menu, and in the header once there's something in it. Signed in, the button is the link.
- mine.forEach(a=>{if(a.dataset.mine==='menu')face(a,!on&&!!store.get(ME));a.hidden=on||a.dataset.mine==='saved'&&!has(local())})
+ doors.forEach(d=>{face(d,on);d.lastChild.textContent=on?'My Profile':'Sign in';if(d.closest('.menu'))d.hidden=on})
+ // Guests get their profile too, once there's something in it. Signed in, the button opens it. The phone menu has it at the top, and a plain link lower down until then.
+ const some=on||has(local())
+ mine.forEach(a=>{const k=a.dataset.mine;if(k==='card')card(a,some);a.hidden=k==='card'?!some:k==='menu'?some:on||!some})
  document.documentElement.dataset.account=!on?'':state==='bad'?'bad':'in'
  pill?.()
  dispatchEvent(new Event('uav-account-changed'))
@@ -193,7 +195,7 @@ const VIEWS={
  wait:()=>['One Moment','We’re opening your account.',''],
  reset:()=>['Reset Your Password','We’ll email you a link to choose a new one.','<form data-do="reset">'+field('email','Email','email','email')+'<button class="ac-main">Send the link</button></form><div class="ac-links"><button type="button" data-go="enter">Back to sign in</button></div>'],
  sent:()=>['Check Your Email','If that address has an account, a link is on its way. Look in your spam folder too.','<button type="button" class="ac-main" data-go="enter">Back to sign in</button>'],
- home:()=>['Your Account','<b class="ac-who"></b>'+(user.emailVerified||usesGoogle()?'':'<br>We sent a link to confirm your email. Open it when you can.'),(bar||inGame?'':profile?'':'<div class="ac-games"><a href="/profile/">Open my profile</a></div>')+back()+'<div class="ac-links"><button type="button" data-do="out">Sign out</button><button type="button" data-go="drop">Delete my account</button></div><p class="ac-small">Signing out removes your progress and saved guides from this device. They stay in your account.</p>'],
+ home:()=>['Your Account','<b class="ac-name"></b><b class="ac-who"></b>'+(user.emailVerified||usesGoogle()?'':'<br>We sent a link to confirm your email. Open it when you can.'),(bar||inGame?'':profile?'':'<div class="ac-games"><a href="/profile/">Open my profile</a></div>')+back()+'<div class="ac-links"><button type="button" data-do="out">Sign out</button><button type="button" data-go="drop">Delete my account</button></div><p class="ac-small">Signing out removes your progress and saved guides from this device. They stay in your account.</p>'],
  drop:()=>['Delete Your Account?','This deletes your account and the progress saved in it. You can’t undo it. The progress on this device stays.',usesPassword()?'<form data-do="drop">'+field('password','Your password','password','current-password')+'<button class="ac-main ac-stop">Delete my account</button></form><div class="ac-links"><button type="button" data-go="home">Keep my account</button></div>':'<button type="button" class="ac-main ac-stop" data-do="drop">Confirm with Google and delete</button><div class="ac-links"><button type="button" data-go="home">Keep my account</button></div>'],
  gone:()=>['Account Deleted','You can keep using everything as a guest.',back()]
 }
@@ -201,8 +203,11 @@ function show(name){
  const email=box.querySelector('[name=email]')?.value||''
  view=name
  const [title,text,body]=VIEWS[name]()
- box.innerHTML='<div class="ac"><button type="button" class="ac-x" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="ac-title" tabindex="-1">'+title+'</h2><p class="ac-text">'+text+'</p>'+body+'<p class="ac-say" role="alert"></p></div>'
- if(box.querySelector('.ac-who'))box.querySelector('.ac-who').textContent=user.email||''
+ box.innerHTML='<div class="ac"><button type="button" class="ac-x" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+(name==='home'?'<div class="me-top-row"><div class="me-now"></div><div>':'')+'<h2 id="ac-title" tabindex="-1">'+title+'</h2><p class="ac-text">'+text+'</p>'+(name==='home'?'</div></div>':'')+body+'<p class="ac-say" role="alert"></p></div>'
+ if(name==='home'){
+  box.querySelector('.ac-who').textContent=user.email||'';box.querySelector('.ac-name').textContent=(parse(store.get(ME))||{}).n||''
+  import('/me.js').then(m=>{const p=box.querySelector('.me-now');if(p)p.innerHTML=m.picture()}).catch(()=>{})
+ }
  if(email&&box.querySelector('[name=email]'))box.querySelector('[name=email]').value=email
  if(inGame)box.querySelectorAll('a').forEach(a=>{a.target='_blank'})
  box.querySelector('h2').focus({preventScroll:true})
@@ -307,8 +312,11 @@ else{
  // The phone menu closes first, so its button isn’t left behind the window.
  if(!bar)addEventListener('uav-account-open',e=>start(e.detail))
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-save-free] button');if(b)start(b)})
- // Signed in, the header button leads to the profile. On a game page it opens the window, so a game in progress stays open.
- doors.forEach(d=>d.addEventListener('click',()=>{if(inside()&&!bar&&!profile)return void(location.href='/profile/');const m=d.closest('details.menu');if(m)m.open=false;start(m?m.querySelector('summary'):d)}))
+ // The panel opens from the header and the phone menu. If it can't load, the profile page opens instead.
+ const near=d=>{const m=d.closest('details.menu');if(m)m.open=false;return m?m.querySelector('summary'):d}
+ const panel=async d=>{const from=near(d);try{await (await import('/profile-menu.js')).open(from,{account:()=>start(from),async out(){await start(from);if(view==='home')run('out')}})}catch{location.href='/profile/'}}
+ doors.forEach(d=>d.addEventListener('click',()=>inside()?panel(d):start(near(d))))
+ mine.forEach(a=>{if(a.dataset.mine!=='menu')a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();panel(a)})})
 }
 if(!host&&store.get(SHORT)&&!here())ending=finish().catch(()=>{}).finally(()=>{ending=null;paint()})
 else if(!host){

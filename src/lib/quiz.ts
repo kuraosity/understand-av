@@ -199,6 +199,21 @@ export const quiz:Record<string,Q[]>={
   [2,'You push in the top blade of a theater spotlight. What gets cut?','The bottom of the pool','The top of the pool','The left side','The picture flips inside the lenses, so the blades work backward.'],
   [1,'Two pools meet, and there’s a hard line between them. What helps?','Soften the edges','Add a third light','Turn both up','Soft edges blend. A sharp edge is for patterns and logos.'],
   [2,'What backs up the clamp on a hanging light?','A safety cable','Strong tape','The power cable','If the clamp ever slips, the steel cable holds the light.']],
+ 'connect-laptop-to-projector':[
+  [1,'You want your notes on the laptop and only the slides on the big screen. What do you choose?','Extend','Duplicate','Second screen only','Extend gives each screen its own picture.','connect-laptop-to-projector'],
+  [1,'The picture is on the TV, but the sound comes from the laptop. What do you change?','The laptop’s sound output','The HDMI cable','The slide size','Pick the TV in the laptop’s sound settings.'],
+  [2,'Your laptop has only USB-C sockets, and the projector takes HDMI. What goes in between?','A USB-C to HDMI adapter','A longer HDMI cable','A USB drive','Bring your own. It’s the part a room is least likely to have.'],
+  [2,'On Windows, which keys open the choice between Duplicate and Extend?','The Windows key and P','Control and C','The Windows key and L','P is easy to remember: think of projector.']],
+ 'projector-setup':[
+  [2,'Your screen is 10 feet wide and the throw ratio is 1.5. How far back does the projector go?','15 feet','6 feet','25 feet','Multiply the width by the throw ratio.','projector-setup'],
+  [1,'The picture is wider at the top than at the bottom. What should you try first?','Raise the projector so it doesn’t have to tilt','Turn the focus ring','Use a brighter slide','Move the projector before you use the keystone menu.'],
+  [2,'Which adjustment moves the picture without losing quality?','Lens shift','Keystone correction','Making the slide smaller','The lens itself moves, so the picture isn’t squeezed.'],
+  [1,'What do you do last?','Focus','Set the distance','Center the projector','Moving anything else would undo your focus.']],
+ 'sound-check':[
+  [1,'What does a line check prove?','Each microphone reaches the right channel','The band is ready','The room is full','Prove it works first. Make it sound good after that.','sound-check'],
+  [2,'Someone talks into the Host microphone, and the Guest meter moves. What happened?','Two cables traded places','The battery is dead','The gain is too low','The signal is fine. It’s just arriving on the wrong channel.'],
+  [1,'What’s a good way to test a microphone?','Talk into it','Blow on it','Tap it on the table','A voice shows you what the audience will hear.'],
+  [3,'Five bands are playing. Whose sound check comes last?','The band that plays first','The band that plays last','The loudest band','Their gear is then already on stage when the doors open.']],
  'small-stage-lighting':[
   [1,'You have two lights for a small stage. Where do they go?','In front, one from each side','Both behind the speaker','On the floor, pointing up','Faces come first. Two from the front fill in each other’s shadows.','small-stage-lighting'],
   [1,'What does a light behind the performer do?','Separates them from the curtain','Lights their face','Keeps the screen dark','It draws a bright edge around their head and shoulders.'],

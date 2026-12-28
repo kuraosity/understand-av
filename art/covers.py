@@ -517,6 +517,37 @@ def _():
     t=grp((0,0,.46),(math.radians(-24),0,0),parent=h);box(1.72,.09,1.0,black,(0,.05,0),parent=t,bev=.025);panel(1.62,.91,m,(0,.003,0),(math.pi/2,0,0),t);box(1.5,.7,.05,satin,(0,.25,.025),parent=h,bev=.012)
     lv=grp((1.18,-.28,.05),(math.pi/2,0,-.5),1.1);lav(lv);tube([(1.2,-.36,.04),(1.24,-.52,.015),(1.1,-.72,.015),(1.35,-.9,.015),(1.7,-.8,.015),(2.6,-.9,.015)],.01,black)
     shoot((0,-2.95,1.95),(.06,.06,.26),42)
+@cover('connect-laptop-to-projector')
+def _():
+    # The same slide on the laptop and the big screen, joined by a small adapter and a cable
+    studio()
+    def f(im,d,F):
+        d.rectangle((0,0,1280,720),fill=(245,249,255));d.rectangle((0,0,1280,196),fill=BL);d.text((70,98),'Our Plan',font=F(104),fill='white',anchor='lm')
+        for i,w in enumerate((560,680,470)):d.ellipse((74,292+i*126,112,330+i*126),fill=BL);d.rounded_rectangle((150,296+i*126,150+w,326+i*126),14,fill=(160,174,196))
+        d.rounded_rectangle((950,290,1200,640),20,fill=(255,190,80))
+    m=tex('plan',1280,720,f,1.15);screen(grp((.72,.85,0),(0,0,-.14)),1.95,1.097,m,True,.86);laptop(grp((-.92,-.3,0),(0,0,.3),1.12),m)
+    g=grp((-.02,-.62,.04),(0,0,.5));box(.2,.12,.05,satin,(0,0,0),parent=g,bev=.014);box(.03,.06,.02,chrome,(.112,0,0),parent=g,bev=.004)
+    tube([(-.34,-.31,.03),(-.24,-.46,.03),(-.12,-.6,.04),(-.1,-.665,.04)],.012,satin);tube([(.09,-.565,.04),(.4,-.44,.02),(.95,-.55,.02),(1.35,-.1,.02),(1.18,.5,.02),(.98,.92,.02),(.92,.95,.5)],.024,black)
+    shoot((0,-3.5,1.5),(.02,.1,.56),42)
+@cover('projector-setup')
+def _():
+    # A projector on a stand, square to its screen, with the light filling it edge to edge
+    studio(dim=.5,back=7);q=math.pi/4;fastfold(grp((1.15,1.85,0),(0,0,-q)),2.5,1.406,tex('pj2',1280,720,projected,2.0),1.3)
+    x,y=-1.178,-.722;g=grp((x,y,.98),(0,0,3*q),.86);projector(g)
+    for k in range(9):box(.012,.34,.012,black,(-.476,.06,.1+k*.024),parent=g,bev=0);box(.3,.012,.012,black,(.24,.402,.1+k*.024),parent=g,bev=0)
+    for k,(w,h) in enumerate(((.12,.045),(.12,.045),(.07,.07))):box(w,.014,h,black,(-.32+k*.15,.4,.2),parent=g,bev=.004)
+    b=grp((x,y,0),(0,0,-q));box(.92,.78,.035,black,(0,0,.965),parent=b,bev=.01);cyl(.035,.9,chrome,(0,0,.5),parent=b)
+    for a in(.5,.5+2*math.pi/3,.5+4*math.pi/3):rod((0,0,.42),(.5*math.cos(a),.5*math.sin(a),.02),.02,satin,b)
+    beamcone((-1.0,-.3,1.16),(1.12,1.82,1.3),.07,.78,CYAN,.5)
+    shoot((.75,-4.3,1.75),(-.05,.35,1.06),38,f=5)
+@cover('sound-check')
+def _():
+    # A microphone on a stand, a floor monitor aimed at it from the front, and the mixer close by
+    studio();m=grp((-.22,.35,0));cyl(.17,.03,black,(0,0,.015),parent=m,bev=.008,seg=48);cyl(.013,1.0,chrome,(0,0,.51),parent=m);cyl(.022,.1,black,(0,0,1.0),parent=m,bev=.006)
+    handheld(grp((-.22,.34,1.07),(math.radians(52),0,.35),.62))
+    bk=grp((0,0,0),(math.radians(-38),0,0),1,grp((-1.08,.0,-.02),(0,0,.42)));box(.78,.42,.5,black,(0,.12,.32),parent=bk,bev=.03);box(.7,.02,.42,holes(34),(0,-.098,.32),parent=bk,bev=.01)
+    deskgear(grp((.86,-.1,0),(0,0,-.24)),True,10,1.25)
+    shoot((0,-3.7,1.75),(-.05,.05,.64),41)
 @cover('types-of-stage-lights')
 def _():
     # Left to right: a theater spotlight, a Fresnel with its flaps open, and an LED PAR

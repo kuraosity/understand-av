@@ -131,7 +131,7 @@ console.log(checked+' headings checked, section links and privacy entry points v
 // Both menus must land on the resource page, with real download targets.
 for (const file of files) {
  const header=read('dist/'+file).split('</header>')[0]
- for(const page of ['tools','quiz','downloads','articles'])assert.equal(header.match(new RegExp('href="/'+page+'/"','g'))?.length,2,file+' '+page+' navigation')
+ for(const page of ['tools','games','downloads','articles'])assert.equal(header.match(new RegExp('href="/'+page+'/"','g'))?.length,2,file+' '+page+' navigation')
  // At most one place is marked as the current page in each menu.
  assert((header.match(/aria-current="page"/g)||[]).length<=2,file+' marks two current pages')
 }
@@ -191,6 +191,10 @@ console.log(styled.length+' style and drawing files use brand colors')
  }
  for(const [,f] of register.matchAll(/`((?:public|src|art)\/[^`]+)`/g))assert(fs.existsSync(f),'LOGO.md lists a missing file: '+f)
  console.log('One logo in every place listed in LOGO.md')
+}
+{// The homepage links to each guide only once, so no topic feels repeated.
+ const seen=[...fs.readFileSync('dist/index.html','utf8').split('<main')[1].split('</main>')[0].matchAll(/href="\/guides\/([a-z0-9-]+)\//g)].map(m=>m[1])
+ assert.deepEqual(seen.filter((s,i)=>seen.indexOf(s)!==i),[],'The homepage links to a guide twice')
 }
 {// The homepage story pictures match the stories.
  const {picks,lock}=await import('./art/story-cards.mjs'),{stories}=await import('./src/lib/stories.js')

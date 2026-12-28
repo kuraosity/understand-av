@@ -63,7 +63,7 @@ A 12-foot-wide screen is 6 feet 9 inches tall. Start it at 4 feet and the top la
 
 Put up the busiest slide you have. Go to the last row, then to the far end of the front row. Ask someone who hasn’t seen the slide to read you the smallest number.
 
-If heads hide the bottom line, move the words up the slide. If the picture looks washed out, turn off the lights nearest the screen before you ask for a brighter projector.
+If heads hide the bottom line, move the words up the slide. If the picture looks washed out, turn off the lights nearest the screen before you ask for a brighter projector. [How to Set Up a Projector](/guides/projector-setup/) shows how to get it straight and sharp.
 
 ## Words You’ll Hear
 

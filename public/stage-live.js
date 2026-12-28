@@ -157,7 +157,14 @@ export async function start(show,hold){
   // A new color rolls in from the outside pair to the middle.
   lit.forEach((c,i)=>{const to=gels[gel][lights[i][4].startsWith('18')?0:1];if(t>rolled+place[i][1]*.16)c.forEach((v,k)=>{c[k]=v+(to[k]-v)*.14})})
   level.forEach((v,i)=>{const n=.42+.24*Math.sin(t*2.1+i*.9)+.2*Math.sin(t*5.3+i*2.3)+.1*Math.sin(t*9.1+i*5);level[i]=v+(Math.max(.08,Math.min(.98,n))-v)*(n>v?.5:.14)})
-  draw()
+  draw();glow()
+ }
+ // The same lights cross the word "Explained", in the color picked on the desk. hero.css shapes them.
+ const word=show.querySelector('h1 em')
+ function glow(){
+  const soft=(c,k)=>c.map(v=>Math.round(v+(255-v)*k)).join(' '),set=(k,v)=>word.style.setProperty(k,v)
+  set('--w0',soft(lit[0],.26));set('--w1',soft(lit[1],.12))
+  set('--ax',(50+150*Math.sin(t*.55+3.75)).toFixed(1)+'%');set('--bx',(50-480*Math.sin(t*.4+3.6)).toFixed(1)+'%')
  }
  const run=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
  size();addEventListener('resize',size)
@@ -177,7 +184,7 @@ export async function start(show,hold){
    gel=n;rolled=t;swatches.forEach(o=>o.setAttribute('aria-pressed',String(o===b)))
    // The colors only show in the dark, so picking one starts the show. While paused, the change is instant.
    if(show.classList.contains('up'))show.querySelector('[data-room]:nth-of-type(2)').click()
-   if(held){lit.forEach((c,i)=>gels[n][lights[i][4].startsWith('18')?0:1].forEach((v,k)=>{c[k]=v}));draw()}
+   if(held){lit.forEach((c,i)=>gels[n][lights[i][4].startsWith('18')?0:1].forEach((v,k)=>{c[k]=v}));draw();glow()}
   }
  })
  tint.hidden=false
