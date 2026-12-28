@@ -46,7 +46,7 @@ export const workshops:Record<string,[string,string,string]>={
   "venue-walkthrough"
  ],
  "confidence-monitor": [
-  "Presenter monitor routing",
+  "Hide the notes",
   "Connect",
   "signal-flow"
  ],
@@ -106,7 +106,7 @@ export const workshops:Record<string,[string,string,string]>={
   "audio-mixers"
  ],
  "pa-system": [
-  "Speaker coverage in 3D",
+  "Cover every seat",
   "Calculate",
   "feedback"
  ],
@@ -136,22 +136,22 @@ export const workshops:Record<string,[string,string,string]>={
   "no-signal"
  ],
  "slide-size": [
-  "Slide aspect ratio",
+  "Fit the slides",
   "Compare",
   "projection-screen-size"
  ],
  "stage-lighting": [
-  "Stage lighting in 3D",
+  "Light the host",
   "Calculate",
   "stage-plot"
  ],
  "stage-plot": [
-  "Stage plot in 3D",
+  "Find stage left",
   "Plan",
   "stage-lighting"
  ],
  "uplighting": [
-  "Uplighting in 3D",
+  "Paint the wall",
   "Calculate",
   "dmx-lighting"
  ],
@@ -176,7 +176,11 @@ export const workshops:Record<string,[string,string,string]>={
  "first-day-on-a-crew": ["Coil the cable", "Practice", "load-in-and-load-out"],
  "load-in-and-load-out": ["Build the show", "Play", "run-of-show"],
  "event-wifi": ["Who gets the cable", "Play", "live-streaming"],
- "presenting-on-stage": ["Get the bear stage-ready", "Play", "confidence-monitor"]
+ "presenting-on-stage": ["Get the bear stage-ready", "Play", "confidence-monitor"],
+ "types-of-stage-lights": ["Pick the light", "Play", "how-to-focus-stage-lights"],
+ "how-to-focus-stage-lights": ["Focus the spotlight", "Practice", "small-stage-lighting"],
+ "small-stage-lighting": ["Hang six lights", "Play", "follow-spot"],
+ "follow-spot": ["Run the follow spot", "Play", "show-calling"]
 }
 export const tools = Object.fromEntries(Object.entries(workshops).map(([slug,[label]])=>[slug,label]))
 // One plain question per workshop for the tools directory.
@@ -226,4 +230,8 @@ export const questions:Record<string,string>={
  "load-in-and-load-out": "What goes into the room next?",
  "event-wifi": "Which devices need their own cable?",
  "presenting-on-stage": "What should he fix before he walks on?",
+ "types-of-stage-lights": "Which light is made for this job?",
+ "how-to-focus-stage-lights": "Can you keep the light off the screen?",
+ "small-stage-lighting": "Where would you hang six lights?",
+ "follow-spot": "Can you keep him in the light?",
 }

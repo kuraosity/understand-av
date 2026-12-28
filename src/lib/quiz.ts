@@ -189,6 +189,26 @@ export const quiz:Record<string,Q[]>={
   [1,'You press the clicker and nothing changes. What do you do?','Wait a moment before pressing again','Press it five times quickly','Leave the stage','There’s often a short delay, and extra presses skip slides.'],
   [1,'When is your microphone on?','Assume always, until someone takes it off','Only while you’re talking','Only when you look at it','That includes the hallway and the restroom.'],
   [2,'What does a confidence monitor show?','Slides, notes, or a clock, for the speaker only','The audience’s phones','The name of the next guest, for the audience','Ask the crew which one you’ll get, and read it from your spot.']],
+ 'types-of-stage-lights':[
+  [1,'Which light can make a sharp, straight edge?','A theater spotlight','A Fresnel','An LED bar','Metal blades inside, called shutters, cut the beam into a shape.','types-of-stage-lights'],
+  [1,'You want one smooth sheet of color on a wall. What do you use?','An LED bar','A follow spot','A theater spotlight','A row of small lights spreads the color evenly.'],
+  [2,'What’s the easiest way to spot a Fresnel?','Rings on the lens','A very long tube','A person standing behind it','The ringed lens gives it a wide, soft edge.'],
+  [2,'What does a gobo do?','Projects a pattern or a logo','Cools the lamp','Holds the light to the truss','It’s a small stencil that slides inside a spotlight.']],
+ 'how-to-focus-stage-lights':[
+  [1,'You’re focusing a light. What do you do first?','Aim it at the person’s face','Push in the shutters','Make the edge sharp','Aim, size, edge, trim. Trimming before you aim means doing it twice.','how-to-focus-stage-lights'],
+  [2,'You push in the top blade of a theater spotlight. What gets cut?','The bottom of the pool','The top of the pool','The left side','The picture flips inside the lenses, so the blades work backward.'],
+  [1,'Two pools meet, and there’s a hard line between them. What helps?','Soften the edges','Add a third light','Turn both up','Soft edges blend. A sharp edge is for patterns and logos.'],
+  [2,'What backs up the clamp on a hanging light?','A safety cable','Strong tape','The power cable','If the clamp ever slips, the steel cable holds the light.']],
+ 'small-stage-lighting':[
+  [1,'You have two lights for a small stage. Where do they go?','In front, one from each side','Both behind the speaker','On the floor, pointing up','Faces come first. Two from the front fill in each other’s shadows.','small-stage-lighting'],
+  [1,'What does a light behind the performer do?','Separates them from the curtain','Lights their face','Keeps the screen dark','It draws a bright edge around their head and shoulders.'],
+  [2,'The front light is too high. What happens to the face?','The eyes fall into shadow','It turns blue','The shadow disappears','Bring it down to about halfway between level and straight up.'],
+  [3,'Dark bands roll through the live stream. What do you try first?','A different shutter speed on the camera','A brighter back wall','A longer microphone cable','The light and the camera are out of step.']],
+ 'follow-spot':[
+  [1,'You’re told “stand by.” What should your follow spot be doing?','Pointing at the right place, with the light closed','Shining on the empty stage','Swinging around to find them','Aim and set the size early, so “go” only means open.','follow-spot'],
+  [2,'What does the iris change?','The size of the circle','The color','How fast you can turn','Close it for a head shot. Open it for the whole body.'],
+  [2,'The host enters stage left, and you’re facing the stage. Which side is that?','Your right','Your left','The middle','Left and right belong to the performer, not to you.'],
+  [1,'You can’t fit all of them in the circle. What do you keep lit?','The face','The shoes','The floor in front','Whatever the size, the face stays in it.']],
  'no-signal':[
   [1,'The TV says No Signal on HDMI 2. The cable is in the HDMI 1 socket. What do you do?','Change the input to HDMI 1','Restart the laptop','Buy a longer cable','The TV was listening to the wrong socket.','no-signal'],
   [2,'The big screen shows wallpaper but not your slides. What’s going on?','The laptop is set to Extend','The cable is broken','The screen is switched off','Extend makes a second desktop. Choose Duplicate to show the same picture on both.'],

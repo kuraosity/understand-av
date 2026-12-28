@@ -322,6 +322,46 @@ def camera_gear(g):
 def tripod3(g,h=1.5):
     cyl(.12,.1,satin,(0,0,h-.05),parent=g,bev=.02);box(.24,.4,.04,black,(0,0,h+.02),parent=g)
     for a in(math.pi/2,math.pi*7/6,math.pi*11/6):rod((0,0,h-.08),(.62*math.cos(a),.62*math.sin(a),0),.03,satin,g)
+# Stage lights in close-up. Each one points along -Z inside its group g. "on" is how bright the lens looks.
+def yoke(g,r,base,h=.5):
+    # The U-shaped arm. On the floor it opens out and works as a stand.
+    for s in(-1,1):rod((s*(r+.045),0,0),(s*(r+.045),0,-h),.016,satin,g);cyl(.045,.03,black,(s*(r+.05),0,0),(0,math.pi/2,0),parent=g,bev=.008)
+    box(2*r+.14,.09,.03,satin,(0,0,-h),parent=g,bev=.008)
+    if base:
+        for s in(-1,1):box(.06,.46,.03,satin,(s*(r+.02),0,-h-.012),parent=g,bev=.008)
+def lens(g,r,z,c,on,rings=0):
+    cyl(r,.012,mat('ln',(.05,.07,.1) if not on else (0,0,0),.05,0,emit=c if on else None,es=on),(0,0,z),parent=g,seg=64)
+    for i in range(rings):torus(r*(i+1)/(rings+.35),.0045,mat('rg',(.75,.8,.86),.15),(0,0,z-.008),parent=g)
+def ers(g,c=WARM,on=5):
+    # Theater spotlight: lamp cap, round reflector housing, a gate with four shutter handles, and a long lens tube
+    cyl(.1,.2,black,(0,0,.5),parent=g,bev=.02);cyl(.165,.26,satin,(0,0,.29),r2=.12,parent=g,bev=.02,seg=48)
+    for i in range(5):cyl(.172-.006*i,.012,black,(0,0,.2+.04*i),parent=g,seg=48)
+    cyl(.15,.09,black,(0,0,.11),parent=g,bev=.015,seg=48)
+    for a in range(4):
+        q=grp((0,0,.1),(0,0,a*math.pi/2+math.pi/4),parent=g);box(.06,.1,.008,chrome,(0,.2,0),parent=q);box(.075,.035,.022,black,(0,.255,0),parent=q,bev=.008)
+    cyl(.112,.5,satin,(0,0,-.17),parent=g,bev=.01,seg=48);cyl(.135,.07,black,(0,0,-.43),parent=g,bev=.012,seg=48);cyl(.02,.05,chrome,(0,.13,-.1),(math.pi/2,0,0),parent=g);lens(g,.108,-.468,c,on)
+def fresnel(g,c=WARM,on=4,doors=True):
+    # A square housing, a lens with rings, and four hinged flaps
+    box(.36,.36,.36,satin,(0,0,.1),parent=g,bev=.03)
+    for i in range(5):box(.3,.012,.014,black,(0,-.184,.0+.05*i),parent=g);box(.3,.012,.014,black,(0,.184,.0+.05*i),parent=g)
+    cyl(.18,.05,black,(0,0,-.1),parent=g,bev=.012,seg=64);lens(g,.155,-.122,c,on,6);cyl(.03,.05,black,(.0,0,.3),parent=g,bev=.01)
+    if doors:
+        for a in range(4):
+            q=grp((0,0,-.13),(0,0,a*math.pi/2),parent=g);p=grp((0,.18,0),(math.radians(28),0,0),parent=q);W=.34 if a%2 else .26
+            box(W,.006,.24,black,(0,0,-.12),parent=p,bev=.004);cyl(.007,W,chrome,(0,0,0),(0,math.pi/2,0),parent=p)
+def parcan(g,c=BLUE,on=5):
+    # A plain can with a rim and a wide lens
+    cyl(.155,.36,satin,(0,0,.08),parent=g,bev=.02,seg=56);cyl(.115,.09,black,(0,0,.29),parent=g,bev=.03,seg=48)
+    for i in range(4):cyl(.158,.01,black,(0,0,.1+.035*i),parent=g,seg=56)
+    cyl(.172,.03,black,(0,0,-.105),parent=g,bev=.008,seg=56)
+    lens(g,.146,-.118,c,on*.35)
+    for R,n in((0,1),(.055,6),(.108,12)):
+        for i in range(n):t=i*2*math.pi/n;ball(.021,emis(c,on*1.7),(R*math.cos(t),R*math.sin(t),-.124),(1,1,.35),g)
+def aim(pos,at):
+    a=Vector(pos);h=grp(a);h.rotation_mode='QUATERNION';h.rotation_quaternion=(Vector(at)-a).to_track_quat('-Z','Y');return h
+def standing(fn,x,y,yaw,tilt,r,z=.52,**k):
+    # A light resting on its opened yoke. Tilt 0 points level.
+    g=grp((x,y,z),(0,0,yaw));yoke(g,r,True,z-.03);b=grp((0,0,0),(tilt-math.pi/2,0,0),parent=g);fn(b,**k);return b
 def beamcone(a,b,r0,r1,color,strength):
     a,b=Vector(a),Vector(b);d=b-a;h=grp(a);h.rotation_mode='QUATERNION';h.rotation_quaternion=d.to_track_quat('-Z','Y');L=d.length
     o=mesh('beam',lambda bm:bmesh.ops.create_cone(bm,cap_ends=False,segments=64,radius1=r1,radius2=r0,depth=L),beam(color,strength));o.parent=h;o.location=(0,0,-L/2)

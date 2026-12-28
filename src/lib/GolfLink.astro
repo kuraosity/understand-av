@@ -1,5 +1,5 @@
 ---
-// AV Mini Golf: a card next to Gaff Roll on the homepage, Tools, and Quiz, and a banner on the Gaff Roll page.
+// AV Mini Golf: a card beside the other games on the homepage, Tools, and Quiz, and a banner on the Rug Roll page.
 const {banner}=Astro.props
 ---
-{banner?<a class="golf-link" href="/mini-golf/"><img src="/mini-golf-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Mini Golf Next</b><span>54 holes across a garden, a desert, and a snowy mountain.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>:<a class="golf-link game" href="/mini-golf/"><span class="game-pic"><img src="/mini-golf-cover.webp" width="1280" height="720" alt="" loading="lazy"/></span><div><h3>Mini Golf</h3><span>54 holes across a garden, a desert, and a snowy mountain.</span></div><b class="game-go" data-game="golf">Play</b></a>}
+{banner?<a class="golf-link" href="/mini-golf/"><img src="/mini-golf-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Mini Golf Next</b><span>72 holes across a garden, a snowy mountain, a desert, and a chain of islands.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>:<a class="golf-link game" href="/mini-golf/"><span class="game-pic"><img src="/mini-golf-cover.webp" width="1280" height="720" alt="" loading="lazy"/></span><div><h3>Mini Golf</h3><span>72 holes on four courses, from a garden to an island.</span></div><b class="game-go" data-game="golf">Play</b></a>}

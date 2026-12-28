@@ -9,62 +9,73 @@ source: "Yamaha, Aux Sends and Returns"
 url: "https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [pa-system, signal-flow, di-box]
 credit: Understand AV
 ads: false
 ---
-A small analog mixer with a dedicated knob for each microphone can be easy to hand over between workshops. A digital desk can store settings for several sessions. Try the hardest transition of your day on each desk before choosing.
+A mixer takes in every microphone and laptop, sets how loud each one is, and sends the result to the speakers. There are two kinds. Both do that job, and they feel very different under your hands.
 
 ## What Is the Difference?
 
-On an analog mixer, each knob does one job for one channel. You can walk up and see how everything is set. On a digital mixer, sound is turned into data. You select a channel, and one shared set of controls and a screen adjust it.
+On an **analog** mixer, each knob does one job for one microphone. You can see everything at a glance. On a **digital** mixer, you pick a channel, and one shared set of controls changes to match it.
 
-| Feature | Analog mixer | Digital mixer |
+<figure class="dia"><p class="dia-t">What Every Mixer Does</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Inputs<small>Mics and laptops</small></li><li class="wire">In</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Mixer<small>Sets each level</small></li><li class="wire">Main</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg>Speakers<small>What the room hears</small></li><li class="wire hdmi">Aux</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Other mixes<small>Stage, stream, or recording</small></li></ol><figcaption>One set of inputs can feed several mixes, each with its own levels.</figcaption></figure>
+
+| | Analog | Digital |
 | --- | --- | --- |
-| Controls | A row of knobs for every channel | Shared controls, layers, and a screen |
-| Saving a setup | Write it down or take a photo | Save a scene and recall it |
-| Sound shaping | Basic EQ, with extra gear for the rest | EQ, compression, and delay are usually built in |
-| Separate mixes | Limited by the knobs on the desk | Usually more, for recordings, streams, and monitors |
-| Learning it | Easier to pick up | Takes practice on that model |
+| **Controls** | A column of knobs for every channel | Shared controls and a screen |
+| **Saving a setup** | Take a photo | Save it, and bring it back with one button |
+| **Tone and effects** | The basics | Much more built in |
+| **Separate mixes** | A few | Usually many |
+| **Learning it** | An hour | A few shows |
+| **From a tablet** | Rarely | Often, so you can mix from any seat |
 
-For one room with two microphones and a laptop, analog is often enough. For changing sessions, a recording, and a remote guest, digital saves time.
+## Which One Fits?
 
-## Test a Fader before Choosing a Console
+- **Two microphones and a laptop, with a different helper each week?** Analog. Anyone can walk up and find the right knob.
+- **A band, a panel, and a stream on the same day?** Digital. Save each setup, and switch between them.
+- **Nobody trained on it?** Whichever one your helpers already know. A mixer you understand beats a better one you don’t.
 
-Ask the supplier to demonstrate one move. Lower a walk-in music track in the auditorium while leaving it unchanged in the presenter’s headphones. If the headphone level drops too, find where its mix takes the signal.
+## Read One Channel, Top to Bottom
 
-An auxiliary send routes a copy of a channel to another mix. A pre-fader send takes that copy before the channel fader. A post-fader send follows the fader. [Yamaha’s guide to auxiliary sends](https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/) explains why the difference matters for monitors and effects.
+Nearly every mixer has the same parts, in this order.
 
-| Production request | First routing choice | Check in rehearsal |
-| --- | --- | --- |
-| Keep a musician’s monitor steady during a house fade | Pre-fader monitor send | Listen to the monitor while moving the channel fader. |
-| Fade a vocal and its reverb together | Post-fader effects send | Listen for the existing effect tail after the fade. |
-| Give a remote guest every voice except their own return | Separate mix with the return excluded | Have the remote guest speak and report any echo. |
+1. **Gain** sets how strongly the microphone comes in. Set this first.
+2. **EQ** changes the tone: lows, mids, and highs.
+3. **Aux** sends a copy somewhere else, such as a speaker on the stage.
+4. **Mute** silences the channel.
+5. **Fader** sets how loud it is in the room.
 
-A pre-fader send can still share input gain with the main mix. Look up the actual tap point, mute behavior, and scene recall settings in the desk manual. For a practical handoff, ask the relief operator to identify the selected mix before touching a fader. The same physical control can represent a different destination on another layer.
+Learn one channel and you’ve learned them all. A 32-channel desk is the same column, 32 times.
 
-## Count Destinations as Well as Microphones
+## Count before You Choose
 
-Imagine four panel microphones, an audience handheld, and stereo laptop playback. That is seven input channels if left and right each use one channel. Count the microphone preamps separately. A pair of line inputs won’t necessarily accept two microphones directly.
+Count the inputs: every microphone, plus two for each laptop if it plays in stereo. Then add a few spare. Check how many of the sockets take microphones, because some only take laptops and players.
 
-Now draw the outputs. The audience hears speech and clips. The recording needs the same sources at different levels. The remote presenter needs to hear the room without hearing their own delayed voice. Check how many independently adjustable mixes the desk can send and where the output sockets are.
+Next, count the mixes. The room is one. A stage speaker, a stream, a recording, and a remote guest each need their own. A remote guest should hear everyone except themselves, or they’ll hear an echo.
 
-## Rehearse the Handover
+## The Setting That Surprises People
 
-On an analog desk, label the channels and mark a starting position for the playback level. Have the second operator find the audience microphone and adjust its recording level without changing the room level.
+You turn down a singer in the room, and they lose their voice in their own stage speaker. That’s because an aux can take its copy from two places.
 
-On a digital desk, repeat the exercise from a different fader layer. Save a panel scene and a workshop scene. During rehearsal, recall each and check which settings actually change. A saved scene can overwrite a shared output setting if the recall scope includes it.
+- **Pre-fader** takes the copy before the fader. Move the fader and the stage doesn’t change. Use it for stage speakers and in-ear monitors.
+- **Post-fader** takes it after. The copy follows the fader. Use it for echo and reverb.
 
-## Choosing a Mixer for the Show
+[Yamaha explains the two kinds of send](https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/).
 
-For a single microphone and laptop in a room staffed by rotating hosts, prioritize an obvious mute control and a clear signal path. For a ballroom with repeated session changes, weigh recall and routing against the time available to train the operators. Send the proposed [signal diagram](/guides/signal-flow/) to the person mixing the show.
+## Two Digital Habits
+
+- **Look at which layer you’re on** before you touch a fader. The same fader can be a microphone on one layer and a stage speaker on the next.
+- **Try every saved setup in rehearsal.** Bringing one back can also change things you didn’t expect, such as the main volume.
+
+When you’re ready to use one, learn [how to mix sound](/guides/how-to-mix-sound/).
 
 ## Words You’ll Hear
 
+- **[Gain](/guides/av-glossary/#term-gain):** how strongly a signal comes into the mixer.
 - **[High-pass filter](/guides/av-glossary/#term-high-pass-filter):** cuts low rumble from a channel, such as footsteps on a stage.
 - **[Compressor](/guides/av-glossary/#term-compressor):** turns down the loudest moments so speech stays even.
-- **[Decibel (dB)](/guides/av-glossary/#term-decibel-db):** the unit on the meters and faders.
 - **[In-ear monitor (IEM)](/guides/av-glossary/#term-in-ear-monitor-iem):** an earpiece that plays a performer their own mix.

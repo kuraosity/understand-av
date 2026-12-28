@@ -9,7 +9,7 @@ source: "Shure, Audio Systems Guide for Video and Film Production"
 url: "https://content-files.shure.com/Pubs/audio-systems-guide-for-video-and-film-production/audio-systems-guide-for-video-and-film-production-english.pdf#page=13"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-26"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [how-to-use-a-microphone, feedback, pa-system]
@@ -34,6 +34,8 @@ Start with what the speaker will do. Someone who stands still can use almost any
 Whatever you pick, keep a tested spare handheld near the stage. Then see [How to Hold and Use a Microphone](/guides/how-to-use-a-microphone/) for distances and habits.
 
 ## Handheld, Lavalier, and Headset
+
+<figure class="how"><img src="/mic-wear.svg" width="1200" height="440" loading="lazy" alt="Three microphones on the bear: a handheld at the mouth, a lavalier clipped to the chest, and a headset beside the mouth"/></figure>
 
 **Handheld.** Strong, steady sound when it stays close to the mouth. It takes up one hand. If it drops every time the speaker presses the slide remote, choose one they can wear.
 

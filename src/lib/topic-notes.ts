@@ -23,7 +23,7 @@ lighting:{lead:'Light the Face, Then the Room',intro:[
  'Stage lighting has one main job at a conference: people should be able to see the speaker’s face. Lights from the front do that. A light from behind separates the speaker from the background, and color on the walls sets the mood.',
  'Do them in that order. A room full of color with a dark face at the lectern looks unfinished, in person and on camera. When a camera is involved, the color of the white light matters too, because a camera notices a mix that your eyes adjust to.'],slips:[
  ['Lighting the lectern and forgetting the walk','Speakers wander. Check every spot where someone will stand, not only the lectern. <a href="/guides/stage-lighting/">Plan the light for each spot</a>.'],
- ['Spilling light on the projection screen','Stray light washes out the picture. Aim lights away from the screen, then check from the back row. <a href="/guides/projection-screen-size/">Plan the screen</a>.'],
+ ['Spilling light on the projection screen','Stray light washes out the picture. Trim each light so it stops before the screen, then check from the back row. <a href="/guides/how-to-focus-stage-lights/">Learn to focus a light</a>.'],
  ['Mixing warm and cool light on one face','The camera can only match one of them. <a href="/guides/color-temperature/">See what a mismatch looks like</a>.']]},
 production:{lead:'Everyone Works from the Same Page',intro:[
  'The equipment gets the attention, but a show runs on paper and timing. The crew needs to know what goes where, what happens next, and who gives the word. Three things cover most of it: a stage plot, a run of show, and one person calling cues.',

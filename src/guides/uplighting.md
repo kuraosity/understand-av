@@ -3,13 +3,13 @@ id: AV015
 cat: lighting
 label: Lighting
 slug: uplighting
-title: "How to Plan Uplighting for a Reception"
+title: "How to Plan Uplighting for a Room"
 desc: "How many uplights does a wall need? Work out the spacing, see how the surface changes the color, and try it in 3D."
 source: "CHAUVET Professional, WELL Fit fixture specifications"
 url: "https://chauvetprofessional.com/product/well-fit/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-24"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [stage-lighting, color-temperature, venue-walkthrough]
@@ -17,50 +17,61 @@ credit: Understand AV
 ads: false
 flow: Wall / Color / Spacing
 ---
-Uplighting sends light upward along a surface. A white wall may show a saturated blue clearly while a dark curtain absorbs much of the same light. Before asking how many fixtures to rent, decide which surfaces guests will actually see.
+An uplight sits on the floor and throws color up a wall. A few of them can change how a whole room feels. Where you put them matters more than how many you have.
 
-## Sketch the Useful Wall
+## Spacing Makes the Look
 
-Imagine a 60-foot wall behind a reception. Two door openings take up 12 feet and a 16-foot sponsor backdrop occupies the center. That leaves 32 feet of exposed wall in separate sections. Draw each section individually. An even spacing calculation across all 60 feet could put lights in front of doors or behind the backdrop.
+<figure class="how"><img src="/uplight-gaps.svg" width="1200" height="350" loading="lazy" alt="The same wall three times. Two lights far apart leave a dark gap. Four lights closer together fill it. Four lights moved away from the wall blend into one soft wash."/></figure>
 
-Mark the entrance view and the likely photographer position. If the backdrop is the focal point, ask whether it needs separate neutral lighting to keep printed logos recognizable.
+- **Move them closer together** and the dark gaps fill in.
+- **Move them away from the wall** and each pool gets wider and softer. The lights also take up more floor.
+- **Start at about six feet apart** and one foot from the wall. Then look, and adjust.
 
-## Test a Pair
+## How Many Do You Need?
 
-Ask the lighting team to demonstrate two fixtures on the actual surface with the expected house lights on. Start with the desired color and compare two distances between fixtures. Look for a dark valley between beams, a hot spot near the floor, or a bright patch on the ceiling.
+1. Walk in the main door and look. Which walls will guests actually see?
+2. Measure only those. Skip doors, bars, and anything with a backdrop in front of it.
+3. Divide each stretch by six and round up.
 
-Take a photo from the entrance for each option using consistent camera settings. Label the images with the wall section, fixture model, and spacing. The photo is a comparison aid. Make the final color decision in the room.
+A 24-foot stretch needs about four lights, at 3, 9, 15, and 21 feet. If a doorway splits the wall, work out each side on its own.
 
-## Move the Lights before You Add More
+You might also skip the long wall and light the columns or the corners. Two lights on one column can look better than ten on a plain wall.
 
-Two things change how the pools of light meet: the space between fixtures and their distance from the wall. Move two lights closer together and the dark gap fills in. Move both farther from the wall and each pool spreads wider and softer, but the lights take up floor space where guests walk.
+## The Wall Changes the Color
 
-Try both in the 3D wall above. Then switch to the dark curtain. The spacing hasn’t changed, but most of the color is gone. If your room has dark drape, ask about a lighter fabric before you order more fixtures.
+| Surface | What happens |
+| --- | --- |
+| White or cream paint | Bright, true color |
+| Colored paint | The two colors mix. Blue light on a yellow wall can look dull or green. |
+| Light drape | Soft, with pretty folds |
+| Black or dark drape | Swallows most of the light |
+| Glass or shiny panels | Reflects the light itself, so you see dots |
 
-## Plan for a Room Change
+Always test one light on the wall itself before you decide on a color.
 
-For a dinner that becomes a dance floor, save one look for guest arrival and another for the transition. Test the second look with the photographer and check whether colored light spills onto faces near the wall. See [how camera white balance affects color](/guides/color-temperature/).
+## Be Kind to Faces
 
-Ask the venue to approve locations and cable routes, keeping exits and accessible paths clear. For battery fixtures, confirm runtime at the intended brightness and color from setup through the last guest departure. Record the approved layout by wall section so a replacement fixture can be placed consistently.
+Colored light on a wall is lovely. On a face, it’s not. Keep strong color a few feet from where people sit, stand, or pose for photos. Green and deep blue are the hardest on skin. If there’s a photo wall, give it plain white light from the front.
 
-## Count the Hours before Counting the Fixtures
+Turn the ceiling lights down, too. Uplights look weak in a bright room.
 
-The reception lasts four hours. A photographer needs the room lit two hours before doors, and the planner wants another 45 minutes of light after the last speech. If the units stay on throughout, that is 6 hours and 45 minutes of operation.
+## Battery or Plug?
 
-For one specific example, [Chauvet Professional’s WELL FIT specifications](https://chauvetprofessional.com/product/well-fit/) list up to eight hours at full output. The difference between the example schedule and that published maximum is 75 minutes. Treat that difference as a planning question. A late opening, an earlier photo call, or a battery that starts below full charge could consume it.
+Battery lights leave no cables on the floor, so they’re popular for receptions. Count the hours they’ll be on, from setup to the last guest, and compare that with what the maker says for the brightness you’ll use. White and full brightness drain them fastest.
 
-Ask the rental team to run a representative unit at the intended settings before the event. Record the starting charge, elapsed time, and observed output. Confirm who can replace a unit if it fades during dinner. Keep the approved access routes on the room sketch when deciding where spares can be reached.
+As an example, [Chauvet lists up to eight hours at full output](https://chauvetprofessional.com/product/well-fit/) for its WELL Fit light. A 2 p.m. photo call and an 11 p.m. finish would be nine. Dim them, or swap in a charged set before dinner.
 
-For a room with unequal wall lengths, calculate each run separately. A doorway interrupts the pattern even when the painted surfaces on either side match.
+With plug-in lights, tape every cable flat, and keep doors and walkways clear.
 
-## Count Usable Wall Sections
+## Before Guests Arrive
 
-Imagine a reception room with a 60-foot wall. A 12-foot opening splits the wall into two 24-foot sections. The planner wants evenly spaced pools of color, with the first and last centers three feet from each end of each section.
+- Stand at the door and take a photo. Fix the gaps you see in it.
+- Check that no light shines into anyone’s eyes from a chair.
+- Save one color for arrival and one for the party, and try the change once.
+- Mark each light’s spot with a bit of tape, in case someone kicks it.
 
-That leaves 18 feet between the outside centers on each section. At a trial spacing of six feet, there are three gaps and four fixtures per section. The sketch calls for eight fixtures in total.
+## Words You’ll Hear
 
-- Mark the centers at 3, 9, 15, and 21 feet from the start of each section.
-- Test two neighboring positions on the actual finish. Photograph the result with the dining lights on.
-- If one position falls behind a bar, check the room with the bar in place before adding another fixture.
-
-Six feet is a starting assumption for this example. The fixture, wall finish, and desired overlap determine whether it works. Bring the sketch to your [venue walkthrough](/guides/venue-walkthrough/).
+- **[Uplight](/guides/av-glossary/#term-uplight):** a light on the floor that points up.
+- **[Wash](/guides/av-glossary/#term-wash):** even light across a whole area.
+- **[Spill](/guides/av-glossary/#term-spill):** light that lands where you don’t want it.

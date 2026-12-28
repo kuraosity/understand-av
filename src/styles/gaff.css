@@ -1,5 +1,5 @@
-/* Gaff Roll shares the game page and banner styles in golf.css. These are the parts it adds. */
-.games{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+/* Gaff Roll and Rug Roll share the game page and banner styles in golf.css. These are the parts it adds. */
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .games-more{margin:64px 0 0}
 main .games-more .hp-head :is(h2,p){grid-column:1;margin:0;max-width:none}
 .game div span{text-wrap:balance}
@@ -24,3 +24,27 @@ main .gaff-top button:hover{background:#ffffff1f}
  main .games .game-go{margin:0 6px 4px;text-align:center}
  main .games .golf-link{grid-template-columns:1fr;gap:14px;padding:12px 12px 18px}
 }
+/* The modes on the Rug Roll page */
+.rug-modes{margin:56px 0 0}
+main .rug-modes h2{margin:0 0 8px;font-size:28px;letter-spacing:-.03em}
+main .rug-modes>p{max-width:66ch;margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--slate)}
+main .rug-modes a{color:var(--signal);text-decoration:underline;text-underline-offset:3px}
+.rug-modes dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 26px}
+.rug-modes dl>div{padding:16px;border-radius:14px;background:var(--mist)}
+.rug-modes dt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.rug-modes dt small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--signal)}
+.rug-modes dd{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--slate)}
+@media(max-width:999px){.rug-modes dl{grid-template-columns:1fr;gap:8px}.rug-modes dl>div{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:baseline;padding:12px 16px}.rug-modes dd{margin:0}}
+@media(max-width:560px){main .rug-modes{margin-top:44px}.rug-modes dl>div{grid-template-columns:1fr;gap:4px}}
+/* Three cards side by side: the words sit above a full-width button. On phones, each card is one short row. */
+@media(min-width:760px){main .games .golf-link{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:14px 14px 20px}.games .golf-link>div{align-self:start}main .games .game-go{margin:0 6px;text-align:center}}
+@media(max-width:759px){
+ .games{gap:12px}
+ main .games .golf-link{grid-template-columns:minmax(0,38%) 1fr;grid-template-rows:auto auto;gap:10px 14px;padding:12px}
+ .game-pic{grid-column:1;grid-row:1/3}.game-pic img{height:100%;min-height:132px;object-fit:cover}
+ main .games .golf-link>div{align-self:start;padding:2px 0 0}main .games .game h3{font-size:20px}main .games .game div span{margin-top:4px;font-size:15px;line-height:1.4}
+ main .games .game-go{justify-self:start;align-self:end;margin:0 0 5px;padding:9px 20px;font-size:16px}
+}
+.golf-how.all li{display:block}
+/* Keep the whole title of each cover when a narrow screen trims the sides. */
+img[src="/rug-roll-cover.webp"]{object-position:4% 50%}img[src="/mini-golf-cover.webp"]{object-position:62% 50%}

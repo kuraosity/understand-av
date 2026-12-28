@@ -35,7 +35,7 @@ Don't redraw it, drop the dot, change its color, add a ring, or stretch it.
 
 | Where people see it | File that draws it |
 | --- | --- |
-| AV Mini Golf: the title screen, hole sign, flags, balls, and signs in the scenery | `public/mini-golf/play/index.html`. The game carries its own copies |
+| AV Mini Golf: the title screen, hole sign, flags, balls, and signs in the scenery | `public/mini-golf/play/`. The game carries its own copies |
 | Gaff Roll: the start screen, the tab icon, and signs and screens in the shows | `public/gaff-roll/play/index.html`. The game carries its own copies |
 | Gaff Roll cover picture, partly behind the tape | `public/gaff-roll-cover.webp`, taken from the game’s start screen |
 

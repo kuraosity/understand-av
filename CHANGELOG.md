@@ -1,3 +1,29 @@
+# 2.12.0 | Release 30 | Code Batch 17A | December 28, 2026
+
+My Profile has a new design. A card at the top shows the picture, name, and rank. Below it are four numbers (guides, tools, badges, and best quiz score), what to do next beside Read Later, one badge case for every badge, the topics as cards, and all three games. Someone new sees three easy first wins in place of the numbers.
+
+Run the Screens is the fourth learning path: size a screen, run the cable, fix No Signal, fit the slides, hide the notes, and run the big screen, then Meeting Day. Two of its games are new. It earns the Screen Ready badge and a fox with a gold camera.
+
+The badges are redrawn so each one is easy to tell apart. Every learning path has its own shape, its own blue, and its name on a ribbon. Topic medals are coins with a blue ribbon. My Profile shows them in a dark case, with paths and medals on separate shelves.
+
+Every badge now has three levels: Bronze, Silver, and Gold. Finishing a path earns Bronze, a final show with no wrong turns earns Silver, and a new tough show earns Gold. Three guides earn a Bronze medal, every guide and the quiz earn Silver, and a quiz score of 9 or 10 earns Gold. The end of each guide shows its topic's medal filling in.
+
+Six more guides open with a small game: stage lighting, uplighting, PA systems, stage plots, slide sizes, and confidence monitors. Their 3D rooms and planners are one tap below.
+
+Four new lighting guides, each with its own cover, drawing, game, and quiz questions: Types of Stage Lights, How to Focus Stage Lights, How to Light a Small Church or School Stage, and How to Run a Follow Spot. The Lighting topic now has eight guides.
+
+Seventeen older guides are shorter and more practical. Fourteen are rewritten and three are trimmed. Their tools, exercises, downloads, and addresses are the same.
+
+Sixteen new drawings show the main idea of a guide at a glance, such as how to hold a microphone, the three controls on a mixer, and what goes up first at load-in. art/diagrams.mjs draws them all. Each one has a second layout for phones, so nothing is cut off.
+
+Mini Golf has a fourth course, Wavelength: 18 holes across six tropical islands where the water moves, for 72 holes in all. Every course is now open from the start, and each card shows its level and par: Patch Bay (easy, 64), White Balance (medium, 72), Dry Run (hard, 87), and Wavelength (expert, 90). Holes inside a course still open one at a time, and finishing a course suggests the next. Later courses download only when picked, so the game starts with less to load. Saved scores carry over. Its cover picture is new.
+
+Gaff Roll is updated with its maker’s newest version: Tape Rush, coin lines, gear that sticks to the roll, a taped line at your best distance, and richer graphics. Saved progress carries over. Its cover picture is new.
+
+Rug Roll is the third game under Take a Break. Steer a googly-eyed roll, flatten a toy town, and beat computer rivals in five modes. It has its own page, card, footer link, search entry, and place on My Profile, and it saves to an account like the others. The game cards now sit three in a row, and they are shorter on phones.
+
+The glossary has four new words: Ballyhoo, Changeover, Douser, and Iris. Lighting words now link to the new guides.
+
 # 2.11.0 | Release 29 | Code Batch 16A | December 27, 2026
 
 The site now keeps its own count of visits, separate from Google Analytics. It uses no cookies, saves nothing on the visitor’s device, and keeps only daily totals: pages opened, phone or computer, the kind of place visits came from, and tools, quizzes, guides, path steps, games, and downloads. Declining analytics or using Global Privacy Control turns it off. The privacy page, cookie page, and analytics notice explain it. The admin page can show the totals.

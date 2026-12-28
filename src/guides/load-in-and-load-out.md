@@ -9,6 +9,7 @@ source: "OSHA, Materials Handling and Storage"
 url: "https://www.osha.gov/sites/default/files/publications/OSHA2236.pdf"
 author: Understand AV
 date: "2026-12-27"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [first-day-on-a-crew, run-of-show, venue-walkthrough]
@@ -35,6 +36,8 @@ This is a common pattern for a one-day event. A large show may spread the build 
 <p class="tip">Plan it backward. Start with the time the doors open, take away the rehearsal, then the testing, then the build. Whatever’s left tells you when the truck has to arrive.</p>
 
 ## Why the Order Matters
+
+<figure class="how"><img src="/build-order.svg" width="1200" height="340" loading="lazy" alt="A stage built in four steps: hang the lights, set the stage and gear, run the cables, then put out the chairs"/></figure>
 
 **What hangs goes first.** Lights, speakers, and screens that hang from the ceiling need an empty floor underneath, because nobody may work below something that’s being lifted. OSHA’s [guide to moving materials](https://www.osha.gov/sites/default/files/publications/OSHA2236.pdf) tells workers to stay clear of loads that are lifted or about to be. A qualified crew does the hanging.
 

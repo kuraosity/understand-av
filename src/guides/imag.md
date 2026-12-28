@@ -9,7 +9,7 @@ source: "Ross Video, Mosaic video processing for IMAG"
 url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [confidence-monitor, led-vs-projection, stage-lighting, run-of-show]
@@ -17,52 +17,69 @@ credit: Understand AV
 ads: false
 flow: Camera / Mix / Screen
 ---
-Image magnification, often shortened to IMAG, shows a live camera picture on a display for people in the room. Start with a specific visual detail. Does the last row need to see the presenter’s facial expression, a small object in their hands, or the figures in a spreadsheet?
+At a big show, you often watch the screen more than the stage. That live picture has a name: IMAG, short for image magnification. Say it “EYE-mag.” It puts the back row a few feet from the speaker’s face.
 
-## Read a Delay Measurement in Context
+## When Do You Need It?
 
-The camera sees a presenter tap the lectern. The audience sees the tap on the wall a moment later. To compare those moments, record a short test with the physical action and its screen image in the same shot. Step through the recording and count the frames between them. Use the test recording’s actual capture rate for the calculation.
+Sit in the last row and look at someone on the stage.
+
+- **You can’t read their face?** You need it.
+- **They’ll hold up something small, or demonstrate with their hands?** You need it, even in a medium room.
+- **You can see fine, and the talk is mostly slides?** You can skip it. Spend the screen space on slides.
+
+There’s no exact distance. Judge it from the seat, not from the headcount.
+
+## What It Takes
 
 <figure class="dia"><p class="dia-t">From the Stage to the Big Screen</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="m15.5 11 6-3v8l-6-3"/></svg>Camera<small>Films the stage</small></li><li class="wire">SDI</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>Picks the shot</small></li><li class="wire">Program</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>Processor<small>Fits the screen</small></li><li class="wire">Video</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Side screen<small>Shows it live</small></li></ol><figcaption>Each step adds a little delay. The tool shows how to measure it.</figcaption></figure>
 
-For example, six frames at 120 frames per second represent about 50 milliseconds. Six frames at 30 frames per second represent 200 milliseconds. A report that says only “six frames late” leaves the production lead guessing.
+You need someone on the camera and someone choosing the shot. You also need good light on the face, because a camera shows every shadow. A remote-controlled camera lets one person run several.
 
-[Ross Video discusses processing latency in IMAG systems](https://www.rossvideo.com/products/production-switchers/mosaic/). A processor specification covers only part of the route. Repeat the test through the actual camera, switcher, processor, and display. If an alternate path changes the result, record what changed alongside the measurement.
+IMAG isn’t a recording. If you want to keep the video, ask for that too.
 
-Treat this as a rehearsal estimate. Recording cadence and screen refresh can shift the apparent first frame. It measures picture delay relative to the stage action. To assess lip sync, listen to the room audio while watching the presenter from an audience seat.
+## Speaker or Slides?
 
-## Run a Back-Row Test
+If you have one screen, take turns. If you have two or three, you can show both.
 
-Have someone stand in the planned speaking area and demonstrate a typical gesture. Sit at the rear and then at the outer edge of the seating. Write down which information is lost. A wide shot that shows the whole stage may add little if attendees already see the stage clearly.
+| What’s happening | Show |
+| --- | --- |
+| The speaker walks on | The speaker |
+| They tell a story | The speaker |
+| They say “look at this chart” | The slide. Hold it until they finish with it. |
+| They pick something up | A close shot of their hands |
+| A question from the audience | The person asking, then the speaker |
+| You’re not sure | The slide, while you get the next shot ready |
 
-For a product demonstration, try a close view of the presenter’s hands. If the important detail is a software menu, send the laptop output directly. A camera aimed at the laptop screen introduces an extra step and may make small labels harder to read.
+Give people time to read. Cutting away from a chart too early is the most common mistake.
 
-## Plan Three Moments on One Screen
+## Why the Lips Don’t Match
 
-Suppose you have one central screen and a presenter introducing a new device.
+Every box in the chain takes a moment, so the picture runs a little behind the voice. A small delay goes unnoticed. A bigger one looks like a badly dubbed film, and the closest seats notice it most.
 
-1. During the welcome, show a medium shot of the speaker.
-2. As the presenter says “watch the latch,” cut to the detail camera. Confirm the device is in frame before taking that shot.
-3. When the comparison chart appears, switch to the full slide. Keep it visible long enough to follow the explanation.
+- Turn off extra picture processing on the screens and the camera.
+- Use as few converters as you can.
+- Ask for “low latency” settings on the switcher and the LED processor.
 
-With two independent outputs you might keep the chart on one side and the camera on the other. Test both seating extremes before relying on that split. Two screens carrying the same output cannot show independent views without a routing change.
+To check it, film the stage and the screen together on a phone while someone claps. Step through the video and count the frames between the clap and the clap on screen. At 60 frames per second, six frames is a tenth of a second.
 
-## Ask What Else Is Included
+## Look Good on a Giant Screen
 
-Check camera positions against seating, ask who calls the cuts and review lighting on the camera feed. Watch a speaker’s lips while listening to the room sound for distracting delay. Ask separately about recording, permissions, and delivery. A live image in the room alone gives you no saved program.
+- Frame from the chest up. Leave a little space above the head.
+- Keep the camera at eye level. Too low, and you’re looking up someone’s nose.
+- Move slowly, and only between shots if you can.
+- Don’t show a shot of the screen itself. You’ll get a tunnel of screens.
+- Warn the speaker. Fine stripes shimmer, and [a few other things](/guides/presenting-on-stage/) do too.
 
-Add the three picture changes to your [run of show](/guides/run-of-show/) so camera and graphics operators can rehearse together.
+## Rehearse These Three
 
-## Rehearse a Handoff between Slides and Camera
+1. The walk from the side of the stage to the lectern.
+2. The change from slide to face and back.
+3. What goes on screen if the camera fails. A title slide is perfect.
 
-A presenter walks through a chart, points to a small figure, then turns to interview a guest. At the switcher, the temptation is to follow the person as soon as they move. Listen for the last reference to the chart.
+Put the big changes in your [run of show](/guides/run-of-show/), so the camera and the slides follow the same plan.
 
-| Spoken cue | Room screens | Camera operator |
-| --- | --- | --- |
-| “Look at the last column” | Hold the chart | Frame the guest |
-| “How did your team do it?” | Take the guest once framed | Hold through the opening answer |
-| “Let’s go back to that number” | Return to the chart | Prepare the two-person shot |
+## Words You’ll Hear
 
-Decide what stays on screen if the camera is still moving when the question starts. A prepared title slide can cover the transition. Give the caller the slide number and rehearse that fallback once. Check the result from an outside seat where the nearest screen and the stage are in different directions.
-
-<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-ptz-camera"><b>PTZ camera</b></a>. It means a camera that pans, tilts, and zooms by remote control.</p>
+- **[PTZ camera](/guides/av-glossary/#term-ptz-camera):** a camera that pans, tilts, and zooms by remote control.
+- **[Latency](/guides/av-glossary/#term-latency):** the delay between something happening and you seeing or hearing it.
+- **[Program](/guides/av-glossary/#term-program):** the picture that’s on the screens right now.

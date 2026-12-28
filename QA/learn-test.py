@@ -4,37 +4,15 @@ import os,re,sys,json
 src=open(os.path.join(os.path.dirname(__file__),'play-test.py')).read()
 exec(compile(src.split("\ndef main")[0] if "\ndef main" in src else src.split("\nwith sync_playwright")[0],'play-test.py','exec'))
 U='http://127.0.0.1:8640';SHOTS=os.environ.get('SHOTS')
-final=open(os.path.join(os.path.dirname(__file__),'../public/play-final.js')).read()
-FIRST={}
-for name in ('run-sound','join-a-crew','light-a-stage'):
+final=open(os.path.join(os.path.dirname(__file__),'../public/play-final.js')).read();final,hard=final.split('const TOUGH=')
+FIRST={};GOLD={}
+for name in ('run-sound','join-a-crew','light-a-stage','run-the-screens'):
     part=final[final.index("'"+name+"':{"):];part=part[:part.index(']]}')+3]
     FIRST[name]=[(re.search(r"\[\['[a-z-]+','([^']+)'",x)[1],re.search(r",\['([^']+)','([^']+)','([^']+)'\],'[^']*'\]",x).groups()) for x in part.split('\n  [')[1:]]
-def slide(g,v): g.locator('input').evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}",v)
-OWN=('pa-system','stage-plot','stage-lighting','uplighting','event-power')
-def own(p,slug):
-    g=p.locator('av-play')
-    if slug=='pa-system':
-        g.get_by_role('button',name='Monitor').click();assert 'Not that one' in g.locator('.say').inner_text()
-        for n in ('Main speakers','Front fill','Delay speaker','Monitor'): g.get_by_role('button',name=n).click()
-    elif slug=='stage-lighting':
-        tap=lambda n:g.get_by_role('button',name=n,exact=True).click()
-        tap('House lights');assert 'not the stage' in g.locator('.say').inner_text();tap('Front light')
-        for v,t in ((80,'too high'),(20,'Keep raising')): slide(g,v);assert t in g.locator('.say').inner_text()
-        slide(g,45);tap('Back light');tap('Side light')
-    elif slug=='uplighting':
-        tap=lambda n:g.get_by_role('button',name=n,exact=True).click()
-        tap('Window');assert 'Glass' in g.locator('.say').inner_text();tap('Pale wall');g.locator('input').wait_for()
-        for v,t in ((9,'trip'),(2,'gaps')): slide(g,v);assert t in g.locator('.say').inner_text()
-        slide(g,5);tap('First light');assert 'door' in g.locator('.say').inner_text();tap('Third light, in front of the door')
-    elif slug=='event-power':
-        line=lambda n:g.get_by_role('button',name='Circuit '+n).click()
-        line('A');line('A');line('A');assert 'breaker trips' in g.locator('.say').inner_text()
-        for n in 'BACC': line(n)
-        assert 'Nothing tripped' in g.locator('.say').inner_text()
-    else:
-        spot=lambda c,r:g.locator('.spot[data-c="%d"][data-r="%d"]'%(c,r)).click()
-        spot(1,1);spot(1,2);spot(0,1);assert 'flip it' in g.locator('.say').inner_text()
-        for c,r in ((2,1),(0,0),(2,2)): spot(c,r)
+    part=hard[hard.index("'"+name+"':{"):];part=part[:part.index(']]}')+3]
+    GOLD[name]=[(re.findall(r"\['[a-z-]+','([^']+)'\]",x)[:2],re.search(r",\['([^']+)','([^']+)','([^']+)'\],'[^']*'\]",x).groups()) for x in part.split('\n  [')[1:]];assert len(GOLD[name])==3 and all(len(x[0])==2 for x in GOLD[name])
+# event-power has its own small game here. Every other step plays the same game as its guide.
+OWN=('event-power',)
 def run(b,path,phone):
     c=b.new_context(**({'viewport':{'width':390,'height':844},'has_touch':True,'is_mobile':True} if phone else {'viewport':{'width':1280,'height':900}}),reduced_motion='reduce')
     p=c.new_page();bad=[];p.on('pageerror',lambda e:bad.append(str(e)));p.set_default_timeout(8000)
@@ -45,7 +23,7 @@ def run(b,path,phone):
     for i,slug in enumerate(info['steps']):
         el=p.locator('#step-%d'%(i+1));el.locator('av-play').wait_for();assert p.locator('av-play').count()==1
         assert el.locator('quick-ask').is_hidden()
-        own(p,slug) if slug in OWN else solve(p,slug)
+        own(p,slug) if slug in OWN+OWNED else solve(p,slug)
         ask=el.locator('quick-ask');ask.wait_for()
         if SHOTS and i==1: p.wait_for_timeout(300);p.screenshot(path=SHOTS+'/ask-'+tag+'.png')
         for n,(q,yes,no,why) in enumerate(data['questions'][slug]):
@@ -75,13 +53,27 @@ def run(b,path,phone):
             f.get_by_role('button',name=fixes[0],exact=True).click()
     assert re.search(r'You earned the .* Ready badge',f.locator('.won').inner_text());assert p.locator('.learn-badge.earned').count()==1
     assert p.locator('.learn-share').is_visible()
+    # Silver takes a clean run. Then the tough show opens, for Gold.
+    small=p.locator('.learn-badge small');assert small.inner_text()=='Bronze earned' and p.locator('.levels .on').count()==1
+    f.get_by_role('button',name='Go for Silver').click()
+    for first,fixes in FIRST[path]: f.get_by_role('button',name=first,exact=True).click();f.get_by_role('button',name=fixes[0],exact=True).click()
+    assert 'in Silver' in f.locator('.won').inner_text() and small.inner_text()=='Silver earned' and p.locator('.learn-go').inner_text()=='Go for Gold'
+    f.get_by_role('button',name='Go for Gold').click();assert 'tough show' in f.locator('.head').inner_text()
+    for n,(jobs,fixes) in enumerate(GOLD[path]):
+        if SHOTS and n==0: p.wait_for_timeout(300);f.screenshot(path=SHOTS+'/tough-'+tag+'.png')
+        if n==1:
+            f.get_by_role('button',name=jobs[1],exact=True).click();assert 'more urgent' in say.inner_text()
+        for x in (*jobs,fixes[0]): f.get_by_role('button',name=x,exact=True).click()
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert 'in Gold' in f.locator('.won').inner_text() and small.inner_text()=='Gold earned' and p.locator('.levels .on').count()==3
     if SHOTS: p.evaluate('scrollTo(0,0)');p.wait_for_timeout(300);p.screenshot(path=SHOTS+'/done-'+tag+'.png')
-    assert len(json.loads(p.evaluate("localStorage.getItem('uav.learn.v1')")))==7
-    assert len(json.loads(p.evaluate("localStorage.getItem('uav.crew.v1')")))==len([x for x in info['steps'] if x not in OWN]),'games made for the paths and the final are not on the crew pass'
+    assert len(json.loads(p.evaluate("localStorage.getItem('uav.learn.v1')")))==9,'seven steps and two levels'
+    assert len(json.loads(p.evaluate("localStorage.getItem('uav.crew.v1')")))==len([x for x in info['steps'] if x not in OWN]),'a game made for a path and the final are not on the crew pass'
     # Coming back keeps the place, and the badge shows everywhere the path does.
     for u in ('/learn/'+path+'/','/learn/','/profile/','/'):
         p.goto(U+u)
-        if u!='/learn/'+path+'/': assert 'You earned the' in p.locator('[data-path-card="%s"]'%path).inner_text(),u
+        if u=='/profile/': assert p.locator('[data-badge="%s"].won small'%path).inner_text()=='Gold',u
+        elif u!='/learn/'+path+'/': assert 'Gold earned' in p.locator('[data-path-card="%s"]'%path).inner_text(),u
         else: assert p.locator('.stop.done').count()==7
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),u
     if phone: p.locator('header .menu>summary').click();assert p.locator('.menu-pages a[href="/profile/"]').is_visible()
@@ -101,7 +93,7 @@ def run(b,path,phone):
 if __name__=='__main__':
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=os.environ.get('CHROME'))
-        for path in (sys.argv[1:2] or ['run-sound','join-a-crew','light-a-stage']):
+        for path in (sys.argv[1:2] or ['run-sound','join-a-crew','light-a-stage','run-the-screens']):
             for phone in {'pc':[False],'phone':[True]}.get(''.join(sys.argv[2:3]),(False,True)): run(b,path,phone)
         p=b.new_page();p.goto(U+'/');assert not p.locator('header .door.mine').is_visible(),'no profile link before anything is saved'
         b.close()

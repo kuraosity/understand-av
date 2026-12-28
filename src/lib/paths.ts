@@ -85,14 +85,57 @@ export const paths:Path[]=[
     ['Two lights keep copying each other.','They share an address','They share a plug','Give each one its own start address.'],
     ['This light starts at 1 and uses 10 channels. And the next?','It starts at 11','It starts at 10','Channels 1 through 10 are taken.']]]],
   final:{name:'Curtain Up',text:'It’s Friday. Everything happens at once.'},
-  art:'<path d="M34 27h34" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><path d="M58 27v10" stroke="#ffffff" stroke-width="4.5"/><g transform="rotate(30 58 38)"><path d="M50 54h16l11 26H39z" fill="#7ccaff"/><rect x="50" y="31" width="16" height="13" rx="4" fill="#ffffff"/><path d="M50 40h16l3 10H47z" fill="#ffffff"/></g>'}]
+  art:'<path d="M34 27h34" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><path d="M58 27v10" stroke="#ffffff" stroke-width="4.5"/><g transform="rotate(30 58 38)"><path d="M50 54h16l11 26H39z" fill="#7ccaff"/><rect x="50" y="31" width="16" height="13" rx="4" fill="#ffffff"/><path d="M50 40h16l3 10H47z" fill="#ffffff"/></g>'},
+ {slug:'run-the-screens',title:'Run the Screens',short:'Run the Screens',search:'How to Run Slides and Screens at an Event, for Free',cover:'video-switchers',badge:'Screen Ready',
+  desc:'Learn to run slides and screens at an event in six quick games: screen size, cables, No Signal, slide shape, private notes, and switching. Free, no sign-up.',
+  intro:'Tuesday’s company meeting needs someone on screens. You said you’re good with computers.',
+  can:['Choose a screen the back row can read','Fix “No Signal” without panicking','Show slides with nothing cut off','Keep private things off the big screen'],
+  steps:[
+   ['projection-screen-size','Size the Screen','Can the back row read it?',[
+    ['The back row is squinting.','Use a bigger screen','Make it brighter','Brighter doesn’t make small words bigger.'],
+    ['A bigger screen won’t fit under the ceiling.','Make the words bigger','Hang it lower','Hang it lower and heads block the bottom.']]],
+   ['hdmi-vs-sdi','Run the Cable','Which one goes the distance?',[
+    ['The laptop works at your desk, but not across the ballroom.','The cable is too long','The laptop is too old','HDMI is for short runs. SDI goes much farther.'],
+    ['People keep stepping on the laptop cable.','Move it and tape it down','Buy a thicker one','One tug can pull HDMI out, and the screen goes dark.']]],
+   ['no-signal','Wake the Screen','Five dark screens. Why?',[
+    ['The screen says “No Signal.” Is it broken?','No, it’s on and waiting','Yes, swap it','It has power. It just can’t find a picture.'],
+    ['How do you keep the laptop from falling asleep mid-talk?','Turn off sleep mode','Keep tapping a key','Do it before doors open, and plug in the charger.']]],
+   ['slide-size','Fit the Slides','What gets cut off?',[
+    ['The logo looks squashed.','Someone stretched the slide','The logo file is broken','Stretching bends everything, even faces.'],
+    ['An older deck shows up. The talk is in ten minutes.','Show it with bars','Redo every slide','Bars are fine. A rushed redo breaks things.']]],
+   ['confidence-monitor','Hide the Notes','Who sees what?',[
+    ['The speaker keeps turning around to read the screen.','Put a screen in front of them','Ask them to stop','Now they can face the crowd.'],
+    ['The laptop came unplugged. You plug it back in. What next?','Check who sees the notes','Start the next slide','The screens can trade places.']]],
+   ['video-switchers','Run the Big Screen','What should the crowd see?',[
+    ['The next camera is still moving.','Wait until it’s steady','Cut to it now','A wobbly picture looks like a mistake.'],
+    ['You need ten seconds to find a file.','Show the event logo','Show your desktop','Nobody needs to see your folders.']]]],
+  final:{name:'Meeting Day',text:'It’s Tuesday. Everything happens at once.'},
+  art:'<rect x="26" y="31" width="48" height="31" rx="5" fill="#ffffff"/><rect x="31" y="36" width="38" height="21" rx="2" fill="#0843b3"/><path d="M46 41l10 5.500-10 5.500z" fill="#7ccaff"/><path d="M50 62v8M39 71h22" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>'}
+]
 const guide=(slug:string)=>posts.find(p=>p.slug===slug)!
 export const pathSteps=(p:Path)=>p.steps.map(([slug,name,what])=>({slug,name,what,g:guide(slug),min:minutes(guide(slug)),tool:tools[slug],ask:toolQuestions[slug]}))
 export const pathQuestions=(p:Path)=>Object.fromEntries(p.steps.map(([slug,,,ask])=>[slug,ask]))
 export const pathData=paths.map(p=>({slug:p.slug,title:p.title,badge:p.badge,final:p.final.name,cover:p.cover,names:p.steps.map(s=>s[1]),steps:p.steps.map(s=>s[0])}))
 export const onPath=(slug:string)=>{for(const p of paths){const i=p.steps.findIndex(s=>s[0]===slug);if(i>=0)return {p,i}}return null}
-// A round badge with scalloped edges, drawn with the middle picture of its path.
-// The rim comes in six pieces, one for each step, starting at the top.
-const edge=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6-Math.PI/2,b=a+Math.PI/12,c=a+Math.PI/6,f=(r:number,t:number)=>(50+r*Math.cos(t)).toFixed(1)+' '+(50+r*Math.sin(t)).toFixed(1);return [f(42,a),'Q'+f(53,b)+' '+f(42,c)]})
-const rim=Array.from({length:6},(_,i)=>'<path class="rim" d="M50 50L'+edge[2*i][0]+edge[2*i][1]+edge[2*i+1][1]+'Z"/>').join('')
-export const badgeArt=(p:Path)=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+rim+'<circle class="face" cx="50" cy="50" r="35" fill="#0b5ae8"/>'+p.art+'</svg>'
+// The badges. Each path has its own shape and its own blue, with its name on a ribbon.
+// The rim comes in six pieces, one for each step, starting at the top. The middle and the ribbon light up after the last challenge.
+const TAU=2*Math.PI
+// How far the edge sits from the middle at each angle
+const poly=(n:number,turn:number,soft:number)=>(a:number)=>{const k=TAU/n,t=(((a+turn)%k)+k)%k-k/2;return soft*Math.cos(k/2)/Math.cos(t)*1.05+(1-soft)}
+const looks:Record<string,{edge:(a:number)=>number,tone:string,word:string}>={
+ 'run-sound':{edge:a=>.965+.035*Math.cos(12*a),tone:'#0b5ae8',word:'SOUND'},
+ 'join-a-crew':{edge:poly(6,0,.8),tone:'#0a1a40',word:'CREW'},
+ 'light-a-stage':{edge:a=>.93+.07*Math.cos(8*a),tone:'#0843b3',word:'LIGHTS'},
+ 'run-the-screens':{edge:poly(4,Math.PI/4,.6),tone:'#3f9dff',word:'SCREENS'}
+}
+const arc=(edge:(a:number)=>number,size:number,from:number,to:number)=>{const n=Math.round((to-from)/TAU*96);return Array.from({length:n+1},(_,i)=>{const a=from+(to-from)*i/n-Math.PI/2,r=size*edge(a+Math.PI/2);return (50+r*Math.cos(a)).toFixed(1)+' '+(47+r*Math.sin(a)).toFixed(1)}).join('L')}
+// A ribbon with folded ends. The medals on My Profile use it too.
+export const ribbon=(word:string,fill='#ffbe50',ink='#0f1b36',fold='#c97f1c')=>'<g class="tag"><path class="fold" d="M3 80h16v17H3l5-8.500z" fill="'+fold+'"/><path class="fold" d="M97 80H81v17h16l-5-8.500z" fill="'+fold+'"/><rect class="band" x="10" y="74" width="80" height="18" rx="2.500" fill="'+fill+'"/><text x="50" y="87.200" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="'+(word.length>11?8.2:word.length>9?9.4:word.length>7?10.5:12)+'" font-weight="800" letter-spacing="'+(word.length>11?.2:.5)+'" fill="'+ink+'">'+word+'</text></g>'
+export const badgeArt=(p:Path)=>{
+ const {edge,tone,word}=looks[p.slug]
+ return '<svg viewBox="0 0 100 100" style="--tone:'+tone+'" aria-hidden="true">'+Array.from({length:6},(_,i)=>'<path class="rim" d="M50 47L'+arc(edge,46,i*TAU/6,(i+1)*TAU/6)+'Z"/>').join('')+
+ '<path class="face" d="M'+arc(edge,37.5,0,TAU)+'Z" fill="'+tone+'"/><path class="shine" d="M'+arc(edge,37.5,-TAU/8,TAU*3/8)+'Z" fill="#ffffff" opacity=".13"/><path d="M'+arc(edge,33.5,0,TAU)+'Z" fill="none" stroke="#ffffff" stroke-width="1" opacity=".5"/><g transform="translate(9.500 2.500) scale(.81)">'+p.art+'</g>'+ribbon(word)+'</svg>'
+}
+
+// A topic medal: a coin in a ring, with one piece of the ring for each guide and one for the quiz
+export const medalArt=(t:{key:string,label:string,icon:string},n:number)=>'<svg class="medal" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="45" r="41" pathLength="'+n+'"/><circle class="got" cx="50" cy="45" r="41" pathLength="'+n+'"/><circle class="disc" cx="50" cy="45" r="35"/><path class="shine" d="M25.25 20.25A35 35 0 0 1 74.75 69.75Z"/><circle class="line" cx="50" cy="45" r="31"/><path class="pic" transform="translate(30.5 21.5) scale(1.62)" d="'+t.icon+'"/>'+ribbon(t.key==='event-planning'?'PLANNING':t.label.toUpperCase(),'#0b5ae8','#ffffff','#0843b3')+'</svg>'

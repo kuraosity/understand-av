@@ -517,4 +517,55 @@ def _():
     t=grp((0,0,.46),(math.radians(-24),0,0),parent=h);box(1.72,.09,1.0,black,(0,.05,0),parent=t,bev=.025);panel(1.62,.91,m,(0,.003,0),(math.pi/2,0,0),t);box(1.5,.7,.05,satin,(0,.25,.025),parent=h,bev=.012)
     lv=grp((1.18,-.28,.05),(math.pi/2,0,-.5),1.1);lav(lv);tube([(1.2,-.36,.04),(1.24,-.52,.015),(1.1,-.72,.015),(1.35,-.9,.015),(1.7,-.8,.015),(2.6,-.9,.015)],.01,black)
     shoot((0,-2.95,1.95),(.06,.06,.26),42)
+@cover('types-of-stage-lights')
+def _():
+    # Left to right: a theater spotlight, a Fresnel with its flaps open, and an LED PAR
+    studio()
+    standing(ers,-1.08,.2,.86,.05,.17,.56,on=6);standing(fresnel,.1,.0,.3,.03,.21,.5,on=4.5);standing(parcan,1.2,.1,-.42,.05,.185,.44,on=5)
+    shoot((.0,-3.6,.98),(.02,.0,.52),48,3.4,f=5)
+@cover('how-to-focus-stage-lights')
+def _():
+    # A spotlight on a truss, aimed at a lectern. The beam stops before the projection screen.
+    studio(dim=.34,back=6);bpy.data.objects.remove([o for o in bpy.data.objects if o.type=='LIGHT'][-1]);drape(34,6.5,mat('dr',hexc('dcebfa'),.85),(4,4.6,0));lectern(grp((.75,1.7,0),(0,0,-.08)),.35)
+    truss((-4,-.35,2.62),(4,-.35,2.62),.26,.36)
+    p=(-.95,-.35,2.12);t=(.75,1.65,1.05);h=aim(p,t);ers(h,WARM,10)
+    d=(Vector(t)-Vector(p)).normalized()
+    for s in(-1,1):rod(Vector(p)+Vector((s*.21,0,0)),Vector(p)+Vector((s*.12,0,.36)),.014,satin)
+    box(.3,.06,.03,satin,(p[0],p[1],p[2]+.36),bev=.008);cyl(.05,.09,satin,(p[0],p[1],p[2]+.42),bev=.01)
+    tube([(p[0]-.1,p[1],p[2]+.5),(p[0]-.2,p[1]-.1,p[2]+.2),(p[0]-.05,p[1]-.16,p[2]+.1)],.006,chrome)
+    beamcone(Vector(p)+d*.5,Vector(t)+d*.5,.1,.62,WARM,1.5);lamp('SPOT',Vector(p)+d*.55,t,560,WARM,spot_size=.5,spot_blend=.12,shadow_soft_size=.03)
+    shoot((-2.9,-3.5,2.0),(-.1,.6,1.55),40,4.6,f=4)
+@cover('small-stage-lighting')
+def _():
+    # A low platform with two lights on each stand, crossing on one microphone, and one light behind
+    studio(dim=.34,back=5);bpy.data.objects.remove([o for o in bpy.data.objects if o.type=='LIGHT'][-1]);drape(14,5.4,mat('dr',hexc('cfe4fb'),.85),(0,3.2,0),.12,.46)
+    box(5.4,2.6,.3,mat('st',hexc('0f1b36'),.45),(0,1.55,.15),bev=.02);box(5.42,.03,.05,emis(BLUE,1.4),(0,.24,.27))
+    m=grp((0,1.45,.3));cyl(.17,.03,black,(0,0,.015),parent=m,bev=.008,seg=48);cyl(.013,1.35,chrome,(0,0,.7),parent=m);hh=grp((0,-.05,1.45),(math.radians(62),0,0),.42,m);cyl(.09,.62,satin,(0,0,-.3),r2=.07,parent=hh,bev=.02);ball(.135,meshmat(),(0,0,.09),(1,1,1),hh)
+    for s in(-1,1):
+        x=s*2.15;y=-.55
+        for a in(.5,2.6,4.7):rod((x,y,.42),(x+.5*math.cos(a),y+.5*math.sin(a),.02),.018,satin)
+        rod((x,y,.3),(x,y,2.35),.022,satin);rod((x-.42,y,2.35),(x+.42,y,2.35),.022,satin)
+        for q in(-1,1):
+            P=(x+q*.29,y-.02,2.1);T=(q*.5+s*.05,1.5,1.35);h=aim(P,T);parcan(h,WARM,7);rod((P[0]-.19,P[1],P[2]),(P[0],y,2.35),.011,satin);rod((P[0]+.19,P[1],P[2]),(P[0],y,2.35),.011,satin)
+            d=(Vector(T)-Vector(P)).normalized();beamcone(Vector(P)+d*.15,Vector(T)+d*.5,.13,.5,WARM,.2);lamp('SPOT',Vector(P)+d*.25,T,120,WARM,spot_size=.55,spot_blend=.7,shadow_soft_size=.08)
+    truss((-3.4,2.55,3.1),(3.4,2.55,3.1),.22,.32);head((0,2.55,2.98),(0,1.4,1.0),BLUE,170,2.6,.45,.5)
+    shoot((.3,-6.1,1.9),(0,.6,1.5),39,7,f=5)
+@cover('follow-spot')
+def _():
+    # A long-throw follow spot on its stand, with its handle at the back, on a microphone at the curtain
+    studio(dim=.26,back=6.4);drape(36,6.5,mat('dr',hexc('dcebfa'),.85),(5,5.2,0),.12,.5)
+    P=(-1.15,-.1,1.42);T=(2.3,4.2,1.3);h=aim(P,T);d=(Vector(T)-Vector(P)).normalized()
+    cyl(.17,.62,satin,(0,0,.3),parent=h,bev=.03,seg=56)
+    for i in range(6):cyl(.177,.012,black,(0,0,.18+.07*i),parent=h,seg=56)
+    cyl(.14,.12,black,(0,0,.65),parent=h,bev=.03,seg=48);cyl(.125,.5,black,(0,0,-.24),parent=h,bev=.012,seg=56);cyl(.15,.1,satin,(0,0,-.5),parent=h,bev=.012,seg=56);lens(h,.125,-.552,WARM,14)
+    box(.09,.05,.2,mat('bb',hexc('0b5ae8'),.4),(0,.19,.1),parent=h,bev=.012)
+    for s in(-1,1):cyl(.026,.07,chrome,(s*.19,.03,-.08),(0,math.pi/2,0),parent=h,bev=.006);rod((s*.13,.0,.68),(s*.22,.03,.94),.016,chrome,h)
+    rod((-.22,.03,.94),(.22,.03,.94),.02,black,h);cyl(.03,.16,chrome,(0,.23,-.05),parent=h,bev=.006)
+    b=grp((P[0],P[1],0),(0,0,math.atan2(d.y,d.x)-math.pi/2))
+    for s in(-1,1):rod((s*.215,.0,P[2]),(s*.215,0,P[2]-.36),.018,satin,b);cyl(.05,.03,black,(s*.215,0,P[2]),(0,math.pi/2,0),parent=b,bev=.01)
+    box(.48,.09,.04,satin,(0,0,P[2]-.37),parent=b,bev=.01);cyl(.035,.55,satin,(0,0,P[2]-.64),parent=b);cyl(.05,.12,black,(0,0,.62),parent=b,bev=.01)
+    for a in(math.pi/2,math.pi*7/6,math.pi*11/6):rod((0,0,.66),(.58*math.cos(a),.58*math.sin(a),.02),.022,satin,b)
+    m=grp((2.3,4.2,0));cyl(.17,.03,black,(0,0,.015),parent=m,bev=.008,seg=48);cyl(.014,1.38,chrome,(0,0,.7),parent=m);hh=grp((0,-.05,1.48),(math.radians(62),0,0),.42,m);cyl(.09,.62,satin,(0,0,-.3),r2=.07,parent=hh,bev=.02);ball(.135,meshmat(),(0,0,.09),(1,1,1),hh)
+    beamcone(Vector(P)+d*.56,Vector(T)+d*.9,.12,.92,WARM,1.1);lamp('SPOT',Vector(P)+d*.62,T,1500,WARM,spot_size=.36,spot_blend=.08,shadow_soft_size=.03)
+    shoot((-.25,-4.3,1.85),(.2,1.2,1.32),35,4.4,f=4)
 S[A['name']]()

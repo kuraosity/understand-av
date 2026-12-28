@@ -9,7 +9,7 @@ source: "PCMA, AV labor and event budgets"
 url: "https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [event-av-cost, conference-av, venue-walkthrough, breakout-rooms]
@@ -17,51 +17,58 @@ credit: Understand AV
 ads: false
 flow: Scope / Extras / Total
 ---
-Imagine two bids for a one-day conference. One totals $4,800 and the other $5,400. Start by covering the totals. Read what happens at 7 a.m. when the keynote speaker wants to rehearse while two breakout hosts need help. That moment often reveals what the numbers include.
+Two quotes for the same event can look nothing alike. That’s normal. The totals only mean something once both quotes describe the same work, so cover up the totals and read the rest first.
 
 <a class="continue" download="av-quote-comparison.xlsx" href="/av-quote-comparison.xlsx">Download two quotes, side by side (Excel)</a>
 
-## Build One Comparison Sheet
+## Line Them Up in Four Steps
 
-Use one row per room and time block. Across the top, put the service you need, who supplies it, the amount included, and the open question. Separate the venue invoice from the production invoice. An excluded item can still cost money even if neither bidder supplies it.
+1. **Make one row for each thing you need.** A microphone in Room A. A technician at 7 a.m. A recording of the opening.
+2. **Fill in both columns.** Write the price, “included,” or “not mentioned.”
+3. **Ask about every “not mentioned.”** Send both companies the same question in the same words.
+4. **Add the shared costs to both.** If the venue charges for internet either way, it belongs in both columns.
 
-## Work the Arithmetic
+Now look at the totals.
 
-These fictional figures illustrate the comparison. They are not rate estimates.
+## Where the Differences Hide
 
-- Bid A includes setup and the show. Adding early rehearsal costs $350 and adding a breakout operator costs $450. Revised subtotal is $5,600.
-- Bid B includes both services in its $5,400 price.
-- The venue separately charges $300 for internet under either plan. A comes to $5,900 and B to $5,700 before applicable tax.
-
-The apparent $600 saving has become a $200 difference in the other direction. That result holds only if the added operator provides equivalent hours. A floating technician covering four rooms may solve a different problem from a person stationed in one room.
-
-## Find the Missing Hour in a Quote
-
-Both proposals say “one technician.” One call ends when the keynote finishes. The other ends after the recording has been checked and delivered. Ask each supplier to price the handoff at the same time, in the same room, with the same deliverable.
-
-[PCMA’s session on AV labor and budgets](https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/) highlights labor as a planning issue. The exercise below uses fictional amounts. Obtain the applicable crew terms for your event directly from the supplier and venue.
-
-| Proposal language | Follow-up question |
+| What the quote says | What to ask |
 | --- | --- |
-| Technician included | Which hours and rooms does that person cover? |
-| Recording included | Who checks the file, who receives it, and when? |
-| Venue services excluded | Which team obtains the venue estimate and adds it to the comparison? |
+| “One technician” | Which rooms, and from when to when? |
+| “Setup included” | On the day, or the evening before? |
+| “Recording included” | Who checks the file, and when do I get it? |
+| “Microphones” | How many, what kind, and are there spares? |
+| “Venue fees not included” | Which ones, and who gets the figure? |
+| “Overtime as needed” | When does it start, and who has to agree to it? |
 
-If one proposal includes fewer hours, send the same short written question to both bidders. Keep the original totals and the revisions side by side. One shared line belongs in both alternatives if you will pay it under either plan.
+People’s time is the line that varies most. Two technicians for 9 hours is 18 hours of work. Two for 11 hours is 22. Neither is wrong, but they aren’t the same offer.
 
-## Ask About a Late Finish
+## A Made-Up Example
 
-Give both teams the same scenario. “Our dinner runs 45 minutes over and teardown moves back. Which roles stay, what billing increment applies, and who approves extra time?” Record any minimums and the cutoff for changes. Leave unknown amounts marked pending instead of treating them as zero.
+These numbers only show how the math works.
 
-## Keep Track of What Changed
+| | Bid A | Bid B |
+| --- | ---: | ---: |
+| Quoted total | $4,800 | $5,400 |
+| Early rehearsal | $350 | Included |
+| Breakout technician | $450 | Included |
+| Venue internet | $300 | $300 |
+| **Same work** | **$5,900** | **$5,700** |
 
-Attach the [room brief](/guides/conference-av/) and its revision date to the selected proposal. Save the response that confirms who pays the venue. If the program changes, you can identify the exact rows that need repricing without reopening every equipment decision.
+The totals switched places once both columns covered the same day.
 
-## Normalize the Staffing Window
+## Read What Isn’t About Price
 
-One quote lists two technicians from 8 a.m. to 5 p.m. The other lists two from 7 a.m. to 6 p.m. Before breaks and billing rules, that is 18 versus 22 scheduled person-hours. Mark which four hours cover setup or strike. Ask both vendors to price the same access window and describe any minimum calls.
+- Did they ask you questions? A company that asks about your schedule has pictured your event.
+- Did they list the people, or only the gear?
+- Do they say what happens if a microphone or a projector fails?
+- Have they worked in this building before?
 
-Keep the answer beside the quoted total. It explains why a total may change once the [venue access schedule](/guides/venue-walkthrough/) is confirmed.
+## Keep a Paper Trail
+
+Save both original quotes, the questions you sent, and the answers. Attach your [room brief](/guides/conference-av/) to the one you choose. If the schedule changes later, you’ll know which rows to ask about.
+
+[PCMA’s session on AV labor](https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/) looks at how crew time affects a plan.
 
 ## Words You’ll Hear
 

@@ -9,6 +9,7 @@ source: "Shure, A Basic Guide to Mics and Mic Techniques for Presenters"
 url: "https://www.shure.com/en-us/insights/a-basic-guide-to-mics-and-mic-techniques-for-presenters"
 author: Understand AV
 date: "2026-12-26"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [microphone-choice, feedback, pa-system]
@@ -18,6 +19,8 @@ ads: false
 Someone hands you a microphone and the room goes quiet. You don’t need a special voice. A few small habits do most of the work, and you can learn them in a minute.
 
 ## Five Habits That Always Help
+
+<figure class="how"><img src="/mic-hold.svg" width="1200" height="440" loading="lazy" alt="The bear holds a microphone three ways. Close and pointed at the mouth is right. Too low at the chest is wrong, and so is a hand over the top."/></figure>
 
 1. **Hold the handle.** Keep your hand off the round metal part, called the grille. The microphone listens through all of it.
 2. **Point it at your mouth.** Most handheld microphones hear best straight into the top.

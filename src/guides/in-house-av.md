@@ -9,22 +9,25 @@ source: "Pinnacle Live, Westchester Marriott outside AV terms"
 url: "https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/westchester-marriott/PinnacleLive-Outside-AV-TC-Marriott-Westchester-020725.pdf"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [venue-walkthrough, av-rfp, compare-av-quotes]
 credit: Understand AV
 ads: false
 ---
-An in-house team may already control the meeting room displays. A traveling crew may know every cue in your annual show. The practical question is where one team’s responsibilities end and the other’s begin.
+Many hotels and conference centers have their own AV team. You can often use them, bring your own company, or do a bit of both. Which one fits depends on the event and on the venue’s rules.
 
-## Check the Boundary between Suppliers
+## In-House, Outside, or Both?
 
-A venue may allow a visiting production team to operate the show while handling certain building services itself. The [Westchester Marriott outside AV document](https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/westchester-marriott/PinnacleLive-Outside-AV-TC-Marriott-Westchester-020725.pdf) is one property-specific example covering topics such as power, rigging, and liaison charges. Use the current written terms for your own event.
+| The event | A common setup | Why |
+| --- | --- | --- |
+| A few meeting rooms with installed screens | In-house | The team knows the system and is already in the building. |
+| A keynote with custom staging or cameras | Outside | One crew can plan and rehearse the show with you. |
+| The same show in several cities | Outside | The crew learns the show once and repeats it. |
+| A large keynote plus many breakouts | Both | The house runs the small rooms and your crew runs the main stage. |
 
-Ask both teams to trace one job from order to delivery. For a flown screen, who requests the approved plan, who arranges the required work, and which invoice includes the labor? Leave technical approval and installation to the venue and qualified personnel.
-
-Request the current service order before comparing totals. If the hotel proposal includes a technician also listed on the production quote, ask whether those people perform different tasks. Do not subtract either line until the suppliers confirm the overlap. Carry open questions into the [venue walkthrough](/guides/venue-walkthrough/).
+An in-house team knows the building: where the power is, which screen sticks, who has the key. An outside team can get to know your show and rehearse it with you. Neither is better every time.
 
 ## Read the Venue Agreement First
 
@@ -49,32 +52,26 @@ Outside AV fees vary by building. These are the ones to look for in the terms.
 
 ## What One Hotel’s Terms Look Like
 
-The Westchester Marriott terms dated February 2025 show how much a few lines can add. That hotel assigns a liaison to outside AV teams at $150 an hour with an eight-hour daily minimum, before service charge and tax. Setup day, one show day, and a separate removal day would come to **$3,600**.
+The [Westchester Marriott terms](https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/westchester-marriott/PinnacleLive-Outside-AV-TC-Marriott-Westchester-020725.pdf) dated February 2025 show how much a few lines can add. That hotel assigns a liaison to outside AV teams at $150 an hour with an eight-hour daily minimum, before service charge and tax. Setup day, one show day, and a separate removal day would come to **$3,600**.
 
 The same terms ask for 30 days’ notice of an outside provider, proof of insurance 30 days ahead, and a signed copy 21 days before room access. Power and rigging stay with the house team. Another hotel, the [Omni New Haven](https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/omni-new-haven-hotel-at-yale/PinnacleLive-Production-Guidelines-Omni-New-Haven-Hotel-at-Yale-010124.pdf), requires its in-house team to make every connection to the house sound system.
 
 Those are two properties. Your venue’s current terms are the only ones that count for your event.
 
-## Compare the Combined Bill
+## Compare the Whole Bill
 
-Imagine the house proposal totals $9,800 including a network connection and room access support. An outside proposal totals $8,700. The venue separately quotes $650 for access support and $500 for the network. With those items added, the outside option is $9,850. The $1,100 difference has become $50 in the opposite direction.
+Made-up numbers show how the math works. The house team quotes $9,800, with internet and room support included. An outside company quotes $8,700. The venue then charges $650 for support and $500 for internet. Add those and the outside plan is $9,850. The two are nearly the same.
 
-Check for overlap before adding charges. If the outside crew already budgeted for a network technician, ask whether that person manages the stream or provides the connection. Both may be necessary.
+Check for doubles as well. If both quotes list a network technician, ask what each one does.
 
-## Who Usually Runs What?
+## If You Use Both
 
-| The event | A common setup | Why |
-| --- | --- | --- |
-| A few meeting rooms with installed screens | In-house | The team knows the system and is already in the building. |
-| A keynote with custom staging or cameras | Outside | One crew can plan and rehearse the show with you. |
-| The same show in several cities | Outside | The crew learns the show once and repeats it. |
-| A large keynote plus many breakouts | Both | The house runs the small rooms and your crew runs the main stage. |
+It can work well, as long as nobody has to guess.
 
-## Walk Through a Failure Together
-
-Ask what happens if the lectern laptop reaches the switcher but the installed displays remain blank. Who can change the room input? Who has the key to the rack? How quickly can that person reach the ballroom during a breakout start?
-
-A split arrangement can work well when the house manages installed meeting rooms and another team handles the keynote. Give each room a named lead and schedule a joint [venue walkthrough](/guides/venue-walkthrough/). Test the handoff with the actual presentation before guests enter.
+- Give every room one lead, from one team.
+- Draw a line on the plan where one team’s cables stop and the other’s start.
+- Do the [venue walkthrough](/guides/venue-walkthrough/) together.
+- Try one failure in rehearsal. The laptop works, but the hotel’s screen stays black. Who has the key to the rack, and how fast can they get there?
 
 ## Five Questions to Ask Before You Sign
 

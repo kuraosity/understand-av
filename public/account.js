@@ -2,12 +2,12 @@
 // Nothing here contacts Google until someone opens the sign-in window, or has signed in on this device before.
 // These values are public by design. The rules in account/firestore.rules decide who can read what.
 const CONFIG={apiKey:'AIzaSyBl-r7Kb69eSJr12A79viTNsE9Nj2e22Co',authDomain:'understand-av.firebaseapp.com',projectId:'understand-av',appId:'1:453229545738:web:77946d53cd92ced573d2f3'}
-const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance'],GAFF='uav.gaff.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',ME='uav.me.v1',KEYS=[...COURSES,'av-golf:course',GAFF,GUIDES,QUIZ,CREW,LEARN,ME]
+const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance','av-golf:wavelength'],GAFF='uav.gaff.v1',RUG='uav.rugroll.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',ME='uav.me.v1',KEYS=[...COURSES,'av-golf:course',GAFF,RUG,GUIDES,QUIZ,CREW,LEARN,ME]
 const NOTE='uav.account.v1',SHORT='uav.account.short',NEXT='uav.account.next',LEAST=8
 const bar=document.querySelector('.save-bar'),stage=document.querySelector('.golf-stage')
-// This file runs in three places: on every page for the header button, on the two game pages, and inside the games, where the build adds it.
+// This file runs in three places: on every page for the header button, on the game pages, and inside the games, where the build adds it.
 const profile=location.pathname==='/profile/'
-const inGame=/^\/(mini-golf|gaff-roll)\/play\//.test(location.pathname),framed=self!==top
+const inGame=/^\/(mini-golf|gaff-roll|rug-roll)\/play\//.test(location.pathname),framed=self!==top
 const outer=()=>{try{return inGame&&framed&&parent.document.querySelector('.golf-stage')?parent:null}catch{return null}}
 const host=outer(),alone=inGame&&!framed
 const store={get(k,s=localStorage){try{return s.getItem(k)}catch{return null}},set(k,v,s=localStorage){try{s.setItem(k,v);return true}catch{return false}},cut(k){try{localStorage.removeItem(k)}catch{}}}
@@ -36,6 +36,13 @@ export function merge(aText,bText){
  // Coins get spent, so a mix of two saves would not add up. Keep the one that has been played more.
  const played=s=>[].concat(s?.shows||[]).reduce((n,x)=>n+(x?.runs||0),0),gx=a[GAFF],gy=b[GAFF]
  if(gx&&gy){const [more,less]=played(gx)>=played(gy)?[gx,gy]:[gy,gx];out[GAFF]={...more,notes:[...new Set([...(more.notes||[]),...(less.notes||[])])]}}
+ // The same goes for rounds of Rug Roll. The longest streak, the best score in each mode, and every creature met are kept from both.
+ const rx=a[RUG],ry=b[RUG]
+ if(rx&&ry){
+  const [more,less]=(rx.n||0)>=(ry.n||0)?[rx,ry]:[ry,rx],modes={...less.modes,...more.modes}
+  for(const [k,m] of Object.entries(less.modes||{}))if(more.modes?.[k])modes[k]={...modes[k],best:Math.max(modes[k].best||0,m.best||0)}
+  out[RUG]={...more,modes,topStreak:Math.max(more.topStreak||0,less.topStreak||0),met:[...new Set([...(more.met||[]),...(less.met||[])])]}
+ }
  // Guides keep the newest answer, quizzes the best score, and tools and learning paths everything that was finished.
  const g=GUIDES,q=QUIZ
  if(a[g]&&b[g]){const all={};for(const s of new Set([...Object.keys(a[g]),...Object.keys(b[g])])){const x=a[g][s]||{},y=b[g][s]||{};all[s]={};for(const w of ['s','d']){const n=Math.abs(x[w]||0)>=Math.abs(y[w]||0)?x[w]:y[w];if(n)all[s][w]=n}}out[g]=all}

@@ -14,6 +14,12 @@
  --slate:#4a5a75;  /* quieter text */
  --alert:#b4401f;  /* problems only */
  --blush:#fdf0ec;  /* behind a problem */
+ --bronze:#d8935a; /* badge levels, each with the darker folds of its ribbon */
+ --bronze-fold:#8f5427;
+ --silver:#e3ebf5;
+ --silver-fold:#8fa1b8;
+ --gold:#ffbe50;
+ --gold-fold:#c97f1c;
  --grid:linear-gradient(#0b5ae817 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,#0b5ae817 1px,transparent 1px) -1px 0/24px 24px;
 }
 

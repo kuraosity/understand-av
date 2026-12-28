@@ -9,7 +9,7 @@ source: "Clarity Experiences, Breakout session design and AV"
 url: "https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [conference-av-equipment-checklist, av-technician, compare-av-quotes, run-of-show]
@@ -17,37 +17,56 @@ credit: Understand AV
 ads: false
 flow: Room A / Room B / Room C
 ---
-Three sessions start at 10 a.m. One presenter needs a slide remote, one is bringing a laptop, and one is interviewing a remote guest. If you plan by attendance alone, you might assign the only technician to the largest room and leave the most complicated start uncovered.
+Breakouts are the hard part of a conference. Several rooms start at the same minute, and there’s rarely a technician for each one. The trick is to plan the starts, because that’s when people need help.
 
-## Check the Travel Time before Combining Roles
+## Count the Starts, Not the Rooms
 
-A technician finishes a laptop test at 9:57. The next host needs help at 10:00. With a two-minute walk, the operator has one minute to pack up and enter the next room. If the first speaker runs a second clip for 90 seconds, the plan already fails.
+A session usually needs hands-on help for the ten minutes before it begins and the first few minutes after. So draw one line for each room, and mark only the moments when someone has to be there.
 
-If the next host needs a one-minute microphone check, enter that minute under Setup. The operator would finish at 10:01. Agree on who can cover that first minute before the agenda goes out.
+<figure class="dia"><p class="dia-t">One Technician, Three 10:00 Starts</p><ul class="reach time"><li><b>Room A <span>9:45 to 9:48</span></b><i style="--x:0%;--w:8%"></i>A quick slide check</li><li><b>Room B <span>9:50 to 9:57</span></b><i style="--x:11%;--w:16%"></i>A laptop with video</li><li><b>Room C <span>9:50 to 10:30</span></b><i style="--x:11%;--w:89%"></i>A live video call</li></ul><figcaption>One person can do A, walk for two minutes, and do B. Nobody is left for C.</figcaption></figure>
 
-[Clarity Experiences discusses how room design and session format affect AV planning](https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences). Walk the route during a busy changeover if possible. Use the actual doors, corridors, and access points that staff will use on show day.
+A and B can share. C needs its own person, because a live call can’t be left alone.
 
-For each shared assignment, write down the latest departure time. Give the first host a fallback if a test runs long. For example, the host can use a preloaded slide deck while the technician leaves to start a remote interview. If neither room can release the operator, mark the overlap for a staffing decision in the [AV budget](/guides/event-av-cost/).
+## Can One Person Cover Two Rooms?
 
-## Make a Ten-Minute Map
+Add up three numbers: the time to finish in the first room, the walk, and the setup in the next. If the total is later than the second start, you need another person or a different start time.
 
-Write one line for each task that requires someone to be physically present. Include travel between rooms. Here is an illustrative schedule with a two-minute walk between adjacent rooms.
+Walk the route yourself, during a break, when the halls are full. A two-minute stroll can take five.
 
-- Room A has a deck already loaded. The host needs a remote demonstration from 9:45 to 9:48.
-- Room B needs a laptop connection and a video sound check from 9:50 to 9:57.
-- Room C needs a two-way conversation test from 9:50 to 10:00 and active monitoring during the interview.
+## Who Needs a Person in the Room?
 
-A single person can finish A and reach B at 9:50. That same person cannot cover C during those minutes. Moving the sound check earlier only helps if the speaker and laptop are available earlier.
+| The session | Help it needs |
+| --- | --- |
+| Slides already loaded on the room’s computer | A quick check, then someone on call |
+| The speaker brings a laptop | Ten minutes before, then on call |
+| Video clips or a live demo | Someone there for the start |
+| A guest joining by video | Someone there the whole time |
+| Recording or streaming | Someone there the whole time |
 
-## Assign Coverage by Consequence
+Send your most experienced person to the most complicated room, not the biggest one.
 
-For this schedule, put a dedicated operator in C and a roaming technician in A and B. Give A’s host a tested local copy of the slides and a way to reach the roaming technician. Confirm who handles a second incident while B is still troubleshooting. If both sessions require uninterrupted technical support, price another position.
+## Three Ways to Make It Easier
 
-## Give Hosts a Short Incident Report
+- **Move one start by 15 minutes.** It costs nothing, and it gives one technician time for two rooms.
+- **Make every room the same.** Same cable, same clicker, same place to stand. A fix in one room then works in all of them.
+- **Load every deck early.** Ask speakers for files the day before, and keep a copy in each room.
 
-“Room B, front table. Slides are visible, video is silent, microphone works. Presenter is continuing with the next slide.” That tells the responder where to go, what still works, and how urgent the interruption is. See the [signal flow guide](/guides/signal-flow/) for the next test.
+## Help the Host Help You
 
-Repeat the map for the next changeover. A schedule that works at opening may break at lunch when all three rooms swap laptops and one operator needs a break. Put relief coverage and file deadlines into the staffing request.
+Each host should know who to message, what to say, and what to do while they wait. A good message has four parts: “**Room B. Slides are fine. The video has no sound. We’re carrying on without it.**”
+
+Leave a small card on the lectern with the support number and three fixes: check the plug, check the volume, and use the arrow keys if the clicker stops.
+
+## Plan the Changeovers, Too
+
+A plan that works at 10:00 can fall apart at 1:00, when every room changes at once and someone needs lunch. Draw the same lines for each changeover. Put breaks for the crew on the map as if they were sessions.
+
+[Clarity Experiences](https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences) has more on matching rooms to the kind of session.
+
+## Words You’ll Hear
+
+- **[Floater](/guides/av-glossary/#term-floater):** a technician who moves between rooms.
+- **[Changeover](/guides/av-glossary/#term-changeover):** the time between two sessions, when the room is reset.
 
 ## Who Answers the 10:12 Call?
 

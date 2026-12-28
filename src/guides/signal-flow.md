@@ -9,7 +9,7 @@ source: "Yamaha, Basic audio signal flow"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [di-box, what-is-av, pa-system, slide-size]
@@ -17,55 +17,60 @@ credit: Understand AV
 ads: false
 flow: Source / Route / Output
 ---
-Take a blank sheet and draw a box for each place a person expects to hear or see something. For a training session that might be the wall display, the instructor’s desk monitor, and the room speakers. Working backwards from those boxes exposes missing connections faster than listing every cable in the equipment case.
+A signal flow diagram is a map. It shows where every sound and picture starts, what it passes through, and where it ends up. It takes ten minutes to draw, and it can save a show.
 
-## Separate What the Room Hears from What Gets Recorded
+## Draw One in Five Steps
 
-[Yamaha’s introduction to signal flow](https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2) follows sound from the source through the system. On a conference desk, draw a second line wherever the signal splits. A working loudspeaker proves only that its own path works.
+Use a pencil. It’s going to change.
+
+1. **Write down where things end up.** Every screen and every speaker, on the right side of the page.
+2. **Write down where they start.** Every microphone, laptop, and camera, on the left.
+3. **Put the boxes in the middle.** The mixer, the switcher, and anything else a cable passes through.
+4. **Join them up.** Draw one line for each cable. Put an arrow on it, and use blue for picture and black for sound.
+5. **Label the ends.** “Laptop to input 3” is useful. “Video” isn’t.
+
+Starting from the end is the trick. It’s how you spot the screen nobody planned a cable for.
+
+## One Laptop, Two Paths
+
+Look for the places where a line splits. This laptop feeds the room and a recording.
 
 <figure class="dia"><p class="dia-t">One Laptop, Two Destinations</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Laptop<small>Video clip</small></li><li class="wire">Sound</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Mixer<small>Splits the signal</small></li><li class="wire">Room send</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg>Speakers<small>In the room</small></li><li class="wire hdmi">Record send</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Recorder<small>A separate path</small></li></ol><figcaption>The mixer splits the sound. If the room is fine and the recording is silent, look at the second path.</figcaption></figure>
 
-For a rehearsal, put a spoken count on a presentation laptop. Ask the room operator to listen in the audience while a second person records ten seconds. Play the recording back through headphones. If it contains speech from the lectern but no count, the recorder captured at least one source. Follow the laptop channel into the recording mix before replacing the recorder.
-
-On the [audio mixer](/guides/audio-mixers/), check the send assignment and where that send taps the channel. Consult the desk manual for mute and fader behavior. Document which controls affect both destinations so the next operator can adjust room volume without accidentally changing the recording.
-
-## Draw Two Paths from One Laptop
-
-Suppose a teacher runs a video with spoken instructions. In this example a switcher sends picture to both displays and separates the audio for a mixer. Check that the actual model supports those outputs.
-
-- Picture travels from laptop to switcher input 1, then from outputs A and B to wall and desk.
-- Sound travels from the same input to the switcher audio output, mixer channels 5 and 6, main mix, and powered speakers.
-- The teacher’s microphone enters mixer channel 1. It shares only the final part of the sound path with the laptop.
-
-Write a short test beside each destination. “Video visible” is incomplete for the desk if the teacher also needs a countdown.
+If the room sounds fine and the recording is silent, the laptop is fine. So is the cable into the mixer. The problem has to be after the split. You just skipped half the work.
 
 ## Tracing a Fault from the Last Working Point
 
-The wall picture is good but the desk is blank. The laptop has produced a usable image on one path. Check the desk input selection and the assignment of output B before changing laptop settings. A global change could interrupt the working picture.
+When something goes wrong, don’t start swapping cables. Put your finger on the map.
 
-Now imagine both screens work and the teacher is audible, but the video is silent. Play a known spoken clip. Does the laptop send sound to the connected device? Does the mixer show activity on channels 5 and 6? Compare that observation to the [PA signal path](/guides/pa-system/).
+1. Find the last place that still works.
+2. Look at the next step after it.
+3. Change one thing, and check again.
+4. If it didn’t help, put it back.
 
-If a screen says No Signal, start with the [quick checks](/guides/no-signal/) before you trace the rest.
+| What you notice | What it tells you |
+| --- | --- |
+| One screen works, the other’s black | The laptop is fine. Look after the split. |
+| Both screens are black | Look before the split: the laptop, its cable, the switcher input |
+| The mixer’s meter moves, but the room is silent | Sound is getting in. Look at the outputs and the speakers. |
+| The meter doesn’t move | Sound isn’t getting in. Look at the microphone and its cable. |
 
-## Labeling an AV Signal Flow Diagram
+For a black screen, start with the [quick checks](/guides/no-signal/).
 
-When a backup laptop moves to input 3, mark that change while everyone is still in the room. Write the time and the initials of the person who checked each destination. A replacement operator should be able to point to the last working route without unplugging anything.
+## Let the Map Save You Twice
 
-## What a Working Room Mix Proves
+- **Before the show,** use it as a packing list. Every line is a cable, and every arrowhead needs the right plug.
+- **At setup,** tick each line when you’ve tested it. Don’t only check that the light is on. Play a video with speech, and listen.
+- **During the show,** tape it to the desk. A person who’s never seen the room can follow it.
 
-A presenter plays a video. The room hears the soundtrack, but the recording contains only speech. Draw a fork at the mixer and label one branch “room” and the other “record.” Hearing the soundtrack confirms the shared path up to that fork if both feeds use the same input.
+## Keep It Useful
 
-Check the playback channel’s send to the recording mix, then the output patch, recorder input, and recorded file. Play back a short test with speech and video together. A moving meter alone cannot tell you which source it represents.
+Match the names on the map to the tape on the cables. When something moves, change the map while you’re standing there. Write the date on it, so nobody trusts an old one.
 
-## Mark the Split before You Start Troubleshooting
+You don’t need special software. A clear photo of a neat pencil drawing is enough for most rooms. [Yamaha’s introduction](https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2) shows more examples for sound.
 
-Use this sketch for the two-display example above. Each branch names the output you can ask a colleague to check.
+## Words You’ll Hear
 
-<figure class="route"><figcaption>Laptop → switcher input 1</figcaption>
-<ul><li>Output A → wall display</li><li>Output B → desk display</li><li>Audio out → mixer 5/6 → main mix → speakers</li></ul></figure>
-
-Suppose the instructor sees a countdown at the desk but expects the slide. That screen has power and receives a picture. Ask the operator which source is assigned to output B. Check the agreed destination list before changing anything. A countdown might be exactly what the next speaker requested.
-
-Write the intended picture beside each output and update it when the room changes sessions. “B to desk” identifies the cable. “B to desk, slides for workshop, countdown for keynote” also tells the next operator what success looks like.
-
-<p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-stage-box"><b>Stage box</b></a>. It means a box on stage that collects microphone cables and sends them to the mixer together.</p>
+- **[Stage box](/guides/av-glossary/#term-stage-box):** a box on stage that collects microphone cables and sends them to the mixer together.
+- **[Patch](/guides/av-glossary/#term-patch):** to connect one thing to another, or the list of what’s connected.
+- **[Input list](/guides/av-glossary/#term-input-list):** a table of every microphone and source, and where it plugs in.

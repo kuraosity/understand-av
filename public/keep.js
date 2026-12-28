@@ -1,4 +1,5 @@
 import {share} from './share.js'
+import {LEVELS,medalHint,medalLevel,paintMedal} from './levels.js'
 // Guides a reader saved for later or finished. The list stays on this device. If they sign in, account.js saves it to their account too.
 const KEY='uav.guides.v1',ok=/^[a-z0-9-]{1,60}$/
 // Each guide keeps two times: s for saved, d for finished. A plus time means yes, a minus time means they changed their mind.
@@ -45,12 +46,21 @@ export function pathNext(paths){
 // The buttons on each guide
 const save=document.querySelector('[data-keep=s]'),done=document.querySelector('[data-keep=d]')
 if(save&&done){
- const slug=location.pathname.split('/')[2],look=document.querySelector('.keep a'),say=document.querySelector('.keep [role=status]'),note=document.querySelector('.finish p')
+ const slug=location.pathname.split('/')[2],look=document.querySelector('.keep a'),say=document.querySelector('.keep [role=status]'),end=document.querySelector('.finish'),medal=end.querySelector('.medal'),team=end.dataset.slugs.split(' ')
+ let was
  const paint=()=>{
   const s=keep.is(slug,'s'),d=keep.is(slug,'d')
   save.setAttribute('aria-pressed',String(s));save.querySelector('span').textContent=s?'Saved':'Save for later'
   done.setAttribute('aria-pressed',String(d));done.querySelector('span').textContent=d?'Finished':'Mark as finished'
-  look.hidden=!s;note.textContent=d?'That’s one more piece of your '+note.parentElement.dataset.topic+' medal, on My Profile.':'Keep track of what you’ve read.'
+  look.hidden=!s;
+  // The topic's medal, with a piece for this guide
+  let score;try{score=JSON.parse(localStorage.getItem('uav.quiz.v1'))?.[end.dataset.key]}catch{}
+  const n=team.filter(x=>keep.is(x,'d')).length,took=Number.isInteger(score),level=medalLevel(n,team.length,score),hint=medalHint(n,team.length,score)
+  paintMedal(medal,n+(took?1:0),team.length+1,level)
+  end.querySelector('b').textContent=was!==undefined&&level>was?'You earned '+LEVELS[level]+'!':(level?LEVELS[level]+' ':'')+end.dataset.topic+' medal'
+  end.querySelector('p span').textContent=d?hint||'That’s the top level.':'Finish this guide to fill in a piece.'
+  if(was!==undefined&&d&&!medal.classList.contains('pop'))medal.classList.add('pop');if(!d)medal.classList.remove('pop')
+  was=level;document.querySelector('#guide-save').hidden=!d
  }
  const flip=(b,what)=>b.addEventListener('click',()=>{
   const on=!keep.is(slug,what)
@@ -59,6 +69,6 @@ if(save&&done){
  })
  const send=document.querySelector('[data-share]');send.addEventListener('click',()=>share(send,{url:location.pathname}))
  flip(save,'s');flip(done,'d');paint()
- for(const b of [save.parentElement,done.parentElement])b.hidden=false
+ for(const b of [save.parentElement,end])b.hidden=false
  for(const e of ['pageshow','storage','uav-account-changed'])addEventListener(e,paint)
 }

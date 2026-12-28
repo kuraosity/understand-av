@@ -9,7 +9,7 @@ source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [in-house-av, conference-av, compare-av-quotes, stage-lighting]
@@ -17,67 +17,74 @@ credit: Understand AV
 ads: false
 flow: Dock / Stage / Seats
 ---
-Bring the proposed seating plan, an example slide, and the latest agenda. Ask the venue to join you for the walk. A room in its empty afternoon state can hide problems you will encounter once catering, registration, and production all arrive.
+A room looks perfect in the photos. Then you find out the freight elevator is shared with the kitchen. One good walk, a few weeks before the event, catches nearly all of it.
 
 <a class="continue" download="av-venue-walkthrough.pdf" href="/av-venue-walkthrough.pdf">Download the venue walkthrough checklist (PDF)</a>
 
-## The Short Checklist
+## Walk Three Routes
 
-Walk the same three routes in this order. Write a name next to anything nobody can answer yet.
+Take the seating plan, your busiest slide, a tape measure, and someone from the venue who can answer questions. Walk these in order.
 
-**From the truck to the stage**
+**1. From the truck to the stage**
 
-- The earliest time the crew can enter
-- Dock booking and check-in rules
-- Freight elevator size, booking, and who shares it
-- The smallest door on the way
-- Where empty cases wait during the show
+- What’s the earliest the crew can get in?
+- Does the loading dock need to be booked?
+- How big is the freight elevator, and who shares it?
+- What’s the smallest door on the way? Measure it.
+- Where do empty cases go during the show?
 
-**From the stage to the control desk**
+**2. From the stage to the control desk**
 
-- Stage size and ceiling height
-- Separate power circuits, and where they are
-- Who controls the room lights, and whether they dim
-- Wired internet for the show
-- A safe path for cables
+- How big is the stage, and how high is the ceiling above it?
+- Where is the power, and [which outlets share a circuit](/guides/event-power/)?
+- Who controls the room lights? Can the ones near the screen dim on their own?
+- Is there [wired internet](/guides/event-wifi/) for the show?
+- Can cables reach without crossing a walkway?
 
-**Through the seats**
+**3. Through the seats**
 
-- The farthest seat from the screen
-- Columns, chandeliers, or low lights in the way
-- Windows, and whether they can be covered
-- Wheelchair seating with a clear view
-- Noise from next door, the kitchen, or the air system
+- How far is the last seat from the screen?
+- Is there a column or a chandelier in the way?
+- Can the windows be covered?
+- Does the wheelchair seating have a clear view?
+- Can you hear the kitchen, the room next door, or the air system?
 
-## Work Backward from the First Rehearsal
+## Sit Down in the Worst Seat
 
-Use the first moment the presenter needs a working room as the deadline. A room that opens at 8:00 for a 9:00 rehearsal offers 60 minutes. If delivery takes 15 minutes, setup takes 35, and testing takes 20, the team needs 70 minutes when those activities happen in sequence.
+It’s the most useful minute of the visit. Go to the far corner and sit. Ask someone to stand on the stage and talk at a normal level. What can’t you see? What can’t you hear? Take a photo from there.
 
-In this example, testing starts at 8:50 and ends at 9:10. To preserve the full test, ask whether the crew can start delivery at 7:50. If access is fixed, confirm a later rehearsal time with the presenter.
+Then clap once in the middle of the room. A long, splashy echo means speech will be harder to follow, so plan for more speakers, closer to people.
 
-The [Sprout Fund site visit worksheet](https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1) includes questions about room setup and available equipment. For a production visit, add the person authorized to open each door and the earliest confirmed time the crew can use it.
+## Try Things, Don’t Only Ask
 
-Ask the venue to walk the delivery path with the production lead. If the lift is shared, confirm the reservation and identify who handles a delayed delivery. Only count parallel work once the crew lead confirms that separate people can perform it without competing for the same equipment or access. Put the agreed access time in the [room brief](/guides/av-rfp/).
+“Yes, it dims” can mean three different things. Ask to see it.
 
-## Route One, from Delivery to Stage
+- Dim the lights, and note who has the key or the code.
+- Plug a laptop into the projector you’ll use.
+- Lower the screen all the way.
+- Check your phone signal backstage, where the crew will need it.
 
-Start where the truck checks in. Ask about dock reservations, building credentials, freight elevator bookings, and the earliest possible room entry. Have venue staff confirm the smallest door opening and elevator dimensions against the vendor’s largest case. Document any waiting area or shared route.
+## Go at the Right Time
 
-Suppose access starts at 7 a.m. and the elevator is reserved by catering until 7:45. With rehearsal at 8:30, the crew has at most 45 minutes after the elevator becomes available, including transport upstairs. Ask the provider whether that is workable before signing off.
+An empty room at 4 p.m. isn’t your event. Go at the time of day your session starts, so you’ll see where the sun lands. If you can, go while another event is being set up. You’ll learn how the dock and the staff work under pressure.
 
-## Route Two, from Stage to Control
+## Count Backward from Rehearsal
 
-Stand where the speaker will stand. Can they see the timer? Can the operator see a raised hand from the lectern? Mark the preferred control position on the plan. Ask venue staff to identify approved power, network, and cable routes and who may perform that work.
+Start with the moment a speaker needs a working room, and take away each job.
 
-Record who controls house lighting and whether screen-side lights can dim independently. A quick demonstration is more useful than a note that says “dimmable.”
+| If rehearsal is at 9:00 | |
+| --- | --- |
+| Testing takes 20 minutes | Start by 8:40 |
+| Setup takes 35 minutes | Start by 8:05 |
+| Unloading takes 15 minutes | Doors open by 7:50 |
 
-## Route Three, through the Seats
+If the room opens at 8:00, you’re already ten minutes late. That’s easy to fix a month ahead.
 
-Check the far corner, the closest side seat, and accessible seating positions. Photograph the view at seated height with permission. Mark pillars and low fixtures on a copy of the plan. Use the same slide when you later [compare displays](/guides/led-vs-projection/).
+## Finish with Names and Dates
 
-## Close the Loop
+Before you leave, read your list out loud. Every open question needs a person and a date: “Maria will confirm the elevator by Tuesday.” Send it to everyone that evening, with your photos.
 
-Send one annotated plan with dated questions. For example, “Venue to confirm elevator access by Tuesday. Production to revise rehearsal timing by Wednesday if access remains at 7:45.” Each open issue should have an owner and a date before the final room order goes out.
+The [Sprout Fund’s site visit questions](https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1) cover the rest of the building, such as catering and parking.
 
 ## Words You’ll Hear
 
@@ -85,7 +92,6 @@ Send one annotated plan with dated questions. For example, “Venue to confirm e
 - **[Cable ramp](/guides/av-glossary/#term-cable-ramp):** a low cover that protects a cable where people walk.
 - **[Gaffer tape](/guides/av-glossary/#term-gaffer-tape):** cloth tape that holds cables down. Ask before you put it on carpet.
 - **[Road case](/guides/av-glossary/#term-road-case):** a tough box on wheels. Ask where the empty ones can go.
-- **[Strike](/guides/av-glossary/#term-strike):** taking everything down and packing it.
 
 ## One Elevator, Two Deliveries
 

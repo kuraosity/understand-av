@@ -44,6 +44,7 @@
 .reach b span{color:var(--signal)}
 .reach i{display:block;height:14px;margin-top:9px;border-radius:14px;background:var(--line);overflow:hidden}
 .reach i::before{content:"";display:block;width:var(--w);height:100%;border-radius:14px;background:var(--signal)}
+.reach.time i::before{margin-left:var(--x)}
 .reach .hdmi i::before,.reach .part i::before{background:var(--mid)}
 .reach .bad i::before{background:var(--alert)}.reach .bad b span{color:var(--alert)}
 .reach .scale{display:flex;justify-content:space-between;font-size:14px}
@@ -182,4 +183,5 @@ main .more small{display:block;margin-bottom:3px;font-size:14px;font-weight:450;
 
 /* A drawing inside a guide */
 article figure.how{margin:24px 0}article figure.how img{display:block;width:100%;height:auto;border-radius:14px}
-@media(max-width:560px){article figure.how{overflow-x:auto}article figure.how img{min-width:620px}}
+@media(max-width:560px){article figure.wide{overflow-x:auto}article figure.wide img{min-width:620px}}
+

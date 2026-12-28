@@ -1,9 +1,9 @@
 // Shared parts for the hands-on tools: layout, progress, and the moment you solve one.
 import {arcs,dot,weight,white} from './logo.js'
 export const calm=matchMedia('(prefers-reduced-motion:reduce)')
-export const TOTAL=45
+export const TOTAL=49
 const KEY='uav.crew.v1'
-// How many finished things each rank takes. Every solved tool, finished guide, topic quiz, and step on a learning path counts once. A game played as a step counts as the step. The two arcade games are for breaks, so they don't count.
+// How many finished things each rank takes. Every solved tool, finished guide, topic quiz, and step on a learning path counts once. A game played as a step counts as the step. Badge levels and the two arcade games don't count: a level is its own reward, and the arcade games are for breaks.
 export const RANKS=[[0,'First Day'],[4,'Stagehand'],[10,'Technician'],[18,'Operator'],[27,'Show Caller'],[38,'Crew Chief'],[60,'Technical Director']]
 // Solved tools stay on this device. Nothing is written until a visitor solves one.
 export const crew={
@@ -13,7 +13,7 @@ export const crew={
 }
 const saved=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
 export function career(){
- const v=saved('uav.learn.v1'),steps=Array.isArray(v)?[...new Set(v)]:[],n=steps.length+crew.list().filter(s=>!steps.some(x=>String(x).endsWith('/'+s))).length+Object.values(saved('uav.guides.v1')).filter(x=>x?.d>0).length+['fundamentals','audio','video','lighting','production','event-planning'].filter(t=>Number.isInteger(saved('uav.quiz.v1')[t])).length
+ const v=saved('uav.learn.v1'),steps=Array.isArray(v)?[...new Set(v)].filter(x=>!/\/(clean|gold)$/.test(x)):[],n=steps.length+crew.list().filter(s=>!steps.some(x=>String(x).endsWith('/'+s))).length+Object.values(saved('uav.guides.v1')).filter(x=>x?.d>0).length+['fundamentals','audio','video','lighting','production','event-planning'].filter(t=>Number.isInteger(saved('uav.quiz.v1')[t])).length
  const at=RANKS.findLastIndex(r=>n>=r[0]),next=RANKS[at+1]
  return {n,at,name:RANKS[at][1],next:next&&next[1],into:n-RANKS[at][0],need:next?next[0]-RANKS[at][0]:0,left:next?next[0]-n:0}
 }

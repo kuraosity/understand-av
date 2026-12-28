@@ -12,7 +12,43 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 ROOT='http://127.0.0.1:%d'%server.server_port
 KEY='uav.crew.v1'
 
+# These guides open with a small game that the learning paths share.
+def slide(g,v): g.locator('input').evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}",v)
+OWNED=('pa-system','stage-plot','stage-lighting','uplighting','slide-size','confidence-monitor')
+def own(p,slug):
+    g=p.locator('av-play')
+    if slug=='pa-system':
+        g.get_by_role('button',name='Monitor').click();assert 'Not that one' in g.locator('.say').inner_text()
+        for n in ('Main speakers','Front fill','Delay speaker','Monitor'): g.get_by_role('button',name=n).click()
+    elif slug=='stage-lighting':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click()
+        tap('House lights');assert 'not the stage' in g.locator('.say').inner_text();tap('Front light')
+        for v,t in ((80,'too high'),(20,'Keep raising')): slide(g,v);assert t in g.locator('.say').inner_text()
+        slide(g,45);tap('Back light');tap('Side light')
+    elif slug=='uplighting':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click()
+        tap('Window');assert 'Glass' in g.locator('.say').inner_text();tap('Pale wall');g.locator('input').wait_for()
+        for v,t in ((9,'trip'),(2,'gaps')): slide(g,v);assert t in g.locator('.say').inner_text()
+        slide(g,5);tap('First light');assert 'door' in g.locator('.say').inner_text();tap('Third light, in front of the door')
+    elif slug=='event-power':
+        line=lambda n:g.get_by_role('button',name='Circuit '+n).click()
+        line('A');line('A');line('A');assert 'breaker trips' in g.locator('.say').inner_text()
+        for n in 'BACC': line(n)
+        assert 'Nothing tripped' in g.locator('.say').inner_text()
+    elif slug=='slide-size':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click()
+        tap('Stretch');assert 'egg' in g.locator('.say').inner_text();tap('Fit');tap('Next');tap('Fit');assert 'bars' in g.locator('.say').inner_text();tap('Fill');tap('Next');tap('Square');tap('16:9, wide')
+    elif slug=='confidence-monitor':
+        tap=lambda n:g.locator('.screens button[data-at=%s]'%n).click()
+        tap('stage');assert 'crowd can see' in g.locator('.say').inner_text();tap('room');g.get_by_role('button',name='Next',exact=True).click()
+        tap('room');tap('stage');assert 'recording' in g.locator('.say').inner_text();tap('record');g.get_by_role('button',name='Next',exact=True).click()
+        tap('room');tap('stage')
+    else:
+        spot=lambda c,r:g.locator('.spot[data-c="%d"][data-r="%d"]'%(c,r)).click()
+        spot(1,1);spot(1,2);spot(0,1);assert 'flip it' in g.locator('.say').inner_text()
+        for c,r in ((2,1),(0,0),(2,2)): spot(c,r)
 def solve(p,slug):
+    if slug in OWNED: own(p,slug);return after(p,slug)
     g=p.locator('av-play');say=g.locator('.say strong');b=lambda n,**k:g.get_by_role('button',name=n,**k)
     f=lambda i,v:p.locator('#workshop-field-%d'%i).fill(str(v))
     c=lambda i,v:p.locator('#workshop-field-%d'%i).select_option(label=v)
@@ -173,6 +209,29 @@ def solve(p,slug):
                 g.locator('.picks button:enabled').first.click()
                 if g.locator('.picks .yes').count(): break
             if i<8: g.locator('.next').click()
+    elif slug=='types-of-stage-lights':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click()
+        tap('LED bar');assert 'colors the wall' in g.locator('.say').inner_text()
+        for i,n in enumerate(('Spotlight','Fresnel','LED bar','Follow spot','Moving light')):
+            tap(n)
+            if i<4: tap('Next')
+    elif slug=='how-to-focus-stage-lights':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click();said=lambda t:t in g.locator('.say').inner_text()
+        slide(g,150);assert said('Too far left');slide(g,370);slide(g,100);assert said('in the dark');slide(g,330);assert said('half the screen');slide(g,190)
+        tap('Sharp edge');assert said('patterns');tap('Soft edge');tap('Right blade');assert said('cut the left side');tap('Left blade')
+    elif slug=='small-stage-lighting':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click();said=lambda t:t in g.locator('.say').inner_text()
+        tap('On the floor, left side');assert said('spooky');tap('Behind him, left side');assert said('save it')
+        for n in ('Front, far left','Front, right of center','Front, left of center','Front, far right','Behind him, left side','Behind him, right side'): tap(n)
+    elif slug=='follow-spot':
+        tap=lambda n:g.get_by_role('button',name=n,exact=True).click();said=lambda t:t in g.locator('.say').inner_text()
+        put=lambda v:g.locator('input').evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))}",v)
+        tap('Open the light');assert said('stage right');put(80);tap('Open the light')
+        p.wait_for_timeout(300);put(10);p.wait_for_timeout(200);assert said('in the dark')
+        for _ in range(300):
+            if g.get_by_role('button',name='Waist up').count(): break
+            put(round(float(g.locator('.scene').get_attribute('data-bear'))));p.wait_for_timeout(50)
+        tap('Head');assert said('Too tight');tap('Waist up');tap('Switch the lamp off');assert said('douser');tap('Slowly, over three seconds')
     elif slug=='presenting-on-stage':
         b('Clicker').click();assert 'That’s fine' in say.inner_text()
         for n in ('Name badge','Clip-on microphone','Phone in his pocket','Dangling cable','Where he’s standing'): b(n).click()
@@ -185,43 +244,21 @@ def solve(p,slug):
     elif slug=='compare-av-quotes': f(3,350);f(5,450);assert p.locator('#workshop-result strong').inner_text()=='A is $600.00 lower'
     elif slug=='conference-av': [tick(i) for i in range(6)]
     elif slug=='conference-av-equipment-checklist': [c(i,'Passed') for i in range(6)]
-    elif slug=='confidence-monitor': c(1,'Presenter notes')
     elif slug=='event-av-cost': f(3,2)
     elif slug=='hybrid-events': tick(1);tick(3,False)
     elif slug=='in-house-av': [c(i,'Venue') for i in range(6)]
     elif slug=='live-streaming': f(0,12);f(3,0)
-    elif slug=='slide-size': c(0,'16:9')
     elif slug=='venue-walkthrough': f(0,80)
     elif slug=='what-is-av': [c(0,x) for x in ('Audience screen','Remote guest','Recording')]
-    else:
-        # Wide screens open the room when it scrolls into view.
-        box=p.locator('#workshop');box.locator('.r3-host canvas').first.wait_for(timeout=30000)
-        r=box.locator('.projection-room')
-        if slug=='pa-system':
-            r.get_by_role('button',name='Add a second speaker').click()
-            r.locator('.pa-compare button').nth(1).click()
-            r.get_by_role('button',name='Aim for the most seats').click()
-        elif slug=='stage-lighting': r.locator('.challenge button').first.click()
-        elif slug=='uplighting':
-            r.get_by_role('button',name='Show an even wall').click()
-            for _ in range(12):
-                if p.locator('av-goal .won').is_visible(): break
-                r.locator('.r3-quick input[type=range]').first.press('ArrowRight');p.wait_for_timeout(120)
-        elif slug=='stage-plot':
-            # Learn each mark from the answers, then name three in a row.
-            where={};ask=r.locator('.r3-quiz>span');said=r.locator('[role=status]')
-            for k in range(30):
-                if p.locator('av-goal .won').is_visible(): break
-                name=re.search(r'which mark is (.+)\?',ask.inner_text(),re.I)[1]
-                r.get_by_role('button',name='Mark %d'%where.get(name,k%4+1),exact=True).click()
-                m=re.search(r'Mark (\d) is (.+)\.',said.inner_text());where[m[2]]=int(m[1])
+    after(p,slug)
+def after(p,slug):
     p.locator('av-play .won, av-goal .won').first.wait_for(timeout=8000)
     more=p.locator('#workshop>.deeper')
     if more.count():
         # The second tool stays out of the way until someone asks for it.
         assert not p.locator('#workshop>h2').is_visible(),'second tool shows too early'
         more.click();p.locator('#workshop>h2').wait_for();assert p.locator('#workshop>output').count()
-        if slug in ('video-switchers','projection-screen-size','led-vs-projection'): p.locator('#workshop .r3-host canvas').first.wait_for(timeout=30000)
+        if slug in ('video-switchers','projection-screen-size','led-vs-projection','stage-lighting','uplighting','pa-system','stage-plot'): p.locator('#workshop .r3-host canvas').first.wait_for(timeout=30000)
         more.click();assert not p.locator('#workshop>h2').is_visible()
 
 def main():

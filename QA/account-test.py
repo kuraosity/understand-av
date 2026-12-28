@@ -78,15 +78,26 @@ def profile(b,done,shot):
     a.locator('header .door:not(.mine)').click();account(a,'reader@example.com');press(a,'Done');until(lambda:mine().get(L,{}).get('feedback',{}).get('s',0)>0,'first save');assert mine()[Q]=={'audio':6} and mine()[C]==['feedback','imag'] and mine()[P]==['run-sound/pa-system'];done('a guest list joins the account')
     a.goto(ROOT+'/guides/stage-plot/');keep(a,'s').click();until(lambda:mine()[L].get('stage-plot',{}).get('s',0)>0,'save from a guide');done('a guide saves by itself')
     z=device(b,{Q:{'audio':4,'video':9},C:['dmx-lighting'],P:['run-sound/feedback','join-a-crew/final']},page='profile');z.locator('#profile-door').click();title(z,'Sign In to Save');sign(z,'reader@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done')
-    z.locator('#later-list li').nth(1).wait_for();assert 'Quiz 6 of 10' in z.locator('[data-topic-card=audio] summary').inner_text() and 'Quiz 9 of 10' in z.locator('[data-topic-card=video] summary').inner_text() and '3 of 45' in z.locator('#tools-count').inner_text() and '2 of 6 steps' in z.locator('[data-path-card=run-sound]').inner_text() and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];shot(z,'profile-in');done('a second device keeps the best of both')
+    z.locator('#later-list li').nth(1).wait_for();assert 'Quiz 6 of 10' in z.locator('[data-topic-card=audio] summary').inner_text() and 'Quiz 9 of 10' in z.locator('[data-topic-card=video] summary').inner_text() and z.locator('[data-stat=tools]').get_attribute('aria-label').startswith('3 of 49') and '4 more steps for Bronze' in z.locator('[data-badge=run-sound] em').inner_text() and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];shot(z,'profile-in');done('a second device keeps the best of both')
     # The picture and name: picked on one device, shown on the other, and gone from a device after signing out
     z.locator('#me-edit').click();z.locator('input[value=platypus]').check();z.locator('#me-name').fill('Sam');z.locator('.me-box .ac-main').click();assert z.locator('h1').inner_text()=='Sam’s Profile';until(lambda:mine().get('uav.me.v1',{}).get('n')=='Sam','name');z.locator('header .door:not(.mine) .door-pic svg').wait_for();shot(z,'header-pic')
     a.goto(ROOT+'/profile/');a.locator('h1',has_text='Sam’s Profile').wait_for();a.locator('#me-edit').click();a.locator('input[value=robot]').check();a.locator('.me-box .ac-main').click();until(lambda:mine()['uav.me.v1']['a']=='robot' and mine()['uav.me.v1']['n']=='Sam','newest picture');z.reload();z.wait_for_function("()=>JSON.parse(localStorage.getItem('uav.me.v1')).a==='robot'");done('the picture and name follow the account')
     z.locator('#later-list button').first.click();until(lambda:mine()[L]['stage-plot']['s']<0,'remove');a.goto(ROOT+'/profile/');a.wait_for_function("()=>document.querySelectorAll('#later-list li').length===1");done('removing it carries over')
     a.goto(ROOT+'/guides/feedback/');keep(a,'d').click();until(lambda:mine()[L]['feedback'].get('d',0)>0 and mine()[L]['feedback']['s']<0,'finish');a.goto(ROOT+'/profile/');a.locator('#profile-who',has_text='signed in').wait_for();a.locator('#profile-door').click();title(a,'Your Account');press(a,'Sign out');a.locator('#profile-who',has_text='this device').wait_for()
-    a.wait_for_function("()=>document.querySelector('#read-count').textContent.startsWith('Finish')");assert not get(a,L) and not get(a,Q) and not get(a,P) and not get(a,'uav.me.v1') and a.locator('h1').inner_text()=='My Profile' and mine()[L]['feedback']['d']>0;done('sign out clears this device only')
+    a.wait_for_function("()=>document.querySelector('#read-count').textContent.startsWith('Choose')");assert not get(a,L) and not get(a,Q) and not get(a,P) and not get(a,'uav.me.v1') and a.locator('h1').inner_text()=='My Profile' and mine()[L]['feedback']['d']>0;done('sign out clears this device only')
     for x in (a,z): assert not x.errors,x.errors
     b.close();print('profile passed')
+def rug(b,done,shot):
+    # Rug Roll: sign in from inside the game on a phone, save a round, and find it on another device with the best of both.
+    K='uav.rugroll.v1';o=lambda n,w,best,met:{'n':n,'wins':w,'modes':{'classic':{'n':n,'w':w,'best':best}},'met':met,'topStreak':w}
+    W='av-golf:wavelength';p=device(b,{K:o(1,1,20,['whale']),W:golf({'dock':5,'sting':7})},page='rug-roll/play',viewport={'width':390,'height':780},has_touch=True,is_mobile=True);p.locator(PILL).wait_for();p.evaluate("()=>{window.requestAnimationFrame=()=>0}")
+    p.locator(PILL).tap();title(p,'Sign In to Save');press(p,'Create an account');title(p,'Create an Account');sign(p,'rug@example.com');shot(p,'rug-form');press(p,'Create account');title(p,'Your Account');press(p,'Back to the game');p.locator(PILL,has_text='Progress saved').wait_for()
+    for i in range(20):
+        if saves(): break
+        p.wait_for_timeout(250)
+    s=[*saves().values()][0][1];assert s[K]['n']==1 and s[K]['met']==['whale'] and s[W]['best']['dock']==5;assert not p.errors,p.errors;p.context.close();done('a round is saved from the game')
+    q=device(b,{K:o(3,1,45,['duck']),W:golf({'dock':4})},page='rug-roll');sign_in(q,'rug@example.com');q.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).met.length===2",arg=K);m=get(q,K);assert m['n']==3 and m['modes']['classic']['best']==45,m;assert get(q,W)['best']=={'dock':4,'sting':7},get(q,W)
+    q.goto(ROOT+'/profile/');q.locator('#rug-count',has_text='1 win in 3 rounds').wait_for();assert not q.errors,q.errors;done('two devices join');b.close();print('rug passed')
 def phones(b,done,shot):
     # A phone: the game fills the window. Typing stays in the window, a round saves by itself, and a second phone gets it.
     phone=dict(viewport={'width':390,'height':780},has_touch=True,is_mobile=True)
@@ -134,6 +145,7 @@ def main(part):
         b=pw.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader']);done=lambda t:print('ok  ',t,flush=True)
         shot=lambda p,n:os.environ.get('SHOTS') and p.screenshot(path=os.environ['SHOTS']+'/ac-%s.png'%n)
         if part=='games': return games(b,done,shot)
+        if part=='rug': return rug(b,done,shot)
         if part=='phones': return phones(b,done,shot)
         if part=='profile': return profile(b,done,shot)
         if part=='stay': return stay(b,done,shot)

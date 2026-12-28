@@ -9,6 +9,7 @@ source: "FCC, Wireless Microphones"
 url: "https://www.fcc.gov/wireless/bureau-divisions/broadband-division/wireless-microphones"
 author: Understand AV
 date: "2026-12-27"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [microphone-choice, how-to-mix-sound, how-to-use-a-microphone]
@@ -30,6 +31,8 @@ Change one thing, then test again. If you do all three at once, you won’t know
 <p class="tip">Always keep one tested microphone with a cable near the stage. If a wireless mic fails during a speech, hand over the wired one first and find the cause afterward.</p>
 
 ## Give the Receiver a Clear View
+
+<figure class="how"><img src="/mic-sight.svg" width="1200" height="410" loading="lazy" alt="On the left, a receiver up high with a clear view of the bear and his microphone. On the right, a receiver on the floor behind a wall."/></figure>
 
 Radio travels best when nothing stands between the microphone and the receiver. Metal, walls, LED walls, and a room full of people all weaken it. An empty room is easy, so a mic that works in rehearsal can still struggle once the seats fill.
 

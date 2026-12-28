@@ -9,6 +9,7 @@ source: "Yamaha, 10 Essential Tips for Volunteer Audio Mixers"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/10-Essential-Tips-for-Volunteer-Audio-Mixers.pdf"
 author: Understand AV
 date: "2026-12-27"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [audio-mixers, feedback, wireless-microphones]
@@ -18,6 +19,8 @@ ads: false
 Someone hands you the mixer and says, “It’s only a few microphones.” It is, and you can do this. For a speech or a panel, the whole job is to let people hear one clear voice at a time. You need three controls to do it: gain, the fader, and mute.
 
 ## The Three Controls You Need
+
+<figure class="how"><img src="/mixer-channel.svg" width="1200" height="560" loading="lazy" alt="One channel of a mixer from top to bottom: a gain knob, a mute button, and a fader beside a level meter"/></figure>
 
 | Control | What it does | When you touch it |
 | --- | --- | --- |
