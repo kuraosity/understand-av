@@ -37,7 +37,7 @@ Change one thing, then test again. If you do all three at once, you won’t know
 Radio travels best when nothing stands between the microphone and the receiver. Metal, walls, LED walls, and a room full of people all weaken it. An empty room is easy, so a mic that works in rehearsal can still struggle once the seats fill.
 
 - Put the receiver where you can see the stage from its antennas. If you can’t see the speaker, neither can the radio.
-- Raise it above the heads of a seated crowd.
+- Raise it above the heads of a seated crowd. Shure explains that [people soak up the signal](https://www.shure.com/en-US/insights/diy-wireless-part-4-antennas), because our bodies are mostly water.
 - Keep it out of metal racks and off the floor behind the stage.
 - Point the two antennas outward in a V, so at least one always has a good angle.
 - Leave some space around it. A mic lying right next to its receiver can overload it.

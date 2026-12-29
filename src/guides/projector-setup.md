@@ -93,7 +93,7 @@ Lumens only mean something once you know the size of the screen. Say you have 5,
 1. Screen area: 12 × 6.75 = **81 square feet**
 2. Light on the screen: 5,000 ÷ 81 = about **62 foot-candles**
 
-Now think about the room’s own light. For slides people need to read, a common goal is a picture about 15 times brighter than the stray light on the screen. Here, 62 ÷ 15 is about 4, so no more than 4 foot-candles of room light should land there. A light meter shows you in seconds.
+Now think about the room’s own light. For slides people need to read, a common goal is a picture about [15 times brighter than the stray light](https://newsandviews.dataton.com/choosing-the-right-contrast-ratio-for-your-installation) on the screen. Here, 62 ÷ 15 is about 4, so no more than 4 foot-candles of room light should land there. A light meter shows you in seconds.
 
 If there’s too much, you have three fixes: turn off the lights nearest the screen, use a smaller picture, or bring a brighter projector. The first one is free.
 

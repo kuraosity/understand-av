@@ -52,7 +52,7 @@ People online can’t catch the moderator’s eye. Name one person in the room t
 
 ## Make the Room Work for Both Groups
 
-- **Repeat the question.** If an audience member has no microphone, remote guests hear silence.
+- **Repeat the question.** If an audience member has no microphone, remote guests hear silence. The same goes for [a panel](/guides/panel-microphones/).
 - **Put the remote guest’s face near the speaker’s eye line.** A [confidence monitor](/guides/confidence-monitor/) works well for this.
 - **Send slides directly** into the call instead of pointing a camera at the screen.
 - **Allow for delay.** Leave a pause after asking the remote guest a question.
@@ -65,7 +65,7 @@ Have a colleague join from outside the building with headphones on. Then:
 1. Speak into every room microphone. Can they hear each one?
 2. Ask them to count to ten. Does the room hear it clearly, with no ringing?
 3. Ask if they heard an echo while counting.
-4. Play a video with sound. Do they hear it, or only see it?
+4. Play a video with sound. Do they hear it, or only see it? A [separate mix for the stream](/guides/live-stream-sound/) usually fixes that.
 5. Record two minutes and play it back. Are both sides on the recording?
 
 Do this with the actual call link on show day. A test link can have different settings.

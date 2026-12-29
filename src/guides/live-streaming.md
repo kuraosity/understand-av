@@ -30,7 +30,7 @@ Sound takes its own route. The [audio mixer](/guides/audio-mixers/) should send 
 
 Streaming uses **upload** speed, which is often much slower than the download speed a venue advertises. Start with the bitrate of your stream, measured in megabits per second (Mbps). Add anything else that shares the line, such as a backup stream or a video call.
 
-Then leave room. Many crews want a tested upload speed of at least twice the total. A connection that only just fits will stutter when somebody else starts a large upload.
+Then leave room. Many crews want a tested upload speed of at least twice the total. A connection that only just fits will stutter when somebody else starts a large upload. Vimeo gives [the same advice about extra room](https://vimeo.com/blog/post/upload-speed-for-streaming), and suggests a network cable instead of Wi-Fi.
 
 <figure class="dia"><p class="dia-t">One 6 Mbps Stream on a 20 Mbps Line</p><ul class="reach"><li style="--w:30%"><b>Your stream <span>6 Mbps</span></b><i></i></li><li class="part" style="--w:10%"><b>Other traffic <span>2 Mbps</span></b><i></i></li><li style="--w:100%"><b>Tested upload speed <span>20 Mbps</span></b><i></i></li><li class="scale" aria-hidden="true"><span>0</span><span>10 Mbps</span><span>20 Mbps</span></li></ul><figcaption>This is an example. The stream and other traffic use 8 of 20 Mbps. The rest is headroom for dips in speed.</figcaption></figure>
 

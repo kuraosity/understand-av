@@ -70,6 +70,8 @@ You’ll still meet older lamps in schools and theaters. Never touch the glass b
 3. Look for anything held in a U-shaped arm with a thick base. That one moves.
 4. Follow one beam down to the stage and ask what would go dark without it.
 
+A spotlight that a person steers by hand is a [follow spot](/guides/follow-spot/). On a small budget, start with [lighting a small stage](/guides/small-stage-lighting/).
+
 Now see [what each angle does for a face](/guides/stage-lighting/), or learn [how to aim one](/guides/how-to-focus-stage-lights/).
 
 ## Words You’ll Hear

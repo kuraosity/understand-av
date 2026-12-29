@@ -83,6 +83,8 @@
  main :is(.hp-lead,.hp-list>a,.more a,.hero,.guideRow):hover img{box-shadow:var(--card-ring)}
 
  main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.shelf,.rooms3,.more) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2{text-decoration:none!important}
+ /* Words inside cards and buttons never gain a line. Links inside sentences keep theirs. */
+ main a:has(h2,h3,img,b,strong,small):hover,main a:has(h2,h3,img,b,strong,small):hover :is(h2,h3,b,strong,small,span,div,em),:is(main,dialog) button:hover,dialog .pm-rank:hover b,.ac-pill:hover{text-decoration:none!important}
  main :is(.hp-tools,.hp-files,.hp-read,.hp-list,.hp-terms,.shelf) a:hover :is(h2,h3),main :is(.hero,.guideRow):hover h2,main .more a:hover{color:var(--signal)!important;text-decoration:none!important}
 
  :is(input:not([type=range],[type=checkbox]),select,textarea):enabled:hover:not(:focus){border-color:var(--signal)!important}

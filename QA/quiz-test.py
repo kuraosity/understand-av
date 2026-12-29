@@ -36,7 +36,7 @@ with sync_playwright() as pw:
         p.locator('av-quiz .next a.main').wait_for();assert 'Audio badge' in p.locator('av-quiz .next').inner_text() and '/guides/' in p.locator('av-quiz .next a.main').get_attribute('href')
         # The banner: an answer there is the first answer of the round
         for page in ('/','/games/'):
-            p.goto(ROOT+page);p.locator('.qa-stage').scroll_into_view_if_needed();ask=p.locator('.qa-ask').inner_text();pick=p.locator('.qa-picks a').nth(1);said=pick.locator('span').inner_text();pick.click()
+            p.goto(ROOT+page);p.locator('.quiz-ad').scroll_into_view_if_needed();ask=p.locator('.qa-ask').inner_text();pick=p.locator('.qa-picks a').nth(1);said=pick.locator('span').inner_text();pick.click()
             q=p.locator('av-quiz');q.locator('.dock.%s'%('good' if key[ask]==said else 'bad')).wait_for();assert q.locator('.q').inner_text()==ask and p.url.endswith('/quiz/'),p.url
         assert not er,er;print('ok  ',name,flush=True);c.close()
     b.close()

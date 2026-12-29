@@ -46,12 +46,12 @@ A common starting point is two [front lights](/guides/av-glossary/#term-front-li
 
 1. Mark where they’ll stand with tape. Mark how far they’ll walk too.
 2. Set the two front lights so both eyes are clear.
-3. Add [back light](/guides/av-glossary/#term-back-light) until the shoulders stand out from the curtain.
+3. Add [back light](/guides/av-glossary/#term-back-light) until the shoulders stand out from the curtain. If they roam, a [follow spot](/guides/follow-spot/) can stay with them.
 4. Ask them to look down at their notes, then turn to the screen. Their face should stay easy to see.
 
 **For a panel:**
 
-1. Put the chairs exactly where they’ll be for the show.
+1. Put the chairs exactly where they’ll be for the show, then [aim each light](/guides/how-to-focus-stage-lights/).
 2. Start with the two end chairs. They’re the ones most often left dark.
 3. Sit in every chair. A seated face is lower than a standing one, so it may fall below the beam.
 4. Walk slowly from the lectern to the last chair. Watch for dark gaps where two lights meet. Theatrecrafts shows [how to overlap the beams](https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/).

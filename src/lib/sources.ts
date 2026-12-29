@@ -1,6 +1,17 @@
 // The outside pages each guide links to, listed at its end. The guide's main source comes first, by the name it has in the guide list.
 // Every other outside link needs a short name here: who made it, then what it covers. The build stops if one is missing.
 const names:Record<string,string>={
+'support.pulse-eight.com/support/solutions/articles/30000053208-edid-what-it-is-and-how-to-manage-it':'Pulse-Eight, EDID and how to manage it',
+'www.shure.com/en-US/insights/what-is-phantom-power-why-do-i-need-it':'Shure, phantom power explained',
+'www.cerrowire.com/wp-content/uploads/2018/09/Cerrowire_Voltage-Drop_210521.pdf':'Cerrowire, voltage drop chart',
+'www.trystar.com/article/temporary-power-for-events-entertainment-three-3-keys-to-know':'Trystar, temporary power for events',
+'vimeo.com/blog/post/upload-speed-for-streaming':'Vimeo, upload speed for streaming',
+'newsandviews.dataton.com/choosing-the-right-contrast-ratio-for-your-installation':'Dataton, choosing a contrast ratio',
+'www.hse.gov.uk/PUBNS/etis3.pdf':'Health and Safety Executive (UK), smoke and vapor effects',
+'www.shure.com/en-US/insights/diy-wireless-part-4-antennas':'Shure, wireless antennas',
+'www.hse.gov.uk/event-safety/outdoor-equipment.htm':'Health and Safety Executive (UK), outdoor speaker and light towers',
+'vimeo.com/blog/post/how-to-plan-virtual-event':'Vimeo, planning a virtual event',
+'actorsequity.org/resources/producers/safe-and-sanitary/smoke-and-haze':'Actors’ Equity Association, smoke and haze',
 'support.enttec.com/dmx/dmx-basics/can-i-use-a-microphone-cable-for-dmx':'ENTTEC, microphone cable and DMX',
 'www.neutrik.com/product/nl4mpxx':'Neutrik, speakON connector details',
 'www.mpi.org/media/blog/articles/article/how-to-write-an-audio-visual-rfp':'Meeting Professionals International, writing an AV request',

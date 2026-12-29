@@ -26,7 +26,7 @@ Before there’s any sound or light, something has to hold it up and something h
 - **The skirt** is the fabric around the front that hides the legs.
 - **The ramp** lets everyone get on stage. Ask for one early, because it takes up a lot of floor.
 
-How high should it be? Sit in the last row and look for the feet of someone on stage. For a flat room with a few hundred people, two feet is a common choice. A longer room needs a higher stage.
+How high should it be? Sit in the last row and look for the feet of someone on stage. For a flat room with a few hundred people, two feet is a common choice. A longer room needs a higher stage. A stage in the middle of the crowd follows other rules, covered in [stages in the round](/guides/stages-in-the-round/).
 
 ## What Truss Does
 

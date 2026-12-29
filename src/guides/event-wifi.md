@@ -20,7 +20,7 @@ The Wi-Fi worked perfectly when you visited. Then three hundred people walked in
 
 ## Decide Who Can’t Lose the Connection
 
-You don’t need to know how networks work. You need a list of what has to be online, sorted by what happens if it drops.
+You don’t need to know [how networks work](/guides/av-networks/). You need a list of what has to be online, sorted by what happens if it drops.
 
 <figure class="how"><img src="/wifi-three.svg" width="1200" height="380" loading="lazy" alt="Three ways to get online: a laptop on its own cable, staff devices on a staff Wi-Fi, and everyone’s phones on the guest Wi-Fi"/></figure>
 

@@ -66,14 +66,14 @@ main .me-case h3{margin:0 0 14px;padding:0;border:0;font-size:17px;font-weight:6
 main .me-case a{display:block;padding:12px 4px;border-radius:18px;text-align:center;color:var(--white);text-decoration:none}
 .me-badge,.me-case .medal{display:block;margin:0 auto 10px;overflow:visible}.me-badge{width:min(168px,100%)}.me-badge svg{display:block;width:100%;height:auto;overflow:visible}.me-case .medal{width:min(124px,100%);height:auto}
 .me-badge .rim{stroke:var(--night);fill:#4a5a75}.me-badge .rim.on{fill:var(--beam)}.me-badge svg.lit .rim.on{fill:var(--metal)}
-.me-case b{display:block;font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.02em}.me-medals b{font-size:16px}.me-case small{display:block;margin-top:2px;font-size:15px;font-weight:400;line-height:1.35;color:#c2e0ff}
+.me-case b{display:block;font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.02em}.me-paths b{font-size:clamp(15px,1.32vw,18px);white-space:nowrap}.me-medals b{font-size:16px}.me-case small{display:block;margin-top:2px;font-size:15px;font-weight:400;line-height:1.35;color:#c2e0ff}
 /* A medal is an empty slot until its first level, then a coin in that metal */
 .medal :is(.track,.got){fill:none;stroke:#4a5a75;stroke-width:6;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:50px 45px}.medal .got{stroke:var(--beam)}
 .medal .disc{fill:#4a5a75}.medal .shine{fill:#ffffff;opacity:.1}.medal .line{fill:none;stroke:#ffffff;stroke-width:1;opacity:.4}.medal .pic{fill:none;stroke:var(--white);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .medal:not(.lit) .band{fill:var(--white);stroke:#7488a6;stroke-width:1}.medal:not(.lit) .fold{fill:#c2e0ff}.medal:not(.lit) text{fill:var(--ink)}
 .medal.lit .disc{fill:var(--metal)}.medal.lit .got{stroke:var(--metal)}.medal.lit .shine{opacity:.35}.medal.lit .pic{stroke:var(--ink)}.medal.lit .line{stroke:var(--ink);opacity:.35}.medal.lit .band{fill:var(--band,var(--metal))}.medal.lit .fold{fill:var(--fold)}.medal.lit text{fill:var(--ink)}.medal[data-level="5"] .disc{fill:var(--night)}.medal[data-level="5"] :is(.pic,.line){stroke:var(--white)}
 .me-case p{max-width:none;margin:-6px 0 14px;font-size:16px;color:#c2e0ff}
-main .me-case small:empty,main .me-case em:empty{display:none}.me-case em{display:block;margin-top:2px;font-size:15px;font-style:normal;line-height:1.35;color:#c2e0ff}.me-case small{font-weight:650;color:var(--metal)}
+main .me-case small:empty,main .me-case em:is(:empty,[hidden]){display:none}.me-case em{display:block;margin-top:2px;font-size:15px;font-style:normal;line-height:1.35;color:#c2e0ff}.me-case small{font-weight:650;color:var(--metal)}
 /* The medal at the end of a guide */
 .finish .medal{flex:none;width:92px;height:auto;margin:0 -4px 0 0;overflow:visible}.finish .medal:not(.lit) .disc{fill:#7488a6}.finish .medal .track{stroke:#c2e0ff}.finish .medal .got{stroke:var(--signal)}.finish .medal.lit .got{stroke:var(--fold)}
 .finish p{flex:1 1 240px}.finish p b{display:block;font-size:19px;letter-spacing:-.02em;color:var(--ink)}#guide-save{max-width:880px;margin-top:18px}

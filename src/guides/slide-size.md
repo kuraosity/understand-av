@@ -36,7 +36,7 @@ Bars aren’t a mistake. If they bother you, put a plain color or the event’s 
 | **16:9** | Wide | Almost every new screen, TV, and slide deck |
 | **16:10** | A little taller | Many laptops and some projectors |
 | **4:3** | Close to square | Older decks, older projectors, old videos |
-| **Custom** | Anything | LED walls. Ask for the size in pixels. |
+| **Custom** | Anything | [LED walls](/guides/led-pixel-pitch/). Ask for the size in pixels. |
 
 On a full HD screen, a 4:3 slide fills 1440 of the 1920 pixels across. That leaves 240 on each side.
 

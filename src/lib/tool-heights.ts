@@ -1,5 +1,7 @@
 // Made by QA/tool-heights.py. Phone tool, phone hands-on part, desktop tool, desktop hands-on part, in pixels.
 export const toolHeights:Record<string,number[]>={
+ "edid-explained": [717, 655, 823, 737],
+ "panel-microphones": [622, 560, 731, 645],
  "artist-riders": [985, 923, 910, 824],
  "audio-mixers": [959, 781, 895, 713],
  "av-cables": [904, 727, 769, 587],
@@ -55,7 +57,7 @@ export const toolHeights:Record<string,number[]>={
  "presenting-on-stage": [600, 538, 787, 701],
  "projection-mapping": [560, 498, 760, 674],
  "projection-screen-size": [800, 623, 960, 778],
- "projector-setup": [628, 566, 803, 717],
+ "projector-setup": [652, 590, 817, 731],
  "record-an-event": [813, 751, 697, 611],
  "remote-speakers": [819, 757, 939, 853],
  "rigging-plan": [894, 832, 1006, 920],

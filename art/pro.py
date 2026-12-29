@@ -4,7 +4,7 @@ _d=__import__('os').path.dirname(__import__('os').path.abspath(__file__))
 exec(open(__import__('os').path.join(_d,'concerts.py')).read().rsplit("S[A['name']]()",1)[0])
 _c=open(__import__('os').path.join(_d,'covers.py')).read()
 for _f in('coil','receiver'):exec(_re.search(r'^def '+_f+r'\(.*?(?=^@cover|^def )',_c,_re.S|_re.M).group(0))
-SET.update({k:dict(at='desk:stage') for k in('live-interpretation','rigging-plan','gain-structure')});SET.update({k:dict(at='desk') for k in('av-networks','av-troubleshooting','gear-testing')});SET.update({'big-show-power':dict(at='hall',back=3.2),'wireless-frequency-plan':dict(at='hall',back=3.4)})
+SET.update({k:dict(at='desk:stage') for k in('live-interpretation','rigging-plan','gain-structure')});SET.update({k:dict(at='desk') for k in('av-networks','av-troubleshooting','gear-testing')});SET.update({'edid-explained':dict(at='desk')});SET.update({'big-show-power':dict(at='hall',back=3.2),'wireless-frequency-plan':dict(at='hall',back=3.4)})
 OK=(79,227,154)
 @cover('projection-mapping')
 def _():
@@ -178,4 +178,23 @@ def _():
     rd=mat('rt',hexc('d8202f'),.55);t=grp((.5,-.62,.02),(0,0,.32));box(.36,.62,.012,rd,(0,0,.02),parent=t,bev=.006);panel(.31,.44,tex('rtag',620,880,lambda im,d,F:(d.rectangle((0,0,620,880),fill='white'),d.rectangle((0,0,620,250),fill=(200,30,45)),d.text((310,125),"DON’T USE",font=F(98),fill='white',anchor='mm'),d.text((50,310),'Cut near the plug',font=F(62),fill=NAVY),[d.rounded_rectangle((50,470+i*120,570-i*90,482+i*120),5,fill=(170,184,202)) for i in range(3)])),(0,-.05,.0275),(0,0,0),t);cyl(.03,.016,chrome,(0,.25,.02),parent=t,seg=32);tube([(0,.25,.035),(.1,.36,.06),(.2,.42,.11),(.27,.46,.05)],.007,black,t)
     handheld(grp((-.42,-.62,.13),(math.pi/2-.03,0,-.75),.74));box(.4,.52,.03,mat('cloth',hexc('7ccaff'),.95),(-1.12,-.62,.015),(0,0,.3),bev=.012)
     shoot((.02,-3.05,1.95),(.0,-.1,.08),41,f=4.5)
+@cover('panel-microphones')
+def _():
+    # Close to a small table with four handhelds at true size, one for each of the four chairs behind it
+    place('stage',4.2,1.0);box(12,9,.02,wood('deck','cf9f6d','bd8a58'),(0,.6,.0),bev=0)
+    for i,x in enumerate((-1.5,-.5,.5,1.5)):
+        lchair(grp((x,2.0,.01),(0,0,-x*.16)))
+    t=grp((0,-.05,0));cyl(.4,.035,mat('ttop',hexc('6b4a33'),.35),(0,0,.5),parent=t,bev=.012,seg=96);cyl(.028,.5,chrome,(0,0,.25),parent=t);cyl(.24,.02,chrome,(0,0,.02),parent=t,seg=64)
+    for k,x in enumerate((-.24,-.085,.07,.225)):handheld(grp((x-.01,.03,.545),(math.pi/2+.02,0,.42),.235,t))
+    shoot((0,-1.16,.95),(0,.32,.6),30,1.06,f=5)
+@cover('edid-explained')
+def _():
+    # The cable is in and both machines are on, but the screen can't show what the laptop sends
+    place('desk:room')
+    def f(im,d,F):
+        d.rectangle((0,0,1920,1080),fill=(9,18,44));d.rounded_rectangle((430,330,1490,750),40,fill=(20,48,110));d.text((960,480),'Unsupported',font=F(150),fill='white',anchor='mm');d.text((960,640),'3840 x 2160 at 60 Hz',font=F(66,500),fill=(143,208,255),anchor='mm')
+    screen(grp((.62,.72,0),(0,0,-.12)),2.2,1.2375,tex('uns',1920,1080,f,1.3),True,.92)
+    laptop(grp((-1.12,.0,0),(0,0,.36),1.0));p=grp((-1.12,0,0),(0,0,.36));box(.09,.055,.022,black,(.595,.1,.02),parent=p,bev=.005);box(.02,.045,.012,chrome,(.553,.1,.02),parent=p,bev=.001)
+    tube([(-.6,.302,.02),(-.5,.338,.018),(-.32,.38,.012),(-.08,.34,.012),(.14,.44,.012),(.3,.76,.012),(.36,1.0,.03),(.42,1.02,.3),(.46,.93,.7)],.0115,black)
+    shoot((-.1,-4.1,1.75),(-.02,.1,.66),40)
 S[A['name']]()

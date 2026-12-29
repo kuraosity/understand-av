@@ -137,6 +137,8 @@
 .files .file-row img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0}
 .files .file-row>div:not(.file-links){display:block;padding:18px 22px 20px}
 .files .file-row>.file-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:auto;padding:0 22px}
+/* On a phone, each file is a short row: a small picture, its name, and two links */
+@media(max-width:639px){.files .file-shelf{margin-top:34px}.files .file-shelf>div{gap:12px}.files .file-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;padding:14px}.files .file-row img{align-self:start;margin-top:4px;border:1px solid var(--line);border-radius:6px}.files .file-row>div:not(.file-links){padding:0}.files .file-row h3{margin:0 0 3px;font-size:18px;line-height:1.25}.files .file-row p{font-size:15px;line-height:1.4}.files .file-row>.file-links{grid-column:1/-1;flex-wrap:nowrap;gap:8px;margin-top:12px;padding:0}main .files .file-links a{flex:1 1 0;justify-content:center;padding:9px 10px!important;font-size:15px;white-space:nowrap}}
 @media(min-width:640px){.files .file-shelf>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .files .file-row h3{margin:2px 0 6px;font-size:20px;line-height:1.3}
 .files .file-row p{margin:0}

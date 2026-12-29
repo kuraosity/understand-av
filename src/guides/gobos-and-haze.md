@@ -55,6 +55,8 @@ They all come from machines, and they do different jobs.
 
 For light beams, you want haze. Start it early, about half an hour before the doors open, and let it spread. If you can see clouds, it’s too much. If the back row can’t read the screen, it’s far too much.
 
+Ask the performers, too. Actors’ Equity, the stage actors’ union, has [its own rules for smoke and haze](https://actorsequity.org/resources/producers/safe-and-sanitary/smoke-and-haze) on its shows.
+
 ## Ask About the Smoke Alarm First
 
 Smoke detectors can’t always tell haze from smoke. A false alarm empties the building and brings the fire department.

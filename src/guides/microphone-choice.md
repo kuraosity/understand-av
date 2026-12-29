@@ -28,7 +28,7 @@ Start with what the speaker will do. Someone who stands still can use almost any
 | A speaker who walks around | Headset | It stays by the mouth on every turn |
 | A demonstration with both hands | Headset | Both hands are free |
 | A seated interview | Lavalier | It’s small, and seated guests don’t turn much |
-| A panel | One microphone each | Nobody waits for a microphone to be passed along |
+| [A panel](/guides/panel-microphones/) | One microphone each | Nobody waits for a microphone to be passed along |
 | Audience questions | Handheld with a runner | One microphone can reach every seat |
 
 Whatever you pick, keep a tested spare handheld near the stage. Then see [How to Hold and Use a Microphone](/guides/how-to-use-a-microphone/) for distances and habits.
@@ -56,6 +56,19 @@ Ask before you touch anyone’s clothing or fit a headset, and offer a handheld 
 | A guest takes the handheld | The first answer starts too softly | Show them where to hold it, and practice once. |
 
 If an interpreter or a recording uses the same microphone, check that feed too. A good test in the room doesn’t prove the other feed works. [Signal flow](/guides/signal-flow/) shows how to trace it.
+
+## Does It Need Phantom Power?
+
+Some microphones need a little electricity to work. The mixer sends it up the same cable, and that’s called **[phantom power](/guides/av-glossary/#term-phantom-power)**. Look for a button marked **48V**.
+
+| Microphone | Needs 48V? |
+| --- | --- |
+| Most handhelds for speeches and singing | No |
+| Most lectern goosenecks | Yes |
+| Condenser microphones, often used for choirs and instruments | Yes |
+| Any wireless microphone | No, it has a battery |
+
+If a wired gooseneck is silent, try this button first. Turn the channel down before you press it, plug or unplug, because it can make a loud pop. Shure says [it won’t harm most other microphones](https://www.shure.com/en-US/insights/what-is-phantom-power-why-do-i-need-it), but check the manual first if you have a ribbon microphone.
 
 ## Plan the Wireless before the Show
 

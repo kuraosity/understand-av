@@ -28,7 +28,7 @@ button:disabled{border-color:var(--line);background:var(--mist);color:var(--slat
 .board.night{border-color:var(--ink);background:var(--ink);color:var(--white)}
 canvas{display:block;width:100%}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.row:not(:has(>:not([hidden]))){display:none}
-.say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;border:2px solid #c2e0ff;border-radius:16px;background:var(--mist);min-height:92px}.say .next{flex:none;min-width:132px;min-height:52px;font-size:17px;margin-bottom:4px}
+.say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;border:2px solid #c2e0ff;border-radius:16px;background:var(--mist);min-height:92px}.say .next{flex:none;width:auto;min-width:132px;margin-top:0;min-height:52px;font-size:17px;margin-bottom:4px}
 .say strong{display:block;font-size:19px;line-height:1.35;letter-spacing:-.02em;font-weight:660}
 .say.no{background:var(--blush);border-color:#b4401f}
 .steps{display:flex;gap:6px;align-items:center;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--slate)}

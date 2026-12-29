@@ -384,6 +384,18 @@ export const quiz:Record<string,Q[]>={
   [2,'Where do you test first on a long signal path?','In the middle','At the very end','Anywhere you like','You rule out half of it in one test.'],
   [2,'You swapped a cable, and nothing changed. What next?','Put the first one back, then try the next part','Swap three more things','Leave it and hope','Change one thing at a time.'],
   [3,'There are 16 parts in a line, and one is bad. How many half-split tests?','4','8','15','Eight left, then four, then two, then one.']],
+ 'panel-microphones':[
+  [1,'Four guests and a host are on stage. Who else needs a microphone?','The audience','The person at the door','Nobody','Without one, only the front row hears the question.','panel-microphones'],
+  [1,'A panelist’s microphone dies during the show. What’s first?','Hand over the spare','Change the battery on stage','Stop the show','You can look at the broken one backstage.'],
+  [2,'A panelist wears a scarf and a chunky necklace. Which microphone is safest?','A handheld','A lavalier','No microphone','A lavalier would rub and rattle.'],
+  [2,'Why turn down the panelists who aren’t talking?','Every open mic brings in more of the room','It saves the batteries','It keeps the guests quiet','It also leaves more safety before a squeal.'],
+  [3,'Two guests hold their mics 1 foot from their mouths. How far apart should the mics be?','At least 3 feet','At least 1 foot','It doesn’t matter','That’s the 3-to-1 rule.']],
+ 'edid-explained':[
+  [1,'What does a screen send a laptop when you plug it in?','A list of pictures it can show','The next slide','A password','The laptop picks something from that list.','edid-explained'],
+  [1,'A projector says “Unsupported.” What’s a good first guess for the laptop?','1080p60','The biggest size it has','The brightest setting','Nearly every event screen in the United States takes it.'],
+  [2,'What does the 60 in 1080p60 mean?','60 pictures a second','60 inches wide','60 feet of cable','The size and the speed both have to match.'],
+  [2,'One laptop feeds a 4K screen and a 1080p screen through a splitter. What do you send?','1080p','4K','One of each','A splitter sends both screens the same picture.'],
+  [3,'An old laptop can’t send anything the switcher takes. What helps?','A scaler','A longer cable','A plain converter','A scaler changes the picture’s size and speed.']],
  'gain-structure':[
   [1,'Which level do you set first?','The microphone gain','The main speakers','The headphones','Everything after it copies what it did.','gain-structure'],
   [1,'What does a red light on the meter mean?','It’s too loud, and it may sound harsh','It’s recording','It’s off','Turn the gain down a little.'],

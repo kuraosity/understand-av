@@ -62,7 +62,7 @@ Small moves are enough. The microphone’s position makes a bigger difference th
 
 ## Mix a Panel
 
-Four people with four open microphones sound hollow, because every microphone also picks up the other three voices and the room. So keep only the voices you need open.
+Four people with four open microphones sound hollow, because every microphone also picks up the other three voices and the room. So keep only the voices you need open. Shure’s conference guide says every extra open microphone also [brings feedback closer](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=25).
 
 - Leave the host’s microphone up the whole time.
 - Bring up the guest who is talking. Lower the others a little, or mute anyone who won’t speak for a while.

@@ -66,6 +66,7 @@ Many projectors have a tiny speaker or none at all. For more than a few people, 
 - **Edges cut off?** Look in the TV’s picture menu for a setting called “Just Scan,” “Screen Fit,” or “1:1.”
 - **Black bars at the sides?** The slides are the older square shape. Change the [slide size](/guides/slide-size/) to 16:9.
 - **Everything tiny?** Choose a lower resolution, such as 1920 × 1080, or make the text bigger.
+- **It says “Unsupported”?** The laptop and the screen [need to agree on a format](/guides/edid-explained/).
 
 ## Before Anyone Walks In
 

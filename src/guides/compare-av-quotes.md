@@ -55,7 +55,7 @@ Ask for the answers in writing. If the total changes, ask for an updated quote w
 | “Venue fees not included” | Which ones, and who gets the figure? |
 | “Overtime as needed” | When does it start, and who has to agree to it? |
 
-People’s time is the line that varies most. Two technicians for 9 hours is 18 hours of work. Two for 11 hours is 22. Neither is wrong, but they aren’t the same offer.
+People’s time is the line that varies most. Two technicians for 9 hours is 18 hours of work. Two for 11 hours is 22. Neither is wrong, but they aren’t the same offer. [How to build an AV budget](/guides/event-av-cost/) shows what usually goes on the list.
 
 ## A Made-Up Example
 

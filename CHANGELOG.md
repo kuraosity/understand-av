@@ -1,3 +1,13 @@
+# 2.20.0 | Release 38 | Code Batch 25A
+
+Two guides with a tool each: How to Mic a Panel Discussion, and Why Your Laptop and Screen Don’t Match. The microphone guide has a short part on phantom power.
+
+Ten guides link to a second source, each one read before it was added. More links lead to the guides that were hard to find.
+
+The quiz card on the homepage and the Games page is a white card with a picture from the question’s guide and three answers (src/lib/QuizBanner.astro). Buttons and cards no longer underline their words when someone points at them. Links inside sentences still do.
+
+In the Badge Case, a badge nobody has started shows only its name. On phones, Downloads lists each file as a short row.
+
 # 2.19.0 | Release 37 | Code Batch 24A
 
 Every guide answers two exact questions people search for, in a row called Common Questions (src/lib/asked.ts). They don’t repeat the questions on the topic pages.

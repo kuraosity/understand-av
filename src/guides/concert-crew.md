@@ -60,7 +60,7 @@ The quickest way to be useful on a big crew is to take a question to the right p
 
 ## How People Get Started
 
-Most people start local: a club, a theater, a school, a place of worship, or a stagehand crew. You load trucks, coil cables, and watch how the day fits together. [Here’s what your first day looks like](/guides/first-day-on-a-crew/).
+Most people start local: a club, a theater, a school, a place of worship, or a stagehand crew. Each [kind of show](/guides/types-of-concerts/) runs a little differently. You load trucks, coil cables, and watch how the day fits together. [Here’s what your first day looks like](/guides/first-day-on-a-crew/).
 
 Rigging, electrical work, and pyrotechnics are different. Each one takes its own training, and many places ask for a license or a certificate.
 

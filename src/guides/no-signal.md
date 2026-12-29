@@ -36,7 +36,7 @@ The first speaker plugs in, and the big screen says No Signal. It’s one of the
 | Wallpaper, but no slides | The laptop is set to Extend | Choose Duplicate, or move the slides across |
 | Slides work, but one movie is black | The movie may be copy protected | Test a clip you made yourself |
 | The picture flickers or drops out | A loose plug, or a cable that can’t keep up | Reseat both ends, then swap the cable |
-| “Unsupported” or “Out of range” | The laptop is sending a format the screen can’t show | Choose a lower resolution, such as 1920 × 1080 |
+| “Unsupported” or “Out of range” | [The laptop is sending a format the screen can’t show](/guides/edid-explained/) | Choose a lower resolution, such as 1920 × 1080 |
 
 ## The Adapter Is a Suspect Too
 

@@ -10,14 +10,14 @@ const RUN=['pa-system','microphone-choice','how-to-use-a-microphone','feedback',
  const jobs={
   async tool(){for(const w of [1280,390]){
    let p=await open(w),r=await win(p,'feedback');assert.equal(r.href,'/guides/how-to-mix-sound/#workshop');assert(/^Next: /.test(r.text)&&r.tall>=52&&r.again&&!r.profile);await fits(p)
-   p=await open(w,{'uav.crew.v1':JSON.stringify(['how-to-mix-sound','sound-check'])});r=await win(p,'feedback');assert.equal(r.href,'/guides/wireless-microphones/#workshop','solved tools are skipped')
+   p=await open(w,{'uav.crew.v1':JSON.stringify(['how-to-mix-sound','sound-check'])});r=await win(p,'feedback');assert.equal(r.href,'/guides/panel-microphones/#workshop','solved tools are skipped')
    const all=JSON.stringify(await (await p.request.get(U+'/guides.json')).json().then(v=>v.map(g=>g.slug)))
    p=await open(w,{'uav.crew.v1':all});r=await win(p,'feedback');assert.equal(r.href,'/tools/','all solved: back to the tools')
   }},
   async path(){const p=await open(1280);await p.goto(U+'/learn/run-sound/#step-4');const l=p.locator('#step-4 .curious a');await l.click();await p.waitForURL('**/guides/feedback/');const r=await p.evaluate(async()=>{const m=await import('/play-kit.js'),h=document.createElement('div');document.body.append(h);m.game(h,{title:'T',intro:'I',html:''}).win('A','B');const a=h.shadowRoot.querySelector('.go');return a.getAttribute('href')+a.textContent});assert.equal(r,'/learn/run-sound/#step-4Back to your path')},
   async guide(){
    let p=await open(1280);const asked=[];p.on('request',r=>asked.push(r.url()));await p.goto(U+'/guides/feedback/');await p.waitForTimeout(900);assert.equal(await p.locator('.next-card').getAttribute('href'),'/guides/how-to-mix-sound/');assert.equal(await p.locator('.next-more a').count(),2);assert.equal(await p.locator('.related a').count(),3);assert(!asked.some(u=>/guides\.json|next\.js/.test(u)),'first-time readers load nothing extra')
-   p=await open(390,{'uav.guides.v1':JSON.stringify({'how-to-mix-sound':{d:5},'sound-check':{d:6}})});await p.goto(U+'/guides/feedback/');await p.waitForFunction(()=>document.querySelector('.next-card').getAttribute('href')==='/guides/wireless-microphones/');assert(/Dropouts/.test(await p.locator('.next-card b').innerText()));await fits(p)
+   p=await open(390,{'uav.guides.v1':JSON.stringify({'how-to-mix-sound':{d:5},'sound-check':{d:6}})});await p.goto(U+'/guides/feedback/');await p.waitForFunction(()=>document.querySelector('.next-card').getAttribute('href')==='/guides/panel-microphones/');assert(/Panel/.test(await p.locator('.next-card b').innerText()));await fits(p)
   },
   async colors(){
    const p=await open(1280),tone=(s,k)=>p.locator(s).first().evaluate((e,k)=>getComputedStyle(e,k[0]||null)[k[1]],k),want={audio:'rgb(255, 201, 40)',video:'rgb(255, 90, 54)',concerts:'rgb(240, 80, 158)',lighting:'rgb(22, 184, 212)',production:'rgb(47, 181, 124)','event-planning':'rgb(139, 108, 240)',fundamentals:'rgb(11, 90, 232)'}
@@ -29,7 +29,7 @@ const RUN=['pa-system','microphone-choice','how-to-use-a-microphone','feedback',
    let p=await open(w);await p.goto(U+'/learn/');assert(await p.locator('main a[href="/badges/"]').count()>0);await fits(p);await p.goto(U+'/learn/run-sound/');assert(!await p.locator('.badge-do').isVisible());assert(/run sound for a small event/.test(await p.locator('.learn-badge').innerText()))
    p=await open(w,{'uav.learn.v1':JSON.stringify([...RUN,'run-sound/final'])});await p.goto(U+'/learn/run-sound/');await p.locator('[data-badge-pic]').waitFor();await fits(p)
    if(w>700){const [d]=await Promise.all([p.waitForEvent('download'),p.locator('[data-badge-pic]').click()]);assert.equal(d.suggestedFilename(),'sound-ready-badge.png');assert(fs.statSync(await d.path()).size>40000,'the picture has something in it')}
-   await p.goto(U+'/badges/');await p.locator('[data-badge="run-sound"].won').waitFor();assert(/run sound/.test(await p.locator('[data-badge="run-sound"]').innerText()));await fits(p)
+   await p.goto(U+'/badges/');await p.locator('[data-badge="run-sound"].won').waitFor();assert(/Sound Ready/.test(await p.locator('[data-badge="run-sound"]').innerText()));await fits(p)
   }},
   // How badges are kept as the site grows, and how each one leads to the next
   async keeping(){

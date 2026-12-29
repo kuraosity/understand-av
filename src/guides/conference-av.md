@@ -36,7 +36,7 @@ Start with the audience, not the gear. For every room, answer these.
 | Who needs captions, an interpreter, or a listening device? | Changes the seating, so ask early |
 | When can the crew get in? | Decides if it’s even possible |
 
-Count voices carefully. A panel of four with a host is five microphones, plus one for audience questions. [Shure’s meeting audio guide](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31) shows how microphones and remote guests work together.
+Count voices carefully. A [panel of four with a host](/guides/panel-microphones/) is five microphones, plus one for audience questions. [Shure’s meeting audio guide](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31) shows how microphones and remote guests work together.
 
 ## Find the Tightest Changeover
 
@@ -74,11 +74,11 @@ Every conference is different, so treat this as a starting point.
 | Two days before | Slides due |
 | The day before | Set up and rehearse |
 
-After the schedule is locked, let only one person approve a change. They tell everyone.
+After the schedule is locked, let only one person approve a change. They tell everyone. A [budget worksheet](/guides/event-av-cost/) helps you see what each change adds.
 
 ## Decide What “Record It” Means
 
-It could be one camera at the back, the slides with a voice, or an edited film. Ask the person who’ll use the video what they want to see in the first 30 seconds. Then ask who gets the file, and when. Tell speakers they’re being recorded, and get their permission in writing.
+It could be one camera at the back, the slides with a voice, or an edited film. [Recording an event](/guides/record-an-event/) covers each one. Ask the person who’ll use the video what they want to see in the first 30 seconds. Then ask who gets the file, and when. Tell speakers they’re being recorded, and get their permission in writing.
 
 ## Have a Plan for Three Things
 

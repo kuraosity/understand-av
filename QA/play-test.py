@@ -434,6 +434,17 @@ def solve(p,slug):
         for r,(gain,sp) in enumerate(((54,0),(30,0),(48,6))):
             b('Listen').click();slide(g,gain,0);slide(g,-20,1);b('Listen').click();assert 'nearly closed' in g.locator('.say').inner_text();slide(g,0,1);slide(g,20,2);b('Listen').click();assert 'Too loud' in g.locator('.say').inner_text();slide(g,sp,2);b('Listen').click();assert 'Clean and clear' in g.locator('.say').inner_text()
             if r<2: b('Next voice').click()
+    elif slug=='panel-microphones':
+        for i,(bad,good) in enumerate((('Handheld','Lavalier'),('Handheld','Headset'),(None,'Handheld'),(None,'Handheld'),(None,'Handheld'))):
+            if bad: g.locator('.picks button',has_text=bad).click()
+            g.locator('.picks button',has_text=good).click();b('Next').click()
+        b('Check it').click();assert 'still hear' in g.locator('.say').inner_text();slide(g,10);b('Check it').click();b('Next').click()
+        b('Change the battery on stage').click();b('Hand over the spare').click()
+    elif slug=='edid-explained':
+        b('Connect').click();assert 'Still' in g.locator('.say').inner_text();b('1080p').click();b('Connect').click();b('Next').click()
+        b('50').click();b('Connect').click();b('Next').click()
+        b('1080p').click();b('Connect').click();b('Next').click()
+        b('A converter').click();b('A scaler').click()
     elif slug=='gear-testing':
         for i,n in enumerate(('Tag it out','Pack it','Clean it','Tag it out','Clean it','Pack it','Tag it out','Pack it')):
             b('Clean it' if n!='Clean it' else 'Pack it').click();b(n).click()
@@ -471,6 +482,8 @@ def main():
                 assert p.evaluate('localStorage.getItem("%s")'%KEY) is None,'stored before solving'
                 p.locator('av-play,av-goal').first.scroll_into_view_if_needed()
                 solve(p,slug)
+                tall=p.evaluate("()=>document.querySelector('av-play')?.shadowRoot?.querySelector('.say')?.offsetHeight||0")
+                assert tall<340,'the message box is %d pixels tall'%tall
                 assert p.evaluate('localStorage.getItem("%s")'%KEY)=='["%s"]'%slug,'not on the crew pass'
                 assert not errors,errors
                 print('ok  ',slug,flush=True)

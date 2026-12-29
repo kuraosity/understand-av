@@ -42,7 +42,7 @@ Most people start with a bit of everything, then find the part they like.
 
 ## What Makes Someone Good at It
 
-- **They test everything, then test it again.** “It worked yesterday” doesn’t count.
+- **They test everything, then test it again.** “It worked yesterday” doesn’t count. Here’s [how to check gear before a show](/guides/gear-testing/).
 - **They stay calm.** The speaker is already nervous. Be the person who isn’t.
 - **They stay one step ahead.** While one session runs, they’re getting the next one ready.
 - **They label things.** Tape and a marker solve more problems than any gadget.

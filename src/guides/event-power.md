@@ -43,7 +43,7 @@ Heating elements use the most. Coffee urns, warming trays, and space heaters can
 
 - How many **separate circuits** reach the stage, the control desk, and the back wall?
 - What else is on them? Lighting, catering, and vacuum cleaners often share.
-- Is there a **larger power connection** for shows, and who is allowed to connect to it?
+- Is there a **larger power connection** for shows, and who is allowed to connect to it? See [how big shows get their power](/guides/big-show-power/).
 - Who can reach the panel **during the event**, and how fast?
 - What does power cost, and when is the order due?
 
@@ -80,7 +80,7 @@ Every cord wastes a little of what goes in. The longer and thinner it is, the mo
 | 12 gauge, thick | About 3 | 2.7% |
 | 16 gauge, thin | About 8 | 6.7% |
 
-A smaller gauge number means a thicker wire. A common goal is to lose no more than about 3 percent, so the thin cord isn’t good enough here.
+A smaller gauge number means a thicker wire. A common goal is to lose no more than about 3 percent, and wire makers such as Cerrowire [plan their size charts around it](https://www.cerrowire.com/wp-content/uploads/2018/09/Cerrowire_Voltage-Drop_210521.pdf). So the thin cord isn’t good enough here.
 
 The lost power turns into heat. That’s why a cord left coiled up on its reel can get hot. Unroll it all the way, and use the thickness printed on the equipment’s instructions.
 

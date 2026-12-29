@@ -4,20 +4,21 @@ import {LEVELS,dress,medalPieces,paintMedal} from './levels.js'
 import {emblem} from './rank-art.js'
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
 const day=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
-function tell(spot,id,name,{level,hint}){
+function tell(spot,id,name,{level,hint},begun){
  spot.classList.toggle('won',level>0);spot.dataset.level=level
  const small=$('small',spot),em=$('em',spot),t=wonOn(id)
  if(small)small.textContent=LEVELS[level]+(level&&t?' · '+day(t):'')
- if(em)em.textContent=hint||'That’s the top level.'
+ // In the Badge Case, a badge nobody has started shows only its name
+ if(em){em.textContent=hint||'That’s the top level.';if(em.closest('.me-case'))em.hidden=!begun}
  else spot.setAttribute('aria-label',name+': '+(level?LEVELS[level]:'not earned yet'))
 }
 export function paint(all){
  for(const p of all.paths)for(const spot of $$('[data-badge="'+p.slug+'"]')){
   const x=standing(p),art=$('svg',spot)
   $$('.rim',spot).forEach((q,i)=>q.classList.toggle('on',!!(x.steps[i]||x.earned)));$('.face',spot).classList.toggle('on',x.final||x.earned)
-  dress(art,x.level);tell(spot,'path/'+p.slug,p.badge,x)
+  dress(art,x.level);tell(spot,'path/'+p.slug,p.badge,x,x.started||x.earned)
  }
- for(const t of all.topics)for(const spot of $$('[data-medal="'+t.key+'"]')){const x=medal(t);paintMedal($('.medal',spot),medalPieces(x.n,x.score),x.level);tell(spot,'medal/'+t.key,t.label+' badge',x)}
+ for(const t of all.topics)for(const spot of $$('[data-medal="'+t.key+'"]')){const x=medal(t);paintMedal($('.medal',spot),medalPieces(x.n,x.score),x.level);tell(spot,'medal/'+t.key,t.label+' badge',x,x.n>0||x.score!=null||x.level>0)}
  // The badge that's nearest, and one tap to work on it
  const near=$('[data-near]'),b=near&&closest(all)
  if(near)near.hidden=!b

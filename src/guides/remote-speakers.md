@@ -79,7 +79,7 @@ There’s always a short delay on a call. Ask the host to finish a question, sto
 
 ## Have a Plan for When It Drops
 
-Decide these before the day, and tell the host.
+Decide these before the day, and tell the host. Vimeo suggests [a second device and a second internet connection](https://vimeo.com/blog/post/how-to-plan-virtual-event), ready to go.
 
 - **The picture freezes:** ask them to turn off their camera and keep talking. Put up their photo.
 - **The call drops:** phone them, and hold the phone line in the room’s sound if you planned a way to connect it.

@@ -47,7 +47,7 @@ A missed effect costs nothing. The crowd won’t know it was planned.
 
 ## CO2
 
-The fog comes out extremely cold and can injure skin up close. The gas is also heavier than air, so it settles in low places, such as an orchestra pit or the space under a stage. There it can push out the air people breathe.
+The fog comes out extremely cold and can injure skin up close. The gas is also heavier than air, so it settles in low places, such as an orchestra pit or the space under a stage. There it can push out the air people breathe. Britain’s safety regulator [gives the same warning](https://www.hse.gov.uk/PUBNS/etis3.pdf) about orchestra pits and low areas near the stage.
 
 - Keep people well back from the front of the jet.
 - Keep air moving, and use a CO2 monitor in enclosed or low areas.

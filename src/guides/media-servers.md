@@ -31,7 +31,7 @@ That overlap is twice as bright, so the server fades one picture out while the o
 
 <figure class="dia"><p class="dia-t">Two Projectors, One Picture</p><ol class="path"><li class="dev">Left picture<small>Fades out at its right edge</small></li><li class="wire">Overlap</li><li class="dev key">Right picture<small>Fades in at its left edge</small></li></ol><figcaption>An overlap of about 10 to 20 percent of the width gives the fade enough room.</figcaption></figure>
 
-LED walls don’t need this. Their panels sit side by side with no overlap.
+LED walls don’t need this. Their panels sit side by side with no overlap. A wrapped building does, and [projection mapping](/guides/projection-mapping/) uses the same trick.
 
 ## What the Slides Team Needs to Know
 

@@ -1,18 +1,18 @@
 // Line Up the Projector: distance, center, height, and focus, in the order a crew does it.
 import {game,steps} from './play-kit.js'
 const STEP=[
- ['Set the distance','The screen is 10 feet wide, and the throw ratio is 1.5. How far back?','Distance from the screen',5,25,1,8,' ft'],
+ ['Set the distance','Slide it back until the picture fills the screen. Leave the blur for now, because focus comes last.','Distance from the screen',5,25,1,8,' ft'],
  ['Center it','One side is taller. Slide the projector to the middle of the screen.','Left to right',-6,6,.5,-5,''],
  ['Raise it','It’s tilted up, so the top is too wide. Lift it until it can point straight.','Height of the stand',1,5,.25,1.5,' ft'],
  ['Focus','Everything is in the right place. Now make the words sharp.','Focus ring',0,100,2,14,'']]
 export function mount(host){
- const ui=game(host,{title:'Line Up the Projector',intro:'Too small, crooked, and fuzzy. Fix it in four moves.',
+ const ui=game(host,{title:'Line Up the Projector',intro:'Too small, crooked, and fuzzy. Fix it in four moves, one at a time.',
   style:`.scene svg{display:block;width:100%;height:auto}.set{margin-top:14px;min-height:72px}`,
   html:'<div class="steps"></div><div class="board night"><div class="scene"></div></div><div class="set"><label><span></span><b></b><input type="range"></label></div><button type="button" class="main next" hidden>Play again</button>'})
  const {$,say}=ui,range=$('input');let at=0,v
  const L=275,T=54,W=400,H=225
  const paint=()=>{
-  const k=v[0]/15,side=v[1]/6,tilt=(3-v[2])/2,blur=Math.abs(v[3]-62)/7,w=W*k/2,h=H*k/2,X=L+W/2+(at<2?side*46:0),Y=T+H/2-tilt*26
+  const k=v[0]/15,side=v[1]/6,tilt=(3-v[2])/2,blur=Math.abs(v[3]-62)/(at<3?15:7),w=W*k/2,h=H*k/2,X=L+W/2+(at<2?side*46:0),Y=T+H/2-tilt*26
   const edge=(sx,sy)=>[X+sx*w*(1-sy*tilt*.2)*(1-Math.abs(side)*.04),Y+sy*h*(1-sx*side*.2)]
   const [a,b,c,d]=[edge(-1,-1),edge(1,-1),edge(1,1),edge(-1,1)]
   const at2=(u,t)=>{const m=(p,q,z)=>p+(q-p)*z,x1=m(a[0],b[0],u),y1=m(a[1],b[1],u),x2=m(d[0],c[0],u),y2=m(d[1],c[1],u);return m(x1,x2,t).toFixed(1)+' '+m(y1,y2,t).toFixed(1)}
@@ -31,7 +31,7 @@ export function mount(host){
  range.oninput=()=>{v[at]=+range.value;paint()}
  range.onchange=()=>{
   const n=+range.value,no=t=>say(STEP[at][0],t,true)
-  if(at===0)return Math.abs(n-15)<=.5?go(15,'10 times 1.5 is 15 feet.'):no(n<15?'Too close. The picture doesn’t fill the screen. Try 10 times 1.5.':'Too far. The picture spills off the edges. Try 10 times 1.5.')
+  if(at===0)return Math.abs(n-15)<=.5?go(15,'The screen is 10 feet wide, and this lens has a throw ratio of 1.5. That’s 15 feet.'):no(n<15?'Too close. The picture doesn’t fill the screen yet.':'Too far. The picture spills off the edges.')
   if(at===1)return Math.abs(n)<=.5?go(0,'Both sides match now.'):no(n<0?'Still too far left. The right side has farther to travel, so it grows.':'Too far right. Now the left side is growing.')
   if(at===2)return Math.abs(n-3)<=.25?go(3,'No tilt, no slant.'):no(n<3?'A bit higher. The top is still wider.':'Too high. Now it has to tilt down, and the bottom is wider.')
   return Math.abs(n-62)<=5?go(62,'You can read it from the back row.'):no('Still fuzzy. Turn it until the edges of the words are clean.')

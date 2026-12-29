@@ -36,7 +36,7 @@ Pick one person before the day starts. Write down their name, and make sure ever
 
 **Lightning.** If you can hear thunder, stop. The National Weather Service says to stay in a safe place for at least 30 minutes after the last thunder. A tent isn’t safe, and neither is an open pavilion. A large building with wiring and plumbing is, and so is a car with a metal roof and the windows up.
 
-**Wind.** Every stage roof, video wall, and speaker tower has a wind limit, and it comes from the engineer or the company that supplied it. Ask for the number in writing, along with what to do when the wind gets close to it. Then measure the wind up high, where the gear is, because it blows harder up there than at ground level.
+**Wind.** Every stage roof, video wall, and speaker tower has a wind limit, and it comes from the engineer or the company that supplied it. Ask for the number in writing, along with what to do when the wind gets close to it. Then measure the wind up high, where the gear is, because it blows harder up there than at ground level. Britain’s safety regulator has seen [speaker towers tip over and hurt people](https://www.hse.gov.uk/event-safety/outdoor-equipment.htm), so keep everyone well back if you’re not sure.
 
 <p class="tip">Banners act like sails. Never add one to a stage roof or a truss unless the people responsible for the structure say yes.</p>
 

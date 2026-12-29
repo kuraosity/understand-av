@@ -62,7 +62,7 @@ The laptop works on a small monitor, but the big screen stays black. That’s go
 2. **Is it facing the right way?** The laptop goes into the side marked HDMI in.
 3. **Does the format match?** Look at the laptop’s display settings, then at what the switcher expects.
 
-Number three catches a lot of people. Say the laptop sends 60 frames a second and the switcher wants 50. Everything is plugged in correctly, and nothing appears. A simple converter changes the plug, not the picture, so set the laptop to match. If you can’t change the laptop, you need a **scaler**, which can. [Blackmagic Design lists the formats](https://www.blackmagicdesign.com/products/microconverters/techspecs) each of its converters accepts.
+Number three catches a lot of people. Say the laptop sends 60 frames a second and the switcher wants 50. They [don’t match](/guides/edid-explained/). Everything is plugged in correctly, and nothing appears. A simple converter changes the plug, not the picture, so set the laptop to match. If you can’t change the laptop, you need a **scaler**, which can. [Blackmagic Design lists the formats](https://www.blackmagicdesign.com/products/microconverters/techspecs) each of its converters accepts.
 
 For more first checks, see [No Signal?](/guides/no-signal/). For the other plugs in the case, see [AV Cables by Picture](/guides/av-cables/).
 

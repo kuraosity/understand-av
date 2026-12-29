@@ -16,6 +16,8 @@ export const covers:Record<string,string>={
  'event-av-cost':'A ballroom from above with labels on the main room, the crew, and the venue',
  'event-power':'A power box with six outlets and an unplugged cord',
  'feedback':'A microphone on a stand pointed at a loudspeaker with sound waves between them',
+ 'panel-microphones':'Four microphones on a small table, with four empty chairs on a stage behind it',
+ 'edid-explained':'A laptop connected by cable to a screen that says Unsupported',
  'hdmi-vs-sdi':'An HDMI connector facing a locking SDI connector',
  'hybrid-events':'A ballroom stage with one screen for slides, one for online guests, and a camera in the aisle',
  'imag':'A camera aimed at a lectern on a ballroom stage, with the live picture on two large side screens',
