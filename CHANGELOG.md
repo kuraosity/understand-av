@@ -1,3 +1,15 @@
+# 2.19.0 | Release 37 | Code Batch 24A
+
+Every guide answers two exact questions people search for, in a row called Common Questions (src/lib/asked.ts). They don’t repeat the questions on the topic pages.
+
+Sources are easier to see. The line under each guide’s title gives the number of sources and links to a list at the end, which names every outside page the guide links to (src/lib/sources.ts). The structured data lists them, too.
+
+The footer, the About page, and the structured data say plainly what Understand AV is. About has a short table: what it covers, what’s here, who it’s for, and what it costs.
+
+Each morning, netlify/functions/tell-bing.mjs tells Bing which pages changed, through IndexNow. It compares dist/page-marks.json, made by check.mjs, with the copy it kept the day before.
+
+Phones get a smaller first picture on the homepage, and three topic pictures are lighter. Bing Webmaster Tools is verified by public/BingSiteAuth.xml and a tag in the homepage’s head. Leave both in place.
+
 # 2.18.0 | Release 36 | Code Batch 23A
 
 Twelve professional guides: How to Troubleshoot Any AV System, AV Networks for Beginners, Gain Structure, Wireless Channel Plans, Teleprompters, Media Servers, Projection Mapping, Testing and Looking After Gear, Rigging Plans, Big Show Power, Stages in the Round, and Live Interpretation. Each has its own picture (art/pro.py), a hands-on tool, five quiz questions, and a Go Deeper section with the numbers behind it. The tools share their shapes through public/play-art.js.

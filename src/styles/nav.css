@@ -156,7 +156,7 @@ main .next-more a,.lost :is(a,button){display:inline-flex;align-items:center;min
 .guide-fine{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
 .reading .guide-fine h2{margin:0 0 6px;font-size:18px;letter-spacing:-.02em}
 .reading .guide-fine p{margin:0;font-size:15px;line-height:1.5;color:var(--slate)}
-.guide-fine p+p{display:flex;flex-wrap:wrap;gap:0 22px}
+.guide-fine ul+p{display:flex;flex-wrap:wrap;gap:0 22px}
 .guide-fine p a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:560}
 .reading .continue{margin-top:30px}
 .lost{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 20px}
@@ -270,3 +270,6 @@ main .browse-open{text-decoration:none!important}
 .calc-pic svg{display:block;width:100%;height:auto;border-radius:16px}.calc-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:16px 0}.calc label span{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:16px;font-weight:500}.calc label b{font-weight:650;color:var(--signal);white-space:nowrap}.calc .calc-in span,.calc output span{color:var(--ink)}.calc .calc-in b{color:var(--signal)}.calc input{width:100%;padding:0!important;min-height:36px;margin:0;accent-color:var(--signal)}
 .calc output{display:block}.calc output strong{display:block;font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.25}.calc output span{display:block;margin-top:6px;font-size:17px;line-height:1.45}.calc output .math{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:10px;background:var(--mist);font-size:15px;font-weight:600}main .calc .calc-try{margin:14px 0 10px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}.calc>a{margin-top:auto;font-weight:600}
 @media(max-width:900px){.calc-grid{grid-template-columns:1fr;gap:14px}}@media(max-width:560px){.calc{padding:20px 16px}.calc-in{grid-template-columns:1fr;gap:10px}}
+main .guide-fine ul{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 6px;padding:0;list-style:none}main .guide-fine li{margin:0;padding:0}main .guide-fine li:before{content:none}.guide-fine li a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:560}
+.asked h3{margin:22px 0 6px;font-size:19px;letter-spacing:-.02em}.asked h3:first-child{margin-top:4px}.asked p{margin:0}
+.by a{white-space:nowrap}

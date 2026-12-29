@@ -6,7 +6,7 @@ const type={'.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml',
 const page=`<body style="margin:0"><div class="show"><h1><em></em></h1><div class="show-frame"><div class="stage"><picture></picture></div><div class="cue"><div class="tint"></div><button data-room></button><button data-room></button><button class="hold"></button></div></div></div><style>.live{display:block;width:100vw;aspect-ratio:10/7}</style>`
 const srv=http.createServer((q,r)=>{const f=path.join(out,q.url);if(q.url==='/')return r.setHeader('content-type','text/html'),r.end(page);fs.readFile(f,(e,d)=>{if(e)return r.writeHead(404).end();r.setHeader('content-type',type[path.extname(f)]||'');r.end(d)})}).listen(0,async()=>{
  const b=await chromium.launch()
- for(const [name,w,h,phone] of [['home-show',1680,1176],['home-show-1280',1280,896],['home-phone',1080,756,true]]){
+ for(const [name,w,h,phone] of [['home-show',1680,1176],['home-show-1280',1280,896],['home-phone',1080,756,true],['home-phone-750',750,525,true]]){
   // Phones get their own still. It is asked for by width, so the phone picture is drawn at 540 points and twice the detail.
   const p=await b.newPage({viewport:{width:phone?540:w,height:900},deviceScaleFactor:phone?2:1})
   // Time stands still: nothing moves past the first frame. The full show is drawn, whatever this computer can do.

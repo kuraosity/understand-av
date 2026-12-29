@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read=f=>fs.readFileSync(f,'utf8')
@@ -91,6 +92,9 @@ for(const p of search){
 }
 assert.equal(read('dist/ads.txt').trim(),'google.com, pub-4028590679673254, DIRECT, f08c47fec0942fa0','publisher record changed')
 fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+urls.map(({url,lastmod,image})=>'<url><loc>'+esc(url)+'</loc>'+(lastmod?'<lastmod>'+esc(lastmod)+'</lastmod>':'')+(image?'<image:image><image:loc>'+esc(image)+'</image:loc></image:image>':'')+'</url>').join('\n')+'\n</urlset>\n')
+// A short mark of each page's words. netlify/functions/tell-bing.mjs compares them each morning and reports only the pages that changed.
+const wordsOf=h=>(h.match(/<main[\s\S]*<\/main>/)?.[0]||h).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')
+if(production)fs.writeFileSync('dist/page-marks.json',JSON.stringify(Object.fromEntries(urls.map(({url})=>[url,createHash('sha1').update(wordsOf(read('dist'+url.slice(site.length)+'index.html'))).digest('hex').slice(0,12)]))))
 fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\n'+(production?'Sitemap: '+site+'/sitemap.xml\n':''))
 console.log(files.length+' HTML pages, '+urls.length+' public canonical URLs, '+published.size+' guides and '+search.length+' search records passed')
 const covers=new Set()

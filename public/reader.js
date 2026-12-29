@@ -332,14 +332,14 @@ function addWorkshopView(box,fields,out){
   if(row.hidden)reveal()
   if(land)requestAnimationFrame(()=>row.querySelector('summary').scrollIntoView())
  }
- // A long list starts with six rows.
- const extra=all&&rows.length>7?rows.slice(6):[],more=document.createElement('button')
+ // A long list starts with six rows. Common Questions always shows, after them.
+ const asked=document.getElementById('common-questions')?.closest('.row'),list=rows.filter(r=>r!==asked),extra=all&&list.length>7?list.slice(6):[],more=document.createElement('button')
  const reveal=()=>{for(const r of extra)r.hidden=false;more.remove()}
  if(extra.length){
   for(const r of extra)r.hidden=true
   more.type='button';more.className='rows-more';more.textContent='Show '+extra.length+' more'
   more.onclick=()=>{reveal();extra[0].querySelector('summary').focus({preventScroll:true})}
-  rows.at(-1).after(more)
+  list.at(-1).after(more)
  }
  if(all){
   const name=()=>all.textContent=rows.every(r=>r.open)?'Close all':'Open all'
