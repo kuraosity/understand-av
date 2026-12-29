@@ -1,3 +1,9 @@
+# 2.21.0 | Release 39 | Code Batch 26A
+
+The quiz card on the homepage and the Games page is only the day’s question in large type and three answers. The picture, letters, and outlines are gone.
+
+Gaff Roll steers faster, and beating a show leads straight to the next one. Saved progress carries over.
+
 # 2.20.0 | Release 38 | Code Batch 25A
 
 Two guides with a tool each: How to Mic a Panel Discussion, and Why Your Laptop and Screen Don’t Match. The microphone guide has a short part on phantom power.
