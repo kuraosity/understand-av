@@ -13,7 +13,7 @@ SET.update({n:dict(at='desk:stage') for n in ('audio-mixers','av-technician','di
 SET.update({n:dict(at='desk:room') for n in ('av-cables','av-glossary','hdmi-vs-sdi','presenting-on-stage','fundamentals','connect-laptop-to-projector','captions','no-signal','signal-flow','event-wifi','breakout-rooms')})
 SET.update({n:dict(at='deck',back=3.4) for n in ('feedback','how-to-mix-sound','first-day-on-a-crew','event-power','types-of-stage-lights','audio','video','lighting','dmx-lighting')})
 SET.update({n:dict(at='meeting',back=3) for n in ('slide-size','projection-screen-size','led-vs-projection')})
-SET['live-stream-sound']=SET['record-an-event']=dict(at='desk:stage');SET['remote-speakers']=dict(at='desk:room')
+SET['live-stream-sound']=SET['record-an-event']=dict(at='desk:stage');SET['remote-speakers']=dict(at='desk:room');SET['lighting-cues']=dict(at='desk:stage');SET['gobos-and-haze']=dict(at='deck',back=9,dim=.3)
 SET['breakout-rooms']=dict(at='desk:room',dim=.8)
 SET['led-pixel-pitch']=dict(at='deck',back=6)
 SET.update({'stage-lighting':dict(at='deck',back=4.4,dim=.62),'color-temperature':dict(at='deck',back=9,dim=.12),'uplighting':dict(at='meeting',back=3.4,dim=.2),'how-to-focus-stage-lights':dict(at='deck',back=4.6,dim=.55),'small-stage-lighting':dict(at='hall',back=3.2,dim=.6),'follow-spot':dict(at='hall',back=5.2,dim=.5),'video':dict(at='deck',back=6)})
@@ -677,4 +677,49 @@ def _():
         q=grp((x,y,0),(0,0,r));box(.36,.26,.07,mat('dv%d'%i,hexc(c),.4),(0,0,.035),parent=q,bev=.02);ball(.012,emis(hexc('4fe39a'),7),(.13,-.08,.071),parent=q);text(str(i+1),.12,white,(-.02,-.04,.071),(0,0,0),.002,q)
         tube([(x-math.sin(r)*.13,y+.14,.035),(x,y+.26,.03),(x+.02,-.05,.05),(x+.03,.0,.06)],.013,black)
     shoot((0,-3.1,1.6),(-.02,.02,.32),41)
+@cover('lighting-cues')
+def _():
+    # A small lighting console: a screen with four cues, faders, look buttons, and one big Go button
+    studio();g=grp((0,.05,0),(0,0,-.1));sur=grp((0,0,.16),(.16,0,0),parent=g);box(2.5,1.3,.16,satin,(0,0,0),parent=sur,bev=.035);box(2.4,1.2,.01,black,(0,0,.082),parent=sur,bev=.004)
+    for s in(-1,1):box(.05,1.34,.24,mat('ck',hexc('0b5ae8'),.4),(s*1.27,0,0),parent=sur,bev=.02)
+    cap=mat('cap',(.78,.81,.86),.35);sl=mat('slot',(.002,.002,.002),.8)
+    for i in range(8):
+        x=-1.08+i*.155;box(.014,.44,.004,sl,(x,-.28,.088),parent=sur,bev=0);f=(.8,.8,.35,.35,.62,.62,.1,.9)[i];box(.085,.13,.05,cap,(x,-.28+(f-.5)*.34,.112),parent=sur,bev=.014);box(.085,.012,.004,black,(x,-.28+(f-.5)*.34,.138),parent=sur,bev=0);box(.09,.05,.02,emis(hexc(('ffbe50','ffbe50','3b8dff','3b8dff','3b8dff','3b8dff','45e0a0','ffffff')[i]),2.2),(x,.04,.094),parent=sur,bev=.008)
+    for i in range(4):
+        for j in range(3):box(.15,.1,.04,mat('kk',(.2,.23,.28),.5) if (i,j)!=(1,2) else emis(hexc('3b8dff'),2.5),(.34+i*.2,.2-j*.15,.1),parent=sur,bev=.014)
+    go=emis(hexc('28b878'),.75);box(.62,.24,.03,sl,(.64,-.48,.088),parent=sur,bev=.02);box(.56,.19,.09,go,(.64,-.48,.125),parent=sur,bev=.03);text('GO',.14,white,(.64,-.482,.171),(0,0,0),.002,sur)
+    def scr(im,d,F):
+        d.rectangle((0,0,1500,560),fill=(10,24,52));d.text((50,30),'Cues',font=F(62),fill=(194,224,255));d.text((1450,40),'Fade',font=F(50),fill=(116,136,166),anchor='ra')
+        for i,(n,t,s) in enumerate((('10','Walk-in','5'),('20','Speaker','3'),('30','Video','0'),('40','Room up','5'))):
+            y=126+i*104;on=i==1;d.rounded_rectangle((36,y,1464,y+92),18,fill=(11,90,232) if on else (22,40,78));d.text((74,y+46),n,font=F(58),fill=(255,210,122),anchor='lm');d.text((220,y+46),t,font=F(58),fill='white',anchor='lm');d.text((1424,y+46),s+' sec',font=F(52),fill='white' if on else (194,224,255),anchor='rm')
+    h=grp((0,.5,.1),(math.radians(-16),0,0),parent=g);box(.5,.06,.5,satin,(0,.05,.2),parent=h,bev=.02);box(1.86,.07,.8,black,(0,.04,.72),parent=h,bev=.02);panel(1.76,.657,tex('cues',1500,560,scr,1.15),(0,-.001,.72),(math.pi/2,0,0),h)
+    shoot((.25,-3.5,2.1),(.02,.08,.56),40)
+@cover('gobos-and-haze')
+def _():
+    # A theater spotlight with a gobo holder in its slot. Its light passes through a picture of leaves, so the pattern on the wall is cast by the lamp.
+    studio(dim=.2,back=3.6);wl=mat('plain',hexc('e9eef6'),.9,spec=.05);box(14,.1,8,wl,(0,3.2,4),bev=0)
+    lamp('AREA',(-2.2,1.6,.3),(-1.5,3.2,2.4),95,BLUE,size=2.5);lamp('AREA',(3.4,1.6,.3),(3.0,3.2,2.4),95,BLUE,size=2.5)
+    P=Vector((-1.25,-.1,.98));T=Vector((1.25,3.15,1.72));b=standing(ers,P.x,P.y,-math.atan2(T.x-P.x,T.y-P.y),.0,.17,.98,on=9);b.rotation_euler=(math.pi/2+math.atan2(T.z-P.z,(T.xy-P.xy).length),0,0)
+    hd=mat('gh',(.72,.76,.82),.3,.9);box(.24,.36,.012,hd,(0,.2,.045),parent=b,bev=.004);box(.12,.07,.02,mat('gt',hexc('0b5ae8'),.4),(0,.4,.045),parent=b,bev=.006)
+    from PIL import Image,ImageDraw,ImageFilter
+    im=Image.new('L',(900,900),0);d=ImageDraw.Draw(im);rn=random.Random(11)
+    def leaf(x,y,r,a):
+        pts=[]
+        for i in range(41):t=i/40;w=.24*math.sin(math.pi*t**.8);pts.append((t,w))
+        P2=pts+[(t,-w) for t,w in pts[::-1]];R=lambda u,v:(x+r*(u*math.cos(a)-v*math.sin(a)),y+r*(u*math.sin(a)+v*math.cos(a)));d.polygon([R(*p) for p in P2],fill=255);d.line([R(.0,0),R(.86,0)],fill=0,width=6)
+        for k in(.25,.42,.58,.72):
+            for s in(-1,1):d.line([R(k,0),R(k+.14,s*.24)],fill=0,width=4)
+    # loose leaves, close together but not touching, out to the edge of the circle
+    got=[]
+    for _ in range(9000):
+        r=430*math.sqrt(rn.random());a=rn.uniform(0,6.283);x=450+r*math.cos(a);y=450+r*math.sin(a)
+        if all((x-u)**2+(y-v)**2>112**2 for u,v in got):got.append((x,y));q=rn.uniform(0,6.283);R=rn.uniform(128,150);leaf(x-R/2*math.cos(q),y-R/2*math.sin(q),R,q)
+    ms=Image.new('L',(900,900),0);ImageDraw.Draw(ms).ellipse((20,20,880,880),fill=255);im=Image.composite(im,Image.new('L',(900,900),0),ms).filter(ImageFilter.GaussianBlur(2.2));im.convert('RGB').save('tx_gobo.png')
+    D=(T-P).normalized();o=lamp('SPOT',P+D*.5,T,1500,WARM,spot_size=.8,spot_blend=.02,shadow_soft_size=.004);L=o.data;L.use_nodes=True;n=L.node_tree;K=n.links.new;e=n.nodes['Emission']
+    tc=n.nodes.new('ShaderNodeTexCoord');sp=n.nodes.new('ShaderNodeSeparateXYZ');K(tc.outputs['Normal'],sp.inputs[0]);c=n.nodes.new('ShaderNodeCombineXYZ');k=1/(2*math.tan(.33))
+    for i,ax in enumerate('XY'):
+        q=n.nodes.new('ShaderNodeMath');q.operation='DIVIDE';K(sp.outputs[ax],q.inputs[0]);K(sp.outputs['Z'],q.inputs[1]);r=n.nodes.new('ShaderNodeMath');r.operation='MULTIPLY_ADD';r.inputs[1].default_value=k;r.inputs[2].default_value=.5;K(q.outputs[0],r.inputs[0]);K(r.outputs[0],c.inputs[i])
+    t=n.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(os.path.abspath('tx_gobo.png'));t.extension='CLIP';K(c.outputs[0],t.inputs[0]);mx=n.nodes.new('ShaderNodeMixRGB');mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1;mx.inputs[2].default_value=(*WARM,1);K(t.outputs[0],mx.inputs[1]);K(mx.outputs[0],e.inputs[0])
+    beamcone(P+D*.48,T,.1,1.18,WARM,1.1)
+    shoot((.1,-4.2,1.55),(.12,.9,1.38),35,4.6,f=5)
 S[A['name']]()

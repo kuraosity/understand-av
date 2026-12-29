@@ -82,7 +82,7 @@ You can learn a lot before anyone hires you.
 
 1. **Coil one cable ten times.** Then throw it across the floor. If it lands without a knot, you’ve got it.
 2. **Break your own setup.** Ask a friend to unplug one thing behind your TV or your desk. Find it without guessing, one step at a time.
-3. **Watch the crew.** At the next concert or talk, pick one job and follow it. When does the light change? Who hands over the microphone?
+3. **Watch the crew.** At the next concert or talk, pick one job and follow it. When does the light change? Who hands over the microphone? Here’s [who does what at a concert](/guides/concert-crew/).
 4. **Play the show here.** [Join a Crew](/learn/join-a-crew/) walks you through six jobs, then runs a pretend show.
 
 ## Before You Say Yes to a Shift

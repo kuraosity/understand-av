@@ -1,0 +1,33 @@
+// Beat the Changeover: move work out of the ten minutes and into the time before. Some of it can't move, and it says why.
+import {game,steps} from './play-kit.js'
+const S='#0b5ae8',D='#0843b3',B='#7ccaff',M='#3f9dff',W='#ffffff',K='#0f1b36',Y='#ffd27a',T='#4a5a75',E='#7488a6',G='#3cd296',O='#f0509e',LIMIT=10
+const rect=(x,y,w,h,f,r=0,k='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" '+k+'/>',dot=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>'
+// the job, its minutes, and why it has to wait. No reason means it can be done early.
+const JOBS=[
+ ['Build the next drum kit',8,''],['Roll the old kit off',2,'They’re still playing it.'],['Put mics on the new kit',4,''],['Tune the guitars',5,''],
+ ['Load the next band’s mix',1,'That would change the sound for the band that’s playing now.'],['Roll the new kit on',2,'The old one is still in the way.'],['Put fresh batteries in the mics',3,''],['Line check',4,'Nothing is plugged in on stage yet.']]
+const kit=(c)=>rect(-120,62,240,18,K,5)+[-96,96].map(x=>dot(x,86,11,T)).join('')+dot(0,20,44,W)+dot(0,20,35,c)+[[-66,-12],[66,-12]].map(([x,y])=>rect(x-26,y-18,52,40,c,8)+rect(x-26,y-18,52,9,W,4)).join('')+[[-98,-58],[98,-58]].map(([x,y])=>rect(x-3,y,6,120,E)+'<ellipse cx="'+x+'" cy="'+y+'" rx="40" ry="7" fill="'+Y+'"/>').join('')
+const art=rect(0,0,1000,340,'#0a1a40')+rect(230,40,540,236,'#0843b3',0,'opacity=".5"')+[330,500,670].map(x=>'<path d="M'+x+' 44L'+(x-70)+' 270H'+(x+70)+'Z" fill="#3f9dff33"/>').join('')+rect(230,30,540,12,E)+[330,500,670].map(x=>rect(x-12,38,24,20,T,5)).join('')+[[232,1],[768,-1]].map(([x])=>rect(x-6,30,12,250,E)).join('')+rect(0,270,1000,70,T)+rect(0,270,1000,6,E)
+ +'<g class="old"><g transform="translate(500 184)">'+kit(O)+'</g></g><g class="new"><g transform="translate(500 184)">'+kit(M)+'</g></g>'+rect(0,0,214,276,'#0a1a40',0,'opacity=".82"')+rect(786,0,214,276,'#0a1a40',0,'opacity=".82"')
+export function mount(host){
+ const ui=game(host,{title:'Beat the Changeover',intro:'You have ten minutes between two bands, and 29 minutes of work. Tap the jobs you can finish early.',
+  style:`.say{margin:0 0 14px}.board svg{display:block;width:100%;height:auto}.new,.old{transition:transform 1.6s cubic-bezier(.5,0,.2,1)}.new{transform:translateX(560px)}.swapped .new{transform:none}.swapped .old{transform:translateX(-560px)}
+.clock{margin:12px 0 0;font-size:16px;font-weight:650}.clock b{color:#b4401f}.clock.ok b{color:var(--signal)}.bar{position:relative;display:flex;gap:2px;height:26px;margin-top:8px;border-radius:8px;overflow:hidden;background:var(--line)}.bar i{background:var(--mid);transition:width .35s}.bar::after{content:"";position:absolute;inset:0 auto 0 calc(10/29*100%);width:3px;background:var(--ink)}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.jobs button{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:58px;padding:9px 16px;border:2px solid #c2e0ff;border-bottom-width:4px;border-radius:14px;color:var(--ink);font-size:17px;text-align:left}.jobs span:last-child{flex:none;font-size:15px;color:var(--slate)}.jobs .early,.jobs .early:disabled{background:#e6f7ef;border-color:#3cd296;color:var(--ink)}.jobs .early span:last-child{color:#0b6b43;font-weight:650}.jobs .stay{background:var(--mist);border-color:var(--line);color:var(--ink)}
+.run{display:block;width:100%;min-height:56px;margin-top:14px;font-size:18px}@media(max-width:600px){.jobs{gap:7px}.jobs button{flex-direction:column;align-items:flex-start;gap:3px;padding:8px 10px;font-size:15px;min-height:74px;line-height:1.25;justify-content:center}.jobs span:last-child{font-size:14px}}@media(prefers-reduced-motion:reduce){.new,.old{transition:none}}`,
+  html:'<div class="steps"></div><div class="board night"><svg viewBox="0 0 1000 340" role="img">'+art+'</svg></div><p class="clock"><span>Work left for the changeover: </span><b></b></p><div class="bar" aria-hidden="true"></div><div class="jobs"></div><button type="button" class="main run">Start the changeover</button><button type="button" class="main next" hidden>Play again</button>'})
+ const {$,$$,say}=ui;$('.board').before($('.say'));let early,known,wait
+ const left=()=>JOBS.reduce((n,j,i)=>n+(early.has(i)?0:j[1]),0)
+ const draw=()=>{const n=left();$('.clock b').textContent=n+' minutes';$('.clock').classList.toggle('ok',n<=LIMIT);$('.bar').innerHTML=JOBS.map((j,i)=>early.has(i)?'':'<i style="width:'+(j[1]/29*100)+'%"></i>').join('');steps($('.steps'),Array(early.size).fill('ok'),4,early.size+' done early')
+  $$('.jobs button').forEach((b,i)=>{b.className=early.has(i)?'early':known.has(i)?'stay':'';b.lastChild.textContent=early.has(i)?'Done early':JOBS[i][1]+' min'})}
+ const tap=i=>{const [name,min,why]=JOBS[i];if(why){known.add(i);draw();return say('That one has to wait',why,true)}
+  if(early.has(i)){early.delete(i);draw();return say('Moved back',name+' takes '+min+' minutes of the changeover.')}
+  early.add(i);draw();const n=left();say(n<=LIMIT?'It fits!':'Done early',n<=LIMIT?n+' minutes of work in a ten-minute changeover. Start when you’re ready.':name+' happens backstage while the other band plays. '+n+' minutes left.')}
+ $('.jobs').append(...JOBS.map(([name],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span></span><span></span>';b.firstChild.textContent=name;b.onclick=()=>tap(i);return b}))
+ $('.run').onclick=()=>{const n=left();if(n>LIMIT)return say('Too much to do','That’s '+n+' minutes of work, and the band is on in ten. What else can happen backstage?',true)
+  $$('.jobs button').forEach(b=>{b.disabled=true});$('.run').hidden=true;$('svg').setAttribute('class','swapped');$('svg').setAttribute('aria-label','The old drum kit rolls off to the left, and the new one rolls on from the right.');say('Off one side, on from the other','Wheels locked. Cables in. Every line works.')
+  wait=setTimeout(()=>{$('.next').hidden=false;$('.next').focus({preventScroll:true});say('Ready, with a minute to spare','The crowd saw nine minutes. You did 29.');ui.win('The next band is on.','A fast changeover is mostly finished before it starts.')},1900)}
+ const begin=()=>{clearTimeout(wait);early=new Set();known=new Set();$('svg').setAttribute('class','');$('svg').setAttribute('aria-label','A festival stage. A pink drum kit is on stage, and a blue one is waiting on the right.');$$('.jobs button').forEach(b=>{b.disabled=false});$('.run').hidden=false;$('.next').hidden=true;ui.unwin();draw();say('What can you do while the other band plays?','Tap a job to do it early.')}
+ $('.next').onclick=()=>{begin();$('.jobs button').focus({preventScroll:true})}
+ begin()
+}

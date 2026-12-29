@@ -12,7 +12,7 @@ date: "2026-12-22"
 updated: "2026-12-28"
 draft: false
 featured: false
-related: [stage-lighting, uplighting, color-temperature]
+related: [lighting-cues, stage-lighting, uplighting]
 credit: Understand AV
 ads: false
 ---

@@ -38,12 +38,13 @@ export async function start(show,hold){
  const c=document.createElement('canvas'),x=c.getContext('2d')
  if(!x)return
  c.className='live';c.setAttribute('aria-hidden','true')
- show.querySelector('.show-frame').insertBefore(c,show.querySelector('.cue'))
+ const stage=show.querySelector('.stage'),desk=show.querySelector('.cue');stage.querySelector('picture').after(c)
  // Where the cursor is, as a fraction of the picture. "on" eases between 0 (gone) and 1 (here).
  const mouse={x:.5,y:.6,on:0,tx:.5,ty:.6,ton:0}
  const place=lights.map(([a],i)=>[a<.5?1:-1,i>5?0:3-Math.min(i,5-i)])
- let t=0,last=0,held=false,seen=true,frame=0,scale=1,simple=!strong(),chosen=false,checks=0,slow=0,skip=2
- const level=Array.from({length:32},()=>.4)
+ // t is seconds since the start. drift is the same clock for the lights and the wall, which set off from a standstill over two seconds.
+ let t=0,drift=0,last=0,held=false,seen=true,frame=0,scale=1,simple=!strong(),chosen=false,checks=0,slow=0,skip=2,quick=true
+ const bounce=i=>.42+.24*Math.sin(t*2.1+i*.9)+.2*Math.sin(t*5.3+i*2.3)+.1*Math.sin(t*9.1+i*5),level=Array.from({length:32},(_,i)=>Math.max(.08,Math.min(.98,bounce(i))))
  function size(){
   const r=c.getBoundingClientRect(),d=simple?Math.min(1,900/r.width):Math.min(devicePixelRatio||1,1.5)
   c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)
@@ -69,8 +70,8 @@ export async function start(show,hold){
  function beam([a,b,p,q,tone,power,lens],i){
   const color=lit[i].map(Math.round).join()
   // Left and right lights mirror each other, and each pair follows the last one a moment later.
-  const [side,pair]=place[i],sway=side*(Math.sin(t*.42-pair*.6)*.055+Math.sin(t*.17-pair*.9)*.03)
-  const aim=Math.atan2(q*H-b*H,p*W-a*W),turn=Math.atan2(mouse.y*H-b*H,mouse.x*W-a*W)-aim,angle=aim+sway+Math.max(-.075,Math.min(.075,turn*.16))*mouse.on,X=a*W+Math.cos(aim)*lens,Y=b*H+Math.sin(aim)*lens,reach=Math.hypot(q*H-Y,p*W-X)*1.02,glow=power*(.86+.14*Math.sin(t*.5+i*2.1))
+  const [side,pair]=place[i],sway=side*(Math.sin(drift*.42-pair*.6)*.055+Math.sin(drift*.17-pair*.9)*.03)
+  const aim=Math.atan2(q*H-b*H,p*W-a*W),turn=Math.atan2(mouse.y*H-b*H,mouse.x*W-a*W)-aim,angle=aim+sway+Math.max(-.075,Math.min(.075,turn*.16))*mouse.on,X=a*W+Math.cos(aim)*lens,Y=b*H+Math.sin(aim)*lens,reach=Math.hypot(q*H-Y,p*W-X)*1.02,glow=power*(.86+.14*Math.sin(drift*.5+i*2.1))
   x.save();x.translate(X,Y);x.rotate(angle)
   x.globalAlpha=glow;const lamp=cone(i);for(let k=0;k<3;k++)x.drawImage(lamp,0,-63,reach,126);x.globalAlpha=1
   x.restore()
@@ -87,9 +88,9 @@ export async function start(show,hold){
   const PW=wash.width,PH=wash.height
   w.globalCompositeOperation='source-over';w.fillStyle='#0a1a40';w.fillRect(0,0,PW,PH)
   w.globalCompositeOperation='screen'
-  const now=t/LAP
+  const now=drift/LAP
   pools.forEach(([off,size,power,px,py,range,speed],i)=>{
-   const X=(px+Math.sin(t*speed*TAU+i*2)*range)*PW,Y=(py+Math.cos(t*speed*TAU*.8+i)*range)*PH,r=size*PW,g=w.createRadialGradient(X,Y,0,X,Y,r)
+   const X=(px+Math.sin(drift*speed*TAU+i*2)*range)*PW,Y=(py+Math.cos(drift*speed*TAU*.8+i)*range)*PH,r=size*PW,g=w.createRadialGradient(X,Y,0,X,Y,r)
    const color=hue(now+off,i===2||i===4?.3:0);g.addColorStop(0,`rgba(${color},${power})`);g.addColorStop(1,`rgba(${color},0)`);w.fillStyle=g;w.fillRect(0,0,PW,PH)
   })
   f.globalCompositeOperation='source-over';f.drawImage(wash,0,0,FW,FH)
@@ -100,8 +101,8 @@ export async function start(show,hold){
    const u=k/29*2-1
    f.beginPath()
    for(let n=0;n<=46;n+=step){
-    const p=n/46,twist=Math.sin(p*5.4-t*.24+.4)*.75+Math.sin(p*2.3+t*.15)*.35
-    const y=.53+.13*Math.sin(p*4.7-t*.19)+.05*Math.sin(p*8.6+t*.13)+u*twist*.2
+    const p=n/46,twist=Math.sin(p*5.4-drift*.24+.4)*.75+Math.sin(p*2.3+drift*.15)*.35
+    const y=.53+.13*Math.sin(p*4.7-drift*.19)+.05*Math.sin(p*8.6+drift*.13)+u*twist*.2
     n?f.lineTo(p*FW,y*FH):f.moveTo(0,y*FH)
    }
    f.strokeStyle=k===21?'rgba(255,190,80,.5)':`rgba(${k>24?'255,255,255':thread},${(.2+.7*Math.max(0,u)**3).toFixed(2)})`;f.stroke()
@@ -131,7 +132,7 @@ export async function start(show,hold){
  function haze(){
   x.globalAlpha=.055
   for(let i=0;i<5;i++){
-   const X=((i*.23+t*.006*(1+i*.3))%1.5-.25)*W,Y=(.5+.09*Math.sin(t*.11+i*2))*H,r=300+i*34
+   const X=((i*.23+drift*.006*(1+i*.3))%1.5-.25)*W,Y=(.5+.09*Math.sin(drift*.11+i*2))*H,r=300+i*34
    x.drawImage(puff,X-r,Y-r,r*2,r*2)
   }
   x.globalAlpha=1
@@ -148,7 +149,7 @@ export async function start(show,hold){
  }
  // The desk's middle screen shows the color of the overhead lights as a slow wave.
  function monitor(){
-  const [X,Y,w,h]=[screen[0]*W,screen[1]*H,screen[2]*W,screen[3]*H],wave=k=>Y+h*(.55+.2*Math.sin(k*5.2+t*.7)+.1*Math.sin(k*9-t*.45)),color=n=>lit[n].map(Math.round).join()
+  const [X,Y,w,h]=[screen[0]*W,screen[1]*H,screen[2]*W,screen[3]*H],wave=k=>Y+h*(.55+.2*Math.sin(k*5.2+drift*.7)+.1*Math.sin(k*9-drift*.45)),color=n=>lit[n].map(Math.round).join()
   x.fillStyle='#02040b';x.fillRect(X,Y,w,h);x.beginPath();x.moveTo(X,Y+h)
   for(let k=0;k<=1.001;k+=.04)x.lineTo(X+k*w,wave(k))
   x.lineTo(X+w,Y+h);x.closePath();x.fillStyle=`rgba(${color(0)},.75)`;x.fill();x.beginPath()
@@ -179,25 +180,27 @@ export async function start(show,hold){
  function pace(gap){
   if(skip){skip--;return true}
   checks++;slow+=gap
-  if(gap<400&&checks<12)return true
+  if(gap<400&&checks<(quick&&!simple?40:12))return true
   const each=slow/checks;checks=slow=0
+  // Sixty pictures a second where the computer can, thirty where it can't.
+  if(quick&&!simple&&each>23)quick=false
   if(each<(simple?115:58)||chosen)return true
   if(!simple){simple=true;skip=2;size();return true}
   stop(true);return false
  }
  function tick(now){
   frame=0
-  if(held||!seen||document.hidden||show.classList.contains('up'))return
+  if(held||!seen||document.hidden||show.classList.contains('house-on'))return
   frame=requestAnimationFrame(tick)
-  // 30 pictures a second is smooth enough at this pace.
-  if(now-last<(simple?64:32))return
+  if(now-last<(simple?64:quick?10:32))return
   if(!pace(now-last))return
-  t+=Math.min(now-last,60)/1000;last=now
-  for(const k of['x','y','on'])mouse[k]+=(mouse['t'+k]-mouse[k])*.055
-  show.style.setProperty('--px',((.5-mouse.x)*12*mouse.on).toFixed(2)+'px');show.style.setProperty('--py',((.5-mouse.y)*7*mouse.on).toFixed(2)+'px')
+  // The first frame matches the picture under it (art/hero.cjs makes one from the other), so nobody sees the change.
+  const gap=Math.min(now-last,100)/1000,near=k=>1-Math.exp(-gap*k);t+=gap;drift=t<2?t*t/4:t-1;last=now
+  for(const k of['x','y','on'])mouse[k]+=(mouse['t'+k]-mouse[k])*near(1.7)
+  if(mouse.on>.001)stage.style.translate=desk.style.translate=((.5-mouse.x)*18*mouse.on).toFixed(2)+'px '+((.5-mouse.y)*8*mouse.on).toFixed(2)+'px'
   // A new color rolls in from the outside pair to the middle.
-  lit.forEach((c,i)=>{const to=gels[gel][lights[i][4].startsWith('18')?0:1];if(t>rolled+place[i][1]*.16)c.forEach((v,k)=>{c[k]=v+(to[k]-v)*.14})})
-  level.forEach((v,i)=>{const n=.42+.24*Math.sin(t*2.1+i*.9)+.2*Math.sin(t*5.3+i*2.3)+.1*Math.sin(t*9.1+i*5);level[i]=v+(Math.max(.08,Math.min(.98,n))-v)*(n>v?.5:.14)})
+  lit.forEach((c,i)=>{const to=gels[gel][lights[i][4].startsWith('18')?0:1];if(t>rolled+place[i][1]*.16)c.forEach((v,k)=>{c[k]=v+(to[k]-v)*near(4.5)})})
+  level.forEach((v,i)=>{const n=bounce(i);level[i]=v+(Math.max(.08,Math.min(.98,n))-v)*near(n>v?20:4.5)})
   draw();glow()
  }
  // The same lights cross the word "Explained", in the color picked on the desk. hero.css shapes them.
@@ -222,16 +225,16 @@ export async function start(show,hold){
  const tint=show.querySelector('.tint'),swatches=[...tint.children]
  let rolled=0
  swatches.forEach((b,n)=>{
-  b.style.setProperty('--c',`rgb(${gels[n][0].join()})`)
   b.onclick=()=>{
    gel=n;rolled=t;swatches.forEach(o=>o.setAttribute('aria-pressed',String(o===b)))
    // The colors only show in the dark, so picking one starts the show. While paused, the change is instant.
-   if(show.classList.contains('up'))show.querySelector('[data-room]:nth-of-type(2)').click()
+   if(show.classList.contains('house-on'))show.querySelector('[data-room]:nth-of-type(2)').click()
    if(held){lit.forEach((c,i)=>gels[n][lights[i][4].startsWith('18')?0:1].forEach((v,k)=>{c[k]=v}));draw();glow()}
   }
  })
- tint.hidden=false
- hold.hidden=false
+ hold.inert=false
+ // A color picked before the lights could move rolls in now.
+ const early=swatches.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(early>0)gel=early
  const stop=on=>{held=on;hold.classList.toggle('still',held);hold.setAttribute('aria-label',held?'Play moving lights':'Pause moving lights')}
  hold.onclick=()=>{chosen=true;stop(!held);run()}
  show.classList.add('moving');run()

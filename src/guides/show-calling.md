@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-24"
 draft: false
 featured: false
-related: [run-of-show, av-technician, video-switchers]
+related: [run-of-show, lighting-cues, video-switchers]
 credit: Understand AV
 ads: false
 ---

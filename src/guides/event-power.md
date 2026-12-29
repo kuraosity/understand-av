@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-24"
 draft: false
 featured: false
-related: [venue-walkthrough, in-house-av, event-av-cost]
+related: [venue-walkthrough, outdoor-events, in-house-av]
 credit: Understand AV
 ads: false
 ---
@@ -33,7 +33,7 @@ The three are linked: **watts ÷ volts = amps.** A 600-watt projector on 120 vol
 
 ## Leave Some Room on Every Circuit
 
-A 20-amp circuit at 120 volts tops out at 2,400 watts. For equipment that runs for hours, US planners commonly use only 80 percent of that, which is **16 amps, or 1,920 watts.**
+A 20-amp [circuit](/guides/av-glossary/#term-circuit) at 120 volts tops out at 2,400 watts. For equipment that runs for hours, US planners commonly use only 80 percent of that, which is **16 amps, or 1,920 watts.**
 
 <figure class="dia"><p class="dia-t">One 20-Amp Circuit</p><ul class="reach"><li style="--w:65.8%"><b>Speakers, lights, and laptops <span>1,580 W</span></b><i></i></li><li class="part" style="--w:80%"><b>Planning limit <span>1,920 W</span></b><i></i></li><li class="bad" style="--w:100%"><b>The same load plus a coffee urn <span>3,080 W</span></b><i></i></li><li class="scale" aria-hidden="true"><span>0 W</span><span>1,200 W</span><span>2,400 W</span></li></ul><figcaption>Two speakers, four LED lights, and two laptops fit. Add one coffee urn and the breaker may trip.</figcaption></figure>
 
@@ -66,7 +66,7 @@ A small battery backup, called a UPS, can keep a mixer, switcher, or computer ru
 - Don’t run a cord under a carpet or through a doorway that closes on it.
 - Cover any cord that crosses a walking path.
 - Keep cords and equipment away from water, ice tubs, and fountains.
-- If a breaker trips, don’t keep resetting it. Unplug something and call the venue.
+- If a [breaker](/guides/av-glossary/#term-breaker) trips, don’t keep resetting it. Unplug something and call the venue.
 - If a cord is hot, damaged, or buzzing, stop using it and tell the venue.
 
-Outdoor events, generators, and large lighting rigs need a power plan from a qualified professional. The tool on this page isn’t meant for those.
+[Outdoor events](/guides/outdoor-events/), generators, and large lighting rigs need a power plan from a qualified professional. The tool on this page isn’t meant for those.

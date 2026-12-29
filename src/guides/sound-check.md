@@ -46,7 +46,7 @@ For a band, a common order is drums, bass, guitars and keyboards, then voices.
 
 ## 3. Help the Stage Hear
 
-Musicians need to hear themselves, often from a floor speaker called a **monitor**. Work with one person at a time.
+Musicians need to hear themselves, often from a floor speaker called a **monitor**. Our guide to [stage monitors](/guides/stage-monitors/) explains why each one gets a different mix. Work with one person at a time.
 
 - Ask, “What do you need more of?”
 - Change one thing, then ask again.

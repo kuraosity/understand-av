@@ -91,10 +91,18 @@
  .path .wire::after{order:-1;width:4px;height:100%;margin:0}
  .path .hdmi::after{background:repeating-linear-gradient(var(--mid) 0 8px,transparent 8px 13px)}
  .path .off::after{background:repeating-linear-gradient(var(--alert) 0 3px,transparent 3px 8px)}
- .g4 .table-wrap table{min-width:540px}
- /* Two columns fit a phone without sliding sideways */
- .g4 .table-wrap table:not(:has(th:nth-child(3))){min-width:0}
  .g4 .table-wrap table :is(td,th){padding:12px;font-size:15px}
+ .g4 .table-wrap[data-fits] table :is(td,th){padding:12px 8px}.g4 .table-wrap[data-fits] table :is(td,th):first-child{padding-left:14px}.g4 .table-wrap[data-fits=narrow] table :is(td,th):first-child{white-space:nowrap}
+ /* Wider tables: each row is a small card, so nothing hides past the edge. The column names move inside. */
+ .g4 .table-wrap[data-cards]{overflow:visible}
+ .g4 .table-wrap[data-cards] :is(table,tbody,tr,td){display:block;width:auto;min-width:0}
+ .g4 .table-wrap[data-cards] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .g4 .table-wrap[data-cards] tr{padding:16px}
+ .g4 .table-wrap[data-cards] tr+tr{border-top:1px solid var(--line)}
+ .g4 .table-wrap[data-cards] table td{padding:0;border:0;background:none!important;font-size:16px}
+ .g4 .table-wrap[data-cards] table td:first-child{font-size:17px}
+ .g4 .table-wrap[data-cards] table td[data-name]{margin-top:10px}
+ .g4 .table-wrap[data-cards] td[data-name]::before{content:attr(data-name);display:block;font-size:14px;font-weight:600;color:var(--slate)}
 }
 @media print{.toc{display:none}.dia{background:none}}
 /* A percentage row gap would push the last row past the grid. */

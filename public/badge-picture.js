@@ -4,8 +4,9 @@ const color=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+
 // The badge on the page gets its colors from the stylesheet, so write them onto a copy.
 function art(svg){
  const copy=svg.cloneNode(true),from=[svg,...svg.querySelectorAll('*')],to=[copy,...copy.querySelectorAll('*')]
- from.forEach((e,i)=>{const s=getComputedStyle(e);for(const k of ['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','opacity','display'])to[i].style.setProperty(k,s.getPropertyValue(k));to[i].style.animation=to[i].style.transition='none'})
+ from.forEach((e,i)=>{const s=getComputedStyle(e);for(const k of ['fill','stroke','stop-color','stroke-width','stroke-linecap','stroke-linejoin','opacity','display'])to[i].style.setProperty(k,s.getPropertyValue(k));to[i].style.animation=to[i].style.transition='none'})
  copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('width',1000);copy.setAttribute('height',1000);copy.style.margin=0
+ if(copy.querySelector('.extra'))copy.setAttribute('viewBox','-7 -10 114 114')
  return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy))})
 }
 export async function draw(svg,{badge,level,can,name}){

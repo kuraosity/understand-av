@@ -34,7 +34,7 @@ If you record the session, the [recording](/guides/record-an-event/) is a fifth 
 
 Sound takes a moment to cross the internet. If the mixer sends a remote guest’s own voice back to them, they hear it again a fraction of a second later. It’s very hard to keep talking over your own echo.
 
-The fix is a **mix-minus**. The audio operator builds a mix with everything in the room, minus the remote guest’s own voice, and sends that to the call. With two separate remote guests on two separate calls, each one gets their own mix.
+The fix is a **[mix-minus](/guides/av-glossary/#term-mix-minus)**. The audio operator builds a mix with everything in the room, minus the remote guest’s own voice, and sends that to the call. With two separate remote guests on two separate calls, each one gets their own mix.
 
 A remote guest can cause an echo too. If they use laptop speakers, their microphone may pick up the room and send it back. Ask every remote speaker to wear headphones or earbuds. [What to send them before the day](/guides/remote-speakers/) covers the rest.
 

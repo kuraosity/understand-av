@@ -3,6 +3,10 @@
 import {game,steps,shuffle,banner} from './play-kit.js'
 // Each moment: its name, three pictures with the most urgent first, why, then a question with its answer first, and why.
 const SHOWS={
+ 'run-a-concert':{title:'Festival Night',rule:['Someone could get hurt','The crowd will notice','It can wait'],finish:'Two bands, one stage, and the whole field sang along.',scenes:[
+  ['Sound check',[['concert-speakers','Someone is standing under a moving speaker hang'],['stage-monitors','The singer’s wedge is silent'],['artist-riders','A towel order for tomorrow']],'Clear the space under it. The wedge is next.','The motor is still running.',['Shout “Stop!”','Wave them over','Wait for the hang to land'],'Nobody walks under a moving load.'],
+  ['The changeover',[['festival-changeovers','The drum riser’s wheels aren’t locked'],['concert-lighting','The front light is off'],['types-of-concerts','A map of next week’s venue']],'It could roll with the drummer on it. Light is next.','The drummer is climbing on.',['Lock the wheels','Hold it with your foot','Ask him to play gently'],'Locked. Now he can hit as hard as he likes.'],
+  ['The last song',[['stage-effects','Flames are next, and a guitar is in the zone'],['stage-monitors','The guitarist’s ears cut out'],['concert-crew','Cases to load later']],'Hold the flames. Then help the guitarist.','The cue is in ten seconds.',['Call “Hold!”','Fire it quickly','Run in and grab the guitar'],'The song sounds just as good without them.']]},
  'stream-an-event':{title:'You’re Live',rule:['Viewers can’t follow the show','It’s about to go wrong','It can wait'],finish:'The room clapped, and so did a lot of living rooms.',scenes:[
   ['Ten minutes to go',[['live-stream-sound','The stream has no sound'],['remote-speakers','The video guest is sitting in the dark'],['slide-size','A comma missing on a slide']],'No sound, no show. The guest’s light is next.','The room sounds fine. Home is silent.',['Turn up the stream’s own mix','Turn up the room’s speakers','Ask viewers to turn it up'],'Now home hears it, too.'],
   ['The interview',[['live-streaming','The stream keeps freezing'],['captions','The next guest’s name is spelled wrong'],['event-wifi','A question about next month’s Wi-Fi']],'Nobody can follow a frozen stream. The name is next.','A laptop backstage is uploading 900 photos.',['Pause the upload','Restart the camera','End the stream'],'Smooth again. The photos can wait.'],
@@ -29,6 +33,10 @@ const SHOWS={
   ['The video call',[['signal-flow','Backstage chat is on the big screen'],['live-streaming','The guest’s picture froze'],['run-of-show','Next week’s schedule']],'They don’t know they’re on screen. The guest is next.','Get backstage off the screen!',['Cut to the stage camera','Send them a text','Wait until they finish'],'Safe. Now call the guest back.']]}}
 // The tough show, for Gold. Put the first two jobs in order, then fix the first one. There's less patience to go around.
 const TOUGH={
+ 'run-a-concert':{finish:'The headliner asked who ran the stage.',scenes:[
+  ['Doors open',[['types-of-concerts','A gap opened in the barricade'],['artist-riders','The headliner’s amp never arrived'],['concert-lighting','One light is a little dim']],'People could get crushed there. Then find an amp.','The crowd is already coming in.',['Stop the doors and fix it','Stand in the gap','Put a sign on it'],'Two minutes at the door beats an accident.'],
+  ['The opener',[['stage-monitors','A wedge is squealing'],['festival-changeovers','The next kit has no mics yet'],['concert-crew','Lunch plates to clear']],'Stop the squeal, then get the mics on.','Everyone is covering their ears.',['Turn that wedge down','Turn the main speakers up','Unplug the mixer'],'Quiet. Now find out what changed.'],
+  ['The headliner',[['stage-effects','The CO2 spotter isn’t answering'],['concert-speakers','The tower is echoing'],['concert-lighting','A color to change tomorrow']],'No answer means hold. Then fix the tower.','People near the tower hear every word twice.',['Check the tower’s delay','Turn the tower up','Ask the band to slow down'],'It has to wait for the sound from the stage.']]},
  'stream-an-event':{finish:'Viewers at home never knew how close it was.',scenes:[
   ['Going live',[['live-streaming','The internet cable is unplugged'],['live-stream-sound','The music is too loud at home'],['remote-speakers','A guest asks about lunch']],'No internet, no stream. Then the music.','Somebody tripped on it. The plug is broken.',['Use the spare cable','Push it in and hope','Share the café’s Wi-Fi'],'You’re live. Now tape that cable down.'],
   ['The panel',[['cameras-for-live-events','The camera on screen went blurry'],['remote-speakers','The next guest hasn’t joined yet'],['uplighting','One lobby light is off']],'Everyone can see the blur. Then call the guest.','Camera 1 is live and out of focus.',['Cut to Camera 2','Fix it while they watch','Go to a black screen'],'Now Camera 1 can focus in private.'],
@@ -53,9 +61,9 @@ const TOUGH={
   ['The break',[['live-streaming','The stream is showing a private chat'],['captions','The captions stopped'],['hdmi-vs-sdi','A cable to label']],'Protect the chat, then bring the captions back.','People at home can see and hear it.',['Cut to a holding slide, and mute the sound','Ask them to whisper','Turn the camera away'],'Picture and sound. Both have to go.'],
   ['The demo',[['video-switchers','A phone number shows in the demo'],['imag','The back rows can’t see the demo'],['slide-size','A chart to resize tonight']],'Hide the number, then help the back rows.','It’s on every screen.',['Cut to the stage camera','Zoom in','Wait for the next slide'],'Now the presenter can hide it.'],
   ['The award',[['confidence-monitor','The winner’s name is up too early'],['no-signal','The left screen went black'],['led-pixel-pitch','A scuff on a spare panel']],'Save the surprise, then the screen.','The envelope is still closed.',['Go back one slide','Leave it up','Make it smaller'],'Quick hands. Most people missed it.']]}}
-// passed saves the result and says what to show. tough says whether the tough show is open.
-export function mount(host,which,passed,tough){
- let hard,show,total,part,FULL
+// passed saves the result and says what to show. mode says which show is open: 0 is the first one, 1 is the tough one, and 2 is the encore, four moments from both in a new order.
+export function mount(host,which,passed,mode){
+ let hard,kind,show,total,part,FULL
  const ui=game(host,{title:SHOWS[which].title,intro:'Tap what needs you first.',kick:'Final challenge',
   style:`.rule{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none;counter-reset:n}.rule li{display:flex;gap:8px;align-items:center;padding:5px 15px 5px 6px;border-radius:100px;background:var(--mist);font-size:15px;font-weight:600;counter-increment:n}.rule li::before{content:counter(n);display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--signal);color:var(--white);font-size:14px}
 .top{display:flex;gap:8px 24px;align-items:center;justify-content:space-between;margin:0 0 12px}.top h4{margin:0;font-size:22px;letter-spacing:-.03em;line-height:1.25;outline:0}.calm{display:flex;gap:9px;align-items:center;font-size:15px;font-weight:600;color:var(--slate)}.calm i{display:inline-block;width:18px;height:12px;margin-right:3px;border-radius:4px;background:var(--line)}.calm i.on{background:var(--signal)}.calm.low i.on{background:#b4401f}
@@ -65,7 +73,7 @@ export function mount(host,which,passed,tough){
   html:'<div class="steps"></div><ol class="rule">'+SHOWS[which].rule.map(r=>'<li>'+r+'</li>').join('')+'</ol><div class="top"><h4 aria-level="3" tabindex="-1"></h4><div class="calm" role="img"><span>Patience</span><div></div></div></div><div class="picks"></div><button type="button" class="main next" hidden>Next</button>'})
  const {$,$$,say}=ui,next=$('.next'),picks=$('.picks')
  let at=0,calm=0,slips=0
- const begin=()=>{hard=tough();show=(hard?TOUGH:SHOWS)[which];part=hard?3:2;total=show.scenes.length*part;FULL=hard?3:5;at=slips=0;calm=FULL;$('.head p').textContent=hard?'The tough show. Take the first two jobs in order, then fix the first.':'Tap what needs you first.';ask()}
+ const begin=()=>{kind=mode();hard=kind>0;show=(hard?TOUGH:SHOWS)[which];if(kind===2)show={...show,scenes:shuffle([...shuffle(SHOWS[which].scenes).slice(0,2),...shuffle(TOUGH[which].scenes).slice(0,2)])};part=hard?3:2;total=show.scenes.length*part;FULL=hard?3:5;at=slips=0;calm=FULL;$('.head p').textContent=kind===2?'The encore mixes moments from both shows. Take the first two jobs in order, then fix the first.':hard?'The tough show. Take the first two jobs in order, then fix the first.':'Tap what needs you first.';ask()}
  const mood=()=>{const c=$('.calm');c.classList.toggle('low',calm<3);$('.calm div').innerHTML=Array.from({length:FULL},(_,i)=>'<i class="'+(i<calm?'on':'')+'"></i>').join('');c.setAttribute('aria-label','The room’s patience: '+calm+' of '+FULL)}
  const offer=(text,go)=>{next.textContent=text;next.hidden=false;next.onclick=()=>{next.hidden=true;$('.prize').hidden=true;go();$('h4').focus({preventScroll:true})};next.focus({preventScroll:true})}
  // why holds the reason for the last answer, shown together with the next question.
@@ -83,7 +91,7 @@ export function mount(host,which,passed,tough){
     }
     at++;const reason=fix?done:hard&&at%part<part-1?'':first
     if(at<total){ask(reason);return $('h4').focus({preventScroll:true})}
-    mood();steps($('.steps'),Array(total).fill('ok'),total);picks.replaceChildren();say(show.finish,reason);const [words,again]=passed(slips,hard);banner($('.prize'),slips||hard?'You did it!':'You did it! No wrong turns.',words);offer(again,begin)
+    mood();steps($('.steps'),Array(total).fill('ok'),total);picks.replaceChildren();say(show.finish,reason);const [words,again]=passed(slips,kind);banner($('.prize'),slips||hard?'You did it!':'You did it! No wrong turns.',words);offer(again,begin)
    };return b}))
  }
  begin()

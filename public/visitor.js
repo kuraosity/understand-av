@@ -6,7 +6,7 @@ function initVisitor(){
  const qs=new URLSearchParams(preview?location.hash.split('?')[1]:location.search)
  const slug=qs.get('guide')
  const fields=form.elements
- fields.topic.selectedIndex=({correction:4,issue:5})[qs.get('topic')]||0
+ fields.topic.selectedIndex=({suggest:3,correction:4,issue:5})[qs.get('topic')]||0
  if(slug&&/^[a-z0-9-]{1,90}$/.test(slug))fields.resource.value='https://understandav.com/guides/'+slug+'/'
  const status=form.querySelector('[role=status]'),btn=form.querySelector('button')
  // The page link only helps with questions about a specific page.

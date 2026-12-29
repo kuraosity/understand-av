@@ -1,20 +1,21 @@
 // Learning paths. Each one is a small story: someone says yes to a job, gets ready for it step by step, and then does it.
-// People play first. Every step opens a quick game on the page, then asks for two fast choices from the job. Reading the guide is optional.
+// Learning paths. Each one gets someone ready for one job, step by step, and then they do it. Say plainly what a path teaches, because the first line is also what sells it.
 // Keep it light: a question fits on one line or two, an answer is about five words, and the reason is one short sentence.
 // The choices practice what the last challenge asks for, so keep them in step with public/play-final.js.
 import {posts} from './content'
 import {minutes} from './guide-list'
 import {tools,questions as toolQuestions} from './workshops'
-import {PIECES} from '../../public/levels.js'
+import {extras,PIECES} from '../../public/levels.js'
 // The moment, the right move, the tempting one, and why.
 type Ask=[string,string,string,string]
 // Guide, name of the step, one line about it, and the choices.
 type Step=[string,string,string,Ask[]]
-export type Path={slug:string,title:string,short:string,search:string,desc:string,intro:string,badge:string,means:string,tone:string,can:string[],steps:Step[],final:{name:string,text:string},cover:string,art:string}
+// "more" is three guides to read after the path. They aren't steps, so they never change anyone's progress.
+export type Path={slug:string,title:string,short:string,search:string,desc:string,intro:string,badge:string,means:string,tone:string,can:string[],steps:Step[],final:{name:string,text:string},cover:string,art:string,more:string[]}
 export const paths:Path[]=[
- {slug:'run-sound',title:'Run Sound for a Small Event',short:'Run Sound',search:'How to Run Sound for a Small Event, Step by Step',cover:'how-to-mix-sound',badge:'Sound Ready',means:'You know how to run sound for a small event.',tone:'audio',
+ {slug:'run-sound',more:['wedding-sound','sound-check','audio-mixers'],title:'Run Sound for a Small Event',short:'Run Sound',search:'How to Run Sound for a Small Event, Step by Step',cover:'how-to-mix-sound',badge:'Sound Ready',means:'You know how to run sound for a small event.',tone:'audio',
   desc:'Learn to run sound for a small event in six quick games: speakers, microphones, feedback, wireless, and mixing. Free for beginners, with no sign-up.',
-  intro:'Saturday’s awards dinner needs someone on sound. You said yes.',
+  intro:'Set up the speakers, choose the right mics, and stop a squeal before the room notices.',
   can:['Name each speaker and say what it’s for','Choose a microphone and coach the person using it','Stop a squeal in seconds','Keep three voices and a film under control'],
   steps:[
    ['pa-system','Follow the Sound','Which seats can’t hear?',[
@@ -37,9 +38,9 @@ export const paths:Path[]=[
     ['The film is next.','Mute the stage mics','Turn up the master','Now nobody whispers over the movie.']]]],
   final:{name:'Show Night',text:'It’s Saturday. Everything happens at once.'},
   art:'<path d="M33 57V48a17 17 0 0 1 34 0v9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><rect x="27" y="50" width="13" height="21" rx="6" fill="#ffffff"/><rect x="60" y="50" width="13" height="21" rx="6" fill="#ffffff"/><path d="M46 61v3M50 57v11M54 60v5" stroke="#7ccaff" stroke-width="3" stroke-linecap="round"/>'},
- {slug:'join-a-crew',title:'Join a Show Crew',short:'Join a Crew',search:'Join a Show Crew: Free Path for Beginners',cover:'first-day-on-a-crew',badge:'Crew Ready',means:'You know what to do on your first day with a crew.',tone:'production',
+ {slug:'join-a-crew',more:['stages-truss-drape','av-technician','outdoor-events'],title:'Join a Show Crew',short:'Join a Crew',search:'Join a Show Crew: Free Path for Beginners',cover:'first-day-on-a-crew',badge:'Crew Ready',means:'You know what to do on your first day with a crew.',tone:'production',
   desc:'Get ready for your first event crew job in six quick games: coiling, cables, stage directions, load-in, cues, and headsets. Free, with no sign-up.',
-  intro:'Thursday, 7 a.m., loading dock. It’s your first show.',
+  intro:'Know what to pack, how to coil a cable, and what to say on headset before your first day.',
   can:['Pack the right things and arrive at the right time','Coil a cable so it lies flat','Find stage left without thinking','Answer a cue on headset'],
   steps:[
    ['first-day-on-a-crew','Coil a Cable','Over, under. Over, under.',[
@@ -62,9 +63,9 @@ export const paths:Path[]=[
     ['You answered the standby. A minute goes by.','Stay ready','Do it now','The caller is waiting for the right moment.']]]],
   final:{name:'Show Day',text:'It’s Thursday. Everything happens at once.'},
   art:'<path d="M31 59a19 19 0 0 1 38 0" fill="#ffffff"/><path d="M45 38h10v18h-10z" fill="#7ccaff"/><rect x="26" y="58" width="48" height="8" rx="4" fill="#ffffff"/>'},
- {slug:'light-a-stage',title:'Light a Stage',short:'Light a Stage',search:'How to Light a Stage: Free Path for Beginners',cover:'stage-lighting',badge:'Lights Ready',means:'You know how to light a small stage.',tone:'lighting',
+ {slug:'light-a-stage',more:['lighting-cues','gobos-and-haze','follow-spot'],title:'Light a Stage',short:'Light a Stage',search:'How to Light a Stage: Free Path for Beginners',cover:'stage-lighting',badge:'Lights Ready',means:'You know how to light a small stage.',tone:'lighting',
   desc:'Learn to light a stage in six quick games: front and back light, wall color, shadows, cameras, power, and DMX. Free for beginners, with no sign-up.',
-  intro:'Friday’s talent show needs someone on lights. Your hand went up.',
+  intro:'Light a face, color a wall, and keep shadows off the screen.',
   can:['Light a face so everyone can see it','Paint a wall with smooth color','Keep stray light and shadows off the screen','Plan the power and give each light its address'],
   steps:[
    ['stage-lighting','Light the Host','Front, back, or side?',[
@@ -87,9 +88,9 @@ export const paths:Path[]=[
     ['This light starts at 1 and uses 10 channels. And the next?','It starts at 11','It starts at 10','Channels 1 through 10 are taken.']]]],
   final:{name:'Curtain Up',text:'It’s Friday. Everything happens at once.'},
   art:'<path d="M34 27h34" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><path d="M58 27v10" stroke="#ffffff" stroke-width="4.5"/><g transform="rotate(30 58 38)"><path d="M50 54h16l11 26H39z" fill="#7ccaff"/><rect x="50" y="31" width="16" height="13" rx="4" fill="#ffffff"/><path d="M50 40h16l3 10H47z" fill="#ffffff"/></g>'},
- {slug:'run-the-screens',title:'Run the Screens',short:'Run the Screens',search:'How to Run Slides and Screens at an Event, for Free',cover:'video-switchers',badge:'Screen Ready',means:'You know how to run the screens for a meeting.',tone:'video',
+ {slug:'run-the-screens',more:['video-call-room','projector-setup','imag'],title:'Run the Screens',short:'Run the Screens',search:'How to Run Slides and Screens at an Event, for Free',cover:'video-switchers',badge:'Screen Ready',means:'You know how to run the screens for a meeting.',tone:'video',
   desc:'Learn to run slides and screens at an event in six quick games: screen size, cables, No Signal, slide shape, private notes, and switching. Free, no sign-up.',
-  intro:'Tuesday’s company meeting needs someone on screens. You said you’re good with computers.',
+  intro:'Pick a screen the back row can read, fix “No Signal,” and keep private notes private.',
   can:['Choose a screen the back row can read','Fix “No Signal” without panicking','Show slides with nothing cut off','Keep private things off the big screen'],
   steps:[
    ['projection-screen-size','Size the Screen','Can the back row read it?',[
@@ -112,9 +113,9 @@ export const paths:Path[]=[
     ['You need ten seconds to find a file.','Show the event logo','Show your desktop','Nobody needs to see your folders.']]]],
   final:{name:'Meeting Day',text:'It’s Tuesday. Everything happens at once.'},
   art:'<rect x="26" y="31" width="48" height="31" rx="5" fill="#ffffff"/><rect x="31" y="36" width="38" height="21" rx="2" fill="#0843b3"/><path d="M46 41l10 5.500-10 5.500z" fill="#7ccaff"/><path d="M50 62v8M39 71h22" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>'},
- {slug:'plan-an-event',title:'Plan an Event',short:'Plan an Event',search:'How to Plan AV for an Event, Step by Step, for Free',cover:'conference-av',badge:'Event Ready',means:'You know how to plan the AV for a conference.',tone:'event-planning',
+ {slug:'plan-an-event',more:['outdoor-events','event-power','presenting-on-stage'],title:'Plan an Event',short:'Plan an Event',search:'How to Plan AV for an Event, Step by Step, for Free',cover:'conference-av',badge:'Event Ready',means:'You know how to plan the AV for a conference.',tone:'event-planning',
   desc:'Learn to plan AV for a conference in six quick games: microphones, the venue, breakout rooms, requests, quotes, and the last check. Free, no sign-up.',
-  intro:'Your company’s conference is in two months. Three hundred people are coming, and you just said yes to planning it.',
+  intro:'Count the mics, walk the venue, and compare quotes for a conference with four rooms.',
   can:['Count the microphones a session needs','Spot problems before event day','Give every room the help it needs','Tell if two quotes cover the same work'],
   steps:[
    ['conference-av','Count the Mics','Who needs one?',[
@@ -137,9 +138,9 @@ export const paths:Path[]=[
     ['Four rooms, and one adapter that fits them all.','Get one for each room','Carry it around','All four rooms start at once.']]]],
   final:{name:'Conference Day',text:'It’s the big day. Everything happens at once.'},
   art:'<rect x="29" y="29" width="42" height="46" rx="6" fill="#ffffff"/><path d="M29 43V35a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v8z" fill="#7ccaff"/><path d="M40 24v9M60 24v9" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M39 58l8 8 14-15" fill="none" stroke="#0843b3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'},
- {slug:'stream-an-event',title:'Stream an Event',short:'Stream an Event',search:'How to Live Stream an Event, Step by Step, for Free',cover:'cameras-for-live-events',badge:'Stream Ready',means:'You know how to run a live stream.',tone:'video',
+ {slug:'stream-an-event',more:['hybrid-events','event-wifi','video-call-room'],title:'Stream an Event',short:'Stream an Event',search:'How to Live Stream an Event, Step by Step, for Free',cover:'cameras-for-live-events',badge:'Stream Ready',means:'You know how to run a live stream.',tone:'video',
   desc:'Learn to live stream an event in six quick games: camera shots, stream sound, internet, a video guest, captions, and backups. Free, no sign-up.',
-  intro:'The room is full, and three hundred more people want to watch from home. Tonight, they’re your audience.',
+  intro:'Choose the shots, send clear sound, and keep the stream going when something fails.',
   can:['Choose a camera shot that tells the story','Give viewers sound they can follow','Fit the stream on the internet you have','Keep going when something fails'],
   steps:[
    ['cameras-for-live-events','Frame the Shot','What does the director want?',[
@@ -161,7 +162,32 @@ export const paths:Path[]=[
     ['The recording is on one card. The talk is over.','Copy it before you pack','Put it in your pocket','Small cards are very good at getting lost.'],
     ['The camera is plugged into the wall. Pack a battery?','Yes, always','No need','Somebody will unplug it to charge a phone.']]]],
   final:{name:'You’re Live',text:'The red light is on. People are watching from everywhere.'},
-  art:'<rect x="24" y="40" width="52" height="33" rx="6" fill="#ffffff"/><path d="M44 48l15 8.5-15 8.5z" fill="#0843b3"/><circle cx="50" cy="32" r="4" fill="#ffffff"/><path d="M41 31a9 9 0 0 1 18 0M33.5 30a16.5 16.5 0 0 1 33 0" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>'}
+  art:'<rect x="24" y="40" width="52" height="33" rx="6" fill="#ffffff"/><path d="M44 48l15 8.5-15 8.5z" fill="#0843b3"/><circle cx="50" cy="32" r="4" fill="#ffffff"/><path d="M41 31a9 9 0 0 1 18 0M33.5 30a16.5 16.5 0 0 1 33 0" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>'},
+ {slug:'run-a-concert',more:['concert-crew','types-of-concerts','gobos-and-haze'],title:'Run a Concert',short:'Run a Concert',search:'How to Run a Concert, Step by Step, for Free',cover:'concert-lighting',badge:'Concert Ready',means:'You know how a concert runs, from the rider to the last song.',tone:'concerts',
+  desc:'Learn how to run a concert in six quick games: the artist rider, speakers, stage monitors, lighting, safe effects, and a fast changeover. Free, no sign-up.',
+  intro:'Read the rider, reach the back row, light the songs, and swap two bands in minutes.',
+  can:['Compare an artist’s rider with what the venue has','Aim speakers at every row and time a delay tower','Give performers a mix they can play to','Know when to say go, and when to hold'],
+  steps:[
+   ['artist-riders','Check the Rider','Find what doesn’t match.',[
+    ['The rider is dated three years ago.','Ask for the latest one','Work from this one','They may have a new drummer, a new desk, and no more tuba.'],
+    ['They need 40 feet of stage. You have 32.','Call them now','Tell them on the day','They can change the plan today. They can’t at load-in.']]],
+   ['concert-speakers','Aim the Speakers','Reach the front and the back.',[
+    ['The front row can only hear the drums.','Add front fills','Turn up the main speakers','The mains are passing over their heads.'],
+    ['People by the tower hear everything twice.','Set the tower’s delay','Turn the tower off','It’s playing before the stage sound gets there.']]],
+   ['stage-monitors','Build the Mix','What does each one need?',[
+    ['The singer points at the drums, then down.','Less drums','More singer','Hands talk on a loud stage. Learn them at sound check.'],
+    ['A guitarist took out one earpiece.','Add some crowd mics','Turn the other one up','They miss the room. One ear isn’t safe at high volume.']]],
+   ['concert-lighting','Light the Song','Save something for the end.',[
+    ['It’s the quiet verse.','Light just the singer','Turn everything on','The chorus needs somewhere to go.'],
+    ['The band adds an extra chorus. You’re running live.','Stay with them','Go to the next song','That’s the good thing about running it by ear.']]],
+   ['stage-effects','Go or Hold?','Look before you press.',[
+    ['You asked if it’s clear. Nobody answered.','Hold','Go','No answer is a no.'],
+    ['The wind picks up, and confetti is next.','Skip it','Fire it sooner','It would land everywhere except the crowd.']]],
+   ['festival-changeovers','Beat the Changeover','What can you finish early?',[
+    ['The next drummer is waiting backstage.','Build the kit now','Wait for the stage','Put it on wheels, and it rolls on ready.'],
+    ['Three minutes left, and no time for a sound check.','Do a line check','Skip it all','Make sure every line works. Mix during the first song.']]]],
+  final:{name:'Festival Night',text:'Two bands, one stage, and a field full of people.'},
+  art:'<path d="M22 24h56v8H22z" fill="#ffffff"/><path d="M38 34L24 66h20zM62 34L76 66H56z" fill="#ffd27a" opacity=".85"/><path d="M50 34L42 66h16z" fill="#7ccaff"/><path d="M25 32v14M75 32v14" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><rect x="24" y="64" width="52" height="8" rx="3" fill="#ffffff"/>'}
 ]
 const guide=(slug:string)=>posts.find(p=>p.slug===slug)!
 export const pathSteps=(p:Path)=>p.steps.map(([slug,name,what])=>({slug,name,what,g:guide(slug),min:minutes(guide(slug)),tool:tools[slug],ask:toolQuestions[slug]}))
@@ -179,16 +205,18 @@ const looks:Record<string,{edge:(a:number)=>number,tone:string,word:string}>={
  'light-a-stage':{edge:a=>.93+.07*Math.cos(8*a),tone:'#0843b3',word:'LIGHTS'},
  'run-the-screens':{edge:poly(4,Math.PI/4,.6),tone:'#3f9dff',word:'SCREENS'},
  'plan-an-event':{edge:poly(5,0,.72),tone:'#0b5ae8',word:'EVENT'},
- 'stream-an-event':{edge:a=>.93+.07*Math.cos(6*a),tone:'#3f9dff',word:'STREAM'}
+ 'stream-an-event':{edge:a=>.93+.07*Math.cos(6*a),tone:'#3f9dff',word:'STREAM'},
+ 'run-a-concert':{edge:poly(8,0,.75),tone:'#0843b3',word:'CONCERT'}
 }
 const arc=(edge:(a:number)=>number,size:number,from:number,to:number)=>{const n=Math.round((to-from)/TAU*96);return Array.from({length:n+1},(_,i)=>{const a=from+(to-from)*i/n-Math.PI/2,r=size*edge(a+Math.PI/2);return (50+r*Math.cos(a)).toFixed(1)+' '+(47+r*Math.sin(a)).toFixed(1)}).join('L')}
 // A ribbon with folded ends. The medals on My Profile use it too.
 export const ribbon=(word:string,fill='#ffbe50',ink='#0f1b36',fold='#c97f1c')=>'<g class="tag"><path class="fold" d="M3 80h16v17H3l5-8.500z" fill="'+fold+'"/><path class="fold" d="M97 80H81v17h16l-5-8.500z" fill="'+fold+'"/><rect class="band" x="10" y="74" width="80" height="18" rx="2.500" fill="'+fill+'"/><text x="50" y="87.200" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="'+(word.length>11?8.2:word.length>9?9.4:word.length>7?10.5:12)+'" font-weight="800" letter-spacing="'+(word.length>11?.2:.5)+'" fill="'+ink+'">'+word+'</text></g>'
-export const badgeArt=(p:Path)=>{
- const {edge,tone,word}=looks[p.slug]
- return '<svg viewBox="0 0 100 100" style="--tone:'+tone+'" aria-hidden="true">'+p.steps.map((_,i,{length:n})=>'<path class="rim" d="M50 47L'+arc(edge,46,i*TAU/n,(i+1)*TAU/n)+'Z"/>').join('')+
- '<path class="face" d="M'+arc(edge,37.5,0,TAU)+'Z" fill="'+tone+'"/><path class="shine" d="M'+arc(edge,37.5,-TAU/8,TAU*3/8)+'Z" fill="#ffffff" opacity=".13"/><path d="M'+arc(edge,33.5,0,TAU)+'Z" fill="none" stroke="#ffffff" stroke-width="1" opacity=".5"/><g transform="translate(9.500 2.500) scale(.81)">'+p.art+'</g>'+ribbon(word)+'</svg>'
+// level draws it as earned. Without one, it is empty, and the page fills it in.
+export const badgeArt=(p:Path,level=0)=>{
+ const {edge,tone,word}=looks[p.slug],x=extras(level,false,'art'+level),on=level?' on':''
+ return '<svg viewBox="0 0 100 100" style="--tone:'+tone+(x?';'+x.style:'')+'"'+(level?' class="lit" data-level="'+level+'"':'')+' aria-hidden="true">'+(x?x.back:'')+p.steps.map((_,i,{length:n})=>'<path class="rim'+on+'" d="M50 47L'+arc(edge,46,i*TAU/n,(i+1)*TAU/n)+'Z"/>').join('')+
+ '<path class="face'+on+'" d="M'+arc(edge,37.5,0,TAU)+'Z" fill="'+tone+'"/><path class="shine" d="M'+arc(edge,37.5,-TAU/8,TAU*3/8)+'Z" fill="#ffffff" opacity=".13"/><path d="M'+arc(edge,33.5,0,TAU)+'Z" fill="none" stroke="#ffffff" stroke-width="1" opacity=".5"/><g transform="translate(9.500 2.500) scale(.81)">'+p.art+'</g>'+ribbon(word)+(x?x.front:'')+'</svg>'
 }
 
-// A topic medal: a coin in a ring. The rules in public/levels.js say how many pieces the ring has, so it stays the same as a topic grows.
+// A topic badge: a coin in a ring. The rules in public/levels.js say how many pieces the ring has, so it stays the same as a topic grows.
 export const medalArt=(t:{key:string,label:string,icon:string},n=PIECES)=>'<svg class="medal" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="45" r="41" pathLength="'+n+'"/><circle class="got" cx="50" cy="45" r="41" pathLength="'+n+'"/><circle class="disc" cx="50" cy="45" r="35"/><path class="shine" d="M25.25 20.25A35 35 0 0 1 74.75 69.75Z"/><circle class="line" cx="50" cy="45" r="31"/><path class="pic" transform="translate(30.5 21.5) scale(1.62)" d="'+t.icon+'"/>'+ribbon(t.key==='event-planning'?'PLANNING':t.label.toUpperCase(),'#0b5ae8','#ffffff','#0843b3')+'</svg>'

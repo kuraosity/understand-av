@@ -22,5 +22,8 @@ export const weekly:[string,string,string][]=[
  ['di-box','Can You Plug In the Band?','Five musicians walk up. Tell each one what to plug into.'],
  ['quiz:fundamentals','Can You Score 8 on the Basics?','Ten questions about signals, cables, and plugs.'],
  ['imag','Can You Spot the Late Screen?','Two screens show the stage, and one runs behind. Pick it.'],
+ ['concert-speakers','Can You Reach the Back Row?','Tilt the speakers until every seat lights up.'],
+ ['quiz:concerts','Can You Score 8 on Concerts?','Ten questions about bands, stages, and crews.'],
+ ['festival-changeovers','Can You Swap the Bands?','Ten minutes on the clock. Get the work done early.'],
  ['run-of-show','What Do You Say on Headset?','Five things happen during the show. Make the call each time.']
 ]

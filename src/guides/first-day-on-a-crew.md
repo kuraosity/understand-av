@@ -27,12 +27,9 @@ When you get there, find the person in charge. It might be the crew chief, the s
 
 ## What to Wear and Bring
 
-| Wear | Bring | Leave at home |
-| --- | --- | --- |
-| Sturdy closed shoes | Work gloves that fit | Sandals or open shoes |
-| Plain dark clothes you can lift in | A small flashlight | Loose jewelry |
-| Black, if you’ll be near the stage during the show | Water and a snack | Strong perfume |
-| Layers, since loading docks get cold | Earplugs | Anything you’d hate to lose |
+- **Wear:** sturdy closed shoes, plain dark clothes you can lift in, and layers, since loading docks get cold. Choose black if you’ll be near the stage during the show.
+- **Bring:** work gloves that fit, a small flashlight, water and a snack, and earplugs.
+- **Leave at home:** sandals or open shoes, loose jewelry, strong perfume, and anything you’d hate to lose.
 
 Some employers ask for safety shoes or a hard hat, so read the call sheet and ask if it doesn’t say. A multitool and a small adjustable wrench are handy later on. You won’t need them on day one.
 

@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-28"
 draft: false
 featured: false
-related: [stage-lighting, how-to-focus-stage-lights, uplighting]
+related: [lighting-cues, how-to-focus-stage-lights, uplighting]
 credit: Understand AV
 ads: false
 ---

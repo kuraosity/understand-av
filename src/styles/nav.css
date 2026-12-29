@@ -188,6 +188,8 @@ main .next-more a,.lost :is(a,button){display:inline-flex;align-items:center;min
 .lib-list h3{margin:0;font-size:19px;line-height:1.28;letter-spacing:-.025em;color:var(--ink)}
 .lib-list p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--slate);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(hover:hover){main .lib-list .guideRow:hover h3{color:var(--signal)}}
+main .topic-notice p{max-width:78ch;margin:28px 0 0;font-size:14px;line-height:1.5;color:var(--slate)}
+.lib-ask{margin:34px 0 0;font-size:17px;color:var(--slate)}.lib-ask a{display:inline-block;padding:10px 4px;font-weight:600}
 @media(max-width:1300px){.lib-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:950px){.lib-list{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){

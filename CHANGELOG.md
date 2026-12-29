@@ -1,3 +1,41 @@
+# 2.17.0 | Release 35 | Code Batch 22A
+
+The homepage stage is fully lit from the moment the page appears. Nothing fades in. The first picture is now made from the first frame of the moving stage (art/hero.cjs), so the change from one to the other can’t be seen. Computers and phones that can keep up show sixty pictures a second instead of thirty.
+
+The control desk is centered, its color keys are there from the start, and House lights and Showtime sit in one switch.
+
+On phones and upright tablets, the headline sits at the top, over the stage.
+
+The big button says Start learning, or Keep learning with a link to the next step for anyone who has started a path.
+
+The House lights button works again. A style for another card had been changing the size and color of the whole opening.
+
+The site describes itself as Understand AV everywhere. The contact address is unchanged.
+
+Badges go above Gold now. Platinum takes a perfect run on the tough show or the quiz, and one more level opens a week later. Badges already earned stay as they are. A new metal comes up on the page the moment it’s won.
+
+Learning path cards show each badge in gold, so people can see what they’re playing for. The Badge Case shows the next step for each badge and the next rank. Topic medals are called topic badges.
+
+The homepage went from eight sections to five: Where to Start, Now You Try with the quiz, Learning Paths, Take a Break, and Free Planning Resources. The cartoons moved to All Guides.
+
+Every guide has a button at the top that goes straight to its game. Learning paths ask about signing in only after the first finished step. Each path opens with one line that says what it teaches. The Google titles and descriptions for the homepage and Learning Paths lead with learning by playing.
+
+The Instagram, YouTube, and Facebook icons sit in the middle of their circles on the homepage on phones.
+
+Six new guides: Sound for a Wedding or Party, How to Set Up a Meeting Room for a Video Call, AV for Outdoor Events, Stages, Truss, and Drape, How Lighting Cues Work, and Gobos and Haze. Each has its own picture, a game, and five quiz questions, and the guides around them link to them. The glossary has twelve new terms.
+
+In the new games, the question sits above the picture. The wedding, video call, and outdoor games share one file, public/play-place.js: a picture, three spots, and one that works.
+
+Concerts is a new topic with its own badge, and Run a Concert is the seventh learning path, with the Concert Ready badge, six games, a final show called Festival Night, and a gold wolf for a profile picture. The eight guides: How a Concert Comes Together, Types of Concerts and What Each One Needs, How to Read an Artist Rider, How Concert Speakers Work, How Performers Hear Themselves, How Concert Lighting Works, How Stage Effects Stay Safe, and How Festival Changeovers Work. Each has a picture, a game, and five quiz questions. The glossary has twelve more terms. The covers are drawn by art/concerts.py.
+
+Every guide links to the glossary now. All Guides ends with a link to request a guide, which opens the contact form with the topic already picked.
+
+Every guide, learning path, and topic page with equipment overhead says it’s for education only, not to scale, and not a rigging plan, and that only qualified riggers should hang equipment. The build fails if a new page leaves it out.
+
+Tables fit phones now. A table with three columns or more used to run past the right edge on 41 guides. Short ones fit as they are, and in the others each row is a small card with the column names inside. Computers and tablets show the same tables as before.
+
+Each learning path ends with Keep Going: three guides to try next. They aren’t steps, so nobody’s progress or badges change.
+
 # 2.16.0 | Release 34 | Code Batch 21A | December 29, 2026
 
 There’s a sixth learning path, Stream an Event, with the Stream Ready badge and a new profile picture. It has six games: frame the shot, send good sound home, make the stream fit on the internet line, fix a video guest’s picture, catch the wrong word in the captions, and pack the backup. The path ends with a live stream of your own, and a tougher one for Gold.

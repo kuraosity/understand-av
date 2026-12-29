@@ -30,7 +30,7 @@ Every part does one of three jobs. A **source** makes a sound or a picture. A **
 
 ## Sound: What People Hear
 
-Sound starts with a microphone or a laptop. It goes to a **mixer**, where someone sets how loud each one is. Then the speakers play it for the room.
+Sound starts with a microphone or a laptop. It goes to a **[mixer](/guides/av-glossary/#term-mixer)**, where someone sets how loud each one is. Then the speakers play it for the room.
 
 The word “speaker” can mean the person talking or the box that makes the sound. When it could be either one, crews often say “presenter” for the person.
 
@@ -40,7 +40,7 @@ The word “speaker” can mean the person talking or the box that makes the sou
 
 ## Video: What People See
 
-Video is every picture on a screen: slides, a film, or a camera shot. A small meeting may plug one laptop straight into a TV. A bigger event uses a **switcher**, so someone can choose which picture the audience sees.
+Video is every picture on a screen: slides, a film, or a camera shot. A small meeting may plug one laptop straight into a TV. A bigger event uses a **[switcher](/guides/av-glossary/#term-switcher)**, so someone can choose which picture the audience sees.
 
 A big picture comes from a projector and a screen, or from an **LED wall**, which makes its own light. LED walls are easier to see in a bright room.
 

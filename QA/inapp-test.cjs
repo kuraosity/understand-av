@@ -6,7 +6,7 @@ const full={safari:ios+'Version/18.1 Mobile/15E148 Safari/604.1',chromeIos:ios+'
 async function look(b,name,ua,inside){
  const c=await b.newContext({userAgent:ua,viewport:{width:390,height:844},permissions:name==='facebook'?[]:['clipboard-read','clipboard-write']}),p=await c.newPage();p.setDefaultTimeout(8000)
  if(name==='facebook')await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
- await p.goto(U+'/learn/run-sound/');await p.locator('#path-save button').click();await p.locator('.ac h2').waitFor()
+ await p.goto(U+'/learn/run-sound/');await p.evaluate(()=>localStorage.setItem('uav.learn.v1','["run-sound/pa-system"]'));await p.reload();await p.locator('#path-save button').click();await p.locator('.ac h2').waitFor()
  for(const view of ['enter','create']){assert.equal(await p.locator('.ac-google').count(),inside?0:1,name+view);assert.equal(await p.locator('.ac-way').count(),inside?1:0,name+view);if(view==='enter')await p.getByRole('button',{name:'Create an account'}).click()}
  if(inside){if(S&&name==='instagram')await p.screenshot({path:S+'/inapp.png'});await p.locator('.ac-way button').click();if(name==='facebook')await p.locator('.ac-way p',{hasText:'/learn/run-sound/'}).waitFor();else await p.locator('.ac-way button',{hasText:'Link copied'}).waitFor()}
  await c.close();console.log('ok  ',name)

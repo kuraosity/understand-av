@@ -2,7 +2,7 @@
 import {shell,shuffle} from './play-kit.js'
 import {share} from './share.js'
 const KEY='uav.quiz.v1',LENGTH=10
-const TOPICS=[['fundamentals','Fundamentals'],['audio','Audio'],['video','Video'],['lighting','Lighting'],['production','Production'],['event-planning','Event Planning']]
+const TOPICS=[['fundamentals','Fundamentals'],['audio','Audio'],['video','Video'],['lighting','Lighting'],['production','Production'],['concerts','Concerts'],['event-planning','Event Planning']]
 // The best score for each topic stays on this device. Nothing is written until a visitor finishes a round.
 const best={
  all(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}},
@@ -153,7 +153,7 @@ export function mount(host,data){
   if(guides.length)card.querySelectorAll('.read span').forEach((a,i)=>a.textContent=guides[i][1])
   $('.more').onclick=begin;$('.send').onclick=()=>share($('.send'),{url:'/quiz/'+(topic==='all'?'':'?topic='+topic),text:'I got '+first+' out of '+LENGTH+' on the '+(topic==='all'?'AV':name(topic))+' quiz. Can you beat that?'});$('.other').onclick=()=>start()
   // One topic: show its medal. Mixed quizzes are practice, so they don't fill in a badge.
-  if(topic!=='all')import('./gains.js').then(async m=>{const g=await m.gains(topic),end=$('.end');if(!g||state!=='end'||!end)return;const s=document.createElement('style');s.textContent=m.css;end.querySelector('.facts').after(s,g)
+  if(topic!=='all')import('./gains.js').then(async m=>{if(first===LENGTH)(await import('./progress.js')).crown('medal/'+topic);const g=await m.gains(topic),end=$('.end');if(!g||state!=='end'||!end)return;const s=document.createElement('style');s.textContent=m.css;end.querySelector('.facts').after(s,g)
    // Nothing missed: the next step is a guide that fills in this same medal.
    if(guides.length)return
    const [{lists,finished},{guides:list}]=await Promise.all([import('./progress.js'),import('./next.js')]),has=finished(),slug=(await lists()).topics.find(t=>t.key===topic)?.guides.find(x=>!has.has(x)),to=slug&&(await list()).find(x=>x.slug===slug);if(!to||!end.isConnected)return

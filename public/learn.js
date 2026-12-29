@@ -1,8 +1,8 @@
 // Learning paths: what someone has finished, the map of steps, and the quick choices. Everything works as a guest.
 import {emblem} from './rank-art.js'
 import {share} from './share.js'
-import {LEVELS} from './levels.js'
-import {learn,settle,standing} from './progress.js'
+import {LEVELS,TOP,dress} from './levels.js'
+import {crown,learn,settle,standing} from './progress.js'
 import {career,crew,playAs,shell,shuffle} from './play-kit.js'
 export {learn,standing}
 
@@ -11,16 +11,18 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const calm=matchMedia('(prefers-reduced-motion:reduce)')
 
 // The badge: one piece of the rim for each finished step, and the middle for the last challenge
-const fill=(box,s)=>{$$('.rim',box).forEach((x,i)=>x.classList.toggle('on',s.steps[i]));$('.face',box).classList.toggle('on',s.final);const art=$('.face',box).parentElement,l=s.level;art.dataset.level=l;art.classList.toggle('lit',l>0)}
+const fill=(box,s)=>{$$('.rim',box).forEach((x,i)=>x.classList.toggle('on',!!(s.steps[i]||s.earned)));$('.face',box).classList.toggle('on',!!(s.final||s.earned));const art=$('.face',box).parentElement;dress(art,s.level)}
+// Someone who hasn't started a path sees its badge in gold, so they know what they're playing for.
+const GOLD=p=>({steps:p.steps.map(()=>true),final:true,level:3})
 
 // ---- The cards on the Learning Paths page, the homepage, and My Profile, and the badge list on the Learning Paths page
 function cards(){
+ const save=$('#learn-save');if(save)save.hidden=!info.paths.some(p=>standing(p).started)
  for(const p of info.paths){
-  const why=$('[data-badge-row="'+p.slug+'"]');if(why)fill(why,standing(p))
   const c=$('[data-path-card="'+p.slug+'"]');if(!c)continue
   const s=standing(p)
-  fill(c,s);$('i',$('.learn-meter',c)).style.width=100*(s.n+(s.final?1:0))/(p.steps.length+1)+'%';$('.learn-meter',c).hidden=!s.started
-  $('small',c).textContent=s.earned?[,'Bronze earned. Next: Silver','Silver earned. Next: Gold','Gold earned'][s.level]:s.started?s.n+' of '+p.steps.length+' steps done':'Earn the '+p.badge+' badge'
+  fill(c,s.started||s.earned?s:GOLD(p));$('i',$('.learn-meter',c)).style.width=100*(s.n+(s.final?1:0))/(p.steps.length+1)+'%';$('.learn-meter',c).hidden=!s.started
+  $('small',c).textContent=s.earned?LEVELS[s.level]+' earned'+(s.level<TOP-1?'. Next: '+LEVELS[s.level+1]:''):s.started?s.n+' of '+p.steps.length+' steps done':'Earn the '+p.badge+' badge'
  }
 }
 
@@ -48,7 +50,7 @@ if(info&&!customElements.get('quick-ask'))customElements.define('quick-ask',Ask)
 
 // ---- One path
 // Which file each step plays. The one in OWN was made for the paths, so it doesn't count on the crew pass.
-const PLAY={'microphone-choice':'rounds','how-to-use-a-microphone':'mic',feedback:'feedback','wireless-microphones':'channel','how-to-mix-sound':'mix','first-day-on-a-crew':'coil','av-cables':'cables','load-in-and-load-out':'build','run-of-show':'rounds','show-calling':'show','pa-system':'cover','stage-plot':'marks','stage-lighting':'light',uplighting:'wash','led-vs-projection':'beam','color-temperature':'color','event-power':'circuit','dmx-lighting':'dmx','projection-screen-size':'size','hdmi-vs-sdi':'rounds','no-signal':'wake','slide-size':'fit','confidence-monitor':'notes','video-switchers':'switch','conference-av':'plan','av-rfp':'plan','compare-av-quotes':'plan','conference-av-equipment-checklist':'plan','venue-walkthrough':'walk','breakout-rooms':'crew','cameras-for-live-events':'frame','live-stream-sound':'home','remote-speakers':'guest','record-an-event':'backup','live-streaming':'upload',captions:'words'},OWN=['circuit']
+const PLAY={'artist-riders':'rider','concert-speakers':'array','stage-monitors':'wedge','concert-lighting':'song','stage-effects':'clear','festival-changeovers':'swap','microphone-choice':'rounds','how-to-use-a-microphone':'mic',feedback:'feedback','wireless-microphones':'channel','how-to-mix-sound':'mix','first-day-on-a-crew':'coil','av-cables':'cables','load-in-and-load-out':'build','run-of-show':'rounds','show-calling':'show','pa-system':'cover','stage-plot':'marks','stage-lighting':'light',uplighting:'wash','led-vs-projection':'beam','color-temperature':'color','event-power':'circuit','dmx-lighting':'dmx','projection-screen-size':'size','hdmi-vs-sdi':'rounds','no-signal':'wake','slide-size':'fit','confidence-monitor':'notes','video-switchers':'switch','conference-av':'plan','av-rfp':'plan','compare-av-quotes':'plan','conference-av-equipment-checklist':'plan','venue-walkthrough':'walk','breakout-rooms':'crew','cameras-for-live-events':'frame','live-stream-sound':'home','remote-speakers':'guest','record-an-event':'backup','live-streaming':'upload',captions:'words'},OWN=['circuit']
 function path(p){
  const items=$$('.trail .stop'),bar=$('.learn-now'),go=$('.learn-go'),last=items.length-1
  const goTo=i=>{const el=items[i],trail=el.parentElement;trail.classList.add('jump');setTimeout(()=>trail.classList.remove('jump'),600);for(const x of items)$('details',x).open=x===el;requestAnimationFrame(()=>{el.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});$('summary',el).focus({preventScroll:true})})}
@@ -67,12 +69,17 @@ function path(p){
   s.steps.forEach((on,i)=>{items[i].classList.toggle('done',on);items[i].classList.toggle('now',i===at)})
   items[last].classList.toggle('done',s.final);items[last].classList.toggle('now',next<0&&!s.final)
   $('i',bar).style.width=100*(s.n+(s.final?1:0))/items.length+'%'
-  $('span',bar).textContent=s.earned?[,'You finished the path. Now try for Silver.','Silver! The tough show is open.','Gold. You finished everything here.'][s.level]:next<0?'One challenge left.':s.n?s.n+' of '+p.steps.length+' steps done':'About two minutes a step'
-  go.textContent=s.earned?[,'Go for Silver','Go for Gold','Play it again'][s.level]:next<0?'Play '+p.final:s.started?'Continue':'Start playing';go.dataset.at=at;go.href='#'+items[at].id
+  $('span',bar).textContent=s.earned?[,'You finished the path. Now try for Silver.','Silver! The tough show is open.','Gold! Now run the tough show with no wrong turns.','Platinum! '+s.hint+'.',LEVELS[TOP]+'. That’s the top level.'][s.level]:next<0?'One challenge left.':s.n?s.n+' of '+p.steps.length+' steps done':'About two minutes a step'
+  go.textContent=s.earned?[,'Go for Silver','Go for Gold','Go for Platinum',s.open?'Play the encore':'Play it again','Play it again'][s.level]:next<0?'Play '+p.final:s.started?'Continue':'Start playing';go.dataset.at=at;go.href='#'+items[at].id
   const b=$('.learn-badge');b.classList.toggle('earned',s.earned);fill(b,s);$('.badge-do').hidden=!s.earned;$('small',b).textContent=s.earned?LEVELS[s.level]+' earned':s.final?'Finish every step to earn it':s.n?s.n+' of '+p.steps.length+' pieces filled':'Each step fills in a piece'
-  $$('.levels li').forEach((x,i)=>x.classList.toggle('on',i<s.level))
+  // The list shows how to earn the next level. The one after Platinum joins it once someone has Platinum.
+  $$('.levels li').forEach((x,i)=>{
+   x.classList.toggle('on',i<s.level);x.hidden=i+1===TOP&&s.level<TOP-1;if(x.hidden)return
+   $('b',x).textContent=LEVELS[i+1]
+   $('span',x).textContent=i+1===TOP?s.level===TOP?'Play the encore with no wrong turns.':s.hint+'.':i<=s.level?['Finish the path.','Run '+p.final+' with no wrong turns.','Beat the tough show.','Beat the tough show with no wrong turns.'][i]:'Opens after '+LEVELS[i]+'.'
+  })
   $('#badge-save').hidden=!s.earned;prize(s.earned)
-  $('#path-save').hidden=s.earned
+  $('#path-save').hidden=s.earned||!s.n
   return s
  }
  // The step scrolls on to the next one, so the badge comes to the reader for a moment with its new piece.
@@ -86,8 +93,14 @@ function path(p){
   const guest=!document.documentElement.dataset.account&&!told;told=true
   if(guest){const b=document.createElement('button');b.type='button';b.textContent='Save it free';b.setAttribute('aria-haspopup','dialog');b.onclick=()=>dispatchEvent(new CustomEvent('uav-account-open',{detail:$('summary',items[+go.dataset.at])}));pop.append(b);pop.classList.add('offer')}
   document.body.append(pop);requestAnimationFrame(()=>{pop.classList.remove('off');$('b',pop).textContent=r.at>was?'New rank: '+r.name:s.n+' of '+p.steps.length+' pieces';$('small',pop).textContent=s.earned?'Your '+p.badge+' badge is complete':s.n===p.steps.length?'One challenge left':p.badge+' badge'})
-  const leave=()=>{const x=pop;if(x.matches(':hover,:focus-within'))return void(gone=setTimeout(leave,1500));x.classList.add('off');setTimeout(()=>x.remove(),400)}
   gone=setTimeout(leave,guest?7000:3200)
+ }
+ const leave=()=>{const x=pop;if(x.matches(':hover,:focus-within'))return void(gone=setTimeout(leave,1500));x.classList.add('off');setTimeout(()=>x.remove(),400)}
+ // A new metal: the badge itself comes up, not only its name.
+ const shine=level=>{
+  clearTimeout(gone);pop?.remove();pop=document.createElement('div');pop.className='badge-pop metal off';pop.setAttribute('role','status');pop.innerHTML='<span></span><span><b></b><small></small></span>'
+  pop.firstChild.append($('.learn-badge svg').cloneNode(true));document.body.append(pop)
+  requestAnimationFrame(()=>{pop.classList.remove('off');$('b',pop).textContent=LEVELS[level];$('small',pop).textContent=p.badge+' badge'});gone=setTimeout(leave,4200)
  }
  // One game at a time. It loads when its step opens, and closes when another step takes over.
  let live=-1
@@ -100,10 +113,12 @@ function path(p){
   try{
    if(i===last){
     const m=await import('./play-final.js');if(live!==i)return
-    spot.dataset.ready='yes';return m.mount(spot,p.slug,(slips,tough)=>{
-     learn.add(p.slug+'/final');if(tough)learn.add(p.slug+'/gold');else if(!slips)learn.add(p.slug+'/clean')
-     const l=paint().level;settle().catch(()=>{});return l?['You earned the '+p.badge+' badge in '+LEVELS[l]+'. '+[,'Run it with no wrong turns for Silver.','Beat the tough show for Gold.','That’s the top level.'][l],[,'Go for Silver','Go for Gold','Play again'][l]]:['Finish the other steps to earn your badge.','Play again']
-    },()=>standing(p).level>1)
+    spot.dataset.ready='yes';return m.mount(spot,p.slug,(slips,mode)=>{
+     const had=standing(p).level
+     if(mode===2){if(!slips)crown('path/'+p.slug);else if(had<TOP){paint();return [LEVELS[TOP]+' takes no wrong turns.','Try again']}}
+     else{learn.add(p.slug+'/final');if(mode){learn.add(p.slug+'/gold');if(!slips)learn.add(p.slug+'/flawless')}else if(!slips)learn.add(p.slug+'/clean')}
+     const l=paint().level;settle().catch(()=>{});if(l>had)shine(l);return l?['You earned the '+p.badge+' badge in '+LEVELS[l]+'. '+[,'Run it with no wrong turns for Silver.','Beat the tough show for Gold.','Beat it with no wrong turns for Platinum.',LEVELS[TOP]+' opens in a week.','That’s the top level.'][l],[,'Go for Silver','Go for Gold','Go for Platinum','Play again','Play again'][l]]:['Finish the other steps to earn your badge.','Play again']
+    },()=>{const s=standing(p);return s.open||s.level===TOP?2:s.level>1?1:0})
    }
    const slug=p.steps[i],file=PLAY[slug],m=await import('./play-'+file+'.js');if(live!==i)return
    playAs(slug,!OWN.includes(file));m.mount(spot,null,slug);spot.dataset.ready='yes'

@@ -13,7 +13,7 @@ ROOT='http://127.0.0.1:%d'%server.server_port
 KEY='uav.crew.v1'
 
 # These guides open with a small game that the learning paths share.
-def slide(g,v): g.locator('input').evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}",v)
+def slide(g,v,i=0): g.locator('input').nth(i).evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}",v)
 OWNED=('cameras-for-live-events','live-stream-sound','live-streaming','remote-speakers','captions','record-an-event','pa-system','stage-plot','stage-lighting','uplighting','slide-size','confidence-monitor')
 def own(p,slug):
     g=p.locator('av-play')
@@ -304,6 +304,76 @@ def solve(p,slug):
         for n in ('Name badge','Clip-on microphone','Phone in his pocket','Dangling cable','Where he’s standing'): b(n).click()
     elif slug=='av-technician':
         for i in range(4): f(i,'Audio lead')
+    elif slug in ('wedding-sound','video-call-room','outdoor-events'):
+        # Every wrong spot says why, and the right one moves on.
+        for wrong,right in {'wedding-sound':(('A guest in the front row','The person leading the ceremony'),('Beside the arch','Beside the front row'),('By the kitchen door','Beside the mixer, behind the speakers'),('The table next to a speaker','The table in the far corner')),
+          'video-call-room':(('On the side wall','Right under the screen'),('By the door','In the middle of the table'),('The door','The blinds on the window'),('The closed laptop','The open laptop at the side')),
+          'outdoor-events':(('The speaker','The laptop on the desk'),('The umbrella','The banner on the roof'),('The desk','The generator'),('The stage roof','The cable connection in the grass'),('Under the umbrella','Into the building'))}[slug]:
+            g.locator('.at').first.wait_for();b(wrong).click();assert 'Not there' in g.locator('.say').inner_text();b(right).click();assert 'That works' in g.locator('.say').inner_text();again=g.locator('.next').inner_text()
+            if again=='Next': g.locator('.next').click()
+    elif slug=='stages-truss-drape':
+        b('A skirt').click();assert 'Not that one' in g.locator('.say').inner_text()
+        for n in ('Legs','Stairs with a handrail','A railing','A skirt','Base plates with weight','A safety cable on each light','A qualified rigger'): b(n).click()
+    elif slug=='lighting-cues':
+        save=lambda:b('Save this look').click()
+        save();assert 'Not yet' in g.locator('.say').inner_text()
+        b('Room lights').click();b('Wall color').click();save()
+        b('Room lights').click();b('Front light').click();b('Back light').click();save()
+        b('Front light').click();b('Back light').click();save()
+        b('Room lights').click();save()
+        b('1 minute').click();assert 'Not quite' in g.locator('.say').inner_text()
+        b('3 seconds').click();b('Stand by for the next one').click();g.get_by_role('button',name='0 seconds',exact=True).click();b('Stand by for the next one').click();b('5 seconds').click()
+    elif slug=='gobos-and-haze':
+        b('Wash light').click();assert 'Not that one' in g.locator('.say').inner_text();b('Ellipsoidal').click()
+        b('Turn it around').click();b('Flip it top to bottom').click();g.locator('input').wait_for()
+        slide(g,30);assert 'Still soft' in g.locator('.say').inner_text();slide(g,62)
+        b('Turn it on').click();assert 'Wait' in g.locator('.say').inner_text();b('Ask the venue').click()
+        slide(g,95);assert 'Too much' in g.locator('.say').inner_text();slide(g,45)
+    elif slug=='concert-crew':
+        for wrong,right in (('The sound desk','The guitar station'),('The light desk','The monitor desk'),('The guitar station','The sound desk'),('The light desk','The motor controls'),('The monitor desk','The stage manager')):
+            g.locator('.at').first.wait_for();b(wrong).click();assert 'Not there' in g.locator('.say').inner_text();b(right).click();assert 'That works' in g.locator('.say').inner_text()
+            if g.locator('.next').inner_text()=='Next': g.locator('.next').click()
+    elif slug=='types-of-concerts':
+        go=lambda:b('Open the doors').click();q=lambda:g.locator('.say').inner_text()
+        for i,(snd,more) in enumerate((('On stands',()),('Hung up high',()),('Hung up high',('screen','fence')),('Hung, plus towers',('screen','fence')),('None',()))):
+            b('Hung, plus towers' if i<3 else 'On stands').click();go();assert 'Not quite' in q()
+            b(snd).click()
+            for k in more:
+                go();assert 'Not quite' in q();g.locator(f'[data-k={k}]').click()
+            go();assert 'Great show' in q()
+            if i<4: b('Next show').click()
+    elif slug=='artist-riders':
+        q=lambda:g.locator('.say').inner_text();line=lambda n:g.locator('.lines button').filter(has=p.get_by_text(n,exact=True)).click()
+        line('Mixer');assert 'is fine' in q()
+        for n in ('Monitors','Drum kit','Sound check'): line(n);assert 'good catch' in q()
+        b('Next rider').click()
+        for n in ('Haze','Flames','Power'): line(n)
+    elif slug=='concert-speakers':
+        q=lambda:g.locator('.say').inner_text()
+        for i,(t,c) in enumerate(((17,58),(9,64))):
+            slide(g,t,0);slide(g,c,1);g.locator('.next').wait_for(timeout=3000);b('Next').click()
+        slide(g,300);assert 'late' in q();slide(g,205);p.wait_for_timeout(600)
+    elif slug=='stage-monitors':
+        q=lambda:g.locator('.say').inner_text();ask=lambda:b('How’s that?').click()
+        ask();assert 'Not yet' in q();slide(g,10,0);ask();assert 'Squeal' in q()
+        for vals in ((7,4,4),(8,7,2),(7,5,3),(6,4,4)):
+            for i,v in enumerate(vals): slide(g,v,i)
+            ask();assert 'That’s the one' in q(),(vals,q())
+            if b('Next').count(): b('Next').click()
+    elif slug=='concert-lighting':
+        q=lambda:g.locator('.say').inner_text()
+        for wrong,right in (('Everything','Almost dark'),('Everything','Just the singer'),('Everything','Open up'),('Open up','One color'),('Open up','Everything')):
+            b(wrong).click();assert 'Try another look' in q();b(right).click()
+        b('Play the song').click();p.wait_for_timeout(12000)
+    elif slug=='stage-effects':
+        for i,go in enumerate((1,0,0,1,0,1)):
+            b('Hold' if go else 'Go').click();assert g.locator('.next').is_hidden();b('Go' if go else 'Hold').click()
+            if i<5: b('Next effect').click()
+    elif slug=='festival-changeovers':
+        q=lambda:g.locator('.say').inner_text();b('Start the changeover').click();assert 'Too much' in q()
+        g.get_by_role('button',name='Line check').click();assert 'wait' in q()
+        for n in ('Build the next drum kit','Put mics on the new kit','Tune the guitars','Put fresh batteries in the mics'): g.get_by_role('button',name=n).click()
+        assert 'It fits' in q();b('Start the changeover').click()
     elif slug=='event-av-cost': f(3,2)
     elif slug=='hybrid-events': tick(1);tick(3,False)
     elif slug=='in-house-av': [c(i,'Venue') for i in range(6)]

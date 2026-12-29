@@ -22,12 +22,12 @@ export function GET(){
   ['/room-flip/','Room Flip','Flip every room before your rivals do. 60 levels.','game games room flip strategy conquer takeover crew venue play fun 3d eyes'],
   ['/rug-roll/','Rug Roll','Roll up a tiny town before your rivals do. Five modes.','game games rug roll rolling carpet play fun arcade 3d eyes io 2v2 4v4'],
   ['/downloads/','Free AV Downloads','Templates and checklists you can type in and print.','download template templates pdf excel word spreadsheet printable form forms checklist file files free'],
-  ['/badges/','Badge Case','Every badge, what it means, and how to earn it.','badge badges medal medals rank ranks trophy trophies trophy case award awards bronze silver gold achievement achievements level levels tier tiers earn'],
+  ['/badges/','Badge Case','Every badge, what it means, and how to earn it.','badge badges medal medals rank ranks trophy trophies trophy case award awards bronze silver gold platinum achievement achievements level levels tier tiers earn'],
   ['/profile/','My Profile','Your saved guides, finished guides, scores, and games.','account login sign in saved save read later bookmark bookmarks progress finished member'],
   ['/contact/','Contact Us','Ask a question or report a problem.','email message help support question correction'],
   ['/credits/','Credits','The fonts and software we use, and their licenses.','credit license licenses copyright open source font fonts attribution'],
-  ['/about/','About Understand AV','Who publishes this site and why.','who author company kuraosity'],
-  ...topics.map(t=>['/'+t.key+'/',t.label+' Guides',t.intro,t.search] as [string,string,string,string])]
+  ['/about/','About Understand AV','Who publishes this site and why.','who author company'],
+  ...topics.map(t=>['/'+t.key+'/',t.label.replace('Concerts','Concert')+' Guides',t.intro,t.search] as [string,string,string,string])]
  const records=[
   ...posts.map(p=>({k:'guide',href:p.href,title:p.title,desc:p.desc,label:p.label,also:words[p.slug],body:plain(p.body)})),
   ...posts.map(p=>({k:'tool',href:p.href+'#workshop',title:workshops[p.slug][0],desc:questions[p.slug],label:p.label,also:words[p.slug]})),

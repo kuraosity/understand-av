@@ -12,7 +12,7 @@ date: "2026-12-22"
 updated: "2026-12-28"
 draft: false
 featured: false
-related: [run-of-show, confidence-monitor, microphone-choice]
+related: [run-of-show, stages-truss-drape, microphone-choice]
 credit: Understand AV
 ads: false
 ---
@@ -74,7 +74,7 @@ Then time the change. If moving the chairs takes four minutes and the introducti
 
 A guest asks to sit somewhere else. Does their microphone go with them, or stay with the chair? A clip-on mic goes with the person. A mic on a table stays put. Decide before the show and write it down, or the operator will turn up the wrong one. [Microphone Choice](/guides/microphone-choice/) covers which kind to use.
 
-The [Musicians Institute guide to stage plots](https://www.mi.edu/in-the-know/plan-live-concert-beginners-guide-show-advance-stage-plots-load/) shows how bands pair a drawing with a list.
+The [Musicians Institute guide to stage plots](https://www.mi.edu/in-the-know/plan-live-concert-beginners-guide-show-advance-stage-plots-load/) shows how bands pair a drawing with a list. A touring act sends both with its [rider](/guides/artist-riders/).
 
 ## When Something Moves
 

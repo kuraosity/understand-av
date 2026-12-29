@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-29"
 draft: false
 featured: false
-related: [hybrid-events, presenting-on-stage, live-streaming]
+related: [hybrid-events, video-call-room, live-streaming]
 credit: Understand AV
 ads: false
 ---
@@ -63,7 +63,7 @@ Your side matters just as much. The guest needs to feel like they’re in the ro
 | Know when to start | A person who talks to them before they go on |
 | Know how long is left | A timer in the call, or a message in the chat |
 
-[AV for Hybrid Events](/guides/hybrid-events/) shows how the sound goes both ways without an echo.
+[AV for Hybrid Events](/guides/hybrid-events/) shows how the sound goes both ways without an echo, using a [mix-minus](/guides/av-glossary/#term-mix-minus).
 
 Put the guest’s face on a screen near the host, so the host looks toward the audience and the guest together. Use a separate computer for the call, with its own pop-ups turned off.
 

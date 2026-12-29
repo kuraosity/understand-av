@@ -1,5 +1,13 @@
 // Short answers shown on each topic page. Links point to the guide that explains more.
 export const answers:Record<string,[string,string][]>={
+concerts:[
+['Who Does What at a Concert?','The production manager runs the technical side, the stage manager runs the stage, and each engineer looks after one mix. <a href="/guides/concert-crew/">Meet the whole crew</a>.'],
+['What Is an Artist Rider?','It’s a list of what an artist needs to play the show, from microphones to parking. <a href="/guides/artist-riders/">See how to read one</a>.'],
+['Why Do Concert Speakers Hang in a Curve?','The top points at the back rows, and the bottom curves in toward the front, so everyone hears close to the same thing. <a href="/guides/concert-speakers/">Aim one yourself</a>.'],
+['What Does an In-Ear Monitor Do?','It plays a performer their own mix through an earpiece, so they can hear themselves on a loud stage. <a href="/guides/stage-monitors/">Compare it with a floor speaker</a>.'],
+['How Long Does a Festival Changeover Take?','Often about 15 minutes, and less on a small stage. Most of the work happens before the last band finishes. <a href="/guides/festival-changeovers/">See how crews do it</a>.'],
+['What Is Busking in Lighting?','Running the lights live, by ear, instead of from a fixed list. <a href="/guides/concert-lighting/">See how operators prepare</a>.'],
+['Do You Need a License for Lasers or Flames?','Usually, yes. In the United States, a company needs FDA approval for powerful show lasers, and flames and fireworks normally take a permit and a licensed operator. <a href="/guides/stage-effects/">See who approves what</a>.']],
 'event-planning':[
 ['How Do You Plan a Hybrid Event?','Plan the return path first. The room must hear the remote guest, and the guest must hear every microphone in the room. <a href="/guides/hybrid-events/">See who hears whom</a>.'],
 ['What Should You Ask About Event Wi-Fi?','Ask how many devices the room can handle, how much of the connection is yours alone, and where the wired connections are. <a href="/guides/event-wifi/">Take the seven questions with you</a>.'],

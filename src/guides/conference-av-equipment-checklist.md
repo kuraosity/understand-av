@@ -46,14 +46,14 @@ Missing small items stop more sessions than missing large ones. Put a kit in eac
 - Clicker with fresh batteries
 - Fresh or charged batteries for every wireless microphone
 - Audio cable or USB interface for laptop sound
-- Gaffer tape to hold down cables, and a marker for labels
+- [Gaffer tape](/guides/av-glossary/#term-gaffer-tape) to hold down cables, and a marker for labels
 - The presentation on a USB drive
 
 ## Plan for Guests Who Need to Hear or Read Along
 
 Ask about captions, interpreters, and listening devices on the registration form. Order them early, because they affect seating, screens, and sound.
 
-Where U.S. rules require an assistive listening system, the [ADA Standards](https://www.ada.gov/law-and-regs/design-standards/2010-stds/) set a minimum number of receivers by seat count. A room with 100 seats needs at least four, and two of them must work with hearing aids. Ask the venue what it already has, then test a receiver from the back row.
+Where U.S. rules require an [assistive listening](/guides/av-glossary/#term-assistive-listening) system, the [ADA Standards](https://www.ada.gov/law-and-regs/design-standards/2010-stds/) set a minimum number of receivers by seat count. A room with 100 seats needs at least four, and two of them must work with hearing aids. Ask the venue what it already has, then test a receiver from the back row.
 
 ## Test It, Don’t Just Tick It
 

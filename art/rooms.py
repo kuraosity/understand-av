@@ -349,4 +349,135 @@ def _():
     c=cam_on_sticks(grp((-.98,-7.1,0),(0,0,-.05)),1.3);t=grp((-.2,-.16,.4),(math.radians(-6),0,.02),parent=c);box(.5,.035,.31,black,(0,.02,0),parent=t,bev=.012);rod((.1,.03,-.14),(.16,.08,-.2),.012,satin,t);panel(.46,.259,imgmat('fd','feed-lectern.png',1.15),(0,0,0),(math.pi/2,0,0),t)
     cam_on_sticks(grp((1.15,-5.2,0),(0,0,.5)),1.3)
     key((0,-9,3.4),(-.5,-6.6,1.3),110,2.2);shoot((-.45,-10.2,1.98),(-.2,-4.6,1.5),35,3.3,f=5)
+# ---- outside ----
+def park(sun=(-6,-5,7),warm=(1,.93,.82),power=3.2,far=24,top='5aa9ef',low='fbeedd',tree=('6f9a58','4c7a44'),blank=False):
+    # Grass, a line of soft trees, and a sky that gets warmer near the ground
+    global WD,WT
+    WD=1.15;WT=(.86,.93,1)
+    def sky(im,d,F):
+        from PIL import ImageFilter
+        W,H=im.size;a,b=[tuple(int(c[i:i+2],16) for i in(0,2,4)) for c in(top,low)];hz=int(H*.62)
+        mid=tuple(int(v*.3+255*.7) for v in a)
+        for y in range(H):
+            k=min(1,y/hz);p,q,k=(a,mid,k/.72) if k<.72 else (mid,b,(k-.72)/.28);d.line((0,y,W,y),fill=tuple(int(p[i]*(1-k)+q[i]*k) for i in range(3)))
+        rn=random.Random(4)
+        for x,y,s in((420,420,1),(1150,300,1.3),(1700,470,.9),(2300,330,1.2),(3000,430,1)):
+            for k in range(9):r=s*rn.uniform(26,60);cx=x+s*(k-4)*42;cy=y+rn.uniform(-10,16);d.ellipse((cx-r*1.5,cy-r*.55,cx+r*1.5,cy+r*.55),fill=tuple(min(255,int(v*.35+255*.65)) for v in(a[0]//2+b[0]//2,a[1]//2+b[1]//2,a[2]//2+b[2]//2)))
+        im.paste(im.filter(ImageFilter.GaussianBlur(20)));q=__import__('PIL.ImageDraw',fromlist=['x']).Draw(im)
+        for c,h0,s in((tree[0],78,1),(tree[1],48,2)):
+            col_=tuple(int(c[i:i+2],16) for i in(0,2,4));x=-40
+            while x<W+60:r=rn.uniform(26,58);h=h0+rn.uniform(-14,34);q.ellipse((x-r,hz-h-r*.7,x+r,hz+60),fill=col_);x+=r*.9
+        q.rectangle((0,hz+2,W,H),fill=(98,138,72));im.paste(im.filter(ImageFilter.GaussianBlur(3)))
+    w=far*5.4;H=w/3;panel(w,H,tex('sky',3600,1200,sky,1.0),(far*.35,far,H*.12),(math.pi/2,0,0))
+    g=mat('grass',(.10,.20,.045),.95,spec=.05);n=g.node_tree;b=n.nodes['Principled BSDF'];tc=n.nodes.new('ShaderNodeTexCoord');r=n.nodes.new('ShaderNodeValToRGB');z=n.nodes.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=5;z.inputs['Detail'].default_value=12;z.inputs['Roughness'].default_value=.8
+    r.color_ramp.elements[0].color=(.065,.15,.028,1);r.color_ramp.elements[1].color=(.21,.33,.085,1);r.color_ramp.elements[0].position=.32;r.color_ramp.elements[1].position=.7
+    fine=n.nodes.new('ShaderNodeTexNoise');fine.inputs['Scale'].default_value=60;fine.inputs['Detail'].default_value=6;bp=n.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.9
+    L=n.links.new;L(tc.outputs['Object'],z.inputs['Vector']);L(tc.outputs['Object'],fine.inputs['Vector']);L(z.outputs[0],r.inputs[0]);L(r.outputs[0],b.inputs['Base Color']);L(fine.outputs[0],bp.inputs['Height']);L(bp.outputs[0],b.inputs['Normal'])
+    box(90,70,.1,g,(0,0,-.05),bev=0)
+    # blades of grass near the camera, so the lawn isn't a flat green sheet
+    rn=random.Random(8)
+    def f(bm):
+        for _ in range(26000):
+            x=rn.uniform(-9,9);y=rn.uniform(-13,7)
+            if blank and abs(x)<.78 and -5.3<y<1.5:continue
+            h=rn.uniform(.03,.075);a=rn.uniform(0,6.3);dx,dy=.006*math.cos(a),.006*math.sin(a);q=(rn.uniform(-.025,.025),rn.uniform(-.025,.025))
+            bm.faces.new((bm.verts.new((x-dx,y-dy,0)),bm.verts.new((x+dx,y+dy,0)),bm.verts.new((x+q[0],y+q[1],h))))
+    mesh('blades',f,mat('blade',(.13,.27,.05),.8,spec=.1),0,False)
+    s=lamp('SUN',sun,(0,0,0),power,warm);return s
+@cover('wedding-sound')
+def _():
+    # A garden ceremony: a flower arch, two microphones on stands off to the side, chairs, and a speaker by each side of the front row
+    park(blank=True,power=3.8);rn=random.Random(5);w=mat('wh',hexc('fbf7f0'),.55)
+    pts=[(-1.15,2.2,0),(-1.15,2.2,1.5)]+[(-1.15*math.cos(a),2.2,1.5+1.0*math.sin(a)) for a in[i*math.pi/14 for i in range(1,14)]]+[(1.15,2.2,1.5),(1.15,2.2,0)]
+    for y in(-.16,.16):
+        for a,b in zip(pts,pts[1:]):rod((a[0],a[1]+y,a[2]),(b[0],b[1]+y,b[2]),.022,w)
+    lf=mat('lf',(.07,.19,.055),.7);pet=[mat('pt%d'%i,hexc(c),.7) for i,c in enumerate(('fff6ea','ffd7c9','f7a99a','7ccaff'))]
+    for i in range(620):
+        k=rn.random()**.62*(len(pts)-1);k=len(pts)-1-k if i%2 else k;j=min(int(k),len(pts)-2);p=Vector(pts[j]).lerp(Vector(pts[j+1]),k-j)
+        if p.z<.5:continue
+        q=p+Vector((rn.gauss(0,.12),rn.gauss(0,.14),rn.gauss(0,.11)))
+        if i%3:ball(rn.uniform(.05,.09),lf,q,(1,.8,rn.uniform(.35,.8)))
+        else:
+            m=pet[rn.choice((0,0,1,1,2,3))];r=rn.uniform(.05,.085)
+            for n in range(5):a=n*1.257;ball(r*.62,m,q+Vector((r*.55*math.cos(a),-r*.35,r*.55*math.sin(a))),(1,.55,1))
+            ball(r*.34,mat('ey',hexc('ffbe50'),.7),q+Vector((0,-r*.75,0)))
+    box(1.5,6.6,.012,mat('run',hexc('f7f1e6'),.9),(0,-1.9,.012),bev=0)
+    cm=chair()
+    for r in range(4):
+        for s in(-1,1):
+            for i in range(4):o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(s*(1.12+i*.6),-1.0-r*1.05,0)
+    seatf.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*hexc('f3ece0'),1)
+    for s in(-1,1):g=grp((s*2.75,.25,0),(0,0,s*-.22));pole(g,1.75);speaker(grp((0,0,1.7),parent=g),.42,.38,.72)
+    m=grp((.78,1.75,0),(0,0,0));cyl(.15,.03,black,(0,0,.015),parent=m,bev=.008,seg=48);cyl(.012,1.35,chrome,(0,0,.7),parent=m);h=grp((0,.05,1.4),(math.radians(-58),0,0),.34,m);handheld(h)
+    shoot((-1.15,-6.7,2.15),(.05,.6,1.32),36,8.2,f=5)
+@cover('outdoor-events')
+def _():
+    # A park stage: a roof on four truss legs with weights, a video wall, and speakers beside it
+    park(sun=(-8,-6,4.4),warm=(1,.8,.58),power=3.4,top='4c93e4',low='ffd3a0',tree=('4d6a48','36523a'))
+    box(8.4,4.2,.9,riser,(0,2.2,.45),bev=.02);box(8.44,.03,.05,emis(hexc('3f9dff'),3),(0,.09,.86),bev=0)
+    for x in(-4.6,4.6):
+        for y in(.4,4.2):truss((x,y,.06),(x,y,5.0),.3,.4);box(1.0,1.0,.05,metal,(x,y,.03),bev=.01);[box(.36,.62,.42,mat('blk',hexc('c9d3df'),.8),(x+q*.4,y-.1,.26),bev=.03) for q in(-1,1)]
+    for y in(.4,4.2):truss((-4.75,y,5.0),(4.75,y,5.0),.3,.4)
+    for x in(-4.6,4.6):truss((x,.4,5.0),(x,4.2,5.0),.3,.4)
+    rf=mat('roof',hexc('0b5ae8'),.6)
+    def f(bm):
+        v=[bm.verts.new(p) for p in((-5.1,-.1,5.25),(5.1,-.1,5.25),(5.1,4.7,5.25),(-5.1,4.7,5.25),(-3.2,2.3,6.5),(3.2,2.3,6.5))]
+        for q in((0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4)):bm.faces.new([v[i] for i in q])
+        lo=[bm.verts.new((p.co.x,p.co.y,4.95)) for p in v[:4]]
+        for i in range(4):j=(i+1)%4;bm.faces.new((v[i],lo[i],lo[j],v[j]))
+    mesh('roof',f,rf,0,False)
+    for x in range(-3,4):
+        if x:parcan(aim((x*1.05,.36,4.62),(x*.7,2.2,1.6)),(1,.9,.7),7)
+    drape(9,4,mat('bk',hexc('1b2c4c'),.9),(0,4.1,.9),.1,.42)
+    g=grp((0,3.1,.9));box(5.3,.16,3.0,black,(0,.1,1.75),parent=g,bev=.02);panel(5.2,2.92,slide(s_open,1.5),(0,0,1.75),(math.pi/2,0,0),g)
+    for s in(-1,1):
+        for z in(.0,.72):speaker(grp((s*3.5,.55,.9+z),(0,0,s*-.12)),.7,.6,.7)
+        speaker(grp((s*3.5,.55,2.34),(0,0,s*-.12)),.5,.45,.9);wd=grp((s*1.45,.55,.9),(0,0,0));box(.62,.42,.3,black,(0,0,.15),(-.35,0,0),parent=wd,bev=.02)
+    st=grp((1.1,1.2,.9));cyl(.17,.03,black,(0,0,.015),parent=st,bev=.008,seg=48);cyl(.014,1.35,chrome,(0,0,.7),parent=st);handheld(grp((0,.05,1.4),(math.radians(-58),0,0),.34,st))
+    shoot((-3.6,-10.6,1.75),(.1,1.6,2.75),32,12,f=9)
+@cover('stages-truss-drape')
+def _():
+    # A stage partway through being built: decks on legs with one skirted end, a lighting truss on two towers, and drape behind
+    ballroom(B=6.2,F0=-13,H=6.4);drape(13,4.6,mat('bd',hexc('1f56b8'),.9,spec=.1),(0,4.6,0),.12,.44)
+    for x in(-6.5,-3.25,0,3.25,6.5):box(.5,.5,.03,metal,(x,4.5,.015),bev=.006)
+    rod((-6.6,4.6,4.62),(6.6,4.6,4.62),.025,metal);top=wood('dk','c79a68','b58756');al=mat('al',(.62,.65,.69),.35,.9)
+    for i in range(3):
+        for j in range(2):
+            x=-2.46+i*2.46;y=1.2+j*1.24;box(2.42,1.2,.03,top,(x,y,.775),bev=.004)
+            for q in(-1,1):box(2.44,.04,.13,al,(x,y+q*.6,.705),bev=.006);box(.04,1.2,.13,al,(x+q*1.2,y,.705),bev=.006)
+            for a in(-1,1):
+                for b in(-1,1):rod((x+a*1.12,y+b*.52,0),(x+a*1.12,y+b*.52,.7),.026,al);cyl(.05,.02,black,(x+a*1.12,y+b*.52,.01))
+    sk=drape(2.5,.74,mat('sk',hexc('0b2c6e'),.9),(-2.46,.5,0),.02,.16)
+    for z in(1.3,1.78):rod((-3.68,3.1,z),(3.68,3.1,z),.022,al)
+    for i in range(7):rod((-3.68+i*1.2267,3.1,.75),(-3.68+i*1.2267,3.1,1.78),.022,al)
+    for k,(z,y) in enumerate(((.6,-.02),(.4,-.3),(.2,-.58))):
+        box(1.1,.3,.04,top,(2.46,.42+y,z),bev=.006);box(1.1,.04,.012,white,(2.46,.29+y,z+.022),bev=.002)
+    for q in(-1,1):rod((2.46+q*.57,.56,.6),(2.46+q*.57,-.32,.02),.03,al);rod((2.46+q*.6,-.3,.1),(2.46+q*.6,-.3,1.05),.02,al);rod((2.46+q*.6,.55,.6),(2.46+q*.6,.55,1.7),.02,al);rod((2.46+q*.6,-.3,1.05),(2.46+q*.6,.55,1.7),.02,al)
+    for s in(-1,1):
+        truss((s*4.5,1.7,.06),(s*4.5,1.7,4.1),.3,.4);box(1.0,1.0,.05,metal,(s*4.5,1.7,.03),bev=.01)
+        for q in(-1,1):b=grp((s*4.5+q*.34,1.5,.05),(0,0,q*.2));ball(.2,mat('sand',hexc('33435a'),.9),(0,0,.09),(1.0,1.5,.5),b)
+    truss((-4.8,1.7,4.25),(4.8,1.7,4.25),.3,.4)
+    for x in(-2.7,-.9,.9,2.7):p=(x,1.6,3.72);parcan(aim(p,(x*.6,2.0,.8)),WARM,6);[rod((x+q*.19,1.6,3.72),(x+q*.12,1.68,4.1),.013,satin) for q in(-1,1)]
+    key((0,-5,3.6),(0,1.4,1),150,3);shoot((-3.0,-7.2,2.1),(.15,1.5,1.95),31,8.6,f=8)
+@cover('video-call-room')
+def _():
+    # A meeting room: the camera under the screen, one microphone on the table, and one laptop
+    place('meeting',4.2);W=tex('vc',1600,900,lambda im,d,F:(d.rectangle((0,0,1600,900),fill=(15,27,54)),[(d.rounded_rectangle((x,70,x+710,690),34,fill=c),d.ellipse((x+235,190,x+475,430),fill=(241,247,255)),d.text((x+355,310),t,font=F(118),fill=c,anchor='mm'),d.text((x+355,560),n,font=F(74),fill='white',anchor='mm')) for x,c,t,n in((60,(11,90,232),'A','At home'),(830,(8,67,179),'B','Office 2'))],[d.ellipse((520+k*150,740,630+k*150,850),fill=c) for k,c in enumerate(((60,210,150),(60,210,150),(63,157,255),(255,90,80)))]),1.05)
+    g=grp((0,4.02,0));box(3.3,.07,1.88,black,(0,.0,2.05),parent=g,bev=.02);panel(3.2,1.8,W,(0,-.045,2.05),(math.pi/2,0,0),g)
+    box(.95,.13,.12,black,(0,-.05,.98),parent=g,bev=.04);cyl(.042,.03,satin,(0,-.12,.98),(math.pi/2,0,0),parent=g,seg=48);cyl(.026,.01,mat('ln',(.02,.05,.12),.05),(0,-.139,.98),(math.pi/2,0,0),parent=g,seg=48);ball(.01,emis(hexc('4fe39a'),8),(.12,-.115,.98),parent=g)
+    tw=wood('mt','d8b083','c99d6c',k=4.2,rough=.4)
+    def f(bm):
+        P=[(1.28*(abs(math.cos(a))**.55)*(1 if math.cos(a)>0 else -1),2.05*(abs(math.sin(a))**.55)*(1 if math.sin(a)>0 else -1)) for a in[i*math.pi/48 for i in range(96)]];lo=[bm.verts.new((x,y,-.025)) for x,y in P];hi=[bm.verts.new((x,y,.025)) for x,y in P];bm.faces.new(hi);bm.faces.new(lo[::-1])
+        for i in range(96):j=(i+1)%96;bm.faces.new((lo[i],lo[j],hi[j],hi[i]))
+        bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    t=mesh('table',f,tw,.008,False);t.location=(0,1.0,.74)
+    for y in(.0,2.0):box(.9,.12,.7,mat('tl',hexc('33435a'),.6),(0,y,.36),bev=.02)
+    seatf.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*hexc('2f6fc0'),1);cm=chair()
+    for s in(-1,1):
+        for y in(.0,.95,1.9):o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(s*1.55,y,0);o.rotation_euler=(0,0,s*math.pi/2+random.uniform(-.1,.1))
+    m=grp((0,1.0,.765));cyl(.15,.035,black,(0,0,.018),r2=.12,parent=m,bev=.012,seg=64);cyl(.09,.008,meshmat(),(0,0,.038),parent=m,seg=64);torus(.108,.006,emis(hexc('4fe39a'),6),(0,0,.037),parent=m)
+    laptop(grp((-.38,-.32,.765),(0,0,.12),.36),slide(s_agenda,1.1));tube([(-.18,-.2,.775),(.0,.1,.772),(-.05,.5,.772),(0,.86,.775)],.008,black)
+    c=grp((.5,-.2,.765));cyl(.042,.09,white,(0,0,.045),parent=c,bev=.006,seg=48);torus(.026,.006,white,(.052,0,.048),(math.pi/2,0,0),c)
+    nb=grp((.42,.45,.765),(0,0,-.2));box(.2,.28,.02,mat('nb',hexc('0b5ae8'),.6),(0,0,.01),parent=nb,bev=.005)
+    plant(grp((2.35,3.5,0)),1.25);shoot((-.42,-2.75,1.92),(.02,2.2,1.22),29,3.6,f=5)
 S[A['name']]()

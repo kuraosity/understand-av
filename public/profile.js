@@ -64,7 +64,7 @@ function paint(){
  for(const t of topics){
   const {card,rows}=t,{n,total,score,level,hint}=medal(t),took=score!==null
   card.querySelector('.me-bar i').style.width=100*(n+(took?1:0))/(total+1)+'%'
-  card.querySelector('summary small').textContent=(level?LEVELS[level]+' medal · ':'')+(n?n+' of '+total+' finished':total+' guides')+(n&&hint?' · '+hint:'')
+  card.querySelector('summary small').textContent=(level?LEVELS[level]+' · ':'')+(n?n+' of '+total+' finished':total+' guides')+(n&&hint?' · '+hint:'')
   for(const r of rows){const on=done.has(r.dataset.slug);r.classList.toggle('done',on);if(on)r.querySelector('a').setAttribute('aria-label',r.querySelector('span').textContent+', finished');else r.querySelector('a').removeAttribute('aria-label')}
   card.querySelector('[data-quiz]').classList.toggle('done',took);card.querySelector('[data-score]').textContent=took?'Best: '+score+' of 10':'10 questions'
  }

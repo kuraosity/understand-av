@@ -15,8 +15,11 @@ for(const one of all){
 const paths=JSON.parse(document.querySelector('#learn-data').textContent).paths
 const up=document.querySelector('.up'),start=up.cloneNode(true)
 let list
+// The big button at the top does the same for a learning path.
+const go=document.querySelector('.show-go a'),fresh=go.getAttribute('href')
 async function resume(){
  let next=pathNext(paths)
+ go.href=next?next.href:fresh;go.firstElementChild.textContent=next?'Keep learning':'Start learning'
  if(next)next={...next,why:'Pick up where you left off'}
  else if(keep.list().length||finished().size)try{list??=await fetch('/guides.json').then(r=>r.json());next=upNext(list)}catch{}
  if(next?.all)next={why:'You’ve finished every guide',title:'Take the Quiz',href:'/quiz/',pic:'/what-is-av-card.webp'}

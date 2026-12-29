@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-28"
 draft: false
 featured: false
-related: [stage-lighting, how-to-focus-stage-lights, uplighting]
+related: [stage-lighting, how-to-focus-stage-lights, gobos-and-haze]
 credit: Understand AV
 ads: false
 ---
@@ -34,7 +34,7 @@ The lights above a stage look alike until they turn on. Then each one makes its 
 
 A theater spotlight has a long tube with lenses inside. That lets it make a clean edge. Four metal blades, called shutters, cut the circle into a straight-sided shape. You can also slide in a gobo, a small stencil that throws a pattern or a logo.
 
-You’ll hear a few names for it: ellipsoidal, profile, or Leko. They all mean this kind of light.
+You’ll hear a few names for it: ellipsoidal, profile, or Leko. They all mean this kind of light. It can also [throw a pattern on a wall](/guides/gobos-and-haze/).
 
 **Pick it when** the light has to stop somewhere, such as at the edge of a screen.
 

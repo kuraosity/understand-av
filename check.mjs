@@ -240,4 +240,11 @@ for(const p of all.paths){
 }
 for(const b of [...all.topics.map(t=>'data-medal="'+t.key),...all.paths.map(p=>'data-badge="'+p.slug)])assert(caseHtml.includes(b+'"'),b+' is missing from the Badge Case')
 {const {RANKS}=await import('./public/levels.js'),{emblem}=await import('./public/rank-art.js');RANKS.forEach((r,i)=>assert(emblem(i).length>200,r[1]+' needs an emblem in rank-art.js'));assert(RANKS.at(-1)[0]<=counted.length+all.topics.length+all.paths.length,'the top rank can be reached')}
+{const mine=read('dist/profile/index.html');for(const t of all.topics)assert(mine.includes('data-topic-card="'+t.key+'"'),t.key+' is missing from My Profile')}
+// Anything that teaches with equipment overhead says it's for education, not to scale, and not a rigging plan.
+{const over=/\brigg|\btruss\b|\bhung\b|\bhang(s|ing)?\b|line array|chain motor/i,money=['event-av-cost','compare-av-quotes','av-rfp','in-house-av']
+let n=0;for(const dir of ['guides','learn'])for(const x of fs.readdirSync('dist/'+dir)){const file='dist/'+dir+'/'+x+'/index.html';if(!fs.existsSync(file))continue;const h=read(file),m=h.slice(h.indexOf('<main'),h.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>|<[^>]+>/g,' ')
+ if(over.test(m)){n++;assert(m.includes('For education only')&&m.includes('Only qualified riggers should hang equipment overhead')&&(money.includes(x)||m.includes('not to scale')),dir+'/'+x+' talks about equipment overhead and needs the rigging note')}}
+for(const t of all.topics){const h=read('dist/'+t.key+'/index.html');assert(h.includes('class="topic-notice"'),t.key+' needs the education note')}
+console.log(n+' pages about equipment overhead carry the rigging note')}
 console.log('Every guide, path, and rank has its badge pieces')

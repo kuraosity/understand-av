@@ -25,7 +25,7 @@ A presenter sounds fine at the lectern. They take three steps toward the audienc
 2. **Move it closer** to the mouth. The voice gets louder, so the system can come down.
 3. **Keep it behind the speakers.** The main speakers should be in front of the microphone and pointed away from it.
 4. **Mute open microphones** that nobody is using. Each one adds to the problem.
-5. **Use EQ last.** The operator finds the ringing note and turns down only that narrow range.
+5. **Use [EQ](/guides/av-glossary/#term-equalizer-eq) last.** The operator finds the ringing note and turns down only that narrow range.
 
 <figure class="dia"><p class="dia-t">The Loop That Rings</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Microphone<small>Hears the speaker</small></li><li class="wire">In</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Mixer<small>Turns it up</small></li><li class="wire">Out</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg>Speaker<small>Plays it back</small></li><li class="wire off">Back into the mic</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Same mic<small>Louder each time</small></li></ol><figcaption>Sound from the speaker gets back into the microphone and goes around again. Break any link and the ringing stops.</figcaption></figure>
 
@@ -70,6 +70,8 @@ Agree on two things before doors open:
 
 - **A hand signal** that means “stop talking for a second.”
 - **A backup plan for questions.** The moderator can repeat each question into their own mic until the aisle mic is back.
+
+If the ringing comes from a speaker on stage, see [how stage monitors work](/guides/stage-monitors/).
 
 ## If It Keeps Coming Back
 

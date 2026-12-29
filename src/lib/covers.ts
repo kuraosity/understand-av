@@ -27,6 +27,20 @@ export const covers:Record<string,string>={
  'live-stream-sound':'A laptop showing the stream’s sound levels, headphones, and a small mixer on a table',
  'remote-speakers':'A laptop raised on a stack of books, with a desk lamp, wireless earbuds, and a blue network cable',
  'record-an-event':'A video camera beside a recorder with two drives plugged in, showing the lectern and the word REC',
+ 'wedding-sound':'An outdoor wedding ceremony with a flower arch, rows of white chairs, and a speaker on a stand on each side',
+ 'video-call-room':'A meeting room with a camera under the screen, a table microphone, and a laptop',
+ 'outdoor-events':'An outdoor stage with a roof, a video wall, and speakers in a park',
+ 'stages-truss-drape':'A stage being built, with decks on legs, a truss on two towers, and black drape behind it',
+ 'concert-crew':'A concert stage half built, with road cases, a motor hanging from the truss, and a drum kit on a riser',
+ 'types-of-concerts':'A small club stage beside a large festival stage with a roof, speaker arrays, and screens',
+ 'artist-riders':'An artist rider on a clipboard beside a laptop, a pen, and a stage pass',
+ 'concert-speakers':'A tall curved column of concert speakers hanging above a row of subwoofers',
+ 'stage-monitors':'A floor monitor facing a microphone stand, with a pair of in-ear monitors on a road case',
+ 'concert-lighting':'Beams of blue and gold light fanning out over a drum kit on a concert stage',
+ 'stage-effects':'Confetti falling over a stage while two jets of white fog shoot up at the front',
+ 'festival-changeovers':'A drum kit on a rolling platform being swapped with another at the side of a festival stage',
+ 'lighting-cues':'A lighting console with a large Go button in front of a stage lit in blue',
+ 'gobos-and-haze':'A spotlight throwing a leaf pattern on a wall, with its beam showing in haze',
  'how-to-use-a-microphone':'A handheld microphone tilted on a stand beside a slim lectern microphone on a bendable neck',
  'microphone-choice':'A handheld microphone, a clip-on lavalier plugged into its transmitter pack, and a headset microphone on a wooden table',
  'pa-system':'A loudspeaker on a subwoofer beside a conference stage',
@@ -58,6 +72,7 @@ export const covers:Record<string,string>={
  'what-is-av':'A conference stage with labels for sound, video, and light'
 }
 export const topicCovers:Record<string,string>={
+ concerts:'Speaker arrays and beams of light above a concert stage',
  'event-planning':'A ballroom set with round tables in front of a conference stage',
  audio:'Two loudspeakers side by side',
  video:'A close view of an LED video wall',

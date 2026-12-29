@@ -11,7 +11,7 @@ author: Understand AV
 date: "2026-12-28"
 draft: false
 featured: false
-related: [no-signal, av-cables, confidence-monitor]
+related: [no-signal, av-cables, video-call-room]
 credit: Understand AV
 ads: false
 ---

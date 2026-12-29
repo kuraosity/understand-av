@@ -14,6 +14,12 @@ const {chromium,devices}=require('playwright'),assert=require('assert/strict');(
   await pick(0);await until(p,blue,'paused, a new color still shows')
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('ok  ',n);await p.context().close()
  }
+ // House lights changes the picture and nothing else: the opening keeps its size, its dark room, and its place.
+ for(const o of [{viewport:{width:1280,height:720}},phone]){const p=await open(o);await p.waitForSelector('.show.moving',{state:'attached'});const box=()=>p.evaluate(()=>['.show','.show h1','.stage','.cue'].map(s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return [s,Math.round(r.x),Math.round(r.y+scrollY),Math.round(r.width),Math.round(r.height),s==='.show'?getComputedStyle(e).backgroundColor:'']}))
+  const before=await box();await p.locator('[data-room]').first().click();await p.waitForFunction(()=>getComputedStyle(document.querySelector('.house')||document.body).opacity==='1'&&document.querySelector('.house'));assert.deepEqual(await box(),before);await p.locator('[data-room]').nth(1).click();assert.deepEqual(await box(),before);await p.context().close()}
+ console.log('ok   house lights')
+ // Nothing fades in, and a color picked before the lights can move still works.
+ {const c=await b.newContext({viewport:{width:1280,height:720}});await c.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());const p=await c.newPage();await p.goto(U,{waitUntil:'domcontentloaded'});assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.show-frame,.stage,.stage picture,.tint,.show h1 em')].map(e=>[getComputedStyle(e).opacity,e.getAnimations().length].join())),Array(5).fill('1,0'));await p.waitForSelector('.cue:not([hidden])');await p.locator('.tint button').nth(4).click();await until(p,green,'an early pick');await c.close();console.log('ok   lit from the start')}
  const p=await open({reducedMotion:'reduce'});await p.waitForTimeout(2500);const v=await look(p);assert.equal(v.at,'');assert.equal(v.clip,'text');console.log('ok   less motion')
  await b.close();console.log('word passed')
 })().catch(e=>{console.error(e);process.exit(1)})

@@ -31,6 +31,12 @@ production:{lead:'Everyone Works from the Same Page',intro:[
  ['Working from an old version','Put a date and a version number on every page, and collect the old ones. <a href="/guides/run-of-show/">Build a run of show</a>.'],
  ['Skipping the changeovers in rehearsal','Speeches rarely go wrong. The two minutes between them do. Practice those. <a href="/guides/stage-plot/">Draw what moves on a stage plot</a>.'],
  ['Talking on the headset during a standby','Someone may be waiting to hear “go.” <a href="/guides/show-calling/">Learn the headset calls</a>.']]},
+concerts:{lead:'Know the Show, Then the Gear',intro:[
+ 'Concerts use the same parts as any event: microphones, speakers, lights, screens, and people who know when to press go. What changes is the size, the speed, and how closely it all follows the music.',
+ 'Start with who does what and how the day runs. Then see what each kind of show needs, from a club with two speakers to a festival with six bands on one stage. The parts that hang, burn, or carry a lot of power always belong to trained people.'],slips:[
+ ['Opening the rider on show day','Read it weeks ahead, and answer every line in writing. <a href="/guides/artist-riders/">See what’s inside one</a>.'],
+ ['Turning up the monitors every time someone asks','A loud stage leads to a squeal. Turn something else down first. <a href="/guides/stage-monitors/">Build a better mix</a>.'],
+ ['Using every light in the first song','Save the biggest look for the biggest moment. <a href="/guides/concert-lighting/">Light the shape of the song</a>.']]},
 'event-planning':{lead:'Start with the Agenda, Not the Equipment',intro:[
  'You don’t need to know equipment to plan it well. You need a clear picture of the day: which rooms run at once, who speaks, what they show, and who joins from somewhere else. Each answer points to something the room needs.',
  'Write that down first, then walk the venue with it in your hand. The room decides a lot, from how tall a screen can be to where the power is. After that, a written request lets every provider answer the same question.'],slips:[

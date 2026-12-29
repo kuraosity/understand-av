@@ -1,6 +1,6 @@
 // The Badge Case, and every small badge around the site: My Profile, topic pages, and guide lists. Any element with data-badge or data-medal shows where the reader stands.
 import {career,closest,finished,lists,medal,settle,standing,wonOn} from './progress.js'
-import {LEVELS,medalPieces,paintMedal} from './levels.js'
+import {LEVELS,dress,medalPieces,paintMedal} from './levels.js'
 import {emblem} from './rank-art.js'
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
 const day=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
@@ -14,10 +14,10 @@ function tell(spot,id,name,{level,hint}){
 export function paint(all){
  for(const p of all.paths)for(const spot of $$('[data-badge="'+p.slug+'"]')){
   const x=standing(p),art=$('svg',spot)
-  $$('.rim',spot).forEach((q,i)=>q.classList.toggle('on',!!x.steps[i]));$('.face',spot).classList.toggle('on',x.final||x.earned)
-  art.dataset.level=x.level;art.classList.toggle('lit',x.level>0);tell(spot,'path/'+p.slug,p.badge,x)
+  $$('.rim',spot).forEach((q,i)=>q.classList.toggle('on',!!(x.steps[i]||x.earned)));$('.face',spot).classList.toggle('on',x.final||x.earned)
+  dress(art,x.level);tell(spot,'path/'+p.slug,p.badge,x)
  }
- for(const t of all.topics)for(const spot of $$('[data-medal="'+t.key+'"]')){const x=medal(t);paintMedal($('.medal',spot),medalPieces(x.n,x.score),x.level);tell(spot,'medal/'+t.key,t.label+' medal',x)}
+ for(const t of all.topics)for(const spot of $$('[data-medal="'+t.key+'"]')){const x=medal(t);paintMedal($('.medal',spot),medalPieces(x.n,x.score),x.level);tell(spot,'medal/'+t.key,t.label+' badge',x)}
  // The badge that's nearest, and one tap to work on it
  const near=$('[data-near]'),b=near&&closest(all)
  if(near)near.hidden=!b
@@ -32,7 +32,11 @@ export function paint(all){
   const r=career(),spot=$('.case-rank')
   $('span',spot).innerHTML=emblem(r.at);$('b',spot).textContent=r.name;$('em',spot).textContent=r.next?r.left+' more to '+r.next:'You’ve reached the top rank.'
   $('.crew-bar i',spot).style.width=(r.next?100*r.into/r.need:100)+'%'
-  $$('li',ladder).forEach((x,i)=>{x.classList.toggle('on',i<=r.at);x.toggleAttribute('data-now',i===r.at)})
+  // The ranks someone has, and the next one
+  $$('li',ladder).forEach((x,i)=>{
+   x.classList.toggle('on',i<=r.at);x.hidden=i>r.at+1;x.toggleAttribute('data-now',i===r.at)
+   $('small',x).textContent=i<r.at?'Reached':i===r.at?'You’re here':r.left+' more to go'
+  })
  }
  // Guides in a list get a check once they're finished
  const done=finished()

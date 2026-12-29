@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-28"
 draft: false
 featured: false
-related: [how-to-use-a-microphone, feedback, pa-system]
+related: [how-to-use-a-microphone, feedback, wedding-sound]
 credit: Understand AV
 ads: false
 flow: Hand / Lapel / Head

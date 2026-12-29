@@ -5,6 +5,7 @@
 [data-tone=video]{--solid:var(--video);--tint:var(--video-tint);--word:var(--video-word);--on:var(--ink)}
 [data-tone=lighting]{--solid:var(--lighting);--tint:var(--lighting-tint);--word:var(--lighting-word);--on:var(--ink)}
 [data-tone=production]{--solid:var(--production);--tint:var(--production-tint);--word:var(--production-word);--on:var(--ink)}
+[data-tone=concerts]{--solid:var(--concerts);--tint:var(--concerts-tint);--word:var(--concerts-word);--on:var(--ink)}
 [data-tone=event-planning]{--solid:var(--planning);--tint:var(--planning-tint);--word:var(--planning-word);--on:var(--white)}
 
 /* A dot beside each topic name */

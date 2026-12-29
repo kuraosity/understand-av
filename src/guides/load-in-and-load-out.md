@@ -12,7 +12,7 @@ date: "2026-12-27"
 updated: "2026-12-28"
 draft: false
 featured: false
-related: [first-day-on-a-crew, run-of-show, venue-walkthrough]
+related: [first-day-on-a-crew, stages-truss-drape, venue-walkthrough]
 credit: Understand AV
 ads: false
 ---
@@ -46,6 +46,8 @@ This is a common pattern for a one-day event. A large show may spread the build 
 **Then the cables.** Run them once the big pieces have stopped moving. Otherwise a case will roll over them. Tape them down or cover them wherever people walk.
 
 **Chairs come last.** If they’re in early, the crew will move them twice.
+
+A festival squeezes this same order into a few minutes, many times a day. See [how changeovers work](/guides/festival-changeovers/).
 
 ## What Happens at the Dock
 

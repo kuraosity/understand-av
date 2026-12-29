@@ -12,11 +12,11 @@ date: "2026-12-21"
 updated: "2026-12-25"
 draft: false
 featured: false
-related: [audio-mixers, led-vs-projection, stage-lighting]
+related: [audio-mixers, wedding-sound, feedback]
 credit: Understand AV
 ads: false
 ---
-PA is short for public address. A PA system makes a voice or a song loud enough for everyone in the room. Two speakers on stands and a huge concert rig do the same four jobs in the same order: pick up the sound, mix it, make it stronger, and send it out.
+PA is short for public address. A PA system makes a voice or a song loud enough for everyone in the room. Two speakers on stands and a huge [concert rig](/guides/concert-speakers/) do the same four jobs in the same order: pick up the sound, mix it, make it stronger, and send it out.
 
 ## What Each Part Does
 
@@ -47,7 +47,7 @@ A **line array** is a tall column of matching speakers hung as one unit. Togethe
 | Good for | Meeting rooms, small ballrooms, low ceilings | Large halls, arenas, outdoor shows |
 | Watch for | Seats far from the speaker or off to the side | It needs height, planning, and trained riggers |
 
-Bigger isn’t always better. Under a low ceiling, there’s no room to hang a line array high enough to aim it, so a few regular speakers in the right places often do the job better.
+Bigger isn’t always better. Under a low ceiling, there’s no room to hang a [line array](/guides/av-glossary/#term-line-array) high enough to aim it, so a few regular speakers in the right places often do the job better.
 
 ## What Front of House Means
 
@@ -67,8 +67,8 @@ Every speaker has a **coverage angle**, such as 60 or 90 degrees. Inside that an
 A 60-degree speaker covers a width of about 23 feet at 20 feet away, and about 46 feet at 40 feet away. The first rows get the narrowest slice.
 
 - **Wide room:** start with one main on each side.
-- **First rows between the mains:** add front fills.
-- **Long room:** add delay speakers partway back.
+- **First rows between the mains:** add [front fills](/guides/av-glossary/#term-front-fill).
+- **Long room:** add [delay speakers](/guides/av-glossary/#term-delay-speaker) partway back.
 - **Balcony or side section:** give it a speaker of its own.
 
 Raise the speakers above people’s heads and aim them at the seats, not the walls. Then try it yourself in the [3D room](#workshop).

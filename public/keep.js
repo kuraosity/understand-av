@@ -43,13 +43,13 @@ if(document.querySelector('[data-next-guide]')){if(finished().size)import('./nex
 // Save for later, and whether this guide is finished
 const save=document.querySelector('[data-keep=s]')
 if(save){
- const slug=location.pathname.split('/')[2],look=document.querySelector('.keep a'),say=document.querySelector('.keep [role=status]'),chip=document.querySelector('.keep .done'),end=document.querySelector('.finish'),art=end.querySelector('.medal'),topic={key:end.dataset.key,guides:end.dataset.slugs.split(' ')},ask=end.querySelector('b').textContent,how=end.querySelector('p span').textContent
+ const slug=location.pathname.split('/')[2],look=document.querySelector('.keep a[href^="/profile"]'),say=document.querySelector('.keep [role=status]'),chip=document.querySelector('.keep .done'),end=document.querySelector('.finish'),art=end.querySelector('.medal'),topic={key:end.dataset.key,guides:end.dataset.slugs.split(' ')},ask=end.querySelector('b').textContent,how=end.querySelector('p span').textContent
  const paint=()=>{
   const s=keep.is(slug),d=finished().has(slug),m=medal(topic)
   save.setAttribute('aria-pressed',String(s));save.querySelector('span').textContent=s?'Saved':'Save for later';look.hidden=!s;chip.hidden=!d
   paintMedal(art,medalPieces(m.n,m.score),m.level)
   end.querySelector('b').textContent=d?'You finished this guide':ask
-  end.querySelector('p span').textContent=d?(m.level?LEVELS[m.level]+' ':'')+end.dataset.topic+' medal: '+(m.hint||'that’s the top level')+'.':how
+  end.querySelector('p span').textContent=d?(m.level?LEVELS[m.level]+' ':'')+end.dataset.topic+' badge: '+(m.hint||'that’s the top level')+'.':how
   end.querySelector('[data-play]').hidden=d;end.querySelector('[data-case]').hidden=!d;document.querySelector('#guide-save').hidden=!d
  }
  save.addEventListener('click',()=>{say.textContent=keep.set(slug,!keep.is(slug))?'':'Your browser couldn’t save this.';paint()})

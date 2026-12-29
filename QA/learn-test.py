@@ -5,12 +5,18 @@ src=open(os.path.join(os.path.dirname(__file__),'play-test.py')).read()
 exec(compile(src.split("\ndef main")[0] if "\ndef main" in src else src.split("\nwith sync_playwright")[0],'play-test.py','exec'))
 U='http://127.0.0.1:8640';SHOTS=os.environ.get('SHOTS')
 final=open(os.path.join(os.path.dirname(__file__),'../public/play-final.js')).read();final,hard=final.split('const TOUGH=')
-FIRST={};GOLD={}
-for name in ('run-sound','join-a-crew','light-a-stage','run-the-screens','plan-an-event','stream-an-event'):
+FIRST={};GOLD={};ENCORE={}
+for name in ('run-sound','join-a-crew','light-a-stage','run-the-screens','plan-an-event','stream-an-event','run-a-concert'):
     part=final[final.index("'"+name+"':{"):];part=part[:part.index(']]}')+3]
     FIRST[name]=[(re.search(r"\[\['[a-z-]+','([^']+)'",x)[1],re.search(r",\['([^']+)','([^']+)','([^']+)'\],'[^']*'\]",x).groups()) for x in part.split('\n  [')[1:]]
     part=hard[hard.index("'"+name+"':{"):];part=part[:part.index(']]}')+3]
     GOLD[name]=[(re.findall(r"\['[a-z-]+','([^']+)'\]",x)[:2],re.search(r",\['([^']+)','([^']+)','([^']+)'\],'[^']*'\]",x).groups()) for x in part.split('\n  [')[1:]];assert len(GOLD[name])==3 and all(len(x[0])==2 for x in GOLD[name])
+# Every moment by its name, with the first two jobs in order and the fix. The encore mixes them.
+def moments(text): return {m[1]:(re.findall(r"\['[a-z-]+','([^']+)'\]",m[0])[:2],re.search(r",\['([^']+)','([^']+)','([^']+)'\],'[^']*'\]",m[0])[1]) for m in re.finditer(r"\n  \['([^']+)',\[\[.*",text)}
+for name in FIRST:
+    ENCORE[name]={}
+    for text in (final,hard): part=text[text.index("'"+name+"':{"):];ENCORE[name]|=moments(part[:part.index(']]}')+3])
+    assert len(ENCORE[name])==6,name
 # event-power has its own small game here. Every other step plays the same game as its guide.
 OWN=('event-power',)
 def run(b,path,phone):
@@ -66,14 +72,35 @@ def run(b,path,phone):
         for x in (*jobs,fixes[0]): f.get_by_role('button',name=x,exact=True).click()
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert 'in Gold' in f.locator('.won').inner_text() and small.inner_text()=='Gold earned' and p.locator('.levels .on').count()==3
+    # Platinum takes the tough show with no wrong turns. The last level shows up then, and opens a week later.
+    assert p.locator('.levels li:visible b').all_inner_texts()==['Bronze','Silver','Gold','Platinum'] and 'ridium' not in p.locator('main').inner_text()
+    f.get_by_role('button',name='Go for Platinum').click()
+    for jobs,fixes in GOLD[path]:
+        for x in (*jobs,fixes[0]): f.get_by_role('button',name=x,exact=True).click()
+    assert 'in Platinum' in f.locator('.won').inner_text() and small.inner_text()=='Platinum earned' and p.locator('.learn-badge .extra').count()==2
+    key="path/"+path;p.wait_for_function("k=>(JSON.parse(localStorage.getItem('uav.badges.v1'))[k]||[])[0]===4",arg=key);p.reload();bar=p.locator('.learn-now span')
+    assert 'Iridium opens' in bar.inner_text() and p.locator('.learn-go').inner_text()=='Play it again',bar.inner_text()
+    if SHOTS: p.screenshot(path=SHOTS+'/platinum-'+tag+'.png')
+    p.evaluate("k=>{const v=JSON.parse(localStorage.getItem('uav.badges.v1'));v[k][1]-=8*864e5;localStorage.setItem('uav.badges.v1',JSON.stringify(v))}",key);p.reload()
+    assert 'Iridium is open' in bar.inner_text() and p.locator('.learn-go').inner_text()=='Play the encore'
+    p.locator('.learn-go').click();f.locator('.needs button').first.wait_for();assert 'encore' in f.locator('.head').inner_text()
+    for lap in (0,1):
+        for n in range(4):
+            jobs,fix=ENCORE[path][f.locator('.top h4').inner_text()]
+            if not lap and n==2: f.get_by_role('button',name=jobs[1],exact=True).click()
+            for x in (*jobs,fix): f.get_by_role('button',name=x,exact=True).click()
+        if not lap: assert 'no wrong turns' in f.locator('.won').inner_text() and small.inner_text()=='Platinum earned';f.get_by_role('button',name='Try again').click()
+    assert 'in Iridium' in f.locator('.won').inner_text() and small.inner_text()=='Iridium earned' and p.locator('.levels .on').count()==5
+    pop=p.locator('.badge-pop.metal');pop.locator('b',has_text='Iridium').wait_for();assert pop.locator('.extra').count()==2
+    if SHOTS: p.wait_for_timeout(300);p.screenshot(path=SHOTS+'/iridium-'+tag+'.png')
     if SHOTS: p.evaluate('scrollTo(0,0)');p.wait_for_timeout(300);p.screenshot(path=SHOTS+'/done-'+tag+'.png')
-    assert len(json.loads(p.evaluate("localStorage.getItem('uav.learn.v1')")))==9,'seven steps and two levels'
+    assert len(json.loads(p.evaluate("localStorage.getItem('uav.learn.v1')")))==10,'seven steps and three levels'
     assert len(json.loads(p.evaluate("localStorage.getItem('uav.crew.v1')")))==len([x for x in info['steps'] if x not in OWN]),'a game made for a path and the final are not on the crew pass'
     # Coming back keeps the place, and the badge shows everywhere the path does.
     for u in ('/learn/'+path+'/','/learn/','/profile/','/'):
         p.goto(U+u)
-        if u=='/profile/': assert p.locator('[data-badge="%s"].won'%path).get_attribute('data-level')=='3',u
-        elif u!='/learn/'+path+'/': assert 'Gold earned' in p.locator('[data-path-card="%s"]'%path).inner_text(),u
+        if u=='/profile/': assert p.locator('[data-badge="%s"].won'%path).get_attribute('data-level')=='5',u
+        elif u!='/learn/'+path+'/': assert 'Iridium earned' in p.locator('[data-path-card="%s"]'%path).inner_text(),u
         else: assert p.locator('.stop.done').count()==7
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),u
     if phone: p.locator('header .menu>summary').click();assert p.locator('.menu-me').is_visible()
@@ -93,7 +120,7 @@ def run(b,path,phone):
 if __name__=='__main__':
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=os.environ.get('CHROME'))
-        for path in (sys.argv[1:2] or ['run-sound','join-a-crew','light-a-stage','run-the-screens','plan-an-event','stream-an-event']):
+        for path in (sys.argv[1:2] or ['run-sound','join-a-crew','light-a-stage','run-the-screens','plan-an-event','stream-an-event','run-a-concert']):
             for phone in {'pc':[False],'phone':[True]}.get(''.join(sys.argv[2:3]),(False,True)): run(b,path,phone)
         p=b.new_page();p.goto(U+'/');assert not p.locator('header .door.mine').is_visible(),'no profile link before anything is saved'
         b.close()

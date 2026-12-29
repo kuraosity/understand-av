@@ -1,6 +1,6 @@
 // Checks the rows that open in place on guides and topic pages. Run after a build, with dist served on port 8640.
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),U=process.env.URL||'http://localhost:8640';let bad=0,n=0
-const ok=(v,t)=>{if(!v){bad++;console.log('FAIL',t)}},guides=fs.readdirSync('dist/guides').filter(x=>fs.existsSync('dist/guides/'+x+'/index.html')).map(x=>'/guides/'+x+'/'),topics=['fundamentals','audio','video','lighting','production','event-planning'].map(x=>'/'+x+'/')
+const ok=(v,t)=>{if(!v){bad++;console.log('FAIL',t)}},guides=fs.readdirSync('dist/guides').filter(x=>fs.existsSync('dist/guides/'+x+'/index.html')).map(x=>'/guides/'+x+'/'),topics=['fundamentals','audio','video','lighting','production','concerts','event-planning'].map(x=>'/'+x+'/')
 const jobs=[1440,390].flatMap(w=>[...guides,...topics].map(u=>[w,u]))
 await Promise.all([0,1,2,3].map(async()=>{let job;while(job=jobs.shift()){const [w,u]=job,T=t=>w+' '+u+' '+t,p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>ok(0,T(e.message)))
  await p.goto(U+u);const total=await p.locator('details.row').count(),guide=u.startsWith('/guides/');ok(total>0,T('has rows'))

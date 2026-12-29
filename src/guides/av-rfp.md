@@ -16,7 +16,7 @@ related: [conference-av, event-av-cost, compare-av-quotes]
 credit: Understand AV
 ads: false
 ---
-Ask two companies for “AV for 250,” and you’ll get prices for two different events. A request for proposal, or RFP, fixes that. It’s a short document that describes your event the same way to everyone.
+Ask two companies for “AV for 250,” and you’ll get prices for two different events. A [request for proposal](/guides/av-glossary/#term-request-for-proposal-rfp), or RFP, fixes that. It’s a short document that describes your event the same way to everyone.
 
 <a class="continue" download="av-rfp.docx" href="/av-rfp.docx">Download the AV request for proposal (Word)</a>
 
