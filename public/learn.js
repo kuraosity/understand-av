@@ -12,8 +12,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)')
 
 // The badge: one piece of the rim for each finished step, and the middle for the last challenge
 const fill=(box,s)=>{$$('.rim',box).forEach((x,i)=>x.classList.toggle('on',!!(s.steps[i]||s.earned)));$('.face',box).classList.toggle('on',!!(s.final||s.earned));const art=$('.face',box).parentElement;dress(art,s.level)}
-// Someone who hasn't started a path sees its badge in gold, so they know what they're playing for.
-const GOLD=p=>({steps:p.steps.map(()=>true),final:true,level:3})
+// A badge is blank until someone earns it, piece by piece, whether or not they're signed in.
 
 // ---- The cards on the Learning Paths page, the homepage, and My Profile, and the badge list on the Learning Paths page
 function cards(){
@@ -21,7 +20,7 @@ function cards(){
  for(const p of info.paths){
   const c=$('[data-path-card="'+p.slug+'"]');if(!c)continue
   const s=standing(p)
-  fill(c,s.started||s.earned?s:GOLD(p));$('i',$('.learn-meter',c)).style.width=100*(s.n+(s.final?1:0))/(p.steps.length+1)+'%';$('.learn-meter',c).hidden=!s.started
+  fill(c,s);$('i',$('.learn-meter',c)).style.width=100*(s.n+(s.final?1:0))/(p.steps.length+1)+'%';$('.learn-meter',c).hidden=!s.started
   $('small',c).textContent=s.earned?LEVELS[s.level]+' earned'+(s.level<TOP-1?'. Next: '+LEVELS[s.level+1]:''):s.started?s.n+' of '+p.steps.length+' steps done':'Earn the '+p.badge+' badge'
  }
 }
@@ -50,7 +49,7 @@ if(info&&!customElements.get('quick-ask'))customElements.define('quick-ask',Ask)
 
 // ---- One path
 // Which file each step plays. The one in OWN was made for the paths, so it doesn't count on the crew pass.
-const PLAY={'artist-riders':'rider','concert-speakers':'array','stage-monitors':'wedge','concert-lighting':'song','stage-effects':'clear','festival-changeovers':'swap','microphone-choice':'rounds','how-to-use-a-microphone':'mic',feedback:'feedback','wireless-microphones':'channel','how-to-mix-sound':'mix','first-day-on-a-crew':'coil','av-cables':'cables','load-in-and-load-out':'build','run-of-show':'rounds','show-calling':'show','pa-system':'cover','stage-plot':'marks','stage-lighting':'light',uplighting:'wash','led-vs-projection':'beam','color-temperature':'color','event-power':'circuit','dmx-lighting':'dmx','projection-screen-size':'size','hdmi-vs-sdi':'rounds','no-signal':'wake','slide-size':'fit','confidence-monitor':'notes','video-switchers':'switch','conference-av':'plan','av-rfp':'plan','compare-av-quotes':'plan','conference-av-equipment-checklist':'plan','venue-walkthrough':'walk','breakout-rooms':'crew','cameras-for-live-events':'frame','live-stream-sound':'home','remote-speakers':'guest','record-an-event':'backup','live-streaming':'upload',captions:'words'},OWN=['circuit']
+const PLAY={'rigging-plan':'points','big-show-power':'legs','wireless-frequency-plan':'plan-rf','media-servers':'blend','gain-structure':'stages','av-troubleshooting':'half','artist-riders':'rider','concert-speakers':'array','stage-monitors':'wedge','concert-lighting':'song','stage-effects':'clear','festival-changeovers':'swap','microphone-choice':'rounds','how-to-use-a-microphone':'mic',feedback:'feedback','wireless-microphones':'channel','how-to-mix-sound':'mix','first-day-on-a-crew':'coil','av-cables':'cables','load-in-and-load-out':'build','run-of-show':'rounds','show-calling':'show','pa-system':'cover','stage-plot':'marks','stage-lighting':'light',uplighting:'wash','led-vs-projection':'beam','color-temperature':'color','event-power':'circuit','dmx-lighting':'dmx','projection-screen-size':'size','hdmi-vs-sdi':'rounds','no-signal':'wake','slide-size':'fit','confidence-monitor':'notes','video-switchers':'switch','conference-av':'plan','av-rfp':'plan','compare-av-quotes':'plan','conference-av-equipment-checklist':'plan','venue-walkthrough':'walk','breakout-rooms':'crew','cameras-for-live-events':'frame','live-stream-sound':'home','remote-speakers':'guest','record-an-event':'backup','live-streaming':'upload',captions:'words'},OWN=['circuit']
 function path(p){
  const items=$$('.trail .stop'),bar=$('.learn-now'),go=$('.learn-go'),last=items.length-1
  const goTo=i=>{const el=items[i],trail=el.parentElement;trail.classList.add('jump');setTimeout(()=>trail.classList.remove('jump'),600);for(const x of items)$('details',x).open=x===el;requestAnimationFrame(()=>{el.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});$('summary',el).focus({preventScroll:true})})}

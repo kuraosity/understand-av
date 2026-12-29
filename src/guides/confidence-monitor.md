@@ -87,3 +87,5 @@ Have a simple plan, and tell the speaker before they walk on. The operator puts 
 | The picture goes black after a laptop change | The new laptop sends a different format | Check its display settings, and test the backup laptop before the show. |
 
 <p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-clicker"><b>Clicker</b></a>. It means the small remote a speaker uses to change slides.</p>
+
+If the speaker wants every word in front of them, that’s a different tool. See [how teleprompters work](/guides/teleprompters/).

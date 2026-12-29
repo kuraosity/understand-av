@@ -84,6 +84,10 @@ If a wired mic still does nothing, it may be a condenser, which needs power from
 
 When you’re ready to use one, learn [how to mix sound](/guides/how-to-mix-sound/).
 
+<a class="continue" download="av-channel-list.xlsx" href="/av-channel-list.xlsx">Download the microphone and channel list (Excel)</a>
+
+Next, learn how to set every level from the mic to the speakers with [gain structure](/guides/gain-structure/).
+
 ## Words You’ll Hear
 
 - **[Gain](/guides/av-glossary/#term-gain):** how strongly a signal comes into the mixer.

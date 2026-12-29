@@ -75,6 +75,8 @@ If you can see both before you choose, make the test fair.
 
 A screen that wins in the dark can lose once the lights come up, so step one matters most.
 
+Projectors can also cover things that aren’t screens at all, like a building or a cake. See [projection mapping](/guides/projection-mapping/).
+
 ## Words You’ll Hear
 
 - **[Lumens](/guides/av-glossary/#term-lumens):** how much light a projector puts out.

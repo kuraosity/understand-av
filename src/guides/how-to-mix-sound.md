@@ -90,6 +90,21 @@ If a microphone starts to ring, pull that fader down a touch right away, then wo
 5. **During the show:** open the next microphone just before it’s needed.
 6. **At the end:** mute first, then unplug.
 
+## Go Deeper: What a Decibel Means
+
+The numbers beside a fader are decibels, or dB. They don’t count up the way inches do.
+
+| Change | What it does |
+| --- | --- |
+| 1 dB | You might not notice |
+| 3 dB | Twice the power, a small step to your ears |
+| 6 dB | A clear change |
+| 10 dB | Sounds about twice as loud |
+
+So making a room sound twice as loud takes ten times the power. That’s a lot to ask of a speaker that’s already working hard.
+
+Small moves are usually enough. If someone is a little quiet, try 3 dB and listen before you do any more. If everything needs to come up, the problem may be earlier in the chain. [Gain structure](/guides/gain-structure/) shows you where to look.
+
 ## Words You’ll Hear
 
 - **[Gain](/guides/av-glossary/#term-gain):** how strong a signal is when it enters the mixer.

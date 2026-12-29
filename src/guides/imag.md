@@ -80,6 +80,22 @@ To check it, film the stage and the screen together on a phone while someone cla
 
 Put the big changes in your [run of show](/guides/run-of-show/), so the camera and the slides follow the same plan.
 
+## Go Deeper: Count the Frames
+
+Every box in the picture’s path takes time, and crews count it in frames. At 60 frames a second, one frame is about 17 milliseconds. A typical chain might look like this:
+
+| Step | Frames |
+| --- | --- |
+| Camera | 1 |
+| Switcher | 1 |
+| Screen processor | 2 |
+| LED wall | 1 |
+| **Total** | **5, or about 83 milliseconds** |
+
+Sound is slow, too. In 83 milliseconds, it travels about 94 feet. So for someone sitting 94 feet from the speakers, the late sound and the late picture arrive together. In the front row, the lips are behind.
+
+That’s why the front of the room notices first. Count your own boxes, take out any you don’t need, and ask what each one adds.
+
 ## Words You’ll Hear
 
 - **[PTZ camera](/guides/av-glossary/#term-ptz-camera):** a camera that pans, tilts, and zooms by remote control.

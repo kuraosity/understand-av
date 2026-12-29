@@ -187,7 +187,32 @@ export const paths:Path[]=[
     ['The next drummer is waiting backstage.','Build the kit now','Wait for the stage','Put it on wheels, and it rolls on ready.'],
     ['Three minutes left, and no time for a sound check.','Do a line check','Skip it all','Make sure every line works. Mix during the first song.']]]],
   final:{name:'Festival Night',text:'Two bands, one stage, and a field full of people.'},
-  art:'<path d="M22 24h56v8H22z" fill="#ffffff"/><path d="M38 34L24 66h20zM62 34L76 66H56z" fill="#ffd27a" opacity=".85"/><path d="M50 34L42 66h16z" fill="#7ccaff"/><path d="M25 32v14M75 32v14" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><rect x="24" y="64" width="52" height="8" rx="3" fill="#ffffff"/>'}
+  art:'<path d="M22 24h56v8H22z" fill="#ffffff"/><path d="M38 34L24 66h20zM62 34L76 66H56z" fill="#ffd27a" opacity=".85"/><path d="M50 34L42 66h16z" fill="#7ccaff"/><path d="M25 32v14M75 32v14" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><rect x="24" y="64" width="52" height="8" rx="3" fill="#ffffff"/>'},
+ {slug:'run-a-big-show',more:['projection-mapping','teleprompters','stages-in-the-round'],title:'Run a Big Show',short:'Run a Big Show',search:'How to Run a Big Show, Step by Step, for Free',cover:'media-servers',badge:'Show Ready',means:'You know what a big show needs, and which questions to ask.',tone:'production',
+  desc:'Learn how big shows work in six quick games: rigging plans, power, wireless channels, wide screens, clean sound, and fast troubleshooting. Free, no sign-up.',
+  intro:'Read the ceiling plan, balance the power, fill a giant screen, and find a fault fast.',
+  can:['Spot what’s missing on a rigging plan','Share a show’s power across three legs','Find room for five wireless mics','Track down a fault in a few quick tests'],
+  steps:[
+   ['rigging-plan','Check the Plan','What would you ask about?',[
+    ['The venue moved one point by two feet.','Ask the engineer','Hang it and see','Moving a point changes what every point carries.'],
+    ['Two people have two different plans.','Go by the newest date','Go by the neatest one','That’s why every plan needs a date.']]],
+   ['big-show-power','Balance the Legs','Share out the big loads.',[
+    ['Leg A is at 95 amps. Leg C is at 40.','Move a load to Leg C','Leave it alone','Spread out, nothing runs close to its limit.'],
+    ['The big power cable needs connecting.','Call the electrician','Do it yourself','That job always belongs to a qualified electrician.']]],
+   ['wireless-frequency-plan','Find the Clear Channels','Where does each mic fit?',[
+    ['A TV crew walks in with six wireless mics.','Get their channels first','Let them turn on','Every new mic makes extra signals.'],
+    ['Your mics are spaced perfectly evenly.','Change the spacing','Leave it, it’s tidy','Even gaps put the extra signals right on a mic.']]],
+   ['media-servers','Blend the Screens','Make the seam disappear.',[
+    ['The middle of the screen looks too bright.','Fade the overlap','Turn both projectors down','One fades out while the other fades in.'],
+    ['The designer asks what size to make the video.','Send the exact pixels','Say “really wide”','A video in the wrong size gets stretched or cropped.']]],
+   ['gain-structure','Set the Levels','Loud enough, with no hiss.',[
+    ['It’s loud enough, but there’s a lot of hiss.','Turn the gain up, then the speakers down','Turn everything up','More signal at the start means less hiss at the end.'],
+    ['The first meter keeps hitting red.','Lower the mic gain','Lower the speakers','The sound was already harsh before it got there.']]],
+   ['av-troubleshooting','Find the Bad Part','Eight parts, one fault.',[
+    ['No sound, and eight parts in the chain.','Test the middle first','Swap everything','One test rules out half of it.'],
+    ['You fixed it. What’s left?','Write down what it was','Forget about it','The next crew will thank you.']]]],
+  final:{name:'Arena Night',text:'A full house, four trucks, and one very wide screen.'},
+  art:'<path d="M20 24h60v7H20z" fill="#ffffff"/><path d="M31 31v9M69 31v9" stroke="#ffffff" stroke-width="4"/><rect x="21" y="39" width="58" height="24" rx="3" fill="#7ccaff"/><path d="M50 41.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500-5.900-3.100-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.900z" fill="#ffffff"/><rect x="26" y="67" width="48" height="7" rx="3" fill="#ffffff"/>'}
 ]
 const guide=(slug:string)=>posts.find(p=>p.slug===slug)!
 export const pathSteps=(p:Path)=>p.steps.map(([slug,name,what])=>({slug,name,what,g:guide(slug),min:minutes(guide(slug)),tool:tools[slug],ask:toolQuestions[slug]}))
@@ -206,7 +231,8 @@ const looks:Record<string,{edge:(a:number)=>number,tone:string,word:string}>={
  'run-the-screens':{edge:poly(4,Math.PI/4,.6),tone:'#3f9dff',word:'SCREENS'},
  'plan-an-event':{edge:poly(5,0,.72),tone:'#0b5ae8',word:'EVENT'},
  'stream-an-event':{edge:a=>.93+.07*Math.cos(6*a),tone:'#3f9dff',word:'STREAM'},
- 'run-a-concert':{edge:poly(8,0,.75),tone:'#0843b3',word:'CONCERT'}
+ 'run-a-concert':{edge:poly(8,0,.75),tone:'#0843b3',word:'CONCERT'},
+ 'run-a-big-show':{edge:a=>.95+.05*Math.cos(10*a),tone:'#0b5ae8',word:'BIG SHOW'}
 }
 const arc=(edge:(a:number)=>number,size:number,from:number,to:number)=>{const n=Math.round((to-from)/TAU*96);return Array.from({length:n+1},(_,i)=>{const a=from+(to-from)*i/n-Math.PI/2,r=size*edge(a+Math.PI/2);return (50+r*Math.cos(a)).toFixed(1)+' '+(47+r*Math.sin(a)).toFixed(1)}).join('L')}
 // A ribbon with folded ends. The medals on My Profile use it too.

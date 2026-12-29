@@ -78,3 +78,14 @@ Many platforms have a low-delay setting. It brings home closer to the room, but 
 If [remote guests](/guides/remote-speakers/) also need to speak, you’re planning a [hybrid event](/guides/hybrid-events/), which adds a return path for their sound.
 
 <p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-stream-key"><b>Stream key</b></a>. It means a private code that links an encoder to a streaming page. Guard it like a password.</p>
+
+## Go Deeper: How Much Space Will It Take?
+
+Internet speed is counted in megabits, and files are counted in megabytes. There are 8 bits in a byte. For a stream at 6 megabits per second:
+
+1. In one second: 6 ÷ 8 = **0.75 megabytes**
+2. In one hour: 0.75 × 3,600 = 2,700 megabytes, or **2.7 gigabytes**
+
+A six-hour conference is about 16 GB. That’s how much the venue’s internet has to carry, without a break. If you’re using a phone’s connection as a backup, check its data limit first.
+
+Your own recording should be much better quality than the stream, so it needs far more room. At 50 megabits per second, one hour is about 22 GB. Bring twice the space you think you need.

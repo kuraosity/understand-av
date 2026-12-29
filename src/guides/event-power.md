@@ -70,3 +70,18 @@ A small battery backup, called a UPS, can keep a mixer, switcher, or computer ru
 - If a cord is hot, damaged, or buzzing, stop using it and tell the venue.
 
 [Outdoor events](/guides/outdoor-events/), generators, and large lighting rigs need a power plan from a qualified professional. The tool on this page isn’t meant for those.
+
+## Go Deeper: Long Cords Lose Power
+
+Every cord wastes a little of what goes in. The longer and thinner it is, the more it wastes. Here’s a 100-foot cord on a 120-volt circuit, carrying 10 amps:
+
+| Cord | Volts lost | Share |
+| --- | --- | --- |
+| 12 gauge, thick | About 3 | 2.7% |
+| 16 gauge, thin | About 8 | 6.7% |
+
+A smaller gauge number means a thicker wire. A common goal is to lose no more than about 3 percent, so the thin cord isn’t good enough here.
+
+The lost power turns into heat. That’s why a cord left coiled up on its reel can get hot. Unroll it all the way, and use the thickness printed on the equipment’s instructions.
+
+Watch a circuit fill up in [What Fills a Circuit?](/tools/#power-load), or see how a large show does it in [big show power](/guides/big-show-power/).

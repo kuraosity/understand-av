@@ -77,6 +77,8 @@ Everyone is tired, and it’s tempting to throw things in a box. The next crew h
 
 The room has to be empty by the time in the venue’s agreement, so check that time before the show, not after it. The [venue walkthrough](/guides/venue-walkthrough/) guide shows what to ask.
 
+Back at the shop, everything gets checked before it goes out again. See [how to test AV gear](/guides/gear-testing/).
+
 ## Words You’ll Hear
 
 - **[Load-in and load-out](/guides/av-glossary/#term-load-in-and-load-out):** bringing the equipment in, and taking it away.

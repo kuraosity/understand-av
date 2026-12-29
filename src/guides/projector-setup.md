@@ -86,6 +86,19 @@ Behind the screen, the picture has to be flipped left to right. On the ceiling, 
 
 Not sure the screen is big enough? [Start with the back row](/guides/projection-screen-size/).
 
+## Go Deeper: Is It Bright Enough?
+
+Lumens only mean something once you know the size of the screen. Say you have 5,000 lumens and a screen that’s 12 feet by 6 feet 9 inches.
+
+1. Screen area: 12 × 6.75 = **81 square feet**
+2. Light on the screen: 5,000 ÷ 81 = about **62 foot-candles**
+
+Now think about the room’s own light. For slides people need to read, a common goal is a picture about 15 times brighter than the stray light on the screen. Here, 62 ÷ 15 is about 4, so no more than 4 foot-candles of room light should land there. A light meter shows you in seconds.
+
+If there’s too much, you have three fixes: turn off the lights nearest the screen, use a smaller picture, or bring a brighter projector. The first one is free.
+
+See how the distance changes the lens in [What Does the Lens Change?](/tools/#projector-lens)
+
 ## Words You’ll Hear
 
 - **[Throw ratio](/guides/av-glossary/#term-throw-ratio):** the distance to the screen divided by the width of the picture.

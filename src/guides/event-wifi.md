@@ -82,6 +82,8 @@ Pick one before the day, and practice switching to it once.
 
 Put the network name and password on the welcome slide, on a sign by the door, and in the program. Keep the password short and easy to type. That simple step saves the check-in team a hundred conversations.
 
+The crew’s own equipment needs a network, too. See [AV networks](/guides/av-networks/).
+
 ## Words You’ll Hear
 
 - **[Upload speed](/guides/av-glossary/#term-upload-speed):** how fast you can send, which is what a stream needs.

@@ -102,3 +102,23 @@ Do this before the doors open, with the doors closed and the air conditioning on
 6. **Record a minute if you’re recording the event.** Listen on headphones. The recording can miss a sound that’s fine in the room.
 
 **If a microphone is silent but the music plays,** the speakers are working. Check that microphone’s channel before you touch the master, then [trace the signal from the last place it worked](/guides/signal-flow/#tracing-a-fault-from-the-last-working-point).
+
+## Go Deeper: Why the Back Row Gets So Little
+
+Outdoors, sound drops about 6 decibels each time you double your distance from a speaker.
+
+| Distance | Level |
+| --- | --- |
+| 10 feet | 100 dB |
+| 20 feet | 94 dB |
+| 40 feet | 88 dB |
+| 80 feet | 82 dB |
+
+The front row gets 18 dB more than the back, and turning it up only makes the front worse. You need to change the distances instead:
+
+- Raise the speakers, so the front row isn’t so much closer than the back.
+- Add a second pair partway back, and delay them to match.
+
+How long a delay? Sound travels about 1,130 feet a second in a warm room, so a speaker 100 feet away needs about 88 milliseconds. Move the speaker and watch the wait change in [Why Do the Back Speakers Wait?](/tools/#speaker-delay)
+
+Indoors, the walls send some sound back, so the drop is gentler. The echo is the price you pay.

@@ -68,6 +68,19 @@ Leave a list for the next person: where each light hangs, what it is, its mode, 
 
 [ETC’s DMX notes](https://support.etcconnect.com/ETC/Getting_Started_with_ETC_and_FAQ/DMX512-Info) and [ENTTEC’s page on terminators](https://support.enttec.com/dmx/dmx-basics/dmx-termination-when-the-120-ohm-resistor-matters) go deeper.
 
+## Go Deeper: What’s on the Wire
+
+A DMX cable carries one long list, over and over: channel 1, channel 2, and so on to 512. A full list goes out about 44 times a second, which is why fades look smooth.
+
+Lights don’t answer back. Each one waits for its own numbers and ignores the rest. That explains a few everyday rules:
+
+- **Nothing tells you a light missed its cue.** You have to look at it.
+- **The last light needs a terminator.** It’s a small plug that stops the signal from bouncing back along the cable.
+- **Up to 32 lights share a line.** After that, use a splitter, which gives you fresh lines to work with.
+- **DMX cable isn’t mic cable.** The plugs can look alike, but mic cable can make long lines flicker.
+
+Need more than 512 channels? You add another list, called a universe. Large shows send dozens of them over a [network](/guides/av-networks/).
+
 ## Words You’ll Hear
 
 - **[DMX address](/guides/av-glossary/#term-dmx-address):** the first channel a light listens to.

@@ -82,6 +82,19 @@ Some small systems use 2.4 GHz, the same range as a lot of Wi-Fi. They’re simp
 3. Look at the receiver. No signal lights means a battery or a mic that’s off. Signal lights with no voice means it’s muted.
 4. Fix it at the next break, then walk the path again.
 
+## Go Deeper: Why the Antenna Is That Long
+
+Many wireless mics use an antenna that’s a quarter of a radio wave long. You can work it out:
+
+1. Divide 300 by the channel in megahertz. At 550 MHz, the wave is 0.545 meters long.
+2. Divide by 4. The antenna should be about **0.136 meters**, or 5.4 inches.
+
+So a pack’s antenna isn’t a random length. Coil it up, cut it, or tuck it against skin, and the signal gets much weaker.
+
+Receivers have the opposite problem: distance. If the antennas have to be far from the receivers, the long cable between them loses signal along the way. Use the low-loss cable the maker suggests, and keep it as short as you can.
+
+Running more than a handful of mics? The next step is a [wireless channel plan](/guides/wireless-frequency-plan/).
+
 ## Words You’ll Hear
 
 - **[Receiver](/guides/av-glossary/#term-receiver):** the box that picks up the mic’s signal and sends it to the mixer.

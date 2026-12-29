@@ -83,7 +83,7 @@ const search=JSON.parse(read('dist/search-index.json')),searchKind=k=>search.fil
 assert.equal(new Set(search.map(p=>p.href)).size,search.length,'duplicate search records')
 for(const k of ['guide','tool'])assert.equal(searchKind(k).length,published.size,'search index '+k+' count')
 for(const p of searchKind('guide'))assert(published.has(p.href)&&p.body,'invalid/draft search record')
-assert(searchKind('file').length===10&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
+assert(searchKind('file').length===13&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
 // Every result must open a page, a section on it, or a file.
 for(const p of search){
  const [path,id]=p.href.split('#'),local='dist'+path+(path.endsWith('/')?'index.html':'')
@@ -139,7 +139,7 @@ for (const file of files) {
  // At most one place is marked as the current page in each menu.
  assert((header.match(/aria-current="page"/g)||[]).length<=2,file+' marks two current pages')
 }
-const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-live-stream-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx']
+const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-live-stream-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx','av-channel-list.xlsx','av-wireless-sheet.xlsx','av-troubleshooting.pdf']
 const saved14=(page,file)=>[...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"'))
 for(const file of downloads14){
  assert(fs.statSync('dist/'+file).size>5000,file+' is empty')
@@ -245,6 +245,8 @@ for(const b of [...all.topics.map(t=>'data-medal="'+t.key),...all.paths.map(p=>'
 {const over=/\brigg|\btruss\b|\bhung\b|\bhang(s|ing)?\b|line array|chain motor/i,money=['event-av-cost','compare-av-quotes','av-rfp','in-house-av']
 let n=0;for(const dir of ['guides','learn'])for(const x of fs.readdirSync('dist/'+dir)){const file='dist/'+dir+'/'+x+'/index.html';if(!fs.existsSync(file))continue;const h=read(file),m=h.slice(h.indexOf('<main'),h.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>|<[^>]+>/g,' ')
  if(over.test(m)){n++;assert(m.includes('For education only')&&m.includes('Only qualified riggers should hang equipment overhead')&&(money.includes(x)||m.includes('not to scale')),dir+'/'+x+' talks about equipment overhead and needs the rigging note')}}
+for(const x of ['guides/event-power','guides/big-show-power','learn/light-a-stage','learn/run-a-big-show'])assert(read('dist/'+x+'/index.html').includes('Leave electrical work to a qualified electrician'),x+' needs the electrical note')
 for(const t of all.topics){const h=read('dist/'+t.key+'/index.html');assert(h.includes('class="topic-notice"'),t.key+' needs the education note')}
 console.log(n+' pages about equipment overhead carry the rigging note')}
+for(const x of ['','learn/','profile/']){const h=read('dist/'+x+'index.html');for(const c of h.split('class="path-badge"').slice(1))assert(!c.slice(0,c.indexOf('</svg>')).includes('class="lit"'),'/'+x+' shows a badge as earned before anyone earns it')}
 console.log('Every guide, path, and rank has its badge pieces')

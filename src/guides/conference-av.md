@@ -96,6 +96,8 @@ Afterward, collect the recordings before the crew leaves. Write down what you’
 
 [Shure’s conference audio guide](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf) goes deeper on microphones for meetings.
 
+Expecting guests who speak different languages? Plan for [live interpretation](/guides/live-interpretation/) early, because the booths need floor space.
+
 ## Words You’ll Hear
 
 - **[General session](/guides/av-glossary/#term-general-session):** the part where everyone meets in the main room.

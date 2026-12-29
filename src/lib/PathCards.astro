@@ -1,7 +1,7 @@
 ---
-// Cards for the learning paths: the homepage, the Learning Paths page, and My Profile. The badge shows in gold until someone starts, and then learn.js fills in how far they got.
+// Cards for the learning paths: the homepage, the Learning Paths page, and My Profile. The badge is blank until learn.js fills in the pieces someone has earned.
 import {paths,badgeArt} from './paths'
 const {big,except}=Astro.props
 const Head=big?'h2':'h3',list=paths.filter(p=>p.slug!==except)
 ---
-<div class:list={['path-cards',{big,six:list.length===6,seven:list.length===7}]}>{list.map(p=><a class="path-card" data-tone={p.tone} data-path-card={p.slug} href={'/learn/'+p.slug+'/'}><img src={'/'+p.cover+'-cover.webp'} srcset={'/'+p.cover+'-card.webp 480w, /'+p.cover+'-cover.webp 1280w'} sizes="(min-width:1000px) 420px, (min-width:600px) 300px, 60vw" width="1280" height="720" alt="" loading="lazy"/><div class="path-badge" set:html={badgeArt(p,3)}/><div class="path-words"><Head>{p.title}</Head>{big&&<p>{p.intro}</p>}<small>Earn the {p.badge} badge</small><div class="learn-meter" hidden aria-hidden="true"><i></i></div></div></a>)}</div>
+<div class:list={['path-cards',{big,six:list.length===6,seven:list.length===7,eight:list.length===8}]}>{list.map(p=><a class="path-card" data-tone={p.tone} data-path-card={p.slug} href={'/learn/'+p.slug+'/'}><img src={'/'+p.cover+'-cover.webp'} srcset={'/'+p.cover+'-card.webp 480w, /'+p.cover+'-cover.webp 1280w'} sizes="(min-width:1000px) 420px, (min-width:600px) 300px, 60vw" width="1280" height="720" alt="" loading="lazy"/><div class="path-badge" set:html={badgeArt(p)}/><div class="path-words"><Head>{p.title}</Head>{big&&<p>{p.intro}</p>}<small>Earn the {p.badge} badge</small><div class="learn-meter" hidden aria-hidden="true"><i></i></div></div></a>)}</div>

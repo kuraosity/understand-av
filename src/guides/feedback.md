@@ -78,3 +78,17 @@ If the ringing comes from a speaker on stage, see [how stage monitors work](/gui
 Save the detective work for a break. Go back to the last setup that worked, then change one thing at a time. Move the mic, or swap the mic, or lower the level. If you change all three at once, you won’t know which one fixed it.
 
 Still stuck? Draw where the sound goes. A [signal flow diagram](/guides/signal-flow/) often shows a mic going somewhere nobody meant to send it.
+
+## Go Deeper: Why Closer Works So Well
+
+Every time you halve the distance to a mic, your voice reaches it about 6 decibels louder. The speakers don’t get any louder at all.
+
+| Distance from the mic | Your voice at the mic |
+| --- | --- |
+| 8 inches | Where we start |
+| 4 inches | 6 dB louder |
+| 2 inches | 12 dB louder |
+
+That’s 12 dB you can take off the gain, and all of it is extra room before the squeal.
+
+Open mics work the other way. Each time you double the number of open mics, you lose about 3 dB of that room. Eight open mics cost you 9 dB compared with one. That’s why you close the ones nobody is using.

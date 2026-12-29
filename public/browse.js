@@ -3,19 +3,20 @@
 const calm=matchMedia('(prefers-reduced-motion:reduce)')
 for(const box of document.querySelectorAll('.browse')){
  const $=s=>box.querySelector(s),grid=$('.browse-grid'),cards=[...grid.children],size=+box.dataset.size,noun=box.dataset.noun
- const pages=$('.browse-pages'),say=$('[role=status]'),opener=$('.browse-open'),body=$('.browse-body'),steps=[...box.querySelectorAll('[data-step]')],keys=[...box.querySelectorAll('.filter button')]
- let topic='',page=0,open=!opener
- const list=()=>cards.filter(c=>!topic||c.dataset.topic===topic),last=()=>Math.ceil(list().length/size)-1
- const save=y=>history.replaceState({...history.state,browse:{...history.state?.browse,[noun]:{topic,page,open,y}}},'')
+ const pages=$('.browse-pages'),say=$('[role=status]'),opener=$('.browse-open'),body=$('.browse-body'),steps=[...box.querySelectorAll('[data-step]')],keys=[...box.querySelectorAll('.filter button[data-topic]')],levels=[...box.querySelectorAll('.filter button[data-level]')]
+ let topic='',level='',page=0,open=!opener
+ const list=()=>cards.filter(c=>(!topic||c.dataset.topic===topic)&&(!level||c.dataset.level===level)),last=()=>Math.ceil(list().length/size)-1
+ const save=y=>history.replaceState({...history.state,browse:{...history.state?.browse,[noun]:{topic,level,page,open,y}}},'')
  const draw=()=>{
   const all=list(),from=page*size
   cards.forEach(c=>c.hidden=true);all.slice(from,from+size).forEach(c=>c.hidden=false)
   // Fetch the next pictures early, so they're ready before the click.
   if(open)all.slice(from+size,from+size*2).forEach(c=>c.querySelector('img').loading='eager')
-  say.textContent=(from+1)+'–'+Math.min(from+size,all.length)+' of '+all.length
+  say.textContent=!all.length?'None yet':(from+1)+'–'+Math.min(from+size,all.length)+' of '+all.length
   keys.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)))
-  steps.forEach(b=>{b.setAttribute('aria-disabled',String(b.dataset.step<0?!page:page>=last()));b.parentNode.classList.toggle('one',!last())})
-  if(pages){pages.hidden=!last();pages.replaceChildren(...Array.from({length:last()+1},(_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Page '+(i+1)+' of '+(last()+1));if(i===page)b.setAttribute('aria-current','page');b.onclick=()=>{go(i);rise();pages.children[i]?.focus({preventScroll:true})};return b}))}
+  levels.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===level)))
+  steps.forEach(b=>{b.setAttribute('aria-disabled',String(b.dataset.step<0?!page:page>=last()));b.parentNode.classList.toggle('one',last()<1)})
+  if(pages){pages.hidden=last()<1;pages.replaceChildren(...Array.from({length:last()+1},(_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Page '+(i+1)+' of '+(last()+1));if(i===page)b.setAttribute('aria-current','page');b.onclick=()=>{go(i);rise();pages.children[i]?.focus({preventScroll:true})};return b}))}
  }
  let turn=0
  const swap=async(way,change)=>{
@@ -27,7 +28,7 @@ for(const box of document.querySelectorAll('.browse')){
   change()
   await out.finished.catch(()=>{})
   if(now!==turn){out.cancel();return}
-  grid.style.minHeight=last()?tall+'px':'';draw();out.cancel()
+  grid.style.minHeight=last()>0?tall+'px':'';draw();out.cancel()
   const shown=cards.filter(c=>!c.hidden)
   shown.forEach((c,i)=>c.animate([{opacity:0,transform:'translateX('+way*46+'px)'},{opacity:1,transform:'none'}],{duration:300,delay:i%3*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))
  }
@@ -37,6 +38,7 @@ for(const box of document.querySelectorAll('.browse')){
  const show=()=>{open=true;box.classList.add('open');draw()}
  steps.forEach(b=>b.onclick=()=>go(page+ +b.dataset.step))
  keys.forEach(b=>b.onclick=()=>{if(b.dataset.topic===topic)return;const way=keys.indexOf(b)>keys.findIndex(k=>k.dataset.topic===topic)?1:-1;grid.style.minHeight='';swap(way,()=>{topic=b.dataset.topic;page=0;save()})})
+ levels.forEach(b=>b.onclick=()=>{if(b.dataset.level===level)return;const way=levels.indexOf(b)>levels.findIndex(k=>k.dataset.level===level)?1:-1;grid.style.minHeight='';swap(way,()=>{level=b.dataset.level;page=0;save()})})
  if(opener)opener.onclick=e=>{e.preventDefault();show();save();body.querySelector('h2').focus({preventScroll:true});scrollTo({top:scrollY+body.getBoundingClientRect().top-96,behavior:calm.matches?'instant':'smooth'})}
  // Swipe on a phone.
  let sx=0,sy=0
@@ -45,7 +47,7 @@ for(const box of document.querySelectorAll('.browse')){
  // Coming back from a guide opens the same page of cards at the same spot.
  grid.addEventListener('click',e=>{if(e.target.closest('a'))save(scrollY)})
  const was=history.state?.browse?.[noun]
- if(was){topic=keys.some(b=>b.dataset.topic===was.topic)?was.topic:'';page=Math.max(0,Math.min(last(),was.page|0))}
+ if(was){topic=keys.some(b=>b.dataset.topic===was.topic)?was.topic:'';level=levels.some(b=>b.dataset.level===was.level)?was.level:'';page=Math.max(0,Math.min(last(),was.page|0))}
  if(opener&&(was?.open||location.hash==='#all'))show();else draw()
  box.classList.add('ready')
  if(was?.y)requestAnimationFrame(()=>scrollTo({top:was.y,behavior:'instant'}))

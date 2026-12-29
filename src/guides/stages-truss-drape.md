@@ -73,6 +73,8 @@ If anything feels loose, it is. Tell the crew chief before anyone else goes up.
 
 You don’t have to know the part numbers. Say what will happen: “Eight people on stage, a band of four, one wheelchair user, and a screen people can read from the back.” Send a [stage plot](/guides/stage-plot/) with sizes on it. The supplier will turn that into decks and truss.
 
+Want to know what the rigger is looking at? Learn [how to read a rigging plan](/guides/rigging-plan/).
+
 ## Words You’ll Hear
 
 - **[Stage deck](/guides/av-glossary/#term-stage-deck):** one flat section of a stage.

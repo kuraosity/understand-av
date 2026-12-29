@@ -369,6 +369,75 @@ def solve(p,slug):
         for i,go in enumerate((1,0,0,1,0,1)):
             b('Hold' if go else 'Go').click();assert g.locator('.next').is_hidden();b('Go' if go else 'Hold').click()
             if i<5: b('Next effect').click()
+    elif slug=='projection-mapping':
+        T=[[[300,140],[720,140],[720,400],[300,400]],[[330,90],[680,170],[680,410],[330,490]],[[260,220],[500,70],[740,220],[500,470]]]
+        g.locator('.grip').first.press('ArrowRight')
+        for r,q in enumerate(T):
+            for i,(x,y) in enumerate(q):
+                g.locator('svg').scroll_into_view_if_needed();box=g.locator('svg').bounding_box();h=g.locator('.grip .ring').nth(i).bounding_box();sx=box['width']/1000
+                if box['y']<0 or box['y']+box['height']>850: p.mouse.wheel(0,box['y']-100);p.wait_for_timeout(150);box=g.locator('svg').bounding_box();h=g.locator('.grip .ring').nth(i).bounding_box()
+                p.mouse.move(h['x']+h['width']/2,h['y']+h['height']/2);p.mouse.down()
+                if r==0 and i==0: p.mouse.move(box['x']+500*sx,box['y']+300*sx);p.mouse.up();assert 'Not quite' in g.locator('.say').inner_text();h=g.locator('.grip .ring').nth(i).bounding_box();p.mouse.move(h['x']+h['width']/2,h['y']+h['height']/2);p.mouse.down()
+                p.mouse.move(box['x']+x*sx,box['y']+y*sx,steps=3);p.mouse.up()
+            assert 'It fits' in g.locator('.say').inner_text()
+            if r<2: b('Next shape').click()
+    elif slug=='media-servers':
+        b('Check it').click();assert 'too thin' in g.locator('.say').inner_text();slide(g,40);b('Check it').click();assert 'more than' in g.locator('.say').inner_text();slide(g,15);b('Check it').click();b('Next').click()
+        slide(g,50);b('Check it').click();assert 'bright band' in g.locator('.say').inner_text();slide(g,100);b('Check it').click();b('Next').click();b('Three').click();assert 'Not quite' in g.locator('.say').inner_text();b('Two').click()
+    elif slug=='teleprompters':
+        for i,n in enumerate(('Scroll','Hold','Slow down','Hold','Jump ahead','Scroll')):
+            b('Jump ahead' if n!='Jump ahead' else 'Hold').click();assert 'Look at' in g.locator('.say').inner_text();b(n).click();assert 'That’s it' in g.locator('.say').inner_text()
+            if i<5: b('Next moment').click()
+    elif slug=='live-interpretation':
+        def set_(*k):
+            for who,src in k: g.get_by_role('group',name=who).get_by_role('button',name=src,exact=True).click()
+            b('Check the sound').click()
+        set_(('Spanish booth','English booth'),('French booth','The stage'));assert 'Nobody' in g.locator('.say').inner_text();set_(('Spanish booth','The stage'));b('Next speaker').click()
+        set_(('English booth','The stage'),('Spanish booth','The stage'),('French booth','English booth'));assert 'lost' in g.locator('.say').inner_text();set_(('Spanish booth','English booth'));b('Next speaker').click()
+        set_(('English booth','The stage'),('French booth','English booth'),('The speaker’s earpiece','English booth'))
+    elif slug=='stages-in-the-round':
+        b('The floor mark').click();assert 'can stay' in g.locator('.say').inner_text()
+        for n in ('The big screen','The backdrop','The tall lectern','The speakers','The high-back chairs'): b(n).click()
+    elif slug=='big-show-power':
+        L=lambda x:g.get_by_role('button',name='Leg '+x,exact=True).click()
+        for x in 'AAA': L(x)
+        assert 'past 80' in g.locator('.say').inner_text();g.get_by_role('button',name='Take back Sound system').click()
+        for x in 'BBBB': L(x)
+        assert b('Turn on the power').is_enabled();b('Turn on the power').click();q=g.locator('.say').inner_text();assert 'trip' in q or 'lopsided' in q,q
+        while g.get_by_role('button',name=re.compile('^Take back')).count(): g.get_by_role('button',name=re.compile('^Take back')).first.click()
+        for x in 'ABCCBA': L(x)
+        b('Turn on the power').click()
+    elif slug=='wireless-frequency-plan':
+        go=lambda v:(slide(g,v),b('Use this channel').click())
+        go(5330);assert 'TV station' in g.locator('.say').inner_text();go(5246);assert 'Too close' in g.locator('.say').inner_text();go(5273);assert 'extra signal' in g.locator('.say').inner_text()
+        for v in range(5270,5420):
+            if not b('Use this channel').is_visible(): break
+            go(v)
+        assert 'Five mics' in g.locator('.say').inner_text()
+    elif slug=='rigging-plan':
+        b('Point P1').click();assert 'fine' in g.locator('.say').inner_text()
+        for n in ('Point P2','Point P3','Point P5','The date'): b(n).click()
+    elif slug=='av-networks':
+        for i,(no,yes) in enumerate((('Mixer','Spare stage box'),('Mixer','Lighting desk'),('Blue cable','Yellow cable'),('Camera','Guest’s laptop'))):
+            b(no).click();assert 'looks fine' in g.locator('.say').inner_text();b(yes).click();assert 'Fixed' in g.locator('.say').inner_text()
+            if i<3: b('Next problem').click()
+    elif slug=='av-troubleshooting':
+        t=lambda i:g.locator('.line button').nth(i).click()
+        for i in (0,1,2,3): t(i)
+        assert 'Out of tests' in g.locator('.say').inner_text()
+        for r,f in enumerate((5,1,6)):
+            lo,hi=0,7
+            while lo<hi: m=(lo+hi)//2;t(m);lo,hi=(m+1,hi) if m<f else (lo,m)
+            assert 'Found it' in g.locator('.say').inner_text()
+            if r<2: b('Next system').click()
+    elif slug=='gain-structure':
+        for r,(gain,sp) in enumerate(((54,0),(30,0),(48,6))):
+            b('Listen').click();slide(g,gain,0);slide(g,-20,1);b('Listen').click();assert 'nearly closed' in g.locator('.say').inner_text();slide(g,0,1);slide(g,20,2);b('Listen').click();assert 'Too loud' in g.locator('.say').inner_text();slide(g,sp,2);b('Listen').click();assert 'Clean and clear' in g.locator('.say').inner_text()
+            if r<2: b('Next voice').click()
+    elif slug=='gear-testing':
+        for i,n in enumerate(('Tag it out','Pack it','Clean it','Tag it out','Clean it','Pack it','Tag it out','Pack it')):
+            b('Clean it' if n!='Clean it' else 'Pack it').click();b(n).click()
+            if i<7: b('Next item').click()
     elif slug=='festival-changeovers':
         q=lambda:g.locator('.say').inner_text();b('Start the changeover').click();assert 'Too much' in q()
         g.get_by_role('button',name='Line check').click();assert 'wait' in q()

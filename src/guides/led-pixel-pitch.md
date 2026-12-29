@@ -63,6 +63,19 @@ Send a test picture with a number in each corner and a circle in the middle. If 
 
 More dots won’t rescue small text. If the back row can’t read it, make the words bigger. [Planar’s explainer](https://www.planar.com/blog/2025/what-is-pixel-pitch-and-why-does-it-matter/) has more detail.
 
+## Go Deeper: Count the Pixels in a Wall
+
+Many LED panels are 500 millimeters wide. With a 3.9 mm pitch, each one is 128 pixels across. Say your wall is 10 panels wide and 6 panels high:
+
+1. Width: 10 × 128 = **1,280 pixels**
+2. Height: 6 × 128 = **768 pixels**
+
+The wall is over 16 feet wide, but it has fewer pixels than a laptop. A full HD slide is 1,920 pixels wide, so a third of its detail has nowhere to go. Small text suffers first.
+
+You have two good choices. Make the artwork exactly 1,280 by 768, or choose a finer pitch. With a 2.6 mm pitch, the same wall is 1,920 pixels wide.
+
+Always send your designers the wall’s size in pixels, not only in feet. A [media server](/guides/media-servers/) helps when the shape is unusual.
+
 ## Words You’ll Hear
 
 - **[Moire](/guides/av-glossary/#term-moire):** a wavy pattern a camera can see on a screen or a striped shirt.

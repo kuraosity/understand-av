@@ -69,6 +69,8 @@ If you use cards, number them, and keep a few words on each one. Paper rustles, 
 
 Wait for the crew to take the microphone off. Collect your laptop, your charger, and your adapter. Then thank the person at the control desk, who has been following every word you said.
 
+Reading a full script? [A teleprompter](/guides/teleprompters/) lets you look at the crowd while you do it.
+
 ## Words You’ll Hear
 
 - **[Confidence monitor](/guides/av-glossary/#term-confidence-monitor-dsm):** the screen only the speaker sees.

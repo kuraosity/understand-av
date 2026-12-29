@@ -1,0 +1,20 @@
+// Fix the Network: four problems on one switch. Read the four cards and tap the one that's causing the trouble.
+import {game,steps} from './play-kit.js'
+import {S,D,B,M,W,K,Y,O,T,E,C,G,N,rect,dot,line,fill,word,base} from './play-art.js'
+// what happened, the four cards (name, detail), which ones are right, and what fixed it
+const ROUNDS=[['The sound keeps cutting out. It began when the spare stage box was plugged in.',[['Mixer','192.168.1.20'],['Stage box','192.168.1.35'],['Spare stage box','192.168.1.35'],['Tablet','192.168.1.50']],[2],'Two devices had the same address. The spare is now 192.168.1.36.','Look for two addresses that are exactly the same. The newest one should change.'],
+ ['The mixer can’t find the lighting desk.',[['Mixer','192.168.1.20'],['Lighting desk','192.168.5.40'],['Stage box','192.168.1.35'],['Media server','192.168.1.60']],[1],'The first part has to match. It’s now 192.168.1.40.','Compare the first three numbers in each address.'],
+ ['Everything stopped a moment ago, right after someone tidied the cables.',[['Blue cable','Mixer to socket 1'],['Gray cable','Stage box to socket 2'],['Yellow cable','Socket 3 to socket 4'],['White cable','Lights to socket 5']],[2],'Both ends were in the same switch, so messages ran in circles. You took it out.','Follow each cable. One of them doesn’t go to a device.'],
+ ['The camera feed is freezing. The sound is fine.',[['Camera','Sending video'],['Mixer','Sending sound'],['Lighting desk','Sending tiny messages'],['Guest’s laptop','Uploading 4,000 photos']],[3],'It’s off the show’s network now, and on the guest Wi-Fi.','Something here has nothing to do with the show.']]
+export function mount(host){
+ const ui=game(host,{title:'Fix the Network',intro:'Four things go wrong on the show’s network. Tap the card that’s causing each one.',
+  style:base+`.picks button{min-height:86px;text-align:left}.picks b{display:block;font-size:18px}.picks span{font-weight:500;color:var(--slate);overflow-wrap:anywhere}.picks .fixed,.picks .fixed:disabled{background:#e6f7ef;border-color:#3cd296;color:var(--ink)}.next{width:100%;margin-top:14px;min-height:54px}`,
+  html:'<div class="steps"></div><div class="board night"><svg viewBox="0 0 1000 210" role="img"></svg></div><div class="picks"></div><button type="button" class="main next" hidden>Next problem</button>'})
+ const {$,$$,say}=ui;$('.board').before($('.say'));let at=0
+ const draw=ok=>{const loop=at===2&&!ok;$('svg').innerHTML=rect(0,0,1000,210,N)+rect(120,56,760,104,T,14)+rect(120,56,760,14,E,7)+word(222,124,'SHOW',W,38)+Array.from({length:8},(_,i)=>{const x=330+i*66,on=i<5,c=ok?G:at===2?C:i===[2,1,0,0][at]?C:G;return rect(x,92,46,42,K,5)+rect(x+9,104,28,22,'#02040b',3)+(on?dot(x+10,82,6,c)+dot(x+36,82,6,ok||at!==3?c:O):'')}).join('')+(loop?line('M485 134C485 196 551 196 551 134',Y,11):'')+[0,1,2,4].map(i=>line('M'+(353+i*66)+' 134V210',[S,E,at===2?E:M,0,W][i]||W,9,at===2&&i===2?'opacity="0"':'')).join('')
+  $('svg').setAttribute('aria-label',ok?'A network switch with green lights.':'A network switch with red warning lights.')}
+ const open=()=>{const r=ROUNDS[at];draw(false);$('.picks').replaceChildren(...r[1].map(([n,d],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span>';b.firstChild.textContent=n;b.lastChild.textContent=d;b.onclick=()=>pick(i,b);return b}));$('.next').hidden=true;steps($('.steps'),Array(at).fill('ok'),4);say(r[0],'Which one is it?')}
+ const pick=(i,b)=>{const r=ROUNDS[at];if(!r[2].includes(i))return say(r[1][i][0]+' looks fine',r[4],true);draw(true);b.classList.add('fixed');$$('.picks button').forEach(x=>{x.disabled=true});at++;const last=at===4;steps($('.steps'),Array(at).fill('ok'),4);say('Fixed',r[3]);$('.next').textContent=last?'Play again':'Next problem';$('.next').hidden=false;$('.next').focus({preventScroll:true});if(last)ui.win('Green lights all the way across.','Same address, wrong first part, a loop, or a crowd. It’s usually one of those.')}
+ $('.next').onclick=()=>{if(at===4){at=0;ui.unwin()}open();$('.picks button').focus({preventScroll:true})}
+ open()
+}

@@ -203,12 +203,23 @@ event-lab .ev-list b{flex:none}
 .quiz>p{max-width:56ch;font-size:19px;color:var(--slate)}
 av-quiz{display:block;min-height:660px;margin:26px 0 54px;scroll-margin-top:12px}
 .quiz ul{max-width:66ch}
-.hp-quiz{display:flex;gap:18px 40px;align-items:center;justify-content:space-between;margin:0 0 56px;padding:clamp(24px,3vw,38px) clamp(22px,3.4vw,44px);border:2px solid #c2e0ff;border-radius:22px;background:var(--mist)}
-.hp-quiz h2{margin:0;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.045em;line-height:1.1}
-.hp-quiz p{margin:8px 0 0;font-size:18px;color:var(--slate)}
-.hp-quiz>a{flex:none;padding:16px 28px;border-radius:100px;background:var(--signal);color:var(--white);font-size:18px;font-weight:600;text-decoration:none;box-shadow:0 4px 0 var(--deep)}
-.hp-quiz>a:hover{background:var(--deep)}.hp-quiz>a:active{translate:0 3px;box-shadow:0 1px 0 var(--deep)}
-@media(max-width:700px){.quiz-on{scroll-padding-top:0}.quiz-on body>header{visibility:hidden}av-quiz{min-height:640px;scroll-margin-top:8px}.hp-quiz{display:block}.hp-quiz>a{display:block;margin-top:20px;text-align:center}}
+/* The quiz banner: the words on blue, and one question on a small stage */
+main .quiz-ad{display:grid;padding:0!important;border:3px solid var(--signal);grid-template-columns:minmax(260px,.72fr) 1fr;overflow:hidden;margin:0 0 56px;border-radius:24px;background:var(--signal);color:var(--white)}
+.qa-words{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:26px clamp(22px,3vw,44px)}
+main .quiz-ad h2{margin:0;font-size:clamp(30px,3.4vw,46px);font-weight:750;letter-spacing:-.045em;line-height:1.05;color:inherit;text-wrap:balance}
+main .quiz-ad .qa-words p{margin:12px 0 0;font-size:18px;line-height:1.45;color:inherit;text-wrap:balance}
+main .quiz-ad .qa-go{margin:20px 0 4px;padding:15px 28px;border-radius:100px;background:var(--white);color:var(--ink);font-size:18px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #0f1b3659}main .quiz-ad .qa-go:active{translate:0 3px;box-shadow:0 1px 0 #0f1b3659}
+.qa-stage{position:relative;display:flex;flex-direction:column;justify-content:center;padding:76px clamp(18px,2.4vw,34px) 26px;background:linear-gradient(#ffd27a14,transparent 60%),var(--night)}
+.qa-stage svg{position:absolute;inset:0 0 auto;width:100%;height:74px}.qa-beam{fill:url(#qa-ray)}main .qa-picks a span{color:var(--white)}
+main .qa-stage .qa-ask{max-width:none;margin:0 0 16px;font-size:clamp(21px,2vw,26px);font-weight:650;letter-spacing:-.025em;line-height:1.25;text-align:center;text-wrap:balance;color:var(--white)}
+.qa-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+main .qa-picks a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:92px;padding:11px 10px;border:2px solid var(--mid);border-bottom-width:5px;border-radius:16px;background:#0843b366;color:var(--white);font-size:17px;font-weight:600;line-height:1.25;text-align:center;text-decoration:none;text-wrap:balance}
+.qa-picks b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffd27a;color:var(--ink);font-size:15px;font-weight:750}
+main .qa-picks a:active{translate:0 3px;border-bottom-width:2px;margin-bottom:3px}
+@media(hover:hover){main .qa-picks a:hover{background:var(--signal);border-color:var(--beam)}main .quiz-ad .qa-go:hover{background:var(--mist)}}
+@media(max-width:900px){main .quiz-ad{grid-template-columns:minmax(0,1fr)}.qa-words{padding:24px 22px 22px}}
+@media(max-width:600px){.qa-picks{grid-template-columns:minmax(0,1fr);gap:9px}main .qa-picks a{flex-direction:row;justify-content:flex-start;gap:12px;min-height:56px;padding:9px 14px;text-align:left}.qa-stage{padding:70px 18px 22px}.qa-picks b{flex:none}main .quiz-ad .qa-go{display:none}.qa-words{padding:18px 20px 16px}main .quiz-ad .qa-words p{margin-top:6px;font-size:17px}.qa-stage{padding:60px 14px 16px}.qa-stage svg{height:62px}main .qa-stage .qa-ask{margin-bottom:12px}main .qa-picks a{min-height:50px;padding:7px 12px}main .hp-files a{padding-block:12px!important}}
+@media(max-width:700px){.quiz-on{scroll-padding-top:0}.quiz-on body>header{visibility:hidden}av-quiz{min-height:640px;scroll-margin-top:8px}}
 /* Glossary letters */
 .letters{display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:6px!important;margin:18px 0 10px}
 .letters a{display:grid!important;place-items:center;min-width:44px;height:44px;border:2px solid #c2e0ff;border-bottom-width:4px;border-radius:11px;color:var(--signal);font-size:17px;font-weight:700;text-decoration:none!important}

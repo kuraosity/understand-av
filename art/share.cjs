@@ -9,12 +9,13 @@ const pages={
  quiz:['Think You Know AV?','Ten quick questions. Every answer tells you why.',grid(['story-feedback.webp','tool-color-temperature.webp','tool-video-switchers.webp','tool-microphone-choice.webp'])],
  tools:['Learn AV by Playing','Free hands-on tools for sound, video, and lighting.',grid(['tool-video-switchers.webp','tool-feedback.webp','tool-no-signal.webp','tool-dmx-lighting.webp'])],
  downloads:['Free AV Templates','Run of show, stage plot, checklist, and more. No sign-up.',full('run-of-show-cover.webp','62%')],
- learn:['Learn AV Step by Step','Quick games, then a show of your own.',full('first-day-on-a-crew-cover.webp','35%')+'<div class="badges">'+badge('run-sound')+badge('join-a-crew')+badge('light-a-stage')+badge('run-the-screens')+badge('plan-an-event')+badge('stream-an-event')+badge('run-a-concert')+'</div>'],
+ learn:['Learn AV Step by Step','Quick games, then a show of your own.',full('first-day-on-a-crew-cover.webp','35%')+'<div class="badges">'+badge('run-sound')+badge('join-a-crew')+badge('light-a-stage')+badge('run-the-screens')+badge('plan-an-event')+badge('stream-an-event')+badge('run-a-concert')+badge('run-a-big-show')+'</div>'],
  'run-sound':['Run Sound for a Small Event','Six quick games, then show night.',full('how-to-mix-sound-cover.webp','48%')+'<div class="badges">'+badge('run-sound')+'</div>'],
  'join-a-crew':['Join a Show Crew','Six quick games, then show day.',full('first-day-on-a-crew-cover.webp','35%')+'<div class="badges">'+badge('join-a-crew')+'</div>'],
  'light-a-stage':['Light a Stage','Six quick games, then it’s curtain up.',full('stage-lighting-cover.webp','50%')+'<div class="badges">'+badge('light-a-stage')+'</div>'],
  'run-the-screens':['Run the Screens','Six quick games, then meeting day.',full('video-switchers-cover.webp','50%')+'<div class="badges">'+badge('run-the-screens')+'</div>'],
  'plan-an-event':['Plan an Event','Six quick games, then the big day.',full('conference-av-cover.webp','50%')+'<div class="badges">'+badge('plan-an-event')+'</div>'],
+ 'run-a-big-show':['Run a Big Show','Six quick games, then arena night.',full('media-servers-cover.webp','50%')+'<div class="badges">'+badge('run-a-big-show')+'</div>'],
  'run-a-concert':['Run a Concert','Six quick games, then festival night.',full('concert-lighting-cover.webp','50%')+'<div class="badges">'+badge('run-a-concert')+'</div>'],
  'stream-an-event':['Stream an Event','Six quick games, then you’re live.',full('cameras-for-live-events-cover.webp','30%')+'<div class="badges">'+badge('stream-an-event')+'</div>']
 }

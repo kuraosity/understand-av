@@ -80,6 +80,8 @@ Match the names on the map to the tape on the cables. When something moves, chan
 
 You don’t need special software. A clear photo of a neat pencil drawing is enough for most rooms. [Yamaha’s introduction](https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2) shows more examples for sound.
 
+Once you can follow the path, you can find what’s broken on it. [AV troubleshooting](/guides/av-troubleshooting/) shows you how to do it in a few tests.
+
 ## Words You’ll Hear
 
 - **[Stage box](/guides/av-glossary/#term-stage-box):** a box on stage that collects microphone cables and sends them to the mixer together.

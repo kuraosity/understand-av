@@ -1,3 +1,31 @@
+# 2.18.0 | Release 36 | Code Batch 23A
+
+Twelve professional guides: How to Troubleshoot Any AV System, AV Networks for Beginners, Gain Structure, Wireless Channel Plans, Teleprompters, Media Servers, Projection Mapping, Testing and Looking After Gear, Rigging Plans, Big Show Power, Stages in the Round, and Live Interpretation. Each has its own picture (art/pro.py), a hands-on tool, five quiz questions, and a Go Deeper section with the numbers behind it. The tools share their shapes through public/play-art.js.
+
+Run a Big Show is the eighth learning path, with the Show Ready badge, six games, a final show called Arena Night, and an elephant with a gold radio for a profile picture.
+
+Ten older guides have a Go Deeper section, too: feedback, wireless mics, event power, LED walls, projectors, DMX, mixing, streaming, PA systems, and IMAG.
+
+Every guide shows its level: Basics, Working Crew, or Professional (src/lib/depth.ts). All Guides can be filtered by level.
+
+The Tools page has four drawings that change as you move their sliders: what fills a circuit, why the back speakers wait, what a lens changes, and how wide a blended picture is. They’re for learning, and they say so.
+
+Three new downloads: a microphone and channel list, a wireless channel sheet that points out channels that clash, and a troubleshooting checklist with a fault log (art/downloads/pro.py).
+
+Badges stay blank until someone earns them, everywhere they appear. The weekly challenge no longer has an outline that made it look selected.
+
+Guides and paths that cover power tell people to leave electrical work to a qualified electrician. Learning paths now check every step for overhead equipment when they choose their note.
+
+The weekly challenge has six more to rotate through, for 31 in all.
+
+The tools in the new guides are quick to learn. They show when you’re close, and none of them needs math.
+
+The quiz has a new look. Its banner on the homepage and the Games page asks a question, which changes each day, and an answer there starts the round (src/lib/QuizBanner.astro). Ten stage lights show progress. The results show the stage that was lit, what the score did for a badge, one button for the next step, and every missed question with its answer.
+
+About and Contact open with a picture, the homepage shows a preview of each download, and the buttons at the top of a guide sit in one row.
+
+Gaff Roll is updated to its maker’s latest version. Speed and size both count now, and there are cable nests, trap doors, and feedback to steer around. Saved progress carries over. Its page has the new rules.
+
 # 2.17.0 | Release 35 | Code Batch 22A
 
 The homepage stage is fully lit from the moment the page appears. Nothing fades in. The first picture is now made from the first frame of the moving stage (art/hero.cjs), so the change from one to the other can’t be seen. Computers and phones that can keep up show sixty pictures a second instead of thirty.

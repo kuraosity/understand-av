@@ -68,3 +68,5 @@ Loud sound can damage hearing for good, and nobody feels it happening. The [Worl
 ## Who Hangs Them
 
 An array can weigh as much as a truck, and people stand under it. Only trained [riggers](/guides/av-glossary/#term-rigger) hang one, using points and hardware rated for the load, after a qualified person approves the plan. [More about what hangs overhead](/guides/stages-truss-drape/).
+
+Every speaker hang starts as a point on a drawing. See [how to read a rigging plan](/guides/rigging-plan/).

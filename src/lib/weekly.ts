@@ -25,5 +25,11 @@ export const weekly:[string,string,string][]=[
  ['concert-speakers','Can You Reach the Back Row?','Tilt the speakers until every seat lights up.'],
  ['quiz:concerts','Can You Score 8 on Concerts?','Ten questions about bands, stages, and crews.'],
  ['festival-changeovers','Can You Swap the Bands?','Ten minutes on the clock. Get the work done early.'],
- ['run-of-show','What Do You Say on Headset?','Five things happen during the show. Make the call each time.']
+ ['run-of-show','What Do You Say on Headset?','Five things happen during the show. Make the call each time.'],
+ ['av-troubleshooting','Can You Find the Bad Part?','Eight parts and one fault. Track it down in a few taps.'],
+ ['big-show-power','Can You Balance the Power?','Six loads and three legs. Share them out.'],
+ ['teleprompters','Can You Keep Up?','They pause, they skip, they tell a joke. Follow them.'],
+ ['media-servers','Can You Hide the Seam?','Two projectors, one picture. Blend them together.'],
+ ['gear-testing','Pass or Pull?','Eight things on the bench. Which ones can go to the show?'],
+ ['rigging-plan','What’s Wrong with This Plan?','Read the map of the ceiling and find four mistakes.']
 ]

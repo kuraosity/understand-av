@@ -1,5 +1,5 @@
 /* Saving and finishing on guides, My Profile, and the Badge Case */
-.keep{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0}
+.keep{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:18px 0 0}
 .finish[hidden]{display:none}@media(scripting:none){.keep{display:none}}
 main .keep button,main .finish a{display:inline-flex;align-items:center;gap:9px;min-height:46px;margin:0;padding:0 20px 0 16px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;cursor:pointer}
 main .keep button:hover{background:var(--mist)}
@@ -62,7 +62,7 @@ main .me .me-list button{flex:none;padding:0 10px;border-color:transparent;font-
 /* The badge case: a dark cabinet, so earned badges shine */
 .me-case{padding:30px 32px 34px;border-radius:26px;background:var(--night);color:var(--white)}
 main .me-case h3{margin:0 0 14px;padding:0;border:0;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#c2e0ff}main .me-case ul+h3{margin-top:26px;padding-top:24px;border-top:1px solid #ffffff26}
-.me-case ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}.me-paths{grid-template-columns:repeat(7,minmax(0,1fr))}.me-medals{grid-template-columns:repeat(7,minmax(0,1fr))}.me-case li{margin:0}
+.me-case ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}.me-paths{grid-template-columns:repeat(8,minmax(0,1fr))}.me-medals{grid-template-columns:repeat(7,minmax(0,1fr))}.me-case li{margin:0}
 main .me-case a{display:block;padding:12px 4px;border-radius:18px;text-align:center;color:var(--white);text-decoration:none}
 .me-badge,.me-case .medal{display:block;margin:0 auto 10px;overflow:visible}.me-badge{width:min(168px,100%)}.me-badge svg{display:block;width:100%;height:auto;overflow:visible}.me-case .medal{width:min(124px,100%);height:auto}
 .me-badge .rim{stroke:var(--night);fill:#4a5a75}.me-badge .rim.on{fill:var(--beam)}.me-badge svg.lit .rim.on{fill:var(--metal)}
@@ -130,7 +130,7 @@ main :is(.near,.case-rank){display:flex;align-items:center;gap:20px;min-height:1
 .case-levels .levels i{background:var(--metal)}
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,176px));gap:10px;margin:22px 0 0;padding:0;list-style:none}main .ladder li{margin:0;padding:16px 8px 18px;border:1px solid transparent;border-radius:18px;text-align:center}.ladder svg{display:block;width:92px;height:auto;margin:0 auto 8px}.ladder li:not(.on) svg{opacity:.42;filter:grayscale(.7)}.ladder b{display:block;font-size:17px;line-height:1.3;letter-spacing:-.02em}.ladder small{display:block;margin-top:2px;font-size:15px;color:var(--slate)}main .ladder li[data-now]{border-color:var(--signal);background:var(--mist)}
 .badges .save-free{margin-top:44px}.me-fine{margin:22px 0 0;font-size:15px;color:var(--slate)}
-.me-strip{display:grid;gap:18px;padding:22px 26px 24px}.me-strip ul{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:4px}main .me-strip li a{padding:8px 2px}.me-strip :is(.me-badge,.medal){margin:0 auto;width:min(96px,100%)}
+.me-strip{display:grid;gap:18px;padding:22px 26px 24px}.me-strip ul{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}main .me-strip li a{padding:8px 2px}.me-strip :is(.me-badge,.medal){margin:0 auto;width:min(96px,100%)}
 main .me-strip a.near{display:flex;min-height:0;padding:10px 20px 10px 12px;border:0;border-radius:18px;background:var(--white);text-align:left}main .me-strip a.near[hidden]{display:none}main .me-strip a.near:hover{background:var(--mist)}.me-strip .near>span:first-child{width:76px}.me-strip .near small{margin:0;font-weight:400;color:var(--slate)}.me-strip .near em{color:var(--slate)}.me-strip .near i{display:inline-flex;color:var(--white)}
 .me #badges .hp-head{align-items:baseline;margin-bottom:16px}main .me .hp-more{grid-column:2;grid-row:1;padding:10px 0;font-size:16px;font-weight:600;color:var(--signal);text-underline-offset:.25em}main .rank-how a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 .me-over[hidden]{display:none!important}.me-over{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:34px 0 0;font-size:15px;color:var(--slate)}main .me .me-over button{min-height:44px;margin:0;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:var(--white);color:var(--slate);font:600 15px/1 Inter,Arial,sans-serif;cursor:pointer}
@@ -142,3 +142,7 @@ main .me-over span{color:var(--slate)}.hero .did{margin:0 0 0 14px}main .on-path
 main .keep a.keep-play{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 22px 0 18px;border-radius:100px;background:var(--signal);color:var(--white);font:600 16px/1 Inter,Arial,sans-serif;text-decoration:none}main .keep a.keep-play:hover{background:var(--deep)}.keep-play svg{width:16px;height:16px;fill:currentColor;stroke:none}
 main .case-note{margin-top:14px}.ladder li[hidden]{display:none}
 @media(max-width:560px){main .keep a.keep-play{flex:1 1 100%;justify-content:center;min-height:50px}}
+main .page-pic{display:block;width:100%;height:auto;aspect-ratio:21/9;margin:0 0 30px;border-radius:20px;object-fit:cover;object-position:50% 60%}
+/* One row beside the picture */
+@media(min-width:761px) and (max-width:1360px){main div.keep button,main div.keep a.keep-play{padding:0 15px 0 12px;gap:7px}}
+@media(min-width:761px) and (max-width:1180px){.keep{gap:8px 6px}main div.keep button,main div.keep a.keep-play{padding:0 11px 0 9px;gap:5px;font-size:15px;letter-spacing:-.02em;white-space:nowrap}main .keep button svg{width:17px;height:17px}}

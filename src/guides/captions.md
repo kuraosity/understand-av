@@ -62,6 +62,8 @@ The number is a starting point for a conversation with your venue. It isn’t le
 
 <p class="tip">Use the microphone every time, even in a small room. “I don’t need one, I’m loud” leaves out everyone who’s depending on the feed.</p>
 
+Captions help people read along. If guests need to listen in another language, see [live interpretation](/guides/live-interpretation/).
+
 ## Words You’ll Hear
 
 - **[CART captioning](/guides/av-glossary/#term-cart-captioning):** live captions typed by a trained captioner.

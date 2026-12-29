@@ -77,3 +77,5 @@ Most of these surprises can be found before the doors open. [How to Connect a La
 - Label the input on the screen and on the cable, so the next person knows they match.
 
 Keep a holding slide ready on a second laptop. If something fails during the show, the audience sees a title while the crew works. The [run of show](/guides/run-of-show/) is a good place to write down who makes that switch.
+
+Still stuck? [AV troubleshooting](/guides/av-troubleshooting/) has a method that works on any system, not only screens.

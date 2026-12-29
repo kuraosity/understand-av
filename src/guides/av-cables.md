@@ -63,3 +63,5 @@ If the speakers are passive, they have no amplifier inside. The mixer then feeds
 - Label both ends with the same number.
 - Put a faulty cable in its own bag right away, so it doesn’t go back in the case.
 - Keep cables out of walkways, or cover them. The [venue walkthrough](/guides/venue-walkthrough/) helps you plan the route.
+
+To find a bad cable before it finds you, see [how to test AV gear](/guides/gear-testing/).

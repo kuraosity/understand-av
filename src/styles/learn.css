@@ -24,6 +24,8 @@ main .path-card .path-words small{display:block;margin-top:7px;font-size:15px!im
 @media(min-width:1000px){.big.path-cards.six{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important}.big.path-cards.six>*{grid-column:auto!important}main .big.path-cards.six .path-words{padding:0 20px}}
 /* Seven paths: four, then three wider ones. */
 @media(min-width:1000px){.path-cards.seven,.big.path-cards.seven{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:20px!important}.path-cards.seven>*{grid-column:span 3!important}.path-cards.seven>:nth-child(n+5){grid-column:span 4!important}main .path-cards.seven .path-words{padding:0 18px!important}main .path-cards.seven>.path-card>img{aspect-ratio:auto!important;height:176px;object-fit:cover}}
+/* Eight paths: two rows of four. */
+@media(min-width:1000px){.path-cards.eight,.big.path-cards.eight{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}.path-cards.eight>*{grid-column:auto!important}main .path-cards.eight .path-words{padding:0 18px!important}main .path-cards.eight>.path-card>img{aspect-ratio:auto!important;height:176px;object-fit:cover}}
 /* A badge fills in as people learn: one piece of the rim for each step, then the middle for the last challenge. */
 .rim{fill:#c2e0ff;stroke:var(--white);stroke-width:1.6;stroke-linejoin:round;transition:fill .5s}.face{transition:fill .5s}:is(.path-badge,.learn-badge,.badge-pop,.me-badge,.badge-mark) .face:not(.on){fill:#7488a6}
 /* The level sets the metal. Until there is one, the ribbon is quiet. */
@@ -103,13 +105,13 @@ main .learn-badge p{margin:4px auto 0;max-width:26ch;font-size:16px;line-height:
 main .badge-why a{display:flex;align-items:center;gap:20px;height:100%;padding:16px 22px 16px 16px;border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none!important;transition:border-color .2s}.badge-mark{flex:none;width:92px}.badge-mark svg{display:block;width:100%;height:auto}.badge-why b{display:block;font-size:20px;letter-spacing:-.02em}.badge-why b+span{display:block;margin-top:3px;font-size:17px;line-height:1.4;color:var(--slate)}
 @media(hover:hover){main .badge-why a:hover{border-color:var(--signal)}main .badge-why a:hover b{color:var(--signal)}}
 @media(max-width:700px){main .badge-why ul{grid-template-columns:1fr;gap:10px}.badge-mark{width:72px}main .badge-why a{gap:16px;padding:12px 16px 12px 12px}}
-main .hp-try .hp-quiz{margin:24px 0 0!important}
+main .hp-try .quiz-ad{margin:24px 0 0!important}
 main .levels li[hidden]{display:none}
 @media(min-width:900px){.learn-can .levels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}main .learn-can .levels li{grid-template-columns:1fr;row-gap:8px;align-content:start}main .learn-can .levels li>*{grid-row:auto}}
 .badge-pop.metal{padding:14px 34px 14px 24px;border-color:transparent;background:var(--night)}.badge-pop.metal svg{width:104px}.badge-pop.metal b{font-size:26px;color:var(--white)}.badge-pop.metal small{color:#c2e0ff}
 @media(prefers-reduced-motion:no-preference){.badge-pop.metal svg{animation:badge .7s .15s cubic-bezier(.2,1.6,.4,1) both}}
 /* Three guides to read after a path */
 main .learn-can ul.keep{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}main .learn-can .keep li{padding:0}.learn-can .keep li::before{content:none}
-main .keep a{display:block;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}main .keep img{display:block;width:100%;height:auto;margin:0;border-radius:0;aspect-ratio:16/9;object-fit:cover}.keep span{display:block;padding:14px 18px 18px}main .keep b{display:block;color:var(--ink);font-size:18px;line-height:1.3;letter-spacing:-.02em}main .keep small{display:block;margin-top:4px;font-weight:400;font-size:15px;color:var(--slate)}
-@media(hover:hover){main .keep a:hover{border-color:var(--signal)}}
-@media(max-width:760px){main .learn-can ul.keep{grid-template-columns:minmax(0,1fr);gap:12px}main .keep a{display:flex;align-items:center}main .keep img{flex:none;width:38%;aspect-ratio:4/3}.keep span{padding:10px 16px}}
+main ul.keep a{display:block;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}main ul.keep img{display:block;width:100%;height:auto;margin:0;border-radius:0;aspect-ratio:16/9;object-fit:cover}ul.keep span{display:block;padding:14px 18px 18px}main ul.keep b{display:block;color:var(--ink);font-size:18px;line-height:1.3;letter-spacing:-.02em}main ul.keep small{display:block;margin-top:4px;font-weight:400;font-size:15px;color:var(--slate)}
+@media(hover:hover){main ul.keep a:hover{border-color:var(--signal)}}
+@media(max-width:760px){main .learn-can ul.keep{grid-template-columns:minmax(0,1fr);gap:12px}main ul.keep a{display:flex;align-items:center}main ul.keep img{flex:none;width:38%;aspect-ratio:4/3}ul.keep span{padding:10px 16px}}

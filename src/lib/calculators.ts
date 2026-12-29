@@ -1,0 +1,8 @@
+// The four "see how the numbers work" drawings on the Tools page. They're for learning, not for planning a show.
+// The sums and drawings are in public/calc.js, so the page and the browser always agree.
+// address, name, the idea, sliders (key, label, first value, lowest, highest, step, unit), something to try, the guide it belongs to, link text
+export const calculators:[string,string,string,[string,string,number,number,number,number,string][],string,string,string][]=[
+ ['power-load','What Fills a Circuit?','Everything you plug in takes a share of the circuit.',[['watts','Equipment',1200,0,3600,100,' watts'],['amps','Breaker',20,15,30,5,' amps']],'How many watts does it take to trip the breaker?','event-power','How event power works'],
+ ['speaker-delay','Why Do the Back Speakers Wait?','Sound takes time to cross a room. The signal in a cable gets there at once.',[['dist','Distance',100,10,300,5,' feet'],['temp','Air temperature',70,20,110,5,'°F']],'What does a hot day do to the wait?','pa-system','How speakers cover a room'],
+ ['projector-lens','What Does the Lens Change?','A lens decides how wide the picture spreads on its way to the screen.',[['dist','Projector to screen',24,6,60,1,' feet'],['wide','Picture width',12,6,24,1,' feet']],'Move the projector to 48 feet. What kind of lens do you need now?','projector-setup','How to set up a projector'],
+ ['wide-screen','How Wide Is a Blended Picture?','Projectors overlap a little so the seams can fade away.',[['count','Projectors',3,1,5,1,''],['lap','Overlap',20,0,40,5,'%']],'How many pixels do you give up when the overlap doubles?','media-servers','How media servers fill big screens']]

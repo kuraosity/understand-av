@@ -72,3 +72,5 @@ String instruments are sensitive to heat, sun, and damp. So shade and a dry stag
 5. Who already has equipment here, and what is it?
 
 <p class="tip">Walk to the farthest seat first. Everything you decide after that gets easier.</p>
+
+Some shows put the stage in the middle of the crowd. That changes almost everything, as you’ll see in [stages in the round](/guides/stages-in-the-round/).
