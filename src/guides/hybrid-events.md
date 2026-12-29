@@ -28,7 +28,7 @@ Check each path by itself:
 3. The **room sees** the remote guest on a screen.
 4. The **remote guest sees** the speaker and the slides.
 
-If you record the session, the [recording](/guides/signal-flow/) is a fifth path. It needs both the room and the remote voices.
+If you record the session, the [recording](/guides/record-an-event/) is a fifth path. It needs both the room and the remote voices.
 
 ## Why Remote Guests Hear Themselves
 
@@ -36,7 +36,7 @@ Sound takes a moment to cross the internet. If the mixer sends a remote guest’
 
 The fix is a **mix-minus**. The audio operator builds a mix with everything in the room, minus the remote guest’s own voice, and sends that to the call. With two separate remote guests on two separate calls, each one gets their own mix.
 
-A remote guest can cause an echo too. If they use laptop speakers, their microphone may pick up the room and send it back. Ask every remote speaker to wear headphones or earbuds.
+A remote guest can cause an echo too. If they use laptop speakers, their microphone may pick up the room and send it back. Ask every remote speaker to wear headphones or earbuds. [What to send them before the day](/guides/remote-speakers/) covers the rest.
 
 <p class="tip">“Everything except yourself.” That’s all a mix-minus is.</p>
 

@@ -167,3 +167,26 @@ const tick=(x,y,ok)=>c(x,y,24,ok?S:A)+line(ok?`M${x-10} ${y}L${x-2} ${y+9}L${x+1
   ['4. Room',r(0,222,w,48,D)+r(24,66,40,92,G,7)+c(44,128,13,K)+c(44,92,7,K)+r(39,158,10,64,E)+line('M84 86Q100 112 84 138M108 70Q134 112 108 154M132 54Q168 112 132 170',O,6)+[166,222].map(x=>r(x,150,14,72,P,6)+r(x,182,40,12,P,5)+r(x+28,190,9,32,P,3)).join('')]]
  out('check-order',1200,400,cells.map(([n,s],i)=>cell(24+i*294,36,w,h,s,'').concat(t(24+i*294+w/2,352,n,30))).join(''),four(372))
 }
+
+// The four camera shots
+{
+ const w=270,h=270,wall=r(0,0,w,h,D)+c(135,120,120,S)+r(0,212,w,58,N)+r(0,208,w,6,B),x=[24,318,612,906]
+ const frame=line('M14 40V14H40M230 14H256V40M256 230V256H230M40 256H14V230',Y,5)
+ const cells=[
+  ['Wide',r(0,0,w,h,D)+r(62,44,146,84,K,6)+r(68,50,134,72,S,3)+r(0,186,w,84,N)+r(0,182,w,5,B)+bear(108,140,62)],
+  ['Medium',wall+bear(28,56,232)],
+  ['Close-Up',wall+bear(-22,44,330)],
+  ['Lead Room',wall+bear(6,70,190)+line('M186 128H238M222 110L240 128L222 146',O,8)]]
+ out('camera-shots',1200,380,cells.map(([n,s],i)=>cell(x[i],24,w,h,s+frame,'')+t(x[i]+w/2,340,n,30)).join(''),four(352))
+}
+// Four things a video guest can set up
+{
+ const w=270,h=270,x=[24,318,612,906],sky=r(0,0,w,h,P)+r(0,214,w,56,B)
+ const lap=(a,b,k,q=D)=>at(a,b,r(-62*k,-84*k,124*k,80*k,K,7)+r(-55*k,-77*k,110*k,66*k,q,3)+r(-78*k,-6*k,156*k,11*k,G,5))
+ const cells=[
+  ['1. Light in Front',sky+r(14,40,84,130,W,8)+r(22,48,68,114,Y,3)+line('M56 48V162M22 105H90',W,6)+line('M108 80L132 92M108 118H136',O,7)+bear(112,62,166)],
+  ['2. Eye Level',sky+r(0,196,w,10,D,3)+[[52,W],[42,S],[58,O]].map(([a,q],i)=>r(a,178-i*18,86,16,q,3)).join('')+lap(84,138,.66)+line('M130 104H152',A,5,'stroke-dasharray="2 13"')+bear(150,72,122)],
+  ['3. Earbuds',sky+c(135,120,92,W)+line('M92 78C70 130 92 176 135 206C178 176 200 130 178 78',E,7)+line('M135 206V236',E,7)+[[92,78],[178,78]].map(([a,b])=>c(a,b,24,S)+c(a,b,10,B)).join('')],
+  ['4. A Cable',sky+lap(104,176,.95)+line('M160 168C186 222 240 214 219 106',S,9)+r(178,56,82,50,K,9)+[196,212,228].map(a=>c(a,82,4.5,'#3cd296')).join('')+line('M192 56V30M246 56V30',K,6)]]
+ out('guest-setup',1200,380,cells.map(([n,s],i)=>cell(x[i],24,w,h,s,'')+t(x[i]+w/2,340,n,28)).join(''),four(352))
+}

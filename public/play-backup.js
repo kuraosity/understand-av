@@ -1,0 +1,35 @@
+// Pack the Backup: choose three spares, go live, and see what they save. Used by the recording guide and the Stream an Event path.
+import {game,steps,shuffle} from './play-kit.js'
+const i=k=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+k+'</svg>'
+const A={
+ battery:i('<rect x="14" y="11" width="20" height="30" rx="4"/><path d="M20 11V7h8v4M24 18l-4 8h8l-4 8"/>'),recorder:i('<rect x="8" y="12" width="32" height="24" rx="5"/><circle cx="19" cy="24" r="5"/><path d="M30 20h4M30 28h4"/>'),card:i('<path d="M14 7h14l8 8v26H14z"/><path d="M20 14v5M25 14v5"/>'),
+ line:i('<path d="M8 20a23 23 0 0 1 32 0M14 27a14 14 0 0 1 20 0"/><path d="M24 35h.1"/>'),laptop:i('<rect x="10" y="11" width="28" height="20" rx="3"/><path d="M5 37h38"/>'),wait:i('<rect x="7" y="10" width="34" height="24" rx="4"/><path d="M19 18v8M29 18v8M17 41h14"/>'),
+ phone:i('<rect x="15" y="6" width="18" height="36" rx="5"/><path d="M22 36h4"/>'),slides:i('<rect x="7" y="9" width="34" height="23" rx="3"/><path d="M14 17h12M14 24h18M24 32v8M17 40h14"/>'),ask:i('<path d="M8 10h32v22H24l-9 8v-8H8z"/><path d="M20 18a4 4 0 1 1 5 4v2M25 28h.1"/>'),
+ chair:i('<path d="M15 8v20h18V8M13 28h22M16 28v12M32 28v12"/>'),mouse:i('<rect x="15" y="8" width="18" height="32" rx="9"/><path d="M24 8v11"/>'),party:i('<path d="M9 40l9-23 14 14zM27 12c3-4 8-3 8 1M36 24c4-1 6 2 4 5M24 8V6M42 14h.1"/>'),poster:i('<rect x="12" y="7" width="24" height="34" rx="2"/><path d="M18 16h12M18 24h12M18 31h7"/>'),fog:i('<path d="M8 28c4-5 8 5 12 0s8 5 12 0 6 1 8 0M8 37c4-5 8 5 12 0s8 5 12 0 6 1 8 0M14 19h20l-4-9H18z"/>'),table:i('<path d="M6 17h36M12 17v23M36 17v23"/>')
+}
+// Name, picture, and the trouble it saves you from. No trouble means it’s nice to have, and nothing more.
+const DAYS=[
+ {name:'Record a talk',ask:'You’re recording a talk. Pack three spares.',items:[['Spare battery','battery','The camera battery dies.'],['Second recorder','recorder','The first recorder stops.'],['Empty memory card','card','The memory card fills up.'],['A nice poster','poster'],['Extra chairs','chair'],['Fog machine','fog']],yes:'You kept every word',why:'Two recordings, made in two places. If one fails, you still have the talk.'},
+ {name:'Stream it live',ask:'Now you’re going live. Pack three more.',items:[['Second internet line','line','The venue’s internet drops.'],['Spare computer','laptop','The streaming computer freezes.'],['“Back Soon” picture','wait','You need a minute to fix a mic.'],['A faster mouse','mouse'],['A bigger table','table'],['Confetti','party']],yes:'Viewers hardly noticed',why:'A backup only helps if it’s already set up and tested.'},
+ {name:'A guest on video',ask:'A guest joins by video. What do you want ready?',items:[['Their phone number','phone','The video call drops.'],['A copy of their slides','slides','They can’t share their screen.'],['An extra question for the host','ask','The guest needs a minute to come back.'],['Balloons','party'],['An extra chair','chair'],['A second mouse','mouse']],yes:'The show went on',why:'Plan what the host will say, too. Silence feels longer than it is.'}
+]
+export function mount(host){
+ const ui=game(host,{title:'Pack the Backup',intro:'Something will go wrong today. Pick three things to pack, and then find out what.',
+  style:`.board{padding:16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:10px 8px;border:2px solid #c2e0ff;border-bottom-width:5px;border-radius:16px;background:var(--white);color:var(--ink);line-height:1.25;text-wrap:balance}.grid svg{width:44px;height:44px;color:var(--signal)}.grid [aria-pressed=true]{background:var(--signal);border-color:var(--deep);color:var(--white)}.grid [aria-pressed=true] svg{color:var(--white)}
+.day{display:grid;gap:10px;margin:0;padding:0;list-style:none}.day li{display:flex;gap:14px;align-items:center;min-height:68px;padding:10px 16px;border-radius:14px;background:var(--white);font-size:18px;line-height:1.35;animation:in .45s both cubic-bezier(.2,1.3,.4,1);animation-delay:calc(var(--i)*.55s)}@keyframes in{from{opacity:0;translate:0 14px}}.day svg{flex:none;width:38px;height:38px;color:var(--signal)}.day b{display:block;font-weight:650}.day li>span{flex:1}.day .bad{background:var(--blush)}.day .bad svg,.day .bad small{color:#b4401f}.day small{font-size:16px;font-weight:600;color:var(--signal)}@media(max-width:560px){.board{padding:10px}.grid{gap:8px;grid-template-columns:1fr 1fr}.grid button{min-height:100px;font-size:15px}.day li{padding:9px 12px;font-size:17px}}`,
+  html:'<div class="steps"></div><div class="board"><div class="grid"></div><ul class="day" hidden></ul></div><div class="row"><button type="button" class="main go" disabled>Go live</button></div><button type="button" class="main next" hidden>Next</button>'})
+ const {$,$$,say}=ui;let n=0,pick=[],stuck=false
+ const start=()=>{const d=DAYS[n];pick=[];stuck=false;$('.day').hidden=true;$('.grid').hidden=false;$('.go').hidden=false;$('.go').disabled=true;$('.go').textContent=n?'Go live':'Start recording';$('.next').hidden=true;ui.unwin();steps($('.steps'),Array(n).fill('ok'),DAYS.length);say(d.ask,'What would stop everything if it broke?')
+  $('.grid').replaceChildren(...shuffle(d.items).map(it=>{const b=document.createElement('button');b.type='button';b.innerHTML=A[it[1]];b.append(it[0]);b.setAttribute('aria-pressed','false');b.onclick=()=>{const has=pick.includes(it);if(!has&&pick.length===3)return say('The case is full','Tap one to take it out first.',true);pick=has?pick.filter(x=>x!==it):[...pick,it];b.setAttribute('aria-pressed',String(!has));$('.go').disabled=pick.length<3;say(pick.length<3?pick.length+' of 3 packed':'The case is full',pick.length<3?'':'Ready when you are.')};return b}))}
+ const go=()=>{
+  const d=DAYS[n],bad=d.items.filter(x=>x[2]&&!pick.includes(x));stuck=!!bad.length
+  $('.grid').hidden=true;$('.go').hidden=true;const list=$('.day');list.hidden=false
+  list.innerHTML=d.items.filter(x=>x[2]).map((x,k)=>{const ok=pick.includes(x);return '<li class="'+(ok?'':'bad')+'" style="--i:'+k+'">'+A[x[1]]+'<span><b>'+x[2]+'</b><small>'+(ok?'Saved by your '+x[0].replace(/^(A copy of their|An extra|Their) /,m=>({'A copy of their ':'copy of the ','An extra ':'extra ','Their ':'guest’s '}[m])).replace(/^[A-Z]/,c=>c.toLowerCase()):'Nothing packed for this one')+'</small></span></li>'}).join('')
+  const b=$('.next');b.hidden=false
+  if(stuck){b.textContent='Pack again';say('You saved '+(3-bad.length)+' of 3','Now you know what can break. Pack again.',true)}
+  else{say(d.yes,d.why);n++;steps($('.steps'),Array(n).fill('ok'),DAYS.length);b.textContent=n<DAYS.length?'Next':'Play again';if(n===DAYS.length)ui.win('Nothing can stop you now.','Pack for the thing that would end the show. Then test it.')}
+  b.focus({preventScroll:true})
+ }
+ $('.go').onclick=go;$('.next').onclick=()=>{if(n===DAYS.length)n=0;start();$('.grid button').focus({preventScroll:true})}
+ start()
+}

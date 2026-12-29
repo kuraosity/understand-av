@@ -109,14 +109,6 @@ def table(g,w=1.8,d=.75,h=.74):
 def pole(g,h=1.5):
     cyl(.02,h,satin,(0,0,h/2),parent=g)
     for a in(math.pi/2,math.pi*7/6,math.pi*11/6):rod((0,0,.55),(.42*math.cos(a),.42*math.sin(a),0),.014,satin,g)
-def camcorder(g):
-    # compact production camera: body, lens and hood, top handle, side screen, pan bar
-    sh=mat('sh',(.05,.056,.066),.42);lt=mat('lt',(.16,.18,.21),.4)
-    box(.17,.40,.21,sh,(0,0,.13),parent=g,bev=.022);box(.176,.20,.05,lt,(0,.02,.16),parent=g,bev=.01);box(.13,.10,.17,black,(0,-.245,.13),parent=g,bev=.02)
-    cyl(.068,.16,black,(0,.27,.135),(math.pi/2,0,0),parent=g,bev=.01,seg=48);cyl(.078,.06,sh,(0,.33,.135),(math.pi/2,0,0),parent=g,bev=.008,seg=48);torus(.079,.004,mat('rg',hexc('3f9dff'),.4),(0,.30,.135),(math.pi/2,0,0),g);box(.24,.13,.17,black,(0,.43,.135),parent=g,bev=.02)
-    box(.035,.27,.03,sh,(0,.03,.31),parent=g,bev=.012);box(.03,.03,.09,sh,(0,.14,.27),parent=g,bev=.008);box(.03,.03,.09,sh,(0,-.08,.27),parent=g,bev=.008)
-    cyl(.018,.16,black,(.0,.24,.325),(math.pi/2,0,0),parent=g,bev=.006);ball(.03,mat('fm',(.03,.03,.035),.95),(0,.33,.325),(1,1.6,1),g);ball(.011,emis((1,.12,.06),18),(0,-.12,.327),parent=g)
-    rod((.05,-.12,-.03),(.2,-.62,-.14),.012,satin,g);cyl(.02,.13,black,(.186,-.58,-.13),(math.pi/2-.2,0,.29),parent=g,bev=.006)
 def cam_on_sticks(g,h=1.35):
     t=grp((0,0,0),parent=g);cyl(.065,.09,satin,(0,0,h-.07),parent=t,bev=.015);box(.1,.2,.035,black,(0,0,h),parent=t,bev=.01)
     for a in(math.pi/2,math.pi*7/6,math.pi*11/6):
@@ -350,4 +342,11 @@ def _():
     for k in range(4):tag('P%d'%(k+1),(-.75+k*1.12,1.36,.76),s=.92,tilt=.75)
     tag('Stage Right',(-3.1,-.5,.3),s=.9,tilt=1.25,bg=SKY,fg=NAVY);tag('Stage Left',(3.1,-.5,.3),s=.9,tilt=1.25,bg=SKY,fg=NAVY)
     seats(4,8,-2.9);key((0,-7,5),(0,1,1),190,3);shoot((-.5,-9.4,6.1),(.0,.75,.95),38,f=11)
+@cover('cameras-for-live-events')
+def _():
+    # Two cameras at different spots on the same side of the stage, both aimed at the lectern. The nearer one has a small screen with its close-up.
+    ballroom();stage(s_title);seats(5,6,-2.6,ais=2.6)
+    c=cam_on_sticks(grp((-.98,-7.1,0),(0,0,-.05)),1.3);t=grp((-.2,-.16,.4),(math.radians(-6),0,.02),parent=c);box(.5,.035,.31,black,(0,.02,0),parent=t,bev=.012);rod((.1,.03,-.14),(.16,.08,-.2),.012,satin,t);panel(.46,.259,imgmat('fd','feed-lectern.png',1.15),(0,0,0),(math.pi/2,0,0),t)
+    cam_on_sticks(grp((1.15,-5.2,0),(0,0,.5)),1.3)
+    key((0,-9,3.4),(-.5,-6.6,1.3),110,2.2);shoot((-.45,-10.2,1.98),(-.2,-4.6,1.5),35,3.3,f=5)
 S[A['name']]()

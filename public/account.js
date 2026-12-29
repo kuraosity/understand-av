@@ -178,10 +178,10 @@ function paint(){
   more.textContent=!on?'Your progress stays on this device.':state==='bad'?'We couldn’t save just now. We’ll keep trying.':!user||state==='saving'?'Saving your progress…':'Your progress is saved to your account.'
   open.textContent=on?'My account':'Sign in to save'
  }
- doors.forEach(d=>{face(d,on);d.lastChild.textContent=on?'My Profile':'Sign in';if(d.closest('.menu'))d.hidden=on})
+ doors.forEach(d=>{face(d,on);d.lastChild.textContent=on?'My Profile':'Sign in';d.title=on?'My Profile':'';if(d.closest('.menu'))d.hidden=on})
  // Guests get their profile too, once there's something in it. Signed in, the button opens it. The phone menu has it at the top, and a plain link lower down until then.
  const some=on||has(local())
- mine.forEach(a=>{const k=a.dataset.mine;if(k==='card')card(a,some);a.hidden=k==='card'?!some:k==='menu'?some:on||!some})
+ mine.forEach(a=>{const k=a.dataset.mine;if(k==='card')card(a,some);if(k==='saved')face(a,some);a.hidden=k==='card'?!some:k==='menu'?some:on||!some})
  document.documentElement.dataset.account=!on?'':state==='bad'?'bad':'in'
  pill?.()
  dispatchEvent(new Event('uav-account-changed'))

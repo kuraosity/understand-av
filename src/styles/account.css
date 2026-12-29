@@ -74,7 +74,7 @@ html:not([data-account]) [data-invite]{display:none!important}
 .me-top-row{display:flex;align-items:center;gap:18px;margin:0 0 20px}.me-top-row .ac-text{margin:0}.me-now svg{display:block;width:92px;height:92px}
 .ac.ac label i{font-style:normal;font-weight:400;color:var(--slate)}
 .ac fieldset{min-width:0;margin:6px 0 20px;padding:0;border:0}.ac legend{margin:0 0 10px;padding:0;font-size:15px;font-weight:600}
-.me-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.me-gold{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
+.me-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.me-gold{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px}
 .ac .me-pick{position:relative;display:block;margin:0;cursor:pointer;text-align:center}.me-pick span{display:block;max-width:80px;margin:0 auto;border-radius:50%}.me-pick svg{display:block;width:100%;height:auto}
 .ac .me-grid input[type=radio],.ac .me-colors input[type=radio]{position:absolute;z-index:1;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
 .me-pick input:checked+span,.me-colors input:checked+span{outline:4px solid var(--signal);outline-offset:3px}

@@ -62,7 +62,7 @@ main .me .me-list button{flex:none;padding:0 10px;border-color:transparent;font-
 /* The badge case: a dark cabinet, so earned badges shine */
 .me-case{padding:30px 32px 34px;border-radius:26px;background:var(--night);color:var(--white)}
 main .me-case h3{margin:0 0 14px;padding:0;border:0;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#c2e0ff}main .me-case ul+h3{margin-top:26px;padding-top:24px;border-top:1px solid #ffffff26}
-.me-case ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}.me-paths{grid-template-columns:repeat(5,minmax(0,1fr))}.me-medals{grid-template-columns:repeat(6,minmax(0,1fr))}.me-case li{margin:0}
+.me-case ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}.me-paths{grid-template-columns:repeat(6,minmax(0,1fr))}.me-medals{grid-template-columns:repeat(6,minmax(0,1fr))}.me-case li{margin:0}
 main .me-case a{display:block;padding:12px 4px;border-radius:18px;text-align:center;color:var(--white);text-decoration:none}
 .me-badge,.me-case .medal{display:block;margin:0 auto 10px;overflow:visible}.me-badge{width:min(168px,100%)}.me-badge svg{display:block;width:100%;height:auto;overflow:visible}.me-case .medal{width:min(124px,100%);height:auto}
 .me-badge .rim{stroke:var(--night);fill:#4a5a75}.me-badge .rim.on{fill:var(--beam)}.me-badge svg.lit .rim.on{fill:var(--metal)}
@@ -137,5 +137,5 @@ main .me-strip a.near{display:flex;min-height:0;padding:10px 20px 10px 12px;bord
 /* A finished guide in a list */
 .did{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:15px;font-weight:600;color:var(--signal)}.did::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--signal);color:var(--white);font-size:12px}.did[hidden]{display:none}
 @media(max-width:899px){.case-top,.case-levels{grid-template-columns:minmax(0,1fr);gap:12px}}
-@media(max-width:620px){main :is(.near,.case-rank){gap:14px;min-height:112px;padding:12px 16px 12px 12px;flex-wrap:wrap}:is(.near,.case-rank)>span:first-child{width:84px}:is(.near,.case-rank) b{font-size:20px}.near i{width:100%;justify-content:center}.case-rank{flex-wrap:nowrap!important}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}main .me-case h2{padding-left:8px}.me-strip{padding:14px}.me-strip ul{grid-template-columns:repeat(5,minmax(0,1fr))}main .me .hp-head{grid-template-columns:1fr auto}}
+@media(max-width:620px){main :is(.near,.case-rank){gap:14px;min-height:112px;padding:12px 16px 12px 12px;flex-wrap:wrap}:is(.near,.case-rank)>span:first-child{width:84px}:is(.near,.case-rank) b{font-size:20px}.near i{width:100%;justify-content:center}.case-rank{flex-wrap:nowrap!important}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}main .me-case h2{padding-left:8px}.me-strip{padding:14px}.me-strip ul{grid-template-columns:repeat(4,minmax(0,1fr))}main .me .hp-head{grid-template-columns:1fr auto}}
 main .me-over span{color:var(--slate)}.hero .did{margin:0 0 0 14px}main .on-path:has(+.on-path){margin-bottom:12px}main .on-path+.on-path{margin:0 0 34px}main .ladder small{font-weight:400}

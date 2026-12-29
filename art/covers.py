@@ -13,6 +13,7 @@ SET.update({n:dict(at='desk:stage') for n in ('audio-mixers','av-technician','di
 SET.update({n:dict(at='desk:room') for n in ('av-cables','av-glossary','hdmi-vs-sdi','presenting-on-stage','fundamentals','connect-laptop-to-projector','captions','no-signal','signal-flow','event-wifi','breakout-rooms')})
 SET.update({n:dict(at='deck',back=3.4) for n in ('feedback','how-to-mix-sound','first-day-on-a-crew','event-power','types-of-stage-lights','audio','video','lighting','dmx-lighting')})
 SET.update({n:dict(at='meeting',back=3) for n in ('slide-size','projection-screen-size','led-vs-projection')})
+SET['live-stream-sound']=SET['record-an-event']=dict(at='desk:stage');SET['remote-speakers']=dict(at='desk:room')
 SET['breakout-rooms']=dict(at='desk:room',dim=.8)
 SET['led-pixel-pitch']=dict(at='deck',back=6)
 SET.update({'stage-lighting':dict(at='deck',back=4.4,dim=.62),'color-temperature':dict(at='deck',back=9,dim=.12),'uplighting':dict(at='meeting',back=3.4,dim=.2),'how-to-focus-stage-lights':dict(at='deck',back=4.6,dim=.55),'small-stage-lighting':dict(at='hall',back=3.2,dim=.6),'follow-spot':dict(at='hall',back=5.2,dim=.5),'video':dict(at='deck',back=6)})
@@ -636,4 +637,44 @@ def _():
     m=grp((2.3,4.2,0));cyl(.17,.03,black,(0,0,.015),parent=m,bev=.008,seg=48);cyl(.014,1.38,chrome,(0,0,.7),parent=m);hh=grp((0,-.05,1.48),(math.radians(62),0,0),.42,m);cyl(.09,.62,satin,(0,0,-.3),r2=.07,parent=hh,bev=.02);ball(.135,meshmat(),(0,0,.09),(1,1,1),hh)
     beamcone(Vector(P)+d*.56,Vector(T)+d*.9,.12,.92,WARM,1.1);lamp('SPOT',Vector(P)+d*.62,T,1500,WARM,spot_size=.36,spot_blend=.08,shadow_soft_size=.03)
     shoot((-.25,-4.3,1.85),(.2,1.2,1.32),35,4.4,f=4)
+@cover('live-stream-sound')
+def _():
+    # The stream's own mix: a small mixer, headphones to check it, and a laptop showing the sound level of the stream
+    studio()
+    def f(im,d,F):
+        d.rectangle((0,0,1030,620),fill=(10,24,52));d.text((60,46),'Stream Mix',font=F(76),fill='white')
+        for k,(n,v) in enumerate((('Voice',.74),('Video',.66),('Music',.42),('Crowd',.28))):
+            y=180+k*104;d.text((60,y-6),n,font=F(50),fill=(194,224,255));d.rounded_rectangle((270,y,960,y+44),12,fill=(26,44,86));d.rounded_rectangle((270,y,270+690*v,y+44),12,fill=(60,210,150))
+    laptop(grp((-.62,.42,0),(0,0,.2),1.12),tex('strm',1030,620,f,1.5));deskgear(grp((.72,.18,0),(0,0,-.16)),True,10,1.2)
+    headset_flat(grp((-.02,-.66,0),(0,0,.3),.86),False)
+    shoot((0,-3.0,1.75),(.02,.02,.3),41)
+@cover('remote-speakers')
+def _():
+    # A guest's desk at home: the laptop raised to eye level on books, a lamp in front of the guest, earbuds, and a network cable
+    studio()
+    for k,(w,d,h,c,r) in enumerate(((.98,.74,.13,'0b5ae8',.05),(.94,.7,.11,'f4efe6',-.04),(.96,.72,.12,'ffbe50',.02),(.9,.68,.1,'7ccaff',-.03))):
+        z=(0,.13,.24,.36)[k];b=grp((-.12,.35,z),(0,0,r));box(w,d,h,mat('bk%d'%k,hexc(c),.6),(0,0,h/2),parent=b,bev=.012);box(w-.05,.02,h-.035,mat('pg',hexc('fbf7f0'),.9),(0,-d/2+.004,h/2),parent=b,bev=0)
+    def f(im,d,F):
+        d.rectangle((0,0,1030,620),fill=(239,247,255));d.rounded_rectangle((40,40,990,500),24,fill=(11,90,232));d.rounded_rectangle((280,150,750,390),24,fill='white');d.text((515,232),'You’re on in',font=F(58),fill=NAVY,anchor='mm');d.text((515,318),'5 minutes',font=F(78),fill=BL,anchor='mm')
+        for k,c in enumerate(((60,210,150),(60,210,150),(255,90,80))):d.ellipse((400+k*90,524,460+k*90,584),fill=c)
+    lp=grp((-.12,.32,.46),(0,0,0),.94);laptop(lp,tex('call',1030,620,f,1.3));cyl(.013,.012,black,(0,-.0,.72),(math.pi/2,0,0),parent=lp)
+    lm=grp((1.12,.5,0));sh=mat('lsh',hexc('0843b3'),.4);cyl(.2,.035,sh,(0,0,.018),parent=lm,bev=.012,seg=64);rod((0,0,.03),(.12,.1,.78),.018,satin,lm);rod((.12,.1,.78),(-.2,-.12,1.12),.018,satin,lm)
+    hd=grp((-.24,-.15,1.1),(math.radians(-32),math.radians(24),0),parent=lm);cyl(.2,.24,sh,(0,0,.02),r2=.07,parent=hd,bev=.01,seg=64);ball(.085,emis((1,.86,.62),9),(0,0,-.07),parent=hd);lamp('POINT',(.86,.32,.98),(0,0,0),14,(1,.85,.62),shadow_soft_size=.1)
+    for s in(-1,1):e=grp((.72+s*.1,-.56,.045),(math.pi/2.1,0,s*.5));ball(.05,white,(0,0,0),(1,1,.8),e);cyl(.03,.05,mat('tip',(.05,.055,.065),.8),(0,0,.05),parent=e,bev=.012);cyl(.018,.12,white,(0,-.05,-.03),(math.pi/2,0,0),parent=e,bev=.006)
+    bl=mat('net',hexc('0b5ae8'),.45);tube([(-.62,.35,.49),(-.86,.3,.46),(-.98,.05,.12),(-1.05,-.35,.02),(-.7,-.7,.02),(-1.2,-.95,.02),(-2.4,-.7,.02)],.02,bl);box(.1,.05,.045,mat('rj',(.75,.8,.86),.25),(-.62,.36,.492),bev=.005)
+    m=grp((-1.2,.42,0));cyl(.13,.26,white,(0,0,.13),parent=m,bev=.012,seg=64);cyl(.118,.01,mat('cof',(.06,.03,.015),.4),(0,0,.25),parent=m,seg=48);torus(.075,.018,white,(-.15,0,.135),(math.pi/2,0,0),m)
+    shoot((0,-3.7,1.55),(.02,.1,.62),41)
+@cover('record-an-event')
+def _():
+    # The same show recorded twice: once in the camera, and once in a recorder with two drives plugged in
+    studio()
+    camcorder(grp((-.84,.2,-.035),(0,0,-2.45),1.75),False)
+    g=grp((.5,.1,0),(0,0,-.12));box(1.3,.62,.6,satin,(0,.2,.32),parent=g,bev=.03);box(1.24,.03,.54,black,(0,-.115,.32),parent=g,bev=.01)
+    for x in(-.5,.5):box(.14,.4,.03,black,(x,.2,.012),parent=g,bev=.006)
+    panel(.68,.383,imgmat('fd','feed-lectern.png',1.15),(-.25,-.133,.33),(math.pi/2,0,0),g)
+    panel(.42,.383,tex('rec',440,400,lambda im,d,F:(d.rectangle((0,0,440,400),fill=(10,24,52)),d.ellipse((34,42,94,102),fill=(255,90,80)),d.text((116,72),'REC',font=F(66),fill='white',anchor='lm'),d.text((34,176),'0:42:18',font=F(70),fill=(255,210,122),anchor='lm'),[(d.text((34,262+i*78),n,font=F(38),fill=(194,224,255),anchor='lm'),d.rounded_rectangle((200,248+i*78,406,276+i*78),10,fill=(26,44,86)),d.rounded_rectangle((200,248+i*78,310,276+i*78),10,fill=(60,210,150))) for i,n in enumerate(('Drive 1','Drive 2'))]),1.4),(.36,-.133,.33),(math.pi/2,0,0),g)
+    for i,(x,y,r,c) in enumerate(((.12,-.62,.22,'0b5ae8'),(.68,-.66,-.16,'7ccaff'))):
+        q=grp((x,y,0),(0,0,r));box(.36,.26,.07,mat('dv%d'%i,hexc(c),.4),(0,0,.035),parent=q,bev=.02);ball(.012,emis(hexc('4fe39a'),7),(.13,-.08,.071),parent=q);text(str(i+1),.12,white,(-.02,-.04,.071),(0,0,0),.002,q)
+        tube([(x-math.sin(r)*.13,y+.14,.035),(x,y+.26,.03),(x+.02,-.05,.05),(x+.03,.0,.06)],.013,black)
+    shoot((0,-3.1,1.6),(-.02,.02,.32),41)
 S[A['name']]()

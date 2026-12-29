@@ -33,7 +33,7 @@ Preview gives you a chance to catch a mistake while nobody else can see it.
 
 ## Cut or Fade?
 
-- **Cut** changes the picture instantly. It’s the best choice for most of a show, especially between cameras.
+- **Cut** changes the picture instantly. It’s the best choice for most of a show, especially [between cameras](/guides/cameras-for-live-events/).
 - **Auto** runs a timed transition, usually a short dissolve from one picture to the other. It suits a change of mood, such as going into a video or a closing slide.
 
 A long fade between two cameras can look like a mistake. When you aren’t sure, cut.

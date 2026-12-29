@@ -82,7 +82,7 @@ The next step. public/next.js picks one thing to do next from /guides.json, in r
 
 Pictures teach too. Before adding a render or drawing, check it against the equipment itself: which way it faces, what plugs into what, how it hangs, and how it stacks.
 
-Downloads. The nine files are built by three scripts in art/downloads: sheets.py (Excel), words.cjs (Word), and sheets_pdf.py (fillable PDF). previews.py makes the pictures on the Downloads page from PDF copies of each file. After changing an Excel file, open and save it, or recalculate it, so previews show the totals. List a new file in src/lib/downloads.ts and in downloads14 in check.mjs, and link to it from one guide.
+Downloads. The ten files are built by three scripts in art/downloads: sheets.py (Excel), words.cjs (Word), and sheets_pdf.py (fillable PDF). previews.py makes the pictures on the Downloads page from PDF copies of each file. After changing an Excel file, open and save it, or recalculate it, so previews show the totals. List a new file in src/lib/downloads.ts and in downloads14 in check.mjs, and link to it from one guide.
 
 Money pages. Event AV Cost, Compare AV Quotes, AV RFP, and In-House AV explain how pricing and proposals work. They don't tell anyone what to spend, buy, or sign. Keep sample figures labeled as made up, describe what each choice changes, and leave the choice to the reader.
 

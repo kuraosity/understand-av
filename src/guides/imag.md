@@ -9,7 +9,7 @@ source: "Ross Video, Mosaic video processing for IMAG"
 url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 draft: false
 featured: false
 related: [confidence-monitor, led-vs-projection, stage-lighting, run-of-show]
@@ -35,7 +35,7 @@ There’s no exact distance. Judge it from the seat, not from the headcount.
 
 You need someone on the camera and someone choosing the shot. You also need good light on the face, because a camera shows every shadow. A remote-controlled camera lets one person run several.
 
-IMAG isn’t a recording. If you want to keep the video, ask for that too.
+IMAG isn’t a recording. If you want to keep the video, [plan the recording](/guides/record-an-event/) too.
 
 ## Speaker or Slides?
 
@@ -52,6 +52,8 @@ If you have one screen, take turns. If you have two or three, you can show both.
 
 Give people time to read. Cutting away from a chart too early is the most common mistake.
 
+<p class="tip">Before the audience arrives, sit in the last row while someone reads aloud on stage. If you watch them and not the screen, the screen may be too small, too dark, or too far to one side.</p>
+
 ## Why the Lips Don’t Match
 
 Every box in the chain takes a moment, so the picture runs a little behind the voice. A small delay goes unnoticed. A bigger one looks like a badly dubbed film, and the closest seats notice it most.
@@ -65,7 +67,7 @@ To check it, film the stage and the screen together on a phone while someone cla
 ## Look Good on a Giant Screen
 
 - Frame from the chest up. Leave a little space above the head.
-- Keep the camera at eye level. Too low, and you’re looking up someone’s nose.
+- Keep the camera at eye level. Too low, and you’re looking up someone’s nose. [More on shots and camera spots](/guides/cameras-for-live-events/).
 - Move slowly, and only between shots if you can.
 - Don’t show a shot of the screen itself. You’ll get a tunnel of screens.
 - Warn the speaker. Fine stripes shimmer, and [a few other things](/guides/presenting-on-stage/) do too.

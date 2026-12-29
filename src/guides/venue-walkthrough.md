@@ -9,7 +9,7 @@ source: "Sprout Fund, Initial site visit questions"
 url: "https://fieldguide.sproutfund.org/downloads/community-building/experiences/social/event-venue-initial-site-visit-questions.pdf#page=1"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 draft: false
 featured: false
 related: [in-house-av, conference-av, compare-av-quotes, stage-lighting]
@@ -72,15 +72,13 @@ An empty room at 4 p.m. isn’t your event. Go at the time of day your session s
 
 Start with the moment a speaker needs a working room, and take away each job.
 
-| If rehearsal is at 9:00 | |
-| --- | --- |
-| Testing takes 20 minutes | Start by 8:40 |
-| Setup takes 35 minutes | Start by 8:05 |
-| Unloading takes 15 minutes | Doors open by 7:50 |
+<figure class="dia"><p class="dia-t">Working Back from a 9:00 Rehearsal</p><ul class="reach time"><li><b>Unload <span>7:50 to 8:05</span></b><i style="--x:0%;--w:21.4%"></i>15 minutes from the truck to the room</li><li><b>Set up <span>8:05 to 8:40</span></b><i style="--x:21.4%;--w:50%"></i>35 minutes for the screen, sound, and cables</li><li><b>Test <span>8:40 to 9:00</span></b><i style="--x:71.4%;--w:28.6%"></i>20 minutes to try every mic and video</li></ul><figcaption>These times are for a small room. A big stage can take a day or more.</figcaption></figure>
 
-If the room opens at 8:00, you’re already ten minutes late. That’s easy to fix a month ahead.
+The crew needs to be let in at 7:50. If the room opens at 8:00, you’re already ten minutes late. That’s easy to fix a month ahead.
 
 Then ask who else is coming in. A dock that opens at 7:00 doesn’t help if catering has the only elevator until 7:30. Get your time in writing, with a little to spare. [Georgetown’s planner checklist](https://eventmanagement.georgetown.edu/useful-tools/event-planning-101/planner-checklist/) covers moving in and out along with equipment.
+
+<p class="tip">Film the walk from the dock to the stage on your phone. The crew will thank you for every door and corner in it.</p>
 
 ## Finish with Names and Dates
 

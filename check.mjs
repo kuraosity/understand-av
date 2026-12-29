@@ -36,7 +36,11 @@ for(const file of files){
  assert(head.includes('src="/choices.js"'),file+' consent bootstrap absent from head')
  assert(head.includes('data-analytics="'+(analytics&&!error?'enabled':'disabled')+'"'),file+' analytics launch gate')
  assert(head.includes('data-cmp="'+(cmp&&!error&&!own?'enabled':'disabled')+'"'),file+' CMP launch gate')
- assert(!/<script[^>]+src="https?:\/\//.test(html),file+' direct external script (must use guarded loader)')
+ // Google's own AdSense code sits in the head of every public page, after the consent defaults, exactly once.
+ const ad='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028590679673254" crossorigin="anonymous"></script>'
+ assert.equal(html.split(ad).length-1,cmp&&!error&&!own?1:0,file+' AdSense code')
+ if(cmp&&!error&&!own)assert(head.indexOf(ad)>head.indexOf('/choices.js'),file+' AdSense code comes before the consent defaults')
+ assert(!/<script[^>]+src="https?:\/\//.test(html.replace(ad,'')),file+' external script other than the AdSense code')
  assert(!html.includes('GTM-K8VWCZT7'),file+' duplicate GTM container')
  assert(!html.includes('data-search="'),file+' repeated full-text index')
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
@@ -79,7 +83,7 @@ const search=JSON.parse(read('dist/search-index.json')),searchKind=k=>search.fil
 assert.equal(new Set(search.map(p=>p.href)).size,search.length,'duplicate search records')
 for(const k of ['guide','tool'])assert.equal(searchKind(k).length,published.size,'search index '+k+' count')
 for(const p of searchKind('guide'))assert(published.has(p.href)&&p.body,'invalid/draft search record')
-assert(searchKind('file').length===9&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
+assert(searchKind('file').length===10&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
 // Every result must open a page, a section on it, or a file.
 for(const p of search){
  const [path,id]=p.href.split('#'),local='dist'+path+(path.endsWith('/')?'index.html':'')
@@ -135,7 +139,7 @@ for (const file of files) {
  // At most one place is marked as the current page in each menu.
  assert((header.match(/aria-current="page"/g)||[]).length<=2,file+' marks two current pages')
 }
-const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx']
+const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-live-stream-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx']
 const saved14=(page,file)=>[...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"'))
 for(const file of downloads14){
  assert(fs.statSync('dist/'+file).size>5000,file+' is empty')

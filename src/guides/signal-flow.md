@@ -9,7 +9,7 @@ source: "Yamaha, Basic audio signal flow"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 draft: false
 featured: false
 related: [di-box, what-is-av, pa-system, slide-size]
@@ -62,6 +62,17 @@ For a black screen, start with the [quick checks](/guides/no-signal/).
 - **Before the show,** use it as a packing list. Every line is a cable, and every arrowhead needs the right plug.
 - **At setup,** tick each line when you’ve tested it. Don’t only check that the light is on. Play a video with speech, and listen.
 - **During the show,** tape it to the desk. A person who’s never seen the room can follow it.
+
+## Practice on Your Own TV
+
+You already own a small AV system. Draw it, and you’ll have done every step above.
+
+1. On the right, write the TV’s screen and its speakers. If you have a soundbar, write that too.
+2. On the left, write what plays: a streaming stick, a game console, or a cable box.
+3. Draw a line for each cable, and note which HDMI socket it uses.
+4. Look at the sound. Does it stop at the TV, or carry on to the soundbar?
+
+Now test your map. Your show has a picture and no sound. Which part would you check first, and which can you skip? The streaming stick is sending a picture, so its cable is working. Start with the volume, then follow the sound from the TV to the soundbar.
 
 ## Keep It Useful
 

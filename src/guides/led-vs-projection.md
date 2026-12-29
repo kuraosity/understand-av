@@ -9,7 +9,7 @@ source: "AVIXA Xchange, How to pick the proper projector"
 url: "https://xchange.avixa.org/posts/how-to-pick-the-proper-projector"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 draft: false
 featured: false
 related: [projector-setup, projection-screen-size, led-pixel-pitch]
@@ -40,6 +40,8 @@ Projector brightness is measured in **lumens**. A bigger picture spreads the sam
 A picture 12 feet wide and 6 feet 9 inches tall covers 81 square feet. That’s about 8,100 lumens. A dark room needs less, and a bright one needs more.
 
 LED walls are measured in **nits**, and most are far brighter than an indoor event needs. Operators turn them down. Ask to see yours at that lower setting, because some walls lose smooth color there.
+
+<p class="tip">Black on a projection screen is only as dark as the room. The projector can’t throw darkness, so turning off the lights near the screen often helps more than a brighter projector.</p>
 
 ## What Each One Needs from the Room
 

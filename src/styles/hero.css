@@ -106,7 +106,6 @@ main .cue .tint button:is([aria-pressed],[aria-pressed]:hover):enabled:enabled{b
  body.at-home:not(.past-show)>header .brand img{filter:brightness(0) invert(1)}
  body.at-home:not(.past-show)>header .find,body.at-home:not(.past-show)>header .find:hover{border-color:#ffffff33!important;background:#ffffff17!important;color:var(--white)!important}
  body.at-home:not(.past-show)>header .find :is(svg,span){color:var(--white)!important}
- body.at-home:not(.past-show)>header .find kbd{border-color:transparent;background:#ffffff24;color:var(--white)}
 }
 
 /* With the house lights up, the panel catches the light like the rest of the desk. */

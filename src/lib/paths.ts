@@ -136,7 +136,32 @@ export const paths:Path[]=[
     ['Doors open in 20 minutes.','Stop changing things','Update the laptop','A late change is a new problem.'],
     ['Four rooms, and one adapter that fits them all.','Get one for each room','Carry it around','All four rooms start at once.']]]],
   final:{name:'Conference Day',text:'It’s the big day. Everything happens at once.'},
-  art:'<rect x="29" y="29" width="42" height="46" rx="6" fill="#ffffff"/><path d="M29 43V35a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v8z" fill="#7ccaff"/><path d="M40 24v9M60 24v9" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M39 58l8 8 14-15" fill="none" stroke="#0843b3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'}
+  art:'<rect x="29" y="29" width="42" height="46" rx="6" fill="#ffffff"/><path d="M29 43V35a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v8z" fill="#7ccaff"/><path d="M40 24v9M60 24v9" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M39 58l8 8 14-15" fill="none" stroke="#0843b3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {slug:'stream-an-event',title:'Stream an Event',short:'Stream an Event',search:'How to Live Stream an Event, Step by Step, for Free',cover:'cameras-for-live-events',badge:'Stream Ready',means:'You know how to run a live stream.',tone:'video',
+  desc:'Learn to live stream an event in six quick games: camera shots, stream sound, internet, a video guest, captions, and backups. Free, no sign-up.',
+  intro:'The room is full, and three hundred more people want to watch from home. Tonight, they’re your audience.',
+  can:['Choose a camera shot that tells the story','Give viewers sound they can follow','Fit the stream on the internet you have','Keep going when something fails'],
+  steps:[
+   ['cameras-for-live-events','Frame the Shot','What does the director want?',[
+    ['The speaker starts walking to the left. Where does the space go?','On the left','On the right','Leave room in front of them.'],
+    ['Three new people walk on at once.','Cut to the wide shot','Zoom in on one','Wide always works when you’re not sure.']]],
+   ['live-stream-sound','Send It Home','Help him hear the show.',[
+    ['The room mic is up while the host talks. How does she sound at home?','Far away','Closer','Bring it down until people clap.'],
+    ['The words arrive before the lips move.','Delay the sound','Speed up the picture','You can only make the early one wait.']]],
+   ['live-streaming','Make It Fit','One line. Everyone wants it.',[
+    ['The venue says it has “100 Mbps.” What do you ask?','Is that the upload speed?','How many people have it?','The fast number is usually the download.'],
+    ['The test looks great at noon, in an empty room.','Test again with guests there','Call it done','Three hundred phones change things.']]],
+   ['remote-speakers','Fix the Guest’s Picture','What would you ask her to do?',[
+    ['She’s in Berlin. You sent “10:00.” What’s missing?','The time zone','The date of the party','Ten o’clock comes at a different time there.'],
+    ['Her call drops in the middle of a sentence.','Phone her','Send an email','That’s why you asked for her number.']]],
+   ['captions','Catch the Wrong Word','Read along with the host.',[
+    ['The guest’s last name is hard to spell.','Send it to the captioner','Leave it out','Names are the first thing to go wrong.'],
+    ['The captions cover the bottom of a chart.','Move the captions up','Turn them off','Somebody is counting on them.']]],
+   ['record-an-event','Pack the Backup','Which three would you bring?',[
+    ['The recording is on one card. The talk is over.','Copy it before you pack','Put it in your pocket','Small cards are very good at getting lost.'],
+    ['The camera is plugged into the wall. Pack a battery?','Yes, always','No need','Somebody will unplug it to charge a phone.']]]],
+  final:{name:'You’re Live',text:'The red light is on. People are watching from everywhere.'},
+  art:'<rect x="24" y="40" width="52" height="33" rx="6" fill="#ffffff"/><path d="M44 48l15 8.5-15 8.5z" fill="#0843b3"/><circle cx="50" cy="32" r="4" fill="#ffffff"/><path d="M41 31a9 9 0 0 1 18 0M33.5 30a16.5 16.5 0 0 1 33 0" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>'}
 ]
 const guide=(slug:string)=>posts.find(p=>p.slug===slug)!
 export const pathSteps=(p:Path)=>p.steps.map(([slug,name,what])=>({slug,name,what,g:guide(slug),min:minutes(guide(slug)),tool:tools[slug],ask:toolQuestions[slug]}))
@@ -153,7 +178,8 @@ const looks:Record<string,{edge:(a:number)=>number,tone:string,word:string}>={
  'join-a-crew':{edge:poly(6,0,.8),tone:'#0a1a40',word:'CREW'},
  'light-a-stage':{edge:a=>.93+.07*Math.cos(8*a),tone:'#0843b3',word:'LIGHTS'},
  'run-the-screens':{edge:poly(4,Math.PI/4,.6),tone:'#3f9dff',word:'SCREENS'},
- 'plan-an-event':{edge:poly(5,0,.72),tone:'#0b5ae8',word:'EVENT'}
+ 'plan-an-event':{edge:poly(5,0,.72),tone:'#0b5ae8',word:'EVENT'},
+ 'stream-an-event':{edge:a=>.93+.07*Math.cos(6*a),tone:'#3f9dff',word:'STREAM'}
 }
 const arc=(edge:(a:number)=>number,size:number,from:number,to:number)=>{const n=Math.round((to-from)/TAU*96);return Array.from({length:n+1},(_,i)=>{const a=from+(to-from)*i/n-Math.PI/2,r=size*edge(a+Math.PI/2);return (50+r*Math.cos(a)).toFixed(1)+' '+(47+r*Math.sin(a)).toFixed(1)}).join('L')}
 // A ribbon with folded ends. The medals on My Profile use it too.

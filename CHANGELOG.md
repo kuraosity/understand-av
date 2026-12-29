@@ -1,3 +1,21 @@
+# 2.16.0 | Release 34 | Code Batch 21A | December 29, 2026
+
+There’s a sixth learning path, Stream an Event, with the Stream Ready badge and a new profile picture. It has six games: frame the shot, send good sound home, make the stream fit on the internet line, fix a video guest’s picture, catch the wrong word in the captions, and pack the backup. The path ends with a live stream of your own, and a tougher one for Gold.
+
+Four new guides: Cameras for Live Events, Good Sound for a Live Stream, Remote Speakers at an Event, and How to Record an Event. Each has its own picture, a game, a Quick Check, and five quiz questions.
+
+Two new cartoons: why the live stream is behind the room, and why the stream sounds different.
+
+The live streaming and captions guides open with their new games. The older calculators are still there, under Go Deeper. The live streaming guide also explains why viewers are a few seconds behind.
+
+The Learn page, the homepage, and the Badge Case show six paths evenly.
+
+Google’s AdSense code is now written directly in the head of every public page, right after the privacy defaults, instead of being added by a script. The build checks for it on every page. The site’s netlify.app address sends everyone to understandav.com.
+
+The menu at the top is shorter: Guides, Learn, Tools, and Games, a search button, and a picture for My Profile. Downloads moved into the Guides menu, and badges are on the Learn page. Both stay in the phone menu and the footer.
+
+A live stream checklist joins the downloads. Nine guides, the Contact page, and three game pages have new sections. The Video page links to Stream an Event, and My Profile lines up twelve badges on phones.
+
 # 2.15.0 | Release 33 | Code Batch 20A | December 28, 2026
 
 There’s a fifth learning path, Plan an Event, with the Event Ready badge and a new profile picture. It has six games: count the microphones, walk the venue, cover every room, write a clear request, read the small print, and do the last check. They also open the six guides they belong to, with the older calculators underneath.

@@ -9,7 +9,7 @@ source: "U.S. Bureau of Labor Statistics, Broadcast, Sound, and Video Technician
 url: "https://www.bls.gov/ooh/Media-and-Communication/Broadcast-and-sound-engineering-technicians.htm"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 draft: false
 featured: false
 related: [conference-av, led-vs-projection]
@@ -75,6 +75,15 @@ You don’t need a degree to begin. The [U.S. Bureau of Labor Statistics](https:
 - **Ask to follow someone for a day.** Carry things, and watch.
 - **Read about [your first day on a crew](/guides/first-day-on-a-crew/)** so nothing surprises you.
 - **Know your limits.** Leave overhead rigging and building power to people trained for it.
+
+## Practice at Home This Week
+
+You can learn a lot before anyone hires you.
+
+1. **Coil one cable ten times.** Then throw it across the floor. If it lands without a knot, you’ve got it.
+2. **Break your own setup.** Ask a friend to unplug one thing behind your TV or your desk. Find it without guessing, one step at a time.
+3. **Watch the crew.** At the next concert or talk, pick one job and follow it. When does the light change? Who hands over the microphone?
+4. **Play the show here.** [Join a Crew](/learn/join-a-crew/) walks you through six jobs, then runs a pretend show.
 
 ## Before You Say Yes to a Shift
 

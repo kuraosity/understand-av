@@ -9,7 +9,7 @@ source: "PCMA, AV labor and event budgets"
 url: "https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 draft: false
 featured: false
 related: [event-av-cost, conference-av, venue-walkthrough, breakout-rooms]
@@ -29,6 +29,20 @@ Two quotes for the same event can look nothing alike. That’s normal. The total
 4. **Add the shared costs to both.** If the venue charges for internet either way, it belongs in both columns.
 
 Now look at the totals.
+
+## A Message You Can Send
+
+Clear questions get clear answers. Copy this one, change the details, and send the same words to both companies.
+
+> Thank you for the quote. Before we compare, could you help with three things?
+>
+> 1. Who will be in Room B, and from when to when?
+> 2. Is the 7:30 a.m. rehearsal included?
+> 3. The recording isn’t mentioned. Is it part of the total, separate, or not included?
+>
+> We’re asking each company the same questions, so we can compare like for like.
+
+Ask for the answers in writing. If the total changes, ask for an updated quote with a new date on it.
 
 ## Where the Differences Hide
 

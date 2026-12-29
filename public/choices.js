@@ -5,7 +5,6 @@
   const preview=scriptTag?.dataset.preview==='true'
   const canonical=location.origin==='https://understandav.com'
   const production=canonical&&scriptTag?.dataset.analytics==='enabled'
-  const cmp=canonical&&scriptTag?.dataset.cmp==='enabled'
   const key='uav.analytics.v2',failedKey='uav.analytics.stop',id='G-RET23VR5ZG',disable='ga-disable-'+id
   const ttl=180*24*60*60*1000
   let dismissed=false, stopped=false, openedFromFooter=false
@@ -163,15 +162,7 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheck()})
   window.addEventListener('pageshow',recheck)
   window.addEventListener('hashchange',()=>setTimeout(paint,0))
-  // Use the official publisher script URL, placed in the page head. This requests
-  // Google's certified CMP on the primary domain; Auto ads are managed in AdSense.
-  if(cmp){
-    const s=document.createElement('script')
-    s.async=true
-    s.crossOrigin='anonymous'
-    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028590679673254'
-    document.head.appendChild(s)
-  }
+  // The AdSense code itself is written in the page head, right after this file, so the consent defaults above always come first.
   recheck()
   // The script runs in <head>, so initialize the interface after the document parses.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint,{once:true})

@@ -32,7 +32,7 @@ def run(browser, enabled):
             page.wait_for_load_state("load")
             assert page.evaluate("document.body.scrollWidth<=innerWidth")
             assert page.locator('meta[name="google-adsense-account"]').get_attribute("content")=="ca-pub-4028590679673254"
-            assert len(requests)==int(enabled and canonical),(origin,path,requests)
+            assert len(requests)==int(enabled),(origin,path,requests)
             assert not context.cookies()
         if canonical:
             requests.clear()

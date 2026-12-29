@@ -74,6 +74,25 @@ for x,G2 in((40,A),(316,B2)):
 y=min(low)-12;d.head(40,y,'Still Open');y=d.table(40,y-8,[272,150,110],['Item','Who’s on it','Due'],7,'Open',19)
 d.tip(40,y-12,532,'Doors stay closed until this list is done. If one box can’t be checked, tell the host what to expect and who is fixing it.');d.next();d.save()
 
+# ---- Live stream checklist
+d=Doc('av-live-stream-checklist.pdf','Live Stream Checklist','A one-page check before an event goes live online');d.band('Live Stream Checklist','Work down the page before you go live. Check each box after you test it. Type here or print it.')
+y=d.y-32;d.label('Event','Event',40,y,190);d.label('Date','Date',240,y,130);d.label('Lead','Lead',380,y,192);y-=24
+d.label('Platform','Streaming to',40,y,190);d.label('Stream bitrate','Bitrate',240,y,130);d.label('Tested upload speed','Tested upload speed',380,y,192)
+A=[('Internet',['The stream has a wired connection that guests don’t share','You tested the upload speed in the room, not from the office','A second connection is ready, and you practiced switching to it']),
+('Cameras',['One wide shot shows the whole stage','Close shots frame people from the chest up','Every camera has steady power, not only a battery','Faces look right with the show lights on']),
+('Sound',['The stream has its own mix, apart from the room','Someone listened to the stream on headphones and on a phone','A room mic picks up applause and laughter','You have permission to stream any music'])]
+B2=[('Remote guests',['Each guest tested from the same spot, on the same computer','They hear everyone except themselves','You have a phone number for each guest']),
+('Captions and slides',['Captions are on, and someone checked them on a phone','Names and unusual words went to the captioner early','Small slide text is readable on a phone']),
+('Recording and backup',['A separate recording is running, not only the stream','There’s enough storage for the whole event','A “We’ll be right back” picture is ready']),
+('Going live',['A private test played back on a separate device','One named person starts and stops the stream','The link works for someone who isn’t signed in'])]
+top=y-30;low=[]
+for x,G2 in((40,A),(316,B2)):
+    q=top
+    for h,it in G2:d.head(x,q,h);d.c.setStrokeColor(L);d.c.line(x,q-6,x+256,q-6);q=d.checks(x,q-15,256,it,h)-15
+    low.append(q)
+y=min(low)-12;d.head(40,y,'If Something Fails');y=d.table(40,y-8,[150,232,150],['What fails','What we do first','Who does it'],5,'Fails',19,('The internet','A camera','The sound','A guest’s call','The platform'))
+d.tip(40,y-12,532,'Don’t write your stream key on this page. Anyone who has it can broadcast to your channel.');d.next();d.save()
+
 # ---- Venue walkthrough
 d=Doc('av-venue-walkthrough.pdf','Venue Walkthrough Checklist','What to check and ask on an AV site visit');d.band('Venue Walkthrough Checklist','Walk three routes, write down the answers, and leave with a name next to every open question.')
 y=d.y-32;d.label('Venue','Venue and room',40,y,300);d.label('Visit date','Visit date',350,y,222);y-=24;d.label('Venue contact','Venue contact',40,y,300);d.label('Phone','Phone',350,y,222)

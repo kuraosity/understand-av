@@ -240,6 +240,30 @@ export const quiz:Record<string,Q[]>={
   [2,'Someone talks into the Host microphone, and the Guest meter moves. What happened?','Two cables traded places','The battery is dead','The gain is too low','The signal is fine. It’s just arriving on the wrong channel.'],
   [1,'What’s a good way to test a microphone?','Talk into it','Blow on it','Tap it on the table','A voice shows you what the audience will hear.'],
   [3,'Five bands are playing. Whose sound check comes last?','The band that plays first','The band that plays last','The loudest band','Their gear is then already on stage when the doors open.']],
+ 'cameras-for-live-events':[
+  [1,'What does a wide shot show?','The whole stage','One face','The speaker from the waist up','Use it at the start, and whenever you’re lost.','cameras-for-live-events'],
+  [1,'Someone is walking to the right. Where do you leave extra space?','On the right, in front of them','On the left, behind them','Above their head','That’s called lead room. Without it, they seem to run into the edge.'],
+  [2,'Two people are talking on stage. Why keep every camera on the same side of them?','They seem to swap places if you cross over','The cables are shorter','The light is brighter there','Crews call the invisible line between them the line of action.'],
+  [2,'The speaker looks like a shadow in front of a bright screen. What do you set by hand?','The exposure','The zoom','The microphone','Set it for the face. The automatic setting is fooled by the screen.'],
+  [3,'You’re filming at 30 frames a second. What shutter speed is a good place to start?','1/60','1/30','1/1000','Double the frame rate keeps movement looking natural.']],
+ 'live-stream-sound':[
+  [1,'The drums are loud in the room, but viewers hardly hear them. Why?','They’re turned down at the mixer','Drums can’t be streamed','The stream is late','The room hears them through the air. Viewers hear only what the mixer sends.','live-stream-sound'],
+  [2,'What is an aux send good for?','Giving the stream its own mix','Making the room louder','Charging a phone','Each channel gets a second level that only the stream hears.'],
+  [1,'Why point a microphone at the audience?','So viewers hear them laugh and clap','So the room gets louder','So you can record the doors','Without it, every joke seems to end in silence.'],
+  [2,'Viewers hear words before the lips move. What do you do?','Delay the sound a little','Turn up the sound','Zoom in on the speaker','Pictures take longer to process, so the sound has to wait.'],
+  [2,'Where should the audience microphones never go?','Into the room’s speakers','Into the stream','Into the recording','They would hear the speakers and squeal.']],
+ 'remote-speakers':[
+  [1,'Your guest looks like a dark shape. What’s behind them?','A bright window','A bookshelf','A closed door','Ask them to turn around, so the light lands on their face.','remote-speakers'],
+  [1,'What puts a laptop’s camera at eye level?','A stack of books','A bigger screen','Sitting farther away','Nobody looks their best from below.'],
+  [1,'The room hears an echo when the guest talks. What should the guest put in?','Earbuds','New batteries','A second microphone','Then their microphone can’t hear their own speakers.'],
+  [2,'When should you test with a guest?','Days before, from the same chair','One minute before they’re on','After the event','The same place, computer, and time of day show you what you’ll get.'],
+  [2,'The guest’s video freezes, but you can still hear them. What’s the first step?','Ask them to turn off their camera','End the call','Restart the big screen','Sound needs far less internet than video. Show their photo.']],
+ 'record-an-event':[
+  [1,'How many recordings should you make?','At least two','One good one','None, if you’re streaming','A card can fail, and the show happens only once.','record-an-event'],
+  [2,'A recording runs at 10 Mbps. About how much space is one hour?','4.5 GB','450 GB','45 MB','Multiply Mbps by 0.45 to get gigabytes per hour.'],
+  [1,'Where does good sound for a recording come from?','The audio mixer','The camera’s own microphone','A phone in the back row','The camera hears the room. The mixer hears the microphones.'],
+  [3,'What does an iso recording give you?','Each camera saved by itself','A smaller file','A quieter room','If the operator picked the wrong shot, you can change it later.'],
+  [1,'When is it safe to erase a card?','After both copies have been played','As soon as the show ends','When it’s full','A copy you haven’t opened is only a guess.']],
  'small-stage-lighting':[
   [1,'You have two lights for a small stage. Where do they go?','In front, one from each side','Both behind the speaker','On the floor, pointing up','Faces come first. Two from the front fill in each other’s shadows.','small-stage-lighting'],
   [1,'What does a light behind the performer do?','Separates them from the curtain','Lights their face','Keeps the screen dark','It draws a bright edge around their head and shoulders.'],

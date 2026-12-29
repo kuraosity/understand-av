@@ -11,6 +11,8 @@
  "dmx-lighting": "080944ca9cf9b8d5",
  "hdmi-vs-sdi": "83d2064d49e6e0ab",
  "breakout-rooms": "62969a0f7259408b",
+ "live-streaming": "23cd6b8c2e069546",
+ "live-stream-sound": "a9fbb6bf8c799181",
  "wide": "cfac943a6800bd6b",
  "close": "a26fcd5a296e1901",
  "slides": "1d0af07016a3985a",
@@ -77,5 +79,9 @@
  "tool-av-rfp": "5c958ce2248f54e6",
  "tool-in-house-av": "96980bc9dbdb1197",
  "tool-captions": "a7868e9ae5708cb2",
- "tool-hybrid-events": "a58111eec4614841"
+ "tool-hybrid-events": "a58111eec4614841",
+ "tool-cameras-for-live-events": "751a59fc3765b366",
+ "tool-live-stream-sound": "5f2ebb4c54f4a154",
+ "tool-remote-speakers": "429f21fed08dac26",
+ "tool-record-an-event": "48ffbdf86e5d836c"
 }

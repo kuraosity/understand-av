@@ -14,7 +14,7 @@ KEY='uav.crew.v1'
 
 # These guides open with a small game that the learning paths share.
 def slide(g,v): g.locator('input').evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}",v)
-OWNED=('pa-system','stage-plot','stage-lighting','uplighting','slide-size','confidence-monitor')
+OWNED=('cameras-for-live-events','live-stream-sound','live-streaming','remote-speakers','captions','record-an-event','pa-system','stage-plot','stage-lighting','uplighting','slide-size','confidence-monitor')
 def own(p,slug):
     g=p.locator('av-play')
     if slug=='pa-system':
@@ -35,6 +35,44 @@ def own(p,slug):
         line('A');line('A');line('A');assert 'breaker trips' in g.locator('.say').inner_text()
         for n in 'BACC': line(n)
         assert 'Nothing tripped' in g.locator('.say').inner_text()
+    elif slug=='cameras-for-live-events':
+        # Where each shot has to end up: left, top, and width of the picture
+        said=lambda t:t in g.locator('.say').inner_text()
+        for n,(x,y,wide) in enumerate(((-20,20,1640),(90,318,480),(920,212,700),(590,486,640))):
+            g.locator('.take').click();assert not g.locator('.next').is_visible(),'an unframed shot passed'
+            g.locator('input').evaluate("(e,w)=>{e.value=100*Math.log(w/1700)/Math.log(340/1700);e.dispatchEvent(new Event('input',{bubbles:true}))}",wide)
+            for _ in range(60):
+                v=[float(k) for k in g.locator('.cam svg').first.get_attribute('viewBox').split()];dx,dy=x-v[0],y-v[1];hit=False
+                if abs(dx)>v[2]*.031: g.locator('.pad button').nth(0 if dx<0 else 3).click();hit=True
+                if abs(dy)>v[2]*.0226: g.locator('.pad button').nth(1 if dy<0 else 2).click();hit=True
+                if not hit: break
+            g.locator('.take').click()
+            if n<3: g.locator('.next').click()
+    elif slug=='live-stream-sound':
+        for n,keys in enumerate((('film',),('crowd',),('drums',),('crew',),('mic','crowd'))):
+            if not n: g.locator('[data-k=crew]').click();assert not g.locator('.next').is_visible()
+            for k in keys: g.locator('[data-k=%s]'%k).click()
+            if n<4: g.locator('.next').click()
+    elif slug=='live-streaming':
+        for n,keys in enumerate(((1,),(1,3),(0,))):
+            if not n: g.locator('.items button').nth(0).click();assert not g.locator('.next').is_visible()
+            for k in keys: g.locator('.items button').nth(k).click()
+            if n<2: g.locator('.next').click()
+    elif slug=='remote-speakers':
+        fix=lambda n:g.locator('.fixes').get_by_role('button',name=n).click()
+        fix('Talk louder')
+        for n in ('Close the curtain','Raise the laptop','Plug in a network cable','Put in earbuds','Turn off pop-ups'): p.wait_for_timeout(700);fix(n)
+    elif slug=='captions':
+        wrong=('sell','new','fawns','Read','write','bike','hour')
+        for n in range(6):
+            if not n: g.locator('.cap button').first.click();assert not g.locator('.next').is_visible()
+            next(w for w in g.locator('.cap button').all() if w.inner_text().strip(' .,') in wrong).click()
+            if n<5: g.locator('.next').click()
+    elif slug=='record-an-event':
+        pick=lambda *l:[g.locator('.grid button',has_text=n).click() for n in l]
+        for n,keys in enumerate((('nice poster','Fog','Spare battery'),('Spare battery','Second recorder','Empty memory'),('Second internet','Spare computer','Back Soon'),('phone number','copy of','extra question'))):
+            pick(*keys);g.locator('.go').click()
+            if n<3: g.locator('.next').click()
     elif slug=='slide-size':
         tap=lambda n:g.get_by_role('button',name=n,exact=True).click()
         tap('Stretch');assert 'egg' in g.locator('.say').inner_text();tap('Fit');tap('Next');tap('Fit');assert 'bars' in g.locator('.say').inner_text();tap('Fill');tap('Next');tap('Square');tap('16:9, wide')
@@ -266,11 +304,9 @@ def solve(p,slug):
         for n in ('Name badge','Clip-on microphone','Phone in his pocket','Dangling cable','Where he’s standing'): b(n).click()
     elif slug=='av-technician':
         for i in range(4): f(i,'Audio lead')
-    elif slug=='captions': f(0,251);assert p.locator('#workshop-result strong').inner_text()=='11 receivers';f(0,250);assert p.locator('#workshop-result strong').inner_text()=='10 receivers'
     elif slug=='event-av-cost': f(3,2)
     elif slug=='hybrid-events': tick(1);tick(3,False)
     elif slug=='in-house-av': [c(i,'Venue') for i in range(6)]
-    elif slug=='live-streaming': f(0,12);f(3,0)
     elif slug=='what-is-av': [c(0,x) for x in ('Audience screen','Remote guest','Recording')]
     after(p,slug)
 def after(p,slug):

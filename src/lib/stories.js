@@ -450,7 +450,11 @@ export const toolArt={
  'av-rfp':tile(sheet(380,60,440,430,word(600,150,54,S,'Request')+rows(430,210,340,5,48))+fill('M280 330L600 520L920 330V600H280Z',S)+fill('M280 600L540 440L600 480L660 440L920 600Z',D)),
  'in-house-av':tile(rect(360,90,480,480,S,18)+rect(480,60,240,70,K,14)+word(600,110,46,W,'HOTEL')+[0,1,2].map(j=>[0,1,2,3].map(i=>rect(404+i*104,160+j*92,78,58,(i+j)%3?B:Y,8)).join('')).join('')+rect(530,450,140,120,K,10)+line('M600 456V570',EDGE,6)+spk(230,612,.85)+put('translate(990 612)',oval(0,2,120,12,K,'opacity=".18"')+rect(-110,-150,220,130,K,18)+rect(-96,-136,192,46,SLATE,8)+rect(-96,-80,192,46,SLATE,8)+dot(-74,-8,16,K)+dot(74,-8,16,K))),
  captions:tile(tv(270,70,660,400,`<svg x="270" y="70" width="660" height="400" viewBox="0 0 660 400">${dot(330,190,170,M)+calm({x:330,y:540,s:1.05,lid:.34,mouth:'smile',k:'still'})}</svg>`,rect(330,380,540,70,K,14)+word(600,429,44,W,'Welcome, everyone'))),
- 'hybrid-events':tile(tv(130,170,400,250,wavy(130,170,400,250)),chairs(170,610,3,150,.9),laptop(900,580,2,D),`<svg x="740" y="350" width="320" height="188" viewBox="0 0 320 188">${rect(0,0,320,188,D,8)+dot(160,120,96,S)+bear({x:160,y:300,size:'cartoon',look:[-.6,0],mouth:'smile',k:'still'})}</svg>`,line('M580 230C660 170 760 170 840 230M806 226H844V188M840 280',C,14))
+ 'hybrid-events':tile(tv(130,170,400,250,wavy(130,170,400,250)),chairs(170,610,3,150,.9),laptop(900,580,2,D),`<svg x="740" y="350" width="320" height="188" viewBox="0 0 320 188">${rect(0,0,320,188,D,8)+dot(160,120,96,S)+bear({x:160,y:300,size:'cartoon',look:[-.6,0],mouth:'smile',k:'still'})}</svg>`,line('M580 230C660 170 760 170 840 230M806 226H844V188M840 280',C,14)),
+ 'cameras-for-live-events':tile(rail+light(980,104,20,Y)+`<svg x="430" y="70" width="600" height="440" viewBox="0 0 600 440">${rect(0,0,600,440,D)+dot(300,250,220,S)+bear({x:300,y:560,size:'close',look:[-.3,.1],right:'none',mouth:'smile',brow:'up',k:'still'})}</svg>`+line('M430 150V70H530M930 70H1030V150M1030 430V510H930M530 510H430V430',Y,16)+dot(474,116,14,C)+camera(210,612,1.25,1)),
+ 'live-stream-sound':tile(mixer(330,600,1.4,3)+[0,1,2].map(i=>line(`M${560+i*52} ${372-i*30}Q${596+i*56} 420 ${560+i*52} ${468+i*30}`,C,15)).join('')+put('translate(920 350) scale(1.5)',line('M-110 60C-110 -130 110 -130 110 60',K,18)+rect(-136,20,50,92,S,20)+rect(86,20,50,92,S,20))),
+ 'remote-speakers':tile(rect(860,90,230,280,W,14)+rect(876,106,198,248,Y,6)+line('M975 106V354M876 230H1074',W,12)+rect(180,560,840,24,D,12)+[[430,340,M],[410,380,W],[440,320,O]].map(([x,w,c],i)=>rect(x,532-i*32,w,30,c,6)).join('')+laptop(600,470,2.6,D)+`<svg x="412" y="184" width="376" height="224" viewBox="0 0 376 224">${rect(0,0,376,224,P)+dot(188,130,120,M)+bear({x:188,y:372,size:'cartoon',look:[0,0],right:'wave',mouth:'grin',brow:'up',k:'still'})}</svg>`),
+ 'record-an-event':tile(rect(250,170,700,300,K,30)+rect(286,206,390,228,S,10)+wavy(286,206,390,228)+dot(760,262,34,C)+word(860,280,52,W,'REC')+rect(724,330,190,26,SLATE,8)+rect(724,330,120,26,G,8)+rect(724,380,190,26,SLATE,8)+rect(724,380,120,26,G,8)+cord('M420 470V530',K)+cord('M780 470V530',K)+[420,780].map((x,i)=>rect(x-90,520,180,84,i?M:S,16)+rect(x-60,546,90,12,W,6,'opacity=".7"')+dot(x+58,562,9,G)).join(''))
 }
 
 // ---- Six more cartoons. They use the drawings above.
@@ -609,6 +613,54 @@ const bars=[
   'A perfect fit, all the way to the edges.']
 ]
 
+// ---- Two cartoons about streaming.
+const phone=(x,y,h,...k)=>rect(x,y,h*.52,h,K,h*.07)+`<svg x="${x+h*.03}" y="${y+h*.05}" width="${h*.46}" height="${h*.9}" viewBox="0 0 230 450" preserveAspectRatio="xMidYMid slice">${rect(0,0,230,450,D)+k.join('')}</svg>`
+const cloud=(x,y,s,c=W)=>put(`translate(${x} ${y}) scale(${s})`,dot(-70,0,58,c),dot(0,-40,82,c),dot(78,-4,62,c),rect(-128,0,268,58,c,29))
+const bits=(x,y,num,c,w=34,gap=44)=>Array.from({length:num},(_,i)=>rect(x+i*gap,y,w,w,c,8)).join('')
+const lateStream=[
+ [scene('The bear waves on stage, but on a phone next to him he is still standing with his arms down.',day(),
+   bear({x:470,y:690,size:'cartoon',right:'wave',look:[.8,.1],mouth:'grin',brow:'up',k:'still'}),phone(740,150,470,dot(115,240,130,S),put('translate(115 440) scale(.72)',bear({x:0,y:0,size:'cartoon',look:[0,0],mouth:'smile',k:'still'}))),rect(764,186,92,40,C,10)+word(810,217,28,W,'LIVE')),
+  'The bear waves hello. On the phone, he hasn’t waved yet.'],
+ [scene('A camera sends a picture into a laptop, which breaks it into small blue pieces.',calmHall(
+   camera(220,650,1.4,1),arrow('M390 330H500','M472 296L508 330L472 364',S),laptop(690,520,1.75,S),bits(900,300,5,S)+bits(900,350,4,M)+bits(900,400,5,B),tag(1000,240,'Small pieces',W,S,38))),
+  'First, the video is squeezed into small pieces, so it can travel.'],
+ [scene('A cloud receives the pieces and sends copies to three phones.',calmHall(
+   bits(50,210,5,S),cloud(500,240,1.5),word(504,250,54,S,'Copy'),line('M690 250H800M640 330L790 430M560 345L620 440',S,12,'stroke-dasharray="2 26"'),phone(860,120,250,dot(115,220,90,M)),phone(820,410,250,dot(115,220,90,M)),phone(570,440,250,dot(115,220,90,M)))),
+  'Then the streaming site makes copies, one for every viewer.'],
+ [scene('The microphone character points at a phone that is saving up pieces of video before it plays.',calmHall(
+   calm({x:260,y:700,s:1.05,look:[.8,-.2],lid:.34,mouth:'smile'}),phone(500,100,540,dot(115,190,84,M),fill('M92 146L160 190L92 234Z',W),rect(24,330,182,34,SLATE,17),rect(24,330,110,34,G,17)),bits(840,430,4,S)+bits(840,480,3,M),line('M826 456H790',S,12),bubble(930,130,400,'Saving some|for later',[770,420],W,K,44))),
+  'Your phone saves a few seconds before it plays, in case the internet hiccups.'],
+ [scene('A clock with a slice marked shows how far home is behind the room.',calmHall(
+   clock(600,290,190),fill('M600 290V110A180 180 0 0 1 756 380Z',O,'opacity=".75"'),dot(600,290,16,K),tag(270,250,'The room',W,S,42),tag(930,250,'Home',W,S,42),tag(600,600,'Often 5 to 30 seconds',S,W,46))),
+  'Add up all those little waits, and home is a few seconds behind.'],
+ [scene('The host waits with a clock while the bear reads questions from a laptop.',day(),
+   calm({x:370,y:690,s:1.1,look:[.7,.1],lid:.34,mouth:'smile'}),bear({x:800,y:700,size:'cartoon',look:[-.5,.2],right:'none',mouth:'smile',brow:'up'}),laptop(960,690,.95),bubble(740,70,480,'Take your time!',[478,300],W,K,50)),
+  'So ask viewers a question, then wait a bit. Their answers are on the way.']
+]
+const drum=(x,y,s)=>put(`translate(${x} ${y}) scale(${s})`,oval(0,4,200,16,K,'opacity=".18"'),line('M-190 0L-150 -250M190 0L150 -250',EDGE,8),oval(-160,-256,78,14,O),oval(160,-256,78,14,O),rect(-118,-196,104,70,S,14),oval(-66,-196,52,14,W),rect(14,-196,104,70,S,14),oval(66,-196,52,14,W),dot(0,-84,88,K),dot(0,-84,76,W),dot(0,-84,30,S))
+const boom=(x,y,s,c=C)=>word(x,y,s,c,'Boom!',`transform="rotate(-8 ${x} ${y})"`)
+const levels=(x,y,name,vals)=>sheet(x,y,380,400,word(x+190,y+72,52,S,name),...vals.map(([t,v],i)=>rect(x+44+i*104,y+110,84,210,PALE,12)+rect(x+44+i*104,y+320-210*v,84,210*v,v>.35?S:O,12)+word(x+86+i*104,y+366,32,K,t)))
+const thinStream=[
+ [scene('A drum kit on a stage is so loud that the sound reaches every seat.',day(),
+   drum(600,640,1.25),boom(330,250,84),boom(880,220,96),wave(420,470,60,-1,O,12,2),wave(780,470,60,1,O,12,2)),
+  'The drums are loud. The whole room hears them without any help.'],
+ [scene('A mixer beside a level sheet that shows the voice turned up and the drums turned almost all the way down.',calmHall(
+   mixer(330,650,1.35),levels(660,120,'In the room',[['Voice',.85],['Film',.7],['Drums',.12]]))),
+  'So at the mixer, the drums are turned almost all the way down.'],
+ [scene('The bear sits at home with a laptop and looks puzzled.',rect(0,0,1200,750,P)+rect(0,560,1200,190,B)+rect(120,90,230,250,W,12)+rect(136,106,198,218,Y,6)+line('M235 106V324M136 214H334',W,10)+
+   bear({x:480,y:690,size:'cartoon',right:'think',look:[.8,.2],mouth:'hmm',brow:'curious'}),table(860,690,420,170),laptop(860,522,1.5),bubble(720,50,520,'Where are the|drums?',[520,370],W,K,48)),
+  'But there’s no room at home. All you hear is what the mixer sends.'],
+ [scene('Two level sheets side by side. The room has quiet drums, and the stream has louder ones.',calmHall(
+   levels(120,110,'Room',[['Voice',.85],['Film',.7],['Drums',.12]]),levels(700,110,'Stream',[['Voice',.85],['Film',.65],['Drums',.6]]),dot(600,310,54,Y),word(600,326,46,K,'and'),tag(600,630,'Same mics, two mixes',W,S,42))),
+  'The fix is a second mix, just for the stream. Same mics, different levels.'],
+ [scene('A microphone at the edge of the stage points at rows of chairs, away from the loudspeaker.',calmHall(
+   box({x:180,y:560,s:.95,turn:1,k:'still'}),put('translate(470 560) rotate(48)',mic(0,-20,.62)),line('M470 560V640M420 646H520',K,14),chairs(720,600,4,128,1),chairs(660,710,5,128,1.1),[0,1,2].map(i=>word(760+i*150,360-i%2*70,50,S,'Ha!')).join(''))),
+  'Point a mic at the crowd, too. Without it, every joke ends in silence.'],
+ [scene('The bear cheers while listening to the stream on his headphones.',day(),
+   bear({x:430,y:690,size:'cartoon',left:'cheer',right:'cheer',look:[.6,.1],mouth:'grin',brow:'up',k:'hop'}),table(850,690,400,170),laptop(850,522,1.5),boom(860,250,70,S)),
+  'Then listen to the stream on headphones, so you hear what home hears.']
+]
+
 // Keyed by guide. The page adds the player; without scripts every picture shows in order.
 export const stories={feedback:['Why Does the Mic Squeal?',squeal,'Now stop one yourself'],'led-pixel-pitch':['Why Can I See Dots on the LED Wall?',ledWall,'Now try three front rows'],
  'color-temperature':['Why Does Everyone Look Orange on Camera?',whiteBalance,'Now match the lights yourself'],
@@ -620,7 +672,9 @@ export const stories={feedback:['Why Does the Mic Squeal?',squeal,'Now stop one 
  'slide-size':['Why Are There Black Bars?',bars,'Now fit the slides'],
  'dmx-lighting':['Why Do Two Lights Copy Each Other?',copyCat,'Now set an address'],
  'hdmi-vs-sdi':['Why Not Just Use a Longer Cable?',longRun,'Now connect the screen'],
- 'breakout-rooms':['Why Can’t One Person Cover Three Rooms?',threeRooms,'Now cover every room']}
+ 'breakout-rooms':['Why Can’t One Person Cover Three Rooms?',threeRooms,'Now cover every room'],
+ 'live-streaming':['Why Is the Live Stream Behind the Room?',lateStream,'Now make the stream fit'],
+ 'live-stream-sound':['Why Does the Stream Sound Different?',thinStream,'Now fix what they hear']}
 export const storyHtml=slug=>{
  const s=stories[slug]
  if(!s)return''

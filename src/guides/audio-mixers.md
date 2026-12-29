@@ -9,7 +9,7 @@ source: "Yamaha, Aux Sends and Returns"
 url: "https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-28"
+updated: "2026-12-29"
 draft: false
 featured: false
 related: [pa-system, signal-flow, di-box]
@@ -65,6 +65,17 @@ You turn down a singer in the room, and they lose their voice in their own stage
 - **Post-fader** takes it after. The copy follows the fader. Use it for echo and reverb.
 
 [Yamaha explains the two kinds of send](https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/).
+
+## When One Microphone Is Silent
+
+Everyone hits this in their first week. Look at that channel’s level meter while someone talks, because it splits the problem in half.
+
+| The meter | Where to look |
+| --- | --- |
+| **Moves** | The sound is getting in. Check the mute button, the fader, and whether the channel is sent to the main speakers. |
+| **Doesn’t move** | The sound isn’t getting in. Check the switch and battery on the mic, then the cable, then the gain. |
+
+If a wired mic still does nothing, it may be a condenser, which needs power from the mixer. That button is marked **48V** or **phantom**. Turn the channel down before you press it, because it can make a loud pop.
 
 ## Two Digital Habits
 

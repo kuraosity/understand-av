@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {pathToFileURL} from 'node:url'
 import {stories,gameArt,castArt,toolArt} from '../src/lib/stories.js'
-export const picks={feedback:4,'color-temperature':3,'event-power':4,'signal-flow':1,'led-pixel-pitch':0,'show-calling':3,'wireless-microphones':0,'hybrid-events':0,'slide-size':3,'dmx-lighting':0,'hdmi-vs-sdi':1,'breakout-rooms':1}
+export const picks={feedback:4,'color-temperature':3,'event-power':4,'signal-flow':1,'led-pixel-pitch':0,'show-calling':3,'wireless-microphones':0,'hybrid-events':0,'slide-size':3,'dmx-lighting':0,'hdmi-vs-sdi':1,'breakout-rooms':1,'live-streaming':0,'live-stream-sound':2}
 export const lock=()=>Object.fromEntries(Object.entries(picks).map(([s,i])=>[s,createHash('sha256').update(stories[s][1][i][0]).digest('hex').slice(0,16)]).concat(Object.entries({...gameArt,...castArt}).concat(Object.entries(toolArt).map(([k,v])=>['tool-'+k,v])).map(([k,v])=>[k,createHash('sha256').update(v).digest('hex').slice(0,16)])))
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
  const {createRequire}=await import('node:module')

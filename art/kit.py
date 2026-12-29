@@ -242,10 +242,10 @@ def headset(g,mic=True,pads=True):
     for s in(-1,1):
         cyl(.155,.07,satin,(s*.37,0,.4),(0,math.pi/2,0),parent=g,bev=.02,seg=64);cyl(.15,.09,mat('pad2',(.02,.022,.027),.92),(s*.30,0,.4),(0,math.pi/2,0),parent=g,bev=.035,seg=64);cyl(.1,.012,mat('bl',hexc('1f66d8'),.3,.5),(s*.41,0,.4),(0,math.pi/2,0),parent=g,seg=64)
     if mic:tube([(-.4,-.02,.36),(-.42,-.16,.22),(-.34,-.34,.14),(-.16,-.42,.14)],.014,satin,g);ball(.045,mat('foam2',(.012,.012,.014),.95),(-.14,-.42,.14),(1.5,1,1),g)
-def headset_flat(g):
+def headset_flat(g,mic=True):
     # The same headset resting on a table. The band points away from the camera and the microphone toward it.
     h=grp((0,0,.156),(-math.pi/2,0,0),parent=g);headset(h,False)
-    tube([(-.41,-.02,.34),(-.47,-.02,.16),(-.43,.02,-.02),(-.28,.06,-.12),(-.12,.07,-.14)],.014,satin,h);ball(.045,mat('foam2',(.012,.012,.014),.95),(-.09,.07,-.14),(1.5,1,1),h)
+    if mic:tube([(-.41,-.02,.34),(-.47,-.02,.16),(-.43,.02,-.02),(-.28,.06,-.12),(-.12,.07,-.14)],.014,satin,h);ball(.045,mat('foam2',(.012,.012,.014),.95),(-.09,.07,-.14),(1.5,1,1),h)
 def label(s,size,loc,parent,c='f4f9ff',rot=(0,0,0)):return text(s,size,mat('lb',hexc(c),.5),loc,rot,.001,parent)
 def plugend(g,d=1):
     # a round cable plug pushed into a box: shell, ring, and rubber boot, pointing along +y
@@ -362,6 +362,14 @@ def camera_gear(g):
     box(.34,.8,.4,satin,(0,0,.2),parent=g,bev=.04);cyl(.17,.5,black,(0,.62,.22),(math.pi/2,0,0),parent=g,bev=.02,seg=64);cyl(.2,.12,satin,(0,.9,.22),(math.pi/2,0,0),parent=g,bev=.015,seg=64)
     for y in(.5,.7):torus(.172,.014,mat('grip',(.03,.03,.035),.8),(0,y,.22),(math.pi/2,0,0),g)
     box(.05,.5,.05,black,(0,0,.5),parent=g,bev=.015);box(.05,.05,.12,black,(0,.2,.44),parent=g);box(.05,.05,.12,black,(0,-.2,.44),parent=g);ball(.02,emis((1,.08,.05),40),(0,-.38,.44),parent=g)
+def camcorder(g,pan=True):
+    # compact production camera: body, lens and hood, top handle, side screen, pan bar
+    sh=mat('sh',(.05,.056,.066),.42);lt=mat('lt',(.16,.18,.21),.4)
+    box(.17,.40,.21,sh,(0,0,.13),parent=g,bev=.022);box(.176,.20,.05,lt,(0,.02,.16),parent=g,bev=.01);box(.13,.10,.17,black,(0,-.245,.13),parent=g,bev=.02)
+    cyl(.068,.16,black,(0,.27,.135),(math.pi/2,0,0),parent=g,bev=.01,seg=48);cyl(.078,.06,sh,(0,.33,.135),(math.pi/2,0,0),parent=g,bev=.008,seg=48);torus(.079,.004,mat('rg',hexc('3f9dff'),.4),(0,.30,.135),(math.pi/2,0,0),g);box(.24,.13,.17,black,(0,.43,.135),parent=g,bev=.02)
+    box(.035,.27,.03,sh,(0,.03,.31),parent=g,bev=.012);box(.03,.03,.09,sh,(0,.14,.27),parent=g,bev=.008);box(.03,.03,.09,sh,(0,-.08,.27),parent=g,bev=.008)
+    cyl(.018,.16,black,(.0,.24,.325),(math.pi/2,0,0),parent=g,bev=.006);ball(.03,mat('fm',(.03,.03,.035),.95),(0,.33,.325),(1,1.6,1),g);ball(.011,emis((1,.12,.06),18),(0,-.12,.327),parent=g)
+    if pan:rod((.05,-.12,-.03),(.2,-.62,-.14),.012,satin,g);cyl(.02,.13,black,(.186,-.58,-.13),(math.pi/2-.2,0,.29),parent=g,bev=.006)
 def tripod3(g,h=1.5):
     cyl(.12,.1,satin,(0,0,h-.05),parent=g,bev=.02);box(.24,.4,.04,black,(0,0,h+.02),parent=g)
     for a in(math.pi/2,math.pi*7/6,math.pi*11/6):rod((0,0,h-.08),(.62*math.cos(a),.62*math.sin(a),0),.03,satin,g)

@@ -5,7 +5,7 @@ async function run(b,name,o){
  const c=await b.newContext(o),p=await c.newPage(),err=[];p.setDefaultTimeout(8000);p.on('pageerror',e=>err.push(e.message))
  const shot=n=>S&&p.screenshot({path:S+'/me-'+name+'-'+n+'.png'}),get=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('uav.me.v1')))
  await p.goto(U+'/profile/');assert.equal(await p.locator('h1').innerText(),'My Profile');await p.locator('#me-pic svg').waitFor();await shot('start');assert.equal(await get(),null,'nothing saved before a choice')
- await p.locator('#me-edit').click();await p.locator('.me-box h2').waitFor();assert.equal(await p.locator('.me-pick input').count(),13);assert.equal(await p.locator('.me-shut').count(),5)
+ await p.locator('#me-edit').click();await p.locator('.me-box h2').waitFor();assert.equal(await p.locator('.me-pick input').count(),13);assert.equal(await p.locator('.me-shut').count(),6)
  await p.locator('input[value=platypus]').check();await p.locator('input[value=signal]').check();await p.locator('#me-name').fill('  <b>Sam</b> & the very long name');await shot('window')
  assert(await p.evaluate(()=>document.querySelector('.me-box').scrollWidth<=document.querySelector('.me-box').clientWidth))
  let v=await get();assert.deepEqual([v.a,v.c,v.n],['platypus','signal','<b>Sam</b> & the v']);await p.locator('#me-name').fill('Sam');await p.locator('.me-box .ac-main').click()

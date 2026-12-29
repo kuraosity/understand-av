@@ -9,9 +9,10 @@ source: "YouTube Help, live encoder settings, bitrates, and resolutions"
 url: "https://support.google.com/youtube/answer/2853702"
 author: Understand AV
 date: "2026-12-24"
+updated: "2026-12-29"
 draft: false
 featured: false
-related: [hybrid-events, video-switchers, signal-flow]
+related: [live-stream-sound, cameras-for-live-events, hybrid-events]
 credit: Understand AV
 ads: false
 ---
@@ -23,7 +24,7 @@ A live stream sends one finished program from the venue to people watching onlin
 
 The **encoder** can be a small box, a feature built into the switcher, or software on a computer. It squeezes the video into a steady flow of data. The streaming platform receives that one flow and sends a copy to every viewer. That’s why a bigger audience doesn’t need a faster connection at the venue.
 
-Sound takes its own route. The [audio mixer](/guides/audio-mixers/) should send the stream a separate mix, because a music track that fills the room may be too quiet, or too loud, for someone wearing earbuds.
+Sound takes its own route. The [audio mixer](/guides/audio-mixers/) should send the stream a separate mix, because a music track that fills the room may be too quiet, or too loud, for someone wearing earbuds. Here’s how to get [good sound for a live stream](/guides/live-stream-sound/).
 
 ## How Much Upload Speed You Need
 
@@ -54,11 +55,19 @@ Run a speed test at the control desk at the same time of day as your event. Run 
 | Sound to the stream | A silent picture | One person listening to the stream on headphones all day |
 | Platform or login | Nothing at all | A second operator with access to the account |
 
-Always **record in the room** as well. If the stream breaks up, you still have a clean copy to post later.
+Always [record in the room](/guides/record-an-event/) as well. If the stream breaks up, you still have a clean copy to post later.
 
 <p class="tip">Ask one person to watch the public stream on a phone that isn’t on the venue network. It’s the only way to see what viewers see.</p>
 
+## Why Viewers Are a Few Seconds Behind
+
+A stream is never quite live. The encoder needs a moment to squeeze the video, the platform needs a moment to copy it, and each phone or computer saves a little before it plays. Together that’s often somewhere from 5 to 30 seconds.
+
+Many platforms have a low-delay setting. It brings home closer to the room, but there’s less saved up when the internet hiccups, so the picture can freeze more often. Use it when viewers take part, and leave it off when they only watch. Either way, wait a little after you ask people at home a question.
+
 ## Before You Go Live
+
+<a class="continue" download="av-live-stream-checklist.pdf" href="/av-live-stream-checklist.pdf">Download the live stream checklist (PDF)</a>
 
 1. Send a **private test stream** from the actual desk with the actual cameras.
 2. Play a video with music and check that viewers hear it in sync.
@@ -66,6 +75,6 @@ Always **record in the room** as well. If the stream breaks up, you still have a
 4. Turn on [captions](/guides/captions/) and check that they appear for viewers.
 5. Put up a holding slide with the start time before anyone joins.
 
-If remote guests also need to speak, you’re planning a [hybrid event](/guides/hybrid-events/), which adds a return path for their sound.
+If [remote guests](/guides/remote-speakers/) also need to speak, you’re planning a [hybrid event](/guides/hybrid-events/), which adds a return path for their sound.
 
 <p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-stream-key"><b>Stream key</b></a>. It means a private code that links an encoder to a streaming page. Guard it like a password.</p>

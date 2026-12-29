@@ -9,7 +9,7 @@ source: "Clarity Experiences, Breakout session design and AV"
 url: "https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 draft: false
 featured: false
 related: [conference-av-equipment-checklist, av-technician, compare-av-quotes, run-of-show]
@@ -30,6 +30,8 @@ A and B can share. C needs its own person, because a live call can’t be left a
 ## Can One Person Cover Two Rooms?
 
 Add up three numbers: the time to finish in the first room, the walk, and the setup in the next. If the total is later than the second start, you need another person or a different start time.
+
+Say you finish in Room A at 9:48. The walk takes 2 minutes, and Room B needs 7. You’re done at 9:57, and the session starts at 10:00, so it fits with 3 minutes to spare. If Room A runs 5 minutes over, it doesn’t.
 
 Walk the route yourself, during a break, when the halls are full. A two-minute stroll can take five.
 
@@ -52,6 +54,8 @@ Send your most experienced person to the most complicated room, not the biggest 
 - **Move one start by 15 minutes.** It costs nothing, and it gives one technician time for two rooms.
 - **Make every room the same.** Same cable, same clicker, same place to stand. A fix in one room then works in all of them.
 - **Load every deck early.** Ask speakers for files the day before, and keep a copy in each room.
+
+<p class="tip">Tape a card inside each room’s door with the room name, the Wi-Fi name, and the support number. Helpers always look there first.</p>
 
 ## Help the Host Help You
 

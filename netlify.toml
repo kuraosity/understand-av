@@ -40,6 +40,13 @@ for = "/room-flip/play/*"
   [headers.values]
   X-Robots-Tag = "noindex"
 
+# One address for the site. The netlify.app copy sends everyone to understandav.com. Test links for a single deploy keep working.
+[[redirects]]
+from = "https://understand-av.netlify.app/*"
+to = "https://understandav.com/:splat"
+status = 301
+force = true
+
 # Mini golf started as one course, Patch Bay. Its old addresses lead to the page and the game with every course.
 [[redirects]]
 from = "/patch-bay/"

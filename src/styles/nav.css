@@ -7,11 +7,10 @@
  .bar .nav-main .pick summary{font-weight:560;font-size:16px}
  body>header details.menu{display:none}
 
- /* The search box looks like a place to type, so nobody has to guess what the icon does. */
- body>header .find{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:clamp(200px,17vw,300px);min-height:44px;margin:0 0 0 auto;padding:0 10px 0 16px;border:1px solid var(--line);border-radius:100px;background:var(--mist);color:var(--slate);font:500 16px/1 Inter,Arial,sans-serif;letter-spacing:-.01em;text-align:left;cursor:text}
+ /* Search is one round button beside the way into your account. */
+ body>header .find{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:44px;min-height:44px;margin:0 0 0 auto;padding:0;border:1px solid var(--line);border-radius:100px;background:var(--mist);color:var(--slate);font:500 16px/1 Inter,Arial,sans-serif;letter-spacing:-.01em;cursor:pointer}
  .find svg{flex:none;color:var(--signal)}
- .find span{flex:1;color:inherit}
- .find kbd{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--slate);font:600 14px/1 Inter,Arial,sans-serif}
+ .find span{display:none}
 
  /* The way into your account. Wide enough for both of its words, so nothing moves when it changes. */
  body>header .door{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:92px;min-height:44px;margin:0 0 0 -8px;padding:0 16px;border:1px solid var(--line);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;letter-spacing:-.01em;cursor:pointer}
@@ -33,7 +32,7 @@
  .bar .mega-end a{display:inline-flex!important;align-items:center;gap:.35em;min-height:44px;padding:0 16px!important;border-radius:100px!important;font-size:15px;font-weight:600;color:var(--signal)!important;box-shadow:none!important}
  .bar .mega-end a:first-child{background:var(--mist)}
  .mega-end b{font-weight:700;letter-spacing:-.01em}
- .bar .pick>.mega{left:-22px;width:540px;padding:14px;border-radius:18px;box-shadow:0 18px 50px #0b5ae82e}
+ .bar .pick>.mega{left:-22px;width:580px;padding:14px;border-radius:18px;box-shadow:0 18px 50px #0b5ae82e}
 }
 @media screen and (hover:hover) and (pointer:fine){
  body>header .find:hover{border-color:var(--beam)!important;background:var(--white)!important;color:var(--slate)!important;box-shadow:none!important}
@@ -45,16 +44,11 @@
 }
 /* Holds the name's width while its font loads, so the menu doesn't move. */
 @media screen and (min-width:1000px){body>header .brand{width:215px}}
-@media screen and (min-width:1000px) and (max-width:1240px){
- body>header .find{width:44px;padding:0;justify-content:center;cursor:pointer}
- .find :is(span,kbd){display:none}
-}
 @media screen and (max-width:999px){
  .bar .nav-main{display:none}
  body>header .bar{gap:8px}
  body>header .find{width:auto;margin-left:auto;padding:0 16px 0 13px;gap:8px;cursor:pointer}
- .find kbd{display:none}
- .find span{color:var(--ink);font-weight:600;font-size:15px}
+ .find span{display:block;color:var(--ink);font-weight:600;font-size:15px}
  body>header details.menu{display:block}
  body>header .menu>summary{display:flex;align-items:center;justify-content:center;min-width:72px;min-height:44px;padding:0 16px;border-radius:100px;background:var(--signal);color:var(--white);font:620 15px/1 Inter,Arial,sans-serif;list-style:none}
  .menu>summary::-webkit-details-marker{display:none}
@@ -264,7 +258,5 @@ main .browse-open{text-decoration:none!important}
 @media(max-width:899px){.menu-pages a[hidden]{display:none!important}}
 /* On a phone the guides are short rows, so the homepage stays quick to scroll. */
 @media(max-width:640px){.hp-stories.hp-three{gap:14px}.hp-three a{display:grid;grid-template-columns:140px 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:16px}.hp-three a::after{content:""}.hp-three img{grid-row:1/5;margin:0}.hp-three small{grid-column:2;grid-row:2}.hp-three h3{grid-column:2;grid-row:3}}
-/* A guest with progress has two buttons at the end of the bar, so the search button gives up its key hint. */
-header:has(.door.mine:not([hidden])) .find kbd{display:none}
-/* The narrowest laptops have no room for it. The footer links to the profile too. */
-@media screen and (min-width:1000px) and (max-width:1090px){body>header .door.mine{display:none!important}}
+/* Someone with a profile gets their picture. The words My Profile stay for screen readers and the tooltip. */
+@media screen{body>header .door:has(.door-pic){width:44px;min-width:44px;padding:0;overflow:hidden;font-size:0}body>header .door .door-pic{margin:0}body>header .door .door-pic,body>header .door .door-pic svg{width:36px;height:36px}}

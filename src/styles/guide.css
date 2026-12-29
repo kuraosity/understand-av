@@ -185,3 +185,5 @@ main .check .check-why{min-height:3em;margin:10px 0 0;font-size:16px;line-height
 @media(hover:hover){main .check button:enabled:not(.yes):hover{border-color:var(--signal)}}
 @media(max-width:700px){.reading .check{padding:20px 18px 22px}.check-q>div{grid-template-columns:1fr;gap:8px}main .check button{min-height:52px}}
 @media print{.check{display:none!important}}
+
+@media(min-width:1000px){.files .file-shelf>div:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.files .file-shelf>div:has(>:nth-child(4)) .file-links a{flex:1 1 100%}}

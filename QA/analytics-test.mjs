@@ -71,7 +71,8 @@ tabs.storage.delete(key);tabs.handlers.storage({key});assert.equal(tabs.context[
 const clearTabs=test({initial:{value:'yes',until:future}})
 clearTabs.storage.clear();clearTabs.handlers.storage({key:null});assert.equal(clearTabs.context[disable],true)
 assert.equal(test({cmp:false}).requests.length,0)
-assert.equal(test().requests.filter(x=>x.includes('adsbygoogle')).length,1)
+// The AdSense code is in the page itself, so this file never asks for ads.
+assert.equal(test().requests.filter(x=>x.includes('adsbygoogle')).length,0)
 console.log('Passed: defaults, accept, reject, repeat, withdrawal, cookies, persistence, expiry, GPC, disabled build, other host, preview, blocked storage, tab sync, independent local opt-in')
 
 const stoppedTab=test({sessionStop:true,mode:1})
