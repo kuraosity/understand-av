@@ -79,7 +79,6 @@
 #workshop .r3-lamps button{min-width:84px;justify-content:center}
 #workshop .r3-inset{border-radius:8px}
 #workshop .r3-quick input[type=range]{border:0;background-color:transparent;box-shadow:none}
-.practice>p{margin:0}
 /* Pictures for the practice workshops */
 #workshop .mic-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #workshop .mic-cards button{display:block;padding:14px 12px;text-align:center;line-height:1.3}

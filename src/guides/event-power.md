@@ -4,7 +4,7 @@ cat: event-planning
 label: Event Planning
 slug: event-power
 title: "Power for Events"
-desc: "Watts, volts, and amps in plain English. Add up what’s plugged in, see how full a circuit gets, and learn what to ask the venue."
+desc: "Watts, volts, and amps, explained simply. Add up what’s plugged in, see how full a circuit gets, and learn what to ask the venue."
 source: "OSHA, Controlling Electrical Hazards"
 url: "https://www.osha.gov/Publications/osha3075.pdf"
 author: Understand AV

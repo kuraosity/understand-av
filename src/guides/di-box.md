@@ -9,61 +9,71 @@ source: "Radial Engineering, JDI questions and answers"
 url: "https://www.radialeng.com/product/jdi/faq"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [signal-flow, audio-mixers, pa-system]
 credit: Understand AV
 ads: false
 ---
-A direct injection box, usually called a DI, takes a source such as a bass guitar and provides a balanced output for the sound system. A typical stage DI feeds a microphone input. Check the actual box and instrument before selecting a cable or input setting.
+A DI box is a small metal box that sits between an instrument and the sound system. It turns the signal from a guitar, keyboard, or laptop into one that can travel a long way without picking up noise. The letters stand for direct injection, but everyone just says “DI.”
 
 ## Why Not Just Run a Long Cable?
 
-A guitar cable or laptop cable is unbalanced, so it picks up more noise as it gets longer. The signal from many instruments also weakens and loses high notes. A DI box sits next to the source and changes the signal into the balanced kind a microphone cable carries. That cable can then run a long way to the mixer.
+A guitar cable picks up more noise the longer it gets, and many instruments lose their high notes along the way. A microphone cable doesn’t have that problem. It carries a balanced signal, which cancels most of the noise it picks up. A DI box changes the first kind into the second, right next to the instrument.
 
 <figure class="dia"><p class="dia-t">Where the DI Goes</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 10 6-6M18 3l3 3M13 8c-2-1-4 0-5 2-1.5.5-4 1-4.5 4S5.5 20.5 8.5 20s4-3 4.5-4.5c2-1 3-3 2-5z"/></svg>Instrument<small>Or laptop</small></li><li class="wire hdmi">Short cable</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>DI box<small>Balances the signal</small></li><li class="wire">Long XLR</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Mixer<small>Microphone input</small></li></ol><figcaption>Keep the instrument cable short. The balanced cable after the DI can run all the way to the stage box.</figcaption></figure>
 
-**Passive or active?** A passive DI needs no power and suits strong sources such as keyboards and laptops. An active DI needs power, usually 48-volt phantom power sent up the cable from the mixer. It suits quiet sources such as a bass without a battery.
+## Passive or Active?
 
-**Stop a laptop buzz.** If you hear a hum when the charger is plugged in, press the ground lift switch on the DI. It breaks the loop that causes many hums. If the box uses phantom power, check its manual, because on some models [lifting the ground also cuts the power](https://www.radialeng.com/di-questions).
-
-## Choose the Input Around the Pickup
-
-Start by asking the player what sits between the pickup and the cable. Two identical-looking acoustic guitars can present different signals if one has a built-in preamp.
-
-[Radial’s JDI Stereo manual](https://www.radialeng.com/wp-content/uploads/2018/03/jdi-stereo-manual.pdf#page=6) discusses how the electrical load on the pickup can change what you hear. A passive piezo pickup deserves particular attention. Check the pickup maker’s recommended input impedance against the DI or preamp specification. The word “active” alone won’t tell you whether the input is suitable.
-
-| Source at the end of the cable | Starting point | What to verify |
+| | Passive DI | Active DI |
 | --- | --- | --- |
-| Passive bass plugged straight in | High-impedance instrument input or active DI | Compare note attack with the player’s familiar sound. |
-| Guitar with a passive piezo | Piezo-compatible preamp or DI | Match the specified load and listen for changes in body tone. |
-| Laptop headphone jack | Stereo DI or a USB audio interface | Listen for a buzz with the charger plugged in. |
-| Keyboard with powered line outputs | Compatible line inputs or a suitable passive DI | Check peak level and whether the patch needs both channels. |
+| Needs power? | No | Yes. Usually 48 volts sent up the cable from the mixer, called phantom power |
+| Best for | Strong signals, such as keyboards and laptops | Quiet signals, such as a bass with no battery |
+| If it’s silent | Check the cables | Check that phantom power is on |
 
-For an active device, confirm its power requirements in the manual before patching. Use an instrument or line output for this exercise. A loudspeaker output requires equipment specifically rated for that purpose.
+## Which One for Which Instrument?
 
-## Make the Comparison Fair
+| What’s plugged in | Start with | Then listen for |
+| --- | --- | --- |
+| Bass with no battery | Active DI | Does it sound like their bass? Ask the player. |
+| Bass or guitar with a battery | Passive DI | Any crackle on the loud notes |
+| Acoustic guitar with a pickup but no battery | A preamp or DI made for piezo pickups | A thin or harsh sound, which means a poor match |
+| Keyboard | Passive DI, two for stereo | Both sides, left and right |
+| Laptop headphone jack | Stereo DI | A buzz when the charger is plugged in |
 
-Have the musician repeat a quiet phrase and a hard attack through both candidate paths. Match the listening levels before asking which sounds closer to the intended tone. Write down the instrument, output jack, DI model, and pad setting beside the [mixer channel](/guides/audio-mixers/). That note makes a late instrument change much easier to diagnose.
+Two acoustic guitars can look the same and need different boxes, because one has a small preamp hidden inside. Ask the player, “Does your guitar take a battery?” That one question saves a lot of guessing. [Radial’s JDI Stereo manual](https://www.radialeng.com/wp-content/uploads/2018/03/jdi-stereo-manual.pdf#page=6) explains why the wrong match changes the tone.
 
-## Follow a Bass Guitar
+<p class="tip">Never plug the speaker output of an amplifier into a DI box unless the box is rated for it. Use the instrument, or a line output.</p>
 
-Connect the instrument to the DI input. If the player needs their own amplifier, a thru socket on a suitable DI can pass the instrument signal to that amp. The balanced output goes to the stage box and on to the console.
+## Stop a Laptop Buzz
 
-This arrangement lets the engineer hear the instrument independently of a microphone on the cabinet. It also means the direct signal may sound different from the amp. Ask the performer which part of the sound matters.
+A laptop hums as soon as its charger goes in. Press the switch marked **ground lift** on the DI. It breaks the loop that causes many hums.
 
-## Decide How Many Channels to Reserve
+If the box runs on phantom power, check its manual first. On some models, [lifting the ground also cuts the power](https://www.radialeng.com/di-questions).
 
-A keyboard player may use a stereo piano patch. For stereo, plan two direct channels or a stereo DI with two outputs. Label left and right at both ends. For mono, check the instrument manual for a designated mono output and audition the patch with that connection.
+## Plug In a Bass, Step by Step
 
-If the keyboard already has balanced outputs and the console accepts their level, ask the engineer whether a direct line connection will work.
+1. Turn that channel down at the mixer.
+2. Run a short instrument cable from the bass to the DI input.
+3. If the player has their own amp, run a second cable from the socket marked **thru** to the amp.
+4. Run a microphone cable from the DI to the stage box.
+5. If the DI is active, turn on phantom power.
+6. Bring the level up while they play.
 
-## Listen before Doors
+Now the mixer hears the bass directly, even if the amp on stage is turned down. It may sound cleaner than the amp does. Ask the player which one is “their” sound. Some shows use both, with a mic in front of the amp.
 
-Have the performer play the loudest passage. If the sound distorts, check where it first becomes distorted, including the instrument output and DI input. A pad on a compatible box can reduce excessive input level. Turning down the room fader cannot undo distortion already present in the source.
+## Stereo Needs Two of Everything
 
-Write the final channel count on the [stage plot](/guides/stage-plot/) so the crew can prepare the right number of connections.
+A stereo piano sound uses two sockets on the keyboard, two channels on the DI, two cables, and two channels on the mixer. Label left and right at both ends. If you’re short of channels, look for a socket marked **L/Mono** and use only that one.
+
+Write the final count on the [stage plot](/guides/stage-plot/) so the crew runs the right number of cables.
+
+## If the Loud Parts Sound Rough
+
+Have the player hit the loudest part of the song. If it distorts, turning down the room won’t help, because the sound was already rough when it reached the mixer. Press the **pad** switch on the DI, which makes the signal smaller. Then check the volume on the instrument.
+
+If you’re choosing between two boxes, play the same quiet part and loud part through each, at the same volume. The louder one almost always seems better, even when it isn’t. Then note the winner beside the [mixer channel](/guides/audio-mixers/).
 
 ## Words You’ll Hear
 

@@ -81,7 +81,7 @@ export function rounds(host,make){
   steps($('.steps'),marks,total)
   const score=marks.filter(m=>m==='ok').length,over=marks.length===total,need=Math.ceil(total*.8)
   const quiet=/^[“]/.test(right)||set.plain,answered=ask?right:set.same?(set.plain?right:'the '+right.toLowerCase()):quiet?right:'“'+right+'”'
-  say(ok?(row>2?'Yes. '+row+' in a row':'Yes'):'Not quite. '+(quiet&&!set.same?right:'It’s '+answered),why||(ok?right+' it is.':'Search the list above to see the full entry.'),!ok)
+  say(ok?(row>2?'Yes. '+row+' in a row':'Yes'):'Not quite. '+(/^\d+$/.test(right)?'It’s '+right:quiet&&!set.same?right:'It’s '+answered),why||(ok?right+' it is.':'Search the list above to see the full entry.'),!ok)
   $('.next').hidden=false;$('.next').textContent=over?'Play again':'Next'
   if(over&&score>=need)ui.win(set.win,score+' of '+total+' right.')
   else if(over)say(score+' of '+total+' this time',(why?why+' ':'')+'Get '+need+' right to finish this one.')

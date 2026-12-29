@@ -11,8 +11,8 @@ export const workshops:Record<string,[string,string,string]>={
   "what-is-av"
  ],
  "av-rfp": [
-  "AV request for proposal",
-  "Plan",
+  "Say what you mean",
+  "Play",
   "compare-av-quotes"
  ],
  "av-technician": [
@@ -21,8 +21,8 @@ export const workshops:Record<string,[string,string,string]>={
   "slide-size"
  ],
  "breakout-rooms": [
-  "Breakout timing",
-  "Plan",
+  "Cover every room",
+  "Play",
   "conference-av"
  ],
  "color-temperature": [
@@ -31,18 +31,18 @@ export const workshops:Record<string,[string,string,string]>={
   "hdmi-vs-sdi"
  ],
  "compare-av-quotes": [
-  "Compare AV quotes",
-  "Compare",
+  "Read the small print",
+  "Play",
   "event-av-cost"
  ],
  "conference-av-equipment-checklist": [
-  "Equipment checklist",
-  "Plan",
+  "Ready, or not yet",
+  "Play",
   "av-rfp"
  ],
  "conference-av": [
-  "Conference planning checklist",
-  "Plan",
+  "Count the mics",
+  "Play",
   "venue-walkthrough"
  ],
  "confidence-monitor": [
@@ -156,8 +156,8 @@ export const workshops:Record<string,[string,string,string]>={
   "dmx-lighting"
  ],
  "venue-walkthrough": [
-  "Load-in timing",
-  "Plan",
+  "Walk the venue",
+  "Play",
   "conference-av-equipment-checklist"
  ],
  "what-is-av": [
@@ -190,13 +190,13 @@ export const tools = Object.fromEntries(Object.entries(workshops).map(([slug,[la
 export const questions:Record<string,string>={
  "audio-mixers": "Which sends change when you move a fader?",
  "av-glossary": "What does that abbreviation mean?",
- "av-rfp": "What should you ask a provider to include?",
+ "av-rfp": "Which line could a company plan from?",
  "av-technician": "What does the next crew shift need to know?",
- "breakout-rooms": "Can one operator cover two rooms?",
+ "breakout-rooms": "Can two technicians cover them all?",
  "color-temperature": "Will the picture look too warm or too cool?",
- "compare-av-quotes": "Do these two quotes cover the same work?",
- "conference-av-equipment-checklist": "Which tests are still open before doors?",
- "conference-av": "Who owns each decision for the room?",
+ "compare-av-quotes": "What did the other quote leave out?",
+ "conference-av-equipment-checklist": "Can you check it off the list?",
+ "conference-av": "How many microphones does this stage need?",
  "confidence-monitor": "Will private notes stay off the main screen?",
  "di-box": "What should you check before plugging in a guitar?",
  "dmx-lighting": "Will your fixtures fit in one universe?",
@@ -219,7 +219,7 @@ export const questions:Record<string,string>={
  "stage-lighting": "Can the audience see the lectern?",
  "stage-plot": "Which side is stage left?",
  "uplighting": "How many uplights does the wall need?",
- "venue-walkthrough": "Is there enough time before rehearsal?",
+ "venue-walkthrough": "Can you spot five problems in this ballroom?",
  "what-is-av": "Where does each signal go in the room?",
  "live-streaming": "Is the upload speed enough for the stream?",
  "hybrid-events": "Can the room and the remote guest hear each other?",

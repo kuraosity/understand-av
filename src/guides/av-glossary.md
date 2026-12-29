@@ -9,7 +9,7 @@ source: "Cornell University, Location features glossary"
 url: "https://scheduling.cornell.edu/event-scheduling/location-features-glossary"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-27"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [hdmi-vs-sdi, what-is-av, compare-av-quotes, imag]
@@ -294,26 +294,3 @@ Each term links to a guide that explains more.
 **Switcher.** The equipment used to select pictures. A switcher line alone tells you little about how many independent destinations the operator can control.
 
 Try sending this clarification with your floor plan. “Please label every screen, tell us what appears on each during the awards video, and mark the control table on the seating plan.” The answer turns a list of abbreviations into a room you can approve.
-
-## Which Screen Faces the Speaker?
-
-Read this fictional ballroom order as if you were approving a floor plan. Work from the person using each item back to the equipment. The [AV fundamentals guide](/guides/what-is-av/) explains how to trace those paths.
-
-| Order line | What it does here | Ask before approval |
-| --- | --- | --- |
-| Two audience screens | Show slides to attendees | Do both receive the same picture? |
-| One DSM | Faces the moderator | Does it show notes, time, or slides? |
-| FOH desk | Seats the operators | How many attendee seats does it displace? |
-| IMAG camera | Shows a close view | Who selects the camera picture? |
-| Playback laptop | Runs the introduction | Who checks the clip’s sound? |
-| Video switcher | Selects the picture | Can the moderator get an independent feed? |
-
-**Only two displays face the audience.** Before the keynote, put a practice slide on both audience screens and a harmless sample note in the presenter view. Stand in the audience and confirm that the note is hidden. Ask the moderator to read the note from the speaking position.
-
-Three more terms help when the order includes crew.
-
-- **Call time** is when a person reports for work. Ask whether the venue will admit the crew then.
-- **Floater** describes a shared technician. Ask which rooms the person covers and how to request help.
-- **Strike** means dismantling and removing the setup. Ask whether the quote covers the time until the last case leaves.
-
-Pair the marked plan with the [staffing schedule](/guides/breakout-rooms/) before approving the proposal.

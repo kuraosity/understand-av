@@ -31,6 +31,7 @@ main .save-bar button:hover{background:var(--deep)}
 .ac-google img{width:20px;height:20px;margin:0;border:0;border-radius:0}
 .ac .ac-or{display:flex;align-items:center;gap:14px;margin:18px 0 14px;font-size:15px;color:var(--slate)}
 .ac-or::before,.ac-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.ac .ac-leave{display:block;margin-top:22px;border-top:1px solid var(--line);padding-top:6px}.ac-leave summary{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--slate);cursor:pointer}.ac-leave p{margin:2px 0 6px;font-size:15px;line-height:1.5;color:var(--slate)}.ac-leave button{min-height:44px;padding:0;border:0;background:none;color:var(--alert);font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ac-links.ac-row{justify-content:flex-start;margin:0 0 10px}
 .ac-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:12px}
 .ac-links button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--signal);text-decoration:underline;text-underline-offset:3px}
 .ac .ac-small{margin-top:14px;font-size:14px;color:var(--slate);text-align:center;text-wrap:balance}
@@ -73,7 +74,7 @@ html:not([data-account]) [data-invite]{display:none!important}
 .me-top-row{display:flex;align-items:center;gap:18px;margin:0 0 20px}.me-top-row .ac-text{margin:0}.me-now svg{display:block;width:92px;height:92px}
 .ac.ac label i{font-style:normal;font-weight:400;color:var(--slate)}
 .ac fieldset{min-width:0;margin:6px 0 20px;padding:0;border:0}.ac legend{margin:0 0 10px;padding:0;font-size:15px;font-weight:600}
-.me-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.me-gold{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.me-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.me-gold{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
 .ac .me-pick{position:relative;display:block;margin:0;cursor:pointer;text-align:center}.me-pick span{display:block;max-width:80px;margin:0 auto;border-radius:50%}.me-pick svg{display:block;width:100%;height:auto}
 .ac .me-grid input[type=radio],.ac .me-colors input[type=radio]{position:absolute;z-index:1;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
 .me-pick input:checked+span,.me-colors input:checked+span{outline:4px solid var(--signal);outline-offset:3px}
@@ -81,7 +82,7 @@ html:not([data-account]) [data-invite]{display:none!important}
 .ac a.me-shut{color:var(--signal);text-decoration:none}.me-shut span{opacity:.6;filter:grayscale(.35)}.ac .me-earn{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--slate)}.ac .me-shut small{display:block;margin-top:7px;font-size:14px;font-weight:600;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--signal);text-decoration:underline;text-underline-offset:3px}
 .me-colors{display:flex;gap:16px;padding:4px}.ac .me-colors label{position:relative;width:44px;height:44px;margin:0}.me-colors span{display:block;width:44px;height:44px;border-radius:50%}
 @media(hover:hover){.me-pick:hover span{scale:1.06}.me-shut:hover span{opacity:.75}}
-@media(max-width:560px){.me-grid:not(.me-gold){grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.me-gold{grid-template-columns:1fr 1fr}.me-now svg{width:76px;height:76px}}
+@media(max-width:560px){.me-grid:not(.me-gold){grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.me-gold{grid-template-columns:repeat(3,1fr)}.me-now svg{width:76px;height:76px}}
 /* The picture in the header and the phone menu */
 .door-pic{flex:none;display:block;width:30px;height:30px;margin:0 9px 0 -7px;border-radius:50%;background:var(--mist)}.door-pic svg{display:block;width:30px;height:30px}
 /* A new picture, with the badge */

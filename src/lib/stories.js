@@ -378,18 +378,6 @@ export const castArt={
  'cast-host':cast('-110 -500 220 236',calm({x:0,y:0,look:[.6,.1],lid:.34,mouth:'smile',k:'still'}))
 }
 
-// Keyed by guide. The page adds the player; without scripts every picture shows in order.
-export const stories={feedback:['Why Does the Mic Squeal?',squeal,'Now stop one yourself'],'led-pixel-pitch':['Why Can I See Dots on the LED Wall?',ledWall,'Now try three front rows'],
- 'color-temperature':['Why Does Everyone Look Orange on Camera?',whiteBalance,'Now match the lights yourself'],
- 'event-power':['Why Did the Coffee Urn Kill the Sound?',coffee,'Now load a circuit'],
- 'signal-flow':['Where Does My Voice Go After the Mic?',voice,'Now trace a signal'],
- 'show-calling':['Who Says “Go”?',showCall,'Now call a cue']}
-export const storyHtml=slug=>{
- const s=stories[slug]
- if(!s)return''
- return `<figure class="story" id="story" data-next="${s[2]}"><div class="story-top"><p>${s[0]}</p></div><ol>${s[1].map(([pic,words])=>`<li>${pic}<p>${words}</p></li>`).join('')}</ol></figure>`
-}
-
 // ---- One picture for each tool, all drawn the same way: a pale blue wall, a white circle, a blue floor. art/story-cards.mjs turns them into files.
 const tile=(...k)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img">${rect(0,0,1200,675,P)+dot(600,330,300,F)+rect(0,560,1200,115,M)+k.join('')}</svg>`
 const tv=(x,y,w,h,...k)=>oval(x+w/2,612,w*.36,12,K,'opacity=".18"')+rect(x+w/2-16,y+h,32,606-y-h,K)+rect(x+w/2-90,596,180,16,K,8)+rect(x-14,y-14,w+28,h+28,K,20)+rect(x,y,w,h,S,8)+k.join('')
@@ -463,4 +451,178 @@ export const toolArt={
  'in-house-av':tile(rect(360,90,480,480,S,18)+rect(480,60,240,70,K,14)+word(600,110,46,W,'HOTEL')+[0,1,2].map(j=>[0,1,2,3].map(i=>rect(404+i*104,160+j*92,78,58,(i+j)%3?B:Y,8)).join('')).join('')+rect(530,450,140,120,K,10)+line('M600 456V570',EDGE,6)+spk(230,612,.85)+put('translate(990 612)',oval(0,2,120,12,K,'opacity=".18"')+rect(-110,-150,220,130,K,18)+rect(-96,-136,192,46,SLATE,8)+rect(-96,-80,192,46,SLATE,8)+dot(-74,-8,16,K)+dot(74,-8,16,K))),
  captions:tile(tv(270,70,660,400,`<svg x="270" y="70" width="660" height="400" viewBox="0 0 660 400">${dot(330,190,170,M)+calm({x:330,y:540,s:1.05,lid:.34,mouth:'smile',k:'still'})}</svg>`,rect(330,380,540,70,K,14)+word(600,429,44,W,'Welcome, everyone'))),
  'hybrid-events':tile(tv(130,170,400,250,wavy(130,170,400,250)),chairs(170,610,3,150,.9),laptop(900,580,2,D),`<svg x="740" y="350" width="320" height="188" viewBox="0 0 320 188">${rect(0,0,320,188,D,8)+dot(160,120,96,S)+bear({x:160,y:300,size:'cartoon',look:[-.6,0],mouth:'smile',k:'still'})}</svg>`,line('M580 230C660 170 760 170 840 230M806 226H844V188M840 280',C,14))
+}
+
+// ---- Six more cartoons. They use the drawings above.
+const held=(x,y,s=.3,a=-24)=>put(`translate(${x} ${y}) rotate(${a})`,mic(0,0,s))
+// A wireless receiver: two aerials and a row of lights that shows how much signal arrives.
+const receiver=(x,y,s,bars,c=G)=>put(`translate(${x} ${y}) scale(${s})`,oval(0,4,170,12,K,'opacity=".18"'),line('M-110 -90L-140 -220M110 -90L140 -220',K,12),dot(-140,-222,10,K),dot(140,-222,10,K),rect(-150,-100,300,100,K,14),rect(-134,-84,268,68,SLATE,8),...[0,1,2,3,4].map(i=>rect(-112+i*32,-34-i*8,22,10+i*8,i<bars?c:K,3)),dot(104,-50,14,bars>1?G:C))
+const calmHall=(...k)=>[hall(),...k].join('')
+const cutOut=[
+ [scene('The bear talks into a wireless microphone on stage, and his voice suddenly stops.',day(),
+   bear({x:640,y:676,size:'cartoon',right:'think',look:[-.3,0],mouth:'oh',brow:'worry'}),held(672,568),box({x:996,y:676,s:.72,turn:-1,k:'still'}),
+   bubble(320,196,380,'Welcome, ev—',[540,470])),
+  'The bear was doing fine. Then his voice vanished.'],
+ [scene('A handheld microphone sends radio waves to a small receiver with two aerials.',calmHall(
+   mic(250,640,1.05),wave(330,370,80,1,S,16),receiver(900,640,1.15,5),bubble(740,60,520,'It’s a tiny radio.',[900,420]))),
+  'A wireless mic sends your voice by radio. A receiver by the mixer picks it up.'],
+ [scene('The bear stands between the microphone and the receiver, and only one signal light stays on.',calmHall(
+   mic(190,640,.9),wave(262,410,64,1,S,14,2),bear({x:560,y:690,size:'cartoon',turn:-1,look:[.8,-.2],mouth:'smile',brow:'soft'}),`<g opacity=".4">${wave(740,460,40,1,S,8,1)}</g>`,receiver(980,650,.95,1,C))),
+  'Anybody standing in the way soaks up some of that radio. Distance weakens it, too.'],
+ [scene('Two microphones send to the same receiver at once, and their waves collide.',rect(0,0,1200,750,D),dot(600,350,470,S),boards(600,S,D),
+   mic(180,690,.85),mic(1020,690,.85),wave(250,470,54,1,Y,14),wave(950,470,54,-1,C,14),receiver(600,690,1.05,0),
+   act('burst',fill('M600 244L632 318L706 286L678 360L752 392L678 418L700 490L632 458L600 530L568 458L500 490L522 418L448 392L522 360L494 286L568 318Z',W)),word(600,414,64,A,'?!'),tag(180,360,'Same channel',W,S,34),tag(1020,360,'Same channel',W,S,34)),
+  'Two mics on one channel is worse. They fight, and nobody gets heard.'],
+ [scene('The receiver stands up high with a clear view of two microphones, each on its own channel.',calmHall(
+   mic(170,690,.72),mic(390,690,.72),tag(170,400,'Channel 1',Y,K,34),tag(390,400,'Channel 2',W,S,34),
+   calm({x:640,y:700,s:.9,look:[.8,-.5],lid:.3,mouth:'smile'}),line('M960 690V330M960 690L890 710M960 690L1030 710',K,14),receiver(960,330,.95,5))),
+  'So put the receiver up high, where it can see the stage. Give each mic its own channel.'],
+ [scene('The bear sings into a working microphone, and the loudspeaker carries his voice.',day(),
+   bear({x:430,y:680,size:'cartoon',right:'think',left:'cheer',look:[.3,-.2],mouth:'grin',brow:'up',k:'hop'}),held(462,572),box({x:900,y:680,s:.92,turn:-1}),wave(780,470,60,-1,W,13,2),act('shout',word(0,0,100,Y,'LA!',`transform="translate(690 270) rotate(-8)"`))),
+  'Fresh batteries. Then walk the whole stage before the show, talking all the way.']
+]
+// A small moving light with its address on the front.
+const fixture=(x,y,num,c,s=1)=>put(`translate(${x} ${y}) scale(${s})`,rect(-12,-60,24,40,K),rect(-78,-26,156,56,K,12),rect(-52,-16,104,36,SLATE,6),word(0,12,30,Y,num),rect(-62,40,16,70,K),rect(46,40,16,70,K),rect(-46,44,92,106,K,24),rect(-34,142,68,20,c,8))
+const ray=(x,y,c,w=130,h=360)=>beam(`M${x-32} ${y+162}L${x-w} ${y+162+h}H${x+w}L${x+32} ${y+162}Z`,c,.92)
+const desk=(x,y,s,ups)=>put(`translate(${x} ${y}) scale(${s})`,oval(0,4,210,12,K,'opacity=".18"'),fill('M-190 0L-160 -150H160L190 0Z',K),fill('M-172 -14L-148 -138H148L172 -14Z',SLATE),...ups.map((v,i)=>{const q=(i-(ups.length-1)/2)*62;return line(`M${q*1.04} -30L${q} -122`,K,9)+rect(q-18,-46-v*76,36,20,v>.5?Y:W,6)}))
+const booth=(...k)=>rect(0,0,1200,750,D)+dot(600,300,520,S)+truss(34,M)+boards(590,S,D)+k.join('')
+const copyCat=[
+ [scene('The bear moves one slider on a lighting desk, and two lights turn yellow.',booth(
+   fixture(640,136,'?',Y),fixture(980,136,'?',Y),ray(640,136,Y),ray(980,136,Y),
+   bear({x:250,y:690,size:'cartoon',light:true,look:[.8,-.7],mouth:'oh',brow:'up'}),desk(470,712,.9,[.2,1,.2,.2]),bubble(330,96,400,'I moved one!',[290,350]))),
+  'The bear moves one slider. Two lights change.'],
+ [scene('One long cable carries a row of numbered boxes, from 1 up to 512.',calmHall(
+   line('M-20 330H1220',K,96),line('M-20 330H1220',SLATE,72),...['1','2','3','4','5','6'].map((t,i)=>rect(70+i*122,290,104,80,i%2?W:Y,12)+word(122+i*122,348,48,K,t)),word(866,348,60,W,'. . .'),rect(960,290,170,80,Y,12)+word(1045,348,48,K,'512'),
+   calm({x:300,y:880,s:1,look:[.4,-.7],lid:.3}),bubble(760,500,560,'512 little numbers.',[404,452]))),
+  'The desk sends one long list of numbers down the cable, over and over.'],
+ [scene('A light shows the address 001 and takes the first ten numbers on the list.',calmHall(
+   fixture(870,150,'001',Y,1.7),...Array.from({length:10},(_,i)=>rect(76+(i%5)*104,250+Math.floor(i/5)*104,90,90,Y,12)+word(121+(i%5)*104,312+Math.floor(i/5)*104,46,K,String(i+1))),tag(336,190,'Its ten numbers',W,S,38),
+   line('M610 340H700',S,14),line('M676 312L704 340L676 368',S,14),bear({x:330,y:760,size:'cartoon',look:[.6,-.8],mouth:'smile',brow:'curious'}))),
+  'Each light reads only its own part. Its address says where to start.'],
+ [scene('Two lights both show the address 001 and both turn yellow.',booth(
+   fixture(350,150,'001',Y,1.25),fixture(850,150,'001',Y,1.25),beam('M310 350L170 640H530L390 350Z',Y,.92),beam('M810 350L670 640H1030L890 350Z',Y,.92),
+   act('say',dot(600,264,66,C)),word(600,286,64,W,'='),calm({x:600,y:716,s:.74,look:[.1,-.7],lid:.3}))),
+  'These two have the same address. So they read the same numbers.'],
+ [scene('The bear changes the second light to 011. Numbers 1 to 10 belong to the first light, and 11 to 20 to the second.',calmHall(
+   ...[0,1].map(k=>fixture(260+k*560,120,k?'011':'001',k?M:Y,1.25)+rect(120+k*560,366,280,86,k?S:Y,16)+word(260+k*560,426,46,k?W:K,k?'11 to 20':'1 to 10')),
+   bear({x:540,y:744,size:'cartoon',turn:-1,left:'wave',look:[-.7,-.8],mouth:'grin',brow:'up'}))),
+  'Ten numbers for the first light. The next one starts at 11.'],
+ [scene('One light shines yellow and the other shines blue, and the bear cheers between them.',booth(
+   fixture(300,136,'001',Y,1.2),fixture(900,136,'011',B,1.2),beam('M262 330L120 640H480L338 330Z',Y,.92),beam('M862 330L720 640H1080L938 330Z',B,.92),
+   bear({x:600,y:690,size:'cartoon',light:true,look:[0,-.4],left:'cheer',right:'cheer',mouth:'grin',brow:'up',k:'hop'}))),
+  'Now each light does its own thing.']
+]
+// A guest on a video call, shown on a big screen.
+const guest=(x,y,w,h,face={})=>rect(x-14,y-14,w+28,h+28,K,18)+`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice">${rect(0,0,480,300,S)+dot(240,190,170,M)+bear({x:240,y:404,size:'cartoon',boom:false,k:'still',mouth:'smile',...face})}</svg>`
+const arrow=(d,tip,c,w=16)=>line(d,c,w)+line(tip,c,w)
+const echo=[
+ [scene('A bear on a video call says hello, and hears his own hello come back again and again.',day(),
+   guest(210,160,470,330,{mouth:'oh',brow:'worry',look:[.6,-.2]}),rect(425,504,40,130,K),rect(345,626,200,20,K,8),
+   act('say',word(856,250,86,S,'Hello?')),word(866,350,64,M,'Hello?'),word(876,430,46,B,'Hello?')),
+  'The guest says hello. A moment later, they hear themselves say it again.'],
+ [scene('The guest’s voice goes from the screen into a mixer, and from the mixer to a loudspeaker.',calmHall(
+   guest(60,160,330,220),mixer(600,640,1),box({x:1010,y:650,s:.92,turn:-1}),arrow('M226 420V560H380','M350 526L388 560L350 594',S),arrow('M790 560H862','M834 526L872 560L834 594',S),wave(890,440,50,-1,S,12,2),tag(226,112,'The guest',W,S,34))),
+  'The guest’s voice goes into the mixer, so the room can hear it.'],
+ [scene('A second arrow carries the whole mix from the mixer back to the guest.',calmHall(
+   guest(60,160,330,220,{mouth:'hmm',brow:'curious'}),mixer(600,640,1),box({x:1010,y:650,s:.92,turn:-1,k:'still'}),arrow('M600 474V270H440','M470 236L430 270L470 304',C),tag(890,300,'Everything goes back',C,K,36),arrow('M226 420V560H380','M350 526L388 560L350 594',S),arrow('M790 560H862','M834 526L872 560L834 594',S))),
+  'But the mixer also sends the whole mix back up the call. Their own voice is still in it.'],
+ [scene('The microphone character points out a clock while the guest waits for the late sound.',calmHall(
+   clock(900,240,130),guest(70,130,390,250,{mouth:'oh',brow:'worry'}),calm({x:612,y:710,s:.98,look:[.8,-.6],lid:.32}),bubble(920,500,430,'It took a trip.',[718,420]))),
+  'The trip up and back takes a moment. That’s why it sounds like an echo.'],
+ [scene('The mixer sends the room’s mics and the music back to the guest, but not the guest’s own voice.',calmHall(
+   guest(60,160,330,220,{mouth:'smile'}),arrow('M560 270H440','M470 236L430 270L470 304',G),sheet(590,120,520,340,...[['Room mics',1],['Music',1],['The guest',0]].map(([t,on],i)=>dot(660,196+i*94,30,on?G:C)+(on?line(`M646 ${196+i*94}l10 12l20 -24`,W,8):line(`M649 ${185+i*94}l22 22m0 -22l-22 22`,W,8))+`<text x="718" y="${212+i*94}" font-size="48" fill="${K}">${t}</text>`)),mixer(850,680,.95))),
+  'The fix: send them everything except themselves. Crews call that a mix-minus.'],
+ [scene('The guest smiles on the big screen and the bear in the room gives a cheer.',day(),
+   guest(480,130,520,320,{mouth:'grin',brow:'up'}),rect(720,464,40,170,K),rect(640,626,200,20,K,8),bear({x:300,y:680,size:'cartoon',left:'cheer',look:[.8,-.5],mouth:'grin',brow:'up',k:'hop'}),bubble(330,64,330,'Much better!',[520,250],W,K,44)),
+  'Mute any mic nobody’s using, too. It can hear the guest through the speakers.']
+]
+// Plugs, seen from the side. The BNC has a collar that turns.
+const hdmi=(x,y,s,way=1)=>put(`translate(${x} ${y}) scale(${s*way} ${s})`,rect(-130,-46,130,92,K,16),fill('M0 -34H62V20L46 34H0Z',EDGE),fill('M0 -34H62V-22H0Z',PALE))
+const bnc=(x,y,s,way=1)=>put(`translate(${x} ${y}) scale(${s*way} ${s})`,rect(-150,-24,90,48,K,14),rect(-64,-32,40,64,SLATE,8),rect(-26,-48,84,96,EDGE,12),...[-30,-12,6,24].map(q=>rect(-18,q,68,8,PALE,4)),rect(58,-26,22,52,PALE,6),rect(80,-6,26,12,Y,3))
+const small=(x,y,t)=>rect(x-86,y-56,172,112,K,18)+rect(x-72,y-42,144,84,S,10)+word(x,y+11,30,W,t)
+const wall=(x,y,w,h,on)=>rect(x+w/2-14,y+h,28,640-y-h,K)+rect(x+w/2-90,630,180,18,K,8)+picture(x,y,w,h,on)
+const longRun=[
+ [scene('A laptop sits at one end of a big room. The bear drags a long cable toward a dark screen at the other end.',calmHall(
+   table(150,690,210,128),laptop(150,560,.86),wall(850,170,300,190,0),cord('M230 552C300 760 420 720 560 640'),bear({x:600,y:710,size:'cartoon',left:'point',look:[.9,-.3],mouth:'grin',brow:'up'}),bubble(440,96,470,'I’ll just use a|longer cable!',[590,344]))),
+  'The laptop’s here. The screen’s way over there.'],
+ [scene('The long cable is plugged in, but the screen only shows sparkles.',calmHall(
+   table(150,690,210,128),laptop(150,560,.86),cord('M236 552C330 750 860 750 950 380'),rect(946,350,28,290,K),rect(870,630,180,18,K,8),rect(748,108,424,264,K,8),rect(760,120,400,240,SLATE),...Array.from({length:46},(_,i)=>rect(770+(i*83)%376,126+(i*53)%224,10,10,[W,B,Y,C][i%4])),
+   bear({x:540,y:710,size:'cartoon',right:'think',look:[.8,-.7],mouth:'hmm',brow:'curious'}))),
+  'HDMI is made for short runs. On a long one, the picture can sparkle or drop out.'],
+ [scene('The microphone character shows a round SDI cable beside a flat HDMI plug.',calmHall(
+   tag(330,130,'HDMI',W,S,46),line('M-20 270H220',K,34),hdmi(340,270,1.5),tag(860,130,'SDI',Y,K,46),line('M560 270H700',K,26),bnc(850,270,1.35),
+   calm({x:330,y:810,s:.9,look:[.8,-.6],lid:.36}),bubble(780,470,540,'This one goes far.',[850,350]))),
+  'Crews use a second kind of cable, called SDI. It was built for distance.'],
+ [scene('Close up of a round plug with a collar that twists to lock.',calmHall(
+   line('M-20 390H300',K,60),bnc(600,390,3),line('M520 170A150 60 0 0 1 720 178',S,18),line('M690 142L728 182L676 196',S,18),tag(620,86,'Twist to lock',Y,K,46))),
+  'The plug twists and locks. A stray foot won’t pull it loose.'],
+ [scene('A laptop connects to a small box, then a long cable, then a second small box, then the screen.',calmHall(
+   table(150,690,210,128),laptop(150,560,.86),cord('M250 548H330'),small(410,548,'Converter'),cord('M496 548C560 680 640 680 704 548',S),small(790,548,'Converter'),cord('M876 548H1000V384'),picture(850,170,300,200,1),
+   tag(290,440,'HDMI',W,S,34),tag(600,440,'SDI',Y,K,34),tag(920,460,'HDMI',W,S,34))),
+  'Laptops don’t speak SDI. So a small converter at each end translates.'],
+ [scene('The big screen shows a clear picture, and the bear cheers.',day(),wall(560,130,460,290,1),bear({x:320,y:680,size:'cartoon',left:'cheer',right:'cheer',look:[.8,-.5],mouth:'grin',brow:'up',k:'hop'})),
+  'Short run, HDMI. Long run, SDI. Same picture.']
+]
+const door=(x,y,t,c=S,open=0)=>rect(x-96,y-300,192,300,D,10)+rect(x-82,y-286,164,286,open?R:c,6)+(open?'':dot(x+58,y-134,11,Y))+rect(x-52,y-378,104,62,W,14)+word(x,y-332,46,S,t)
+const corridor=(...k)=>rect(0,0,1200,750,P)+rect(0,0,1200,40,B)+rect(0,560,1200,190,M)+rect(0,560,1200,12,D,0,'opacity=".5"')+k.join('')
+const plan=(x,y,at)=>sheet(x,y,1000,380,...['A','B','C'].map((t,i)=>word(x+56,y+122+i*104,52,S,t)+rect(x+110,y+70+i*104,850,68,F,14)+rect(x+118+at[i]*200,y+78+i*104,250,52,[S,O,G][i],12)+word(x+243+at[i]*200,y+116+i*104,34,i?K:W,['10:00','10:20','10:40'][at[i]]))) 
+const threeRooms=[
+ [scene('The bear looks at three doors marked A, B, and C, feeling sure of himself.',corridor(
+   ...['A','B','C'].map((t,i)=>door(560+i*230,560,t)),bear({x:250,y:700,size:'cartoon',left:'hip',right:'hip',look:[.8,-.2],mouth:'grin',brow:'up'}),bubble(290,72,480,'Three rooms? Easy.',[270,344]))),
+  'Three small rooms. One bear. How hard can it be?'],
+ [scene('It’s ten o’clock and a shout for help comes from every door at once.',corridor(
+   ...['A','B','C'].map((t,i)=>door(240+i*360,600,t,C)+act('say',tag(240+i*360,150,['No sound!','No slides!','Hello?'][i],W,A,44))),bear({x:600,y:736,size:'cartoon',left:'cheer',right:'cheer',look:[0,-.6],mouth:'oh',brow:'worry',eyes:'squint',k:'shake'}))),
+  'At 10:00, all three rooms start. All three need him.'],
+ [scene('The bear hurries down a long hallway toward room C.',corridor(
+   door(130,560,'A'),door(1070,560,'C',C),bear({x:560,y:706,size:'cartoon',left:'point',look:[.9,0],mouth:'oh',brow:'worry',k:'hop'}),line('M250 640H380M220 690H350',W,12),tag(600,110,'5 minutes away',Y,K,46))),
+  'Room C is five minutes away. The talk won’t wait for him.'],
+ [scene('A plan shows three bars, one for each room, all starting at 10:00.',calmHall(plan(100,60,[0,0,0]),calm({x:330,y:850,s:.94,look:[.4,-.8],lid:.36}),bubble(790,520,560,'Count the starts.',[430,476]))),
+  'Don’t count the rooms. Count how many start at once.'],
+ [scene('The same plan with the starts spread out: 10:00, 10:20, and 10:40.',calmHall(plan(100,60,[0,1,2]),bear({x:600,y:830,size:'cartoon',left:'cheer',right:'point',look:[0,-.8],mouth:'grin',brow:'up'}))),
+  'Spread the starts out, and one person can reach them all.'],
+ [scene('The bear stands by room A and the microphone character stays by room C, both calm.',corridor(
+   door(400,560,'A',S,1),door(600,560,'B',S,1),door(800,560,'C',S,1),bear({x:210,y:700,size:'cartoon',left:'wave',look:[.7,0],mouth:'grin',brow:'up'}),calm({x:1000,y:710,s:1,turn:-1,look:[.6,0],lid:.4,mouth:'smile',wear:headsetCalm}))),
+  'Can’t move them? Bring a second person, and leave them where the live call is.']
+]
+const art43=(w,h)=>rect(0,0,w,h,W)+dot(w*.5,h*.42,h*.26,O)+rect(w*.2,h*.76,w*.6,h*.08,S,h*.04)
+const slide=(x,y,w,h,sx=1)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 400 300" preserveAspectRatio="none">${art43(400,300)}</svg>`
+const wide=(x,y,w,h,...k)=>rect(x-14,y-14,w+28,h+28,EDGE,12)+rect(x,y,w,h,'#000000',2)+k.join('')
+const bars=[
+ [scene('A wide screen shows a slide in the middle, with a black bar on each side.',rect(0,0,1200,750,B)+dot(600,300,520,P)+boards(600,M,S),
+   wide(400,110,704,396,slide(488,110,528,396)),bear({x:230,y:710,size:'cartoon',right:'think',look:[.9,-.6],mouth:'hmm',brow:'curious'}),bubble(236,60,340,'Who took|the sides?',[250,366],W,K,46)),
+  'The slides are up. So are two black bars.'],
+ [scene('Two slides side by side: one almost square and marked 4 by 3, one wide and marked 16 by 9.',calmHall(
+   rect(96,146,408,308,D,8),slide(100,150,400,300),rect(596,146,541,308,D,8),`<svg x="600" y="150" width="533" height="300" viewBox="0 0 533 300">${art43(533,300)}</svg>`,tag(300,90,'4:3',Y,K,44),tag(866,90,'16:9',Y,K,44),calm({x:600,y:810,s:.82,look:[-.5,-.8],lid:.3}))),
+  'Slides come in two main shapes. Older ones are almost square. Newer ones are wide.'],
+ [scene('An almost square slide sits inside a wide screen. Arrows point to the empty space on each side.',calmHall(
+   wide(200,90,800,450,slide(300,90,600,450)),line('M70 315H176M1130 315H1024',C,16),line('M148 285L180 315L148 345M1052 285L1020 315L1052 345',C,16),tag(600,640,'Nothing to show here',W,A,42))),
+  'Put the squarer one on a wide screen, and there’s nothing to fill the sides.'],
+ [scene('The bear’s picture is stretched sideways to fill the screen, and he looks very wide.',calmHall(
+   wide(240,70,720,405,`<svg x="240" y="70" width="720" height="405" viewBox="0 0 300 300" preserveAspectRatio="none">${rect(0,0,300,300,M)+put('translate(38 60) scale(1.12)',bearHead({look:[0,.2],mouth:'oh',brow:'worry'}))}</svg>`),bear({x:210,y:740,size:'cartoon',look:[.8,-.7],mouth:'oh',brow:'up'}),bubble(560,560,400,'Is that me?',[330,510]))),
+  'You could stretch it. But then everything gets wider, including you.'],
+ [scene('The microphone character points to a settings sheet with the wide shape chosen.',calmHall(
+   sheet(470,90,620,440,word(780,170,52,S,'Slide size'),rect(540,220,480,110,F,20),dot(596,275,20,W),dot(596,275,20,'none',`stroke="${EDGE}" stroke-width="7"`),word(800,292,48,EDGE,'Standard 4:3'),rect(540,360,480,110,P,20),dot(596,415,22,S),dot(596,415,9,W),word(800,432,48,K,'Wide 16:9')),
+   calm({x:250,y:700,s:1.08,look:[.8,-.2],lid:.34,mouth:'smile'}))),
+  'Ask what shape the screen is. Set that before you make your first slide.'],
+ [scene('The slide fills the whole wide screen, and the bear cheers.',rect(0,0,1200,750,B)+dot(600,300,520,P)+boards(600,M,S),
+   rect(386,96,732,424,EDGE,12),`<svg x="400" y="110" width="704" height="396" viewBox="0 0 533 300">${art43(533,300)}</svg>`,bear({x:220,y:710,size:'cartoon',left:'cheer',look:[.8,-.5],mouth:'grin',brow:'up',k:'hop'})),
+  'A perfect fit, all the way to the edges.']
+]
+
+// Keyed by guide. The page adds the player; without scripts every picture shows in order.
+export const stories={feedback:['Why Does the Mic Squeal?',squeal,'Now stop one yourself'],'led-pixel-pitch':['Why Can I See Dots on the LED Wall?',ledWall,'Now try three front rows'],
+ 'color-temperature':['Why Does Everyone Look Orange on Camera?',whiteBalance,'Now match the lights yourself'],
+ 'event-power':['Why Did the Coffee Urn Kill the Sound?',coffee,'Now load a circuit'],
+ 'signal-flow':['Where Does My Voice Go After the Mic?',voice,'Now trace a signal'],
+ 'show-calling':['Who Says “Go”?',showCall,'Now call a cue'],
+ 'wireless-microphones':['Why Did the Mic Cut Out?',cutOut,'Now find a clear channel'],
+ 'hybrid-events':['Why Does the Guest Hear an Echo?',echo,'Now fix the call'],
+ 'slide-size':['Why Are There Black Bars?',bars,'Now fit the slides'],
+ 'dmx-lighting':['Why Do Two Lights Copy Each Other?',copyCat,'Now set an address'],
+ 'hdmi-vs-sdi':['Why Not Just Use a Longer Cable?',longRun,'Now connect the screen'],
+ 'breakout-rooms':['Why Can’t One Person Cover Three Rooms?',threeRooms,'Now cover every room']}
+export const storyHtml=slug=>{
+ const s=stories[slug]
+ if(!s)return''
+ return `<figure class="story" id="story" data-next="${s[2]}"><div class="story-top"><p>${s[0]}</p></div><ol>${s[1].map(([pic,words])=>`<li>${pic}<p>${words}</p></li>`).join('')}</ol></figure>`
 }

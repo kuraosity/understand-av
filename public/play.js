@@ -1,7 +1,7 @@
 // Adds the hands-on tool, or a challenge, to the top of each guide's tool.
 import {shell,solved,crew,slug} from './play-kit.js'
 const box=document.getElementById('workshop')
-const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','how-to-use-a-microphone':'mic','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','no-signal':'wake','av-cables':'cables','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds','how-to-mix-sound':'mix','wireless-microphones':'channel','first-day-on-a-crew':'coil','load-in-and-load-out':'build','event-wifi':'rounds','presenting-on-stage':'ready','stage-lighting':'light',uplighting:'wash','pa-system':'cover','stage-plot':'marks','slide-size':'fit','confidence-monitor':'notes','types-of-stage-lights':'lamps','how-to-focus-stage-lights':'focus','small-stage-lighting':'rig','follow-spot':'spot','connect-laptop-to-projector':'plug','projector-setup':'aim','sound-check':'lines'}
+const GAMES={feedback:'feedback','audio-mixers':'mixer','show-calling':'show','signal-flow':'signal',imag:'delay','event-power':'power','dmx-lighting':'dmx','led-pixel-pitch':'led','color-temperature':'color','how-to-use-a-microphone':'mic','microphone-choice':'rounds','di-box':'rounds','run-of-show':'rounds','hdmi-vs-sdi':'rounds','no-signal':'wake','av-cables':'cables','video-switchers':'switch','projection-screen-size':'size','led-vs-projection':'beam','av-glossary':'rounds','how-to-mix-sound':'mix','wireless-microphones':'channel','first-day-on-a-crew':'coil','load-in-and-load-out':'build','event-wifi':'rounds','presenting-on-stage':'ready','stage-lighting':'light',uplighting:'wash','pa-system':'cover','stage-plot':'marks','slide-size':'fit','confidence-monitor':'notes','types-of-stage-lights':'lamps','how-to-focus-stage-lights':'focus','small-stage-lighting':'rig','follow-spot':'spot','connect-laptop-to-projector':'plug','projector-setup':'aim','sound-check':'lines','conference-av':'plan','av-rfp':'plan','compare-av-quotes':'plan','conference-av-equipment-checklist':'plan','venue-walkthrough':'walk','breakout-rooms':'crew'}
 const $=i=>box.querySelector('#workshop-field-'+i),v=i=>$(i)?.type==='checkbox'?$(i).checked:$(i)?.type==='number'?$(i).valueAsNumber:$(i)?.value.trim()
 const head=()=>box.querySelector('output strong')?.textContent||''
 const room=()=>box.querySelector('.projection-room [role=status]')?.textContent||''
@@ -9,18 +9,12 @@ const all=(n,f)=>Array.from({length:n},(_,i)=>v(i)).every(f)
 const seen=new Set()
 // Each challenge: what to try, how to tell it worked, and what it shows.
 const GOALS={
- 'av-rfp':['Fill in all five lines for one room.',()=>all(5,x=>x.length>2),'Ready to send.','A provider can price this without guessing. Copy it before you leave.'],
  'av-technician':['Write a handoff with nothing left pending.',()=>all(4,x=>x.length>2),'Clean handoff.','The next shift can start without calling you.'],
- 'breakout-rooms':['Keep the 2-minute walk and still finish with 2 minutes to spare.',()=>v(2)>=2&&v(0)-v(1)-v(2)-v(3)>=2,'That’s a workable gap.','Two spare minutes cover one slow elevator or one question.'],
  captions:['Find the largest room that needs only 10 receivers.',()=>v(0)===250&&!v(1),'250 seats it is.','One more seat adds an eleventh receiver.'],
- 'compare-av-quotes':['Quote B left out rehearsal and the operator. Add the same $350 and $450. What happens to the totals?',()=>v(3)===350&&v(5)===450,'The totals traded places.','Now both quotes cover the same work, and A’s total is $600 lower.'],
- 'conference-av':['Check off all six decisions.',()=>all(6,x=>x),'Every decision has an owner.','Print the page and take it on your room walk.'],
- 'conference-av-equipment-checklist':['Clear all six tests, with at least four passed.',()=>all(6,x=>x==='Passed'||x==='Out of scope')&&[0,1,2,3,4,5].filter(i=>v(i)==='Passed').length>3,'Doors can open.','Nothing on the list is still a guess.'],
  'event-av-cost':['Bring it to $6,500 or less. Keep both rooms, the rates, and at least two crew for 8 hours.',()=>v(0)>=3200&&v(1)>=2&&v(2)>=550&&v(3)>=2&&v(4)>=8&&v(5)>=75&&+head().replace(/[^\d.]/g,'')<=6500,'On budget.','Crew hours moved the total the most, because each person is multiplied by every hour.'],
  'hybrid-events':['Something is wrong. Fix it so everyone hears the right thing.',()=>v(0)&&v(1)&&v(2)&&!v(3),'Everyone can hear.','Sending the guest everything except their own voice is called a mix-minus.'],
  'in-house-av':['Give all six items one clear owner.',()=>all(6,x=>x!=='Open'&&x!=='Shared'),'No gray areas left.','Get the split in writing before you compare prices.'],
  'live-streaming':['This venue tests at only 12 Mbps. Keep a 6 Mbps stream and still have room to spare.',()=>v(0)===12&&v(1)>=6&&/room to spare/.test(head()),'Ready to go live.','Clearing other uploads off the line made the room you needed.'],
- 'venue-walkthrough':['The truck needs 15 minutes and testing keeps its 20. Finish 10 minutes early.',()=>v(1)>=15&&v(3)>=20&&v(0)-v(1)-v(2)-v(3)>=10,'Time for a coffee.','Ask for more access time first. Cutting the setup is the risky way to win.'],
  'what-is-av':['Visit all four destinations.',()=>seen.size>3,'You’ve followed every path.','One laptop, four different routes. That’s why a sound check in the room isn’t enough.']
 }
 // Plus and minus buttons for number boxes. Keyboards already have the arrow keys.
@@ -73,7 +67,7 @@ function challenge([text,test,title,note]){
  visit();look()
 }
 // One tool at a time. The calculator or 3D room under a game waits behind a button.
-const MORE={'no-signal':'Look up your own screen','av-cables':'Look up a cable for your job','video-switchers':'Try the full desk in 3D','projection-screen-size':'Measure your own room in 3D','led-vs-projection':'Set up a projector in 3D','stage-lighting':'Light a stage in 3D',uplighting:'Light a wall in 3D','pa-system':'Aim a speaker in 3D','stage-plot':'Walk the stage in 3D','slide-size':'Check your own slide size','confidence-monitor':'Plan your own screens'}
+const MORE={'no-signal':'Look up your own screen','av-cables':'Look up a cable for your job','video-switchers':'Try the full desk in 3D','projection-screen-size':'Measure your own room in 3D','led-vs-projection':'Set up a projector in 3D','stage-lighting':'Light a stage in 3D',uplighting:'Light a wall in 3D','pa-system':'Aim a speaker in 3D','stage-plot':'Walk the stage in 3D','slide-size':'Check your own slide size','confidence-monitor':'Plan your own screens','conference-av':'Check off your own plan','av-rfp':'Write a line for your own room','compare-av-quotes':'Add up your own quotes','conference-av-equipment-checklist':'Check your own room','venue-walkthrough':'Time your own load-in','breakout-rooms':'Time your own changeover'}
 function tuck(el){
  const b=document.createElement('button'),name=MORE[slug]||box.querySelector(':scope>h2')?.textContent
  b.type='button';b.className='deeper';b.setAttribute('aria-expanded','false')

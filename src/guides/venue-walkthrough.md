@@ -80,6 +80,8 @@ Start with the moment a speaker needs a working room, and take away each job.
 
 If the room opens at 8:00, you’re already ten minutes late. That’s easy to fix a month ahead.
 
+Then ask who else is coming in. A dock that opens at 7:00 doesn’t help if catering has the only elevator until 7:30. Get your time in writing, with a little to spare. [Georgetown’s planner checklist](https://eventmanagement.georgetown.edu/useful-tools/event-planning-101/planner-checklist/) covers moving in and out along with equipment.
+
 ## Finish with Names and Dates
 
 Before you leave, read your list out loud. Every open question needs a person and a date: “Maria will confirm the elevator by Tuesday.” Send it to everyone that evening, with your photos.
@@ -92,27 +94,3 @@ The [Sprout Fund’s site visit questions](https://fieldguide.sproutfund.org/dow
 - **[Cable ramp](/guides/av-glossary/#term-cable-ramp):** a low cover that protects a cable where people walk.
 - **[Gaffer tape](/guides/av-glossary/#term-gaffer-tape):** cloth tape that holds cables down. Ask before you put it on carpet.
 - **[Road case](/guides/av-glossary/#term-road-case):** a tough box on wheels. Ask where the empty ones can go.
-
-## One Elevator, Two Deliveries
-
-The ballroom rehearsal starts at 8:00. The venue says the dock opens at 7:00, but catering has reserved the only freight elevator until 7:30. The production lead estimates 15 minutes to move the cases upstairs and 35 minutes to set up and test the room.
-
-| Task | Earliest start | Finish |
-| --- | --- | --- |
-| Take cases to the ballroom | 7:30 | 7:45 |
-| Set up and test | 7:45 | 8:20 |
-
-The room will be **20 minutes late**. Working backward from 8:00 gives a latest elevator start of 7:10, with no allowance for a delayed truck or a second trip. Ask for an earlier window with a buffer. If it is unavailable, price a setup the previous evening and ask who secures the equipment overnight.
-
-**Leave the walkthrough with a decision log**
-
-| Location | Who confirms | Evidence to request |
-| --- | --- | --- |
-| Dock | Venue coordinator | Written truck slot and check-in instructions |
-| Freight elevator | Building manager | Exclusive window and usable door opening |
-| Ballroom | Production lead | Revised crew call and test completion time |
-| Foyer | Banquet manager | Approved fixture locations clear of guest routes |
-
-Coordinate the access window with the larger event schedule. [Georgetown’s planner checklist](https://eventmanagement.georgetown.edu/useful-tools/event-planning-101/planner-checklist/) covers load-in and load-out coordination alongside equipment requests.
-
-In the ballroom, photograph the lectern position with permission for the [stage lighting check](/guides/stage-lighting/). Mark the unobstructed foyer walls separately for the [reception uplighting plan](/guides/uplighting/).

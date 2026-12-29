@@ -1,0 +1,10 @@
+---
+// The five games. Without a mode: one big poster and a tile for each game (homepage). mode="page": the featured poster, then a panel for each of the others (Games). mode="tiles": tiles only (Tools, Quiz).
+// public/games.js picks which game goes first, plays the clips, and switches posters. Without it, Mini Golf goes first and every link still works.
+import {games} from './games'
+const {mode}=Astro.props
+---
+<div class={'arcade'+(mode==='tiles'?' only':mode?' '+mode:'')}>
+{mode!=='tiles'&&<div class="posters">{games.map((g,i)=><div class={'poster'+(i?'':' on')} data-poster={g.key}><a class="poster-art" href={'/'+g.slug+'/'} tabindex="-1" aria-hidden="true"><img src={'/'+g.slug+'-cover.webp'} width="1280" height="720" alt="" loading="lazy"/></a><div class="poster-words"><h3>{g.name}</h3><p>{g.line}</p><ul>{g.facts.map(f=><li>{f}</li>)}</ul><a class="game-go" href={'/'+g.slug+'/'} aria-label={'Play '+g.name}><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg><span data-game={g.key}>Play</span></a></div></div>)}</div>}
+{mode!=='page'&&<ul class="tiles">{games.map((g,i)=><li><a class={'tile'+(!mode&&!i?' on':'')} data-tile={g.key} href={'/'+g.slug+'/'}><img src={'/'+g.slug+'-cover.webp'} width="1280" height="720" alt="" loading="lazy"/><b>{g.name}</b></a></li>)}</ul>}
+</div>

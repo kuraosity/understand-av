@@ -15,6 +15,9 @@ main .path-card .path-words small{display:block;margin-top:7px;font-size:15px!im
 @media(min-width:1000px){.big.path-cards:has(>:nth-child(3)) .path-words{padding:0 20px}main .big.path-cards:has(>:nth-child(3)) .path-games li{padding:5px 10px;font-size:14px}}
 /* Four paths: a row of four, or two by two where the cards are big */
 @media(min-width:1000px){.path-cards:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}.big.path-cards:has(>:nth-child(4)){grid-template-columns:1fr 1fr;gap:22px}}
+/* Five paths: a row of five, or two big cards over three. Never one left over. */
+@media(min-width:1000px){.path-cards:not(.big):has(>:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}main .path-cards:not(.big):has(>:nth-child(5)) .path-words{padding:0 16px}main .path-cards:not(.big):has(>:nth-child(5)) .path-words h3{font-size:19px}.path-cards:not(.big):has(>:nth-child(5)) .path-badge{margin-left:14px}
+.big.path-cards:has(>:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}.big.path-cards:has(>:nth-child(5))>*{grid-column:span 2}.big.path-cards:has(>:nth-child(5))>:nth-child(-n+2){grid-column:span 3}}
 /* A badge fills in as people learn: one piece of the rim for each step, then the middle for the last challenge. */
 .rim{fill:#c2e0ff;stroke:var(--white);stroke-width:1.6;stroke-linejoin:round;transition:fill .5s}.face{transition:fill .5s}:is(.path-badge,.learn-badge,.badge-pop,.me-badge,.badge-mark) .face:not(.on){fill:#7488a6}
 /* The level sets the metal. Until there is one, the ribbon is quiet. */

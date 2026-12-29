@@ -1,5 +1,4 @@
 ---
-// Room Flip: a card beside the other games on the homepage, Games, Tools, and Quiz, and a banner on the Truck Pack page.
-const {banner}=Astro.props
+// The banner for this game at the end of another game’s page. The tiles and posters are in Arcade.astro.
 ---
-{banner?<a class="golf-link" href="/room-flip/"><img src="/room-flip-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Room Flip Next</b><span>Flip every room before your rivals do.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>:<a class="golf-link game" href="/room-flip/"><span class="game-pic"><img src="/room-flip-cover.webp" width="1280" height="720" alt="" loading="lazy"/></span><div><h3>Room Flip</h3><span>Flip every room before your rivals do.</span></div><b class="game-go" data-game="flip">Play</b></a>}
+<a class="golf-link" href="/room-flip/"><img src="/room-flip-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Room Flip Next</b><span>Flip every room before your rivals do.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>

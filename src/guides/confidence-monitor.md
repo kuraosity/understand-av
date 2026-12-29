@@ -9,87 +9,81 @@ source: "Craft Productions, confidence monitors for presenters"
 url: "https://craft.productions/blog/audio-visual-equipment/what-is-a-confidence-monitor/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [imag, run-of-show, stage-plot]
 credit: Understand AV
 ads: false
 ---
-A confidence monitor is a screen facing the presenter. It lets them check a slide, cue, or timer while looking toward the audience. What goes on the screen matters as much as where it sits.
+A confidence monitor is a screen that faces the speaker instead of the audience. It shows their slide, their notes, or a clock, so they never have to turn around and read the big screen.
 
 ## What Can Go on the Screen?
 
-Pick one main job for each monitor. A crowded screen is hard to read in a quick glance.
+Pick one main job. The speaker gets a quick glance, so a crowded screen doesn’t help.
 
 <figure class="dia"><p class="dia-t">Two Screens, Two Pictures</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Slide computer<small>Slides and notes</small></li><li class="wire">2 cables</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>Sends each picture</small></li><li class="wire">Slides</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Audience screen<small>Slides only</small></li><li class="wire hdmi">Notes</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Stage monitor<small>Only the speaker sees it</small></li></ol><figcaption>The computer sends two pictures, the slides and the notes, on two cables. The switcher sends each one to the right screen. Check both before doors open.</figcaption></figure>
 
-| Picture | Best for | Watch out for |
+| Show this | For | Watch out for |
 | --- | --- | --- |
-| Current slide | Speakers who point out details | Small text is hard to read from the lectern. |
-| Current and next slide | Rehearsed talks with planned transitions | Each picture gets half the space. |
-| Notes | Hosts reading names or sponsor lines | Long notes pull the speaker’s eyes down. |
-| Timer | Panels and tight schedules | Agree on what happens when it reaches zero. |
+| The current slide | Speakers who point out details | Small text is hard to read from the lectern. |
+| The current and next slide | A well-rehearsed talk | Each picture gets half the space. |
+| Notes | A host reading names | Long notes pull their eyes down. |
+| A clock | Panels and tight schedules | Agree on what happens at zero. |
 
-[Encore’s advice on supporting presenters](https://www.encoreglobal.com/event-planning-resources/industry-insights/ask-an-event-expert-best-practices-for-supporting-your-presenters/) makes a similar point. Some speakers work from their slides and others want notes, so ask each one before the show.
+Not sure? Ask the speaker to finish this sentence: “**I need to look down to see…**” [Encore’s tips for supporting presenters](https://www.encoreglobal.com/event-planning-resources/industry-insights/ask-an-event-expert-best-practices-for-supporting-your-presenters/) say the same thing. Some people work from their slides and others want notes.
 
 ## Where to Put It and How Big
 
-The usual spot is the front edge of the stage, low and tilted up toward the speaker. The crew may call it a **downstage monitor**, or DSM. The speaker can glance down and still face the audience.
+The usual spot is the front edge of the stage, low and tilted up. The crew may call it a **downstage monitor**, or DSM.
 
-- **One monitor** works for a speaker who stays near the lectern or center stage.
-- **Two monitors** help a speaker who walks. Place one toward each side and show the same picture on both.
-- **A panel** often needs its own monitor, since the chairs may face a different way.
+- **One monitor** is enough for a speaker who stays near the lectern.
+- **Two monitors** help someone who walks. Put one toward each side, with the same picture on both.
+- **A panel** often needs its own, since the chairs may face another way.
 
-Rental monitors for this job are often between 32 and 60 inches. Don’t pick from the number alone. Put your smallest text on the screen, walk to the farthest speaking spot, and read it out loud. If you have to lean in, enlarge the text first. Then try a larger screen or move it closer.
+Many are between 32 and 60 inches. Don’t choose by the number. Put your smallest text on the screen, stand at the farthest spot the speaker will use, and read it out loud. If you have to lean in, make the text bigger first.
 
-## Keep the Speaker’s Notes Off the Public Feed
+Then sit in the front row. The screen shouldn’t hide the speaker’s face.
 
-A presenter asks for notes on stage. The producer wants a clean recording, and the operator needs a preview of the next slide. Label destinations by who can see them before deciding which cables to run.
+## Keep the Notes Off the Big Screen
 
-[Microsoft’s Presenter View instructions](https://support.microsoft.com/en-gb/powerpoint/training/start-the-presentation-and-see-your-notes-in-presenter-view) explain how the speaker can see notes while the audience sees the presentation. The technician still needs to check which physical output reaches each destination.
+The laptop sends out two pictures: slides for the audience, and notes for the speaker. If they trade places, 300 people read “remember to smile.” It happens most often when a laptop is unplugged and plugged back in.
 
-| Destination | Test image | Who verifies it |
-| --- | --- | --- |
-| Audience screens | Slide 7 with a large blue circle | Technician in the room |
-| Presenter display | Slide 7 plus a fictional private prompt | Speaker at the lectern |
-| Recording | A short playback showing the blue circle alone | Recording operator |
+Here’s a safe test. Make a slide with a big blue circle and type a harmless note under it, such as “pause here.” Then look at every screen.
 
-Keep the speaker’s own notes out of the test file. Disconnect and reconnect the show laptop during rehearsal. Check all three destinations again after the display arrangement changes. If the routes swap, hold a clean graphic on the public feed while the operator corrects the assignment. Put that graphic in the [run of show](/guides/run-of-show/) so the caller knows what to request.
+| Look at | You should see |
+| --- | --- |
+| The big screens | Only the blue circle |
+| The confidence monitor | The circle and the note |
+| The stream and the recording | Only the blue circle |
 
-## Ask the Speaker to Finish One Sentence
+Do it again after anyone unplugs a laptop, and once more with the backup laptop. If the notes do show up, cut to the event logo first and fix the laptop second.
 
-“I need to look down to see…” usually gets a more precise answer than asking for a monitor size. A speaker reading figures wants the current slide. A host introducing guests might need a pronunciation note. A moderator may care only about time remaining.
+[Microsoft explains Presenter View](https://support.microsoft.com/en-gb/powerpoint/training/start-the-presentation-and-see-your-notes-in-presenter-view), the PowerPoint feature that makes the two pictures.
 
-## Separate Public and Private Views
+<p class="tip">A splitter can’t do this. It copies one picture to two screens, so both would show the same thing. You need two separate outputs.</p>
 
-For a keynote, assign the audience screens the full slide and send presenter view to a separate output. A simple split of the audience signal repeats the audience picture. It cannot create a private notes view.
+## A Clock People Will Follow
 
-Use a test slide with a harmless speaker note such as “Pause here.” Check the monitor, room screens, stream, and recording. Only the presenter should see the note. Repeat after switching to the backup laptop.
+A clock only works if everyone knows what it means. Agree on three things first.
 
-## Set Up a Timer People Will Follow
+1. **It counts down.** “Five minutes left” is easier to act on than “25 minutes used.”
+2. **It changes color.** For a 30-minute talk, try yellow at five minutes and red at one.
+3. **Someone acts at zero.** Maybe the moderator steps in, or the speaker gets one last line.
 
-A timer only helps when everyone knows what it means. Agree on three points before the session.
+If a session starts late, reset the clock to the time that’s left, not the time that was planned.
 
-1. **What it counts.** Time left is easier to act on than time used.
-2. **When it changes.** For a 30-minute talk, you might turn it yellow at five minutes and red at one.
-3. **What happens at zero.** Decide whether the moderator steps in or the speaker gets one closing line.
+## If It Goes Blank Mid-Talk
 
-Tell the speaker who controls the clock. If a session starts late, the stage manager should reset it to the time that is left, not the time that was planned.
-
-## Test the Walk
-
-Stand at the lectern and then move to the spot where the speaker takes questions. Can they read the countdown from both positions? Check the sightline from the front row too. A screen that hides the presenter’s face from a seated guest needs a different position.
-
-Agree on a fallback cue with the stage manager. If presenter view disappears, the operator can return the current slide to the monitor while the stage manager gives a time signal. Put that cue into the [run of show](/guides/run-of-show/).
+Have a simple plan, and tell the speaker before they walk on. The operator puts the plain slide on the monitor, and someone in the front row gives the time by hand. Write that in the [run of show](/guides/run-of-show/).
 
 ## Common Problems and Quick Fixes
 
 | Problem | Likely cause | Try this |
 | --- | --- | --- |
-| The audience sees the notes | The two laptop outputs are swapped | Show a holding slide, then swap the displays in the presentation settings. |
-| The monitor matches the audience screen | The laptop is mirroring its displays | Change the laptop from mirror to extend. |
-| The speaker can’t read it | Text too small or glare from stage light | Enlarge the text, then tilt the screen away from the light. |
-| The picture goes black after a laptop change | The new laptop sends a different format | Check its display settings, then test the backup laptop before the show. |
+| The audience sees the notes | The two laptop outputs are swapped | Cut to the logo, then swap the displays in the presentation settings. |
+| The monitor matches the audience screen | The laptop is mirroring its displays | Change it from mirror to extend. |
+| The speaker can’t read it | Small text, or glare from a stage light | Enlarge the text, then tilt the screen away from the light. |
+| The picture goes black after a laptop change | The new laptop sends a different format | Check its display settings, and test the backup laptop before the show. |
 
 <p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-clicker"><b>Clicker</b></a>. It means the small remote a speaker uses to change slides.</p>

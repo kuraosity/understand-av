@@ -111,7 +111,32 @@ export const paths:Path[]=[
     ['The next camera is still moving.','Wait until it’s steady','Cut to it now','A wobbly picture looks like a mistake.'],
     ['You need ten seconds to find a file.','Show the event logo','Show your desktop','Nobody needs to see your folders.']]]],
   final:{name:'Meeting Day',text:'It’s Tuesday. Everything happens at once.'},
-  art:'<rect x="26" y="31" width="48" height="31" rx="5" fill="#ffffff"/><rect x="31" y="36" width="38" height="21" rx="2" fill="#0843b3"/><path d="M46 41l10 5.500-10 5.500z" fill="#7ccaff"/><path d="M50 62v8M39 71h22" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>'}
+  art:'<rect x="26" y="31" width="48" height="31" rx="5" fill="#ffffff"/><rect x="31" y="36" width="38" height="21" rx="2" fill="#0843b3"/><path d="M46 41l10 5.500-10 5.500z" fill="#7ccaff"/><path d="M50 62v8M39 71h22" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>'},
+ {slug:'plan-an-event',title:'Plan an Event',short:'Plan an Event',search:'How to Plan AV for an Event, Step by Step, for Free',cover:'conference-av',badge:'Event Ready',means:'You know how to plan the AV for a conference.',tone:'event-planning',
+  desc:'Learn to plan AV for a conference in six quick games: microphones, the venue, breakout rooms, requests, quotes, and the last check. Free, no sign-up.',
+  intro:'Your company’s conference is in two months. Three hundred people are coming, and you just said yes to planning it.',
+  can:['Count the microphones a session needs','Spot problems before event day','Give every room the help it needs','Tell if two quotes cover the same work'],
+  steps:[
+   ['conference-av','Count the Mics','Who needs one?',[
+    ['A guest joins by video. Who should hear them?','Everyone in the room','Only the host','Send the call to the room’s speakers.'],
+    ['The laptop is on stage until 10:15. Room B needs it at 10:10.','Bring a second laptop','Walk faster','It can’t be in two places at once.']]],
+   ['venue-walkthrough','Walk the Venue','Five things are wrong.',[
+    ['Which seat do you try first?','The worst one','The best one','If that seat works, they all do.'],
+    ['The dock opens at 7:00. Catering has the elevator until 7:30.','Book your own time','Hope they’re quick','Get it in writing before the day.']]],
+   ['breakout-rooms','Cover Every Room','Two people, four rooms.',[
+    ['The clicker stops in Room D. Help is ten minutes away.','Use the arrow keys','Wait for help','The talk goes on while they wait.'],
+    ['Which room keeps a technician the whole time?','The live video call','The biggest room','A live call can’t be left alone.']]],
+   ['av-rfp','Write the Request','Say what you mean.',[
+    ['You don’t know which speakers to ask for.','Say how many must hear','Copy last year’s list','Describe the room. They’ll pick the gear.'],
+    ['One company asks a good question. Who gets the answer?','Every company','Only that one','With the same facts, the plans are easier to compare.']]],
+   ['compare-av-quotes','Read the Small Print','What did they leave out?',[
+    ['One quote doesn’t mention recording.','Ask them about it','Assume it’s included','“Not mentioned” isn’t a yes.'],
+    ['You said yes, and now the plan has changed.','Put the change in writing','Tell them on the day','Crews call that a change order.']]],
+   ['conference-av-equipment-checklist','Check the Room','Ready, or not yet?',[
+    ['Doors open in 20 minutes.','Stop changing things','Update the laptop','A late change is a new problem.'],
+    ['Four rooms, and one adapter that fits them all.','Get one for each room','Carry it around','All four rooms start at once.']]]],
+  final:{name:'Conference Day',text:'It’s the big day. Everything happens at once.'},
+  art:'<rect x="29" y="29" width="42" height="46" rx="6" fill="#ffffff"/><path d="M29 43V35a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v8z" fill="#7ccaff"/><path d="M40 24v9M60 24v9" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M39 58l8 8 14-15" fill="none" stroke="#0843b3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'}
 ]
 const guide=(slug:string)=>posts.find(p=>p.slug===slug)!
 export const pathSteps=(p:Path)=>p.steps.map(([slug,name,what])=>({slug,name,what,g:guide(slug),min:minutes(guide(slug)),tool:tools[slug],ask:toolQuestions[slug]}))
@@ -127,7 +152,8 @@ const looks:Record<string,{edge:(a:number)=>number,tone:string,word:string}>={
  'run-sound':{edge:a=>.965+.035*Math.cos(12*a),tone:'#0b5ae8',word:'SOUND'},
  'join-a-crew':{edge:poly(6,0,.8),tone:'#0a1a40',word:'CREW'},
  'light-a-stage':{edge:a=>.93+.07*Math.cos(8*a),tone:'#0843b3',word:'LIGHTS'},
- 'run-the-screens':{edge:poly(4,Math.PI/4,.6),tone:'#3f9dff',word:'SCREENS'}
+ 'run-the-screens':{edge:poly(4,Math.PI/4,.6),tone:'#3f9dff',word:'SCREENS'},
+ 'plan-an-event':{edge:poly(5,0,.72),tone:'#0b5ae8',word:'EVENT'}
 }
 const arc=(edge:(a:number)=>number,size:number,from:number,to:number)=>{const n=Math.round((to-from)/TAU*96);return Array.from({length:n+1},(_,i)=>{const a=from+(to-from)*i/n-Math.PI/2,r=size*edge(a+Math.PI/2);return (50+r*Math.cos(a)).toFixed(1)+' '+(47+r*Math.sin(a)).toFixed(1)}).join('L')}
 // A ribbon with folded ends. The medals on My Profile use it too.

@@ -9,14 +9,14 @@ source: "Blackmagic Design, Micro Converter HDMI to SDI 3G technical specificati
 url: "https://www.blackmagicdesign.com/products/microconverters/techspecs/W-CONU-11"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-25"
+updated: "2026-12-28"
 draft: false
 featured: false
 related: [av-glossary, signal-flow, slide-size]
 credit: Understand AV
 ads: false
 ---
-A presentation laptop may offer HDMI while the switcher at the back of the ballroom accepts SDI. Both can carry digital video and audio. They use different signaling, so a connector change alone won’t connect the two systems.
+The laptop at the lectern has HDMI. The switcher at the back of the ballroom has SDI. Both cables carry picture and sound, but they speak different languages, so you need a small box called a converter between them.
 
 ## HDMI vs. SDI at a Glance
 
@@ -36,41 +36,43 @@ A presentation laptop may offer HDMI while the switcher at the back of the ballr
 
 <figure class="dia"><p class="dia-t">How Far Will It Reach?</p><ul class="reach"><li class="hdmi" style="--w:10%"><b>HDMI <span>About 25 ft</span></b><i></i></li><li class="sdi" style="--w:100%"><b>SDI <span>About 250 ft</span></b><i></i></li><li class="scale" aria-hidden="true"><span>0 ft</span><span>125 ft</span><span>250 ft</span></li></ul><figcaption>Typical working distances for a 1080p60 picture, drawn to scale. Your cable and equipment set the actual limit.</figcaption></figure>
 
-Distance depends on the cable, the picture format, and the equipment. [Belden recommends testing](https://www.belden.com/blog/key-to-video-cable-performance) its common RG6 video cable beyond about 250 ft at 1080p60. Higher formats have a shorter reach. For very long runs, crews use fiber.
+The cable, the picture size, and the equipment all matter. [Belden recommends testing](https://www.belden.com/blog/key-to-video-cable-performance) its common RG6 video cable beyond about 250 ft at 1080p60. A 4K picture won’t reach as far. For very long runs, crews use fiber.
 
-## Diagnose the Picture One Connection at a Time
+## So Which One Should I Use?
 
-Suppose a guest plugs an HDMI laptop into the lectern. The switcher expects SDI at 1080p50. The laptop works on a nearby HDMI monitor, but the switcher sees nothing. That local test establishes that the laptop can drive one display. It leaves the rest of the route untested.
+- **The screen is close to the laptop.** Use HDMI. It’s one cable and nothing to power.
+- **The screen is across the room.** Use a converter by the laptop, then SDI.
+- **People will walk near the cable.** SDI is safer, because it locks. Tape it down either way.
+- **You’re using professional cameras.** They usually have SDI already.
 
-| Checkpoint | Evidence to collect | Next decision |
-| --- | --- | --- |
-| Converter | Read the input and output labels on the unit. | Verify that HDMI goes in and SDI comes out. |
-| Incoming picture | Read the active output format on the laptop. | Compare resolution, scan type, and frame rate with the converter specification. |
-| Switcher | Inspect the format reported at the receiving input. | Check whether that input accepts the incoming timing or has a standards converter. |
+## Buy the Right Converter
 
-[Blackmagic Design’s converter specifications](https://www.blackmagicdesign.com/products/microconverters/techspecs) list directions and formats by model. A list of supported formats does not establish that the device converts between every pair. If the guest is sending 1080p60, try an agreed 1080p50 output before changing the cable run. For a fixed source, verify that a standards converter supports the specific input and output pair.
+Converters work in one direction, and the label tells you which.
 
-Save the tested settings with the [signal diagram](/guides/signal-flow/). A technician taking over at lunch should be able to recreate the test without the original laptop.
+- **HDMI to SDI** goes next to the laptop.
+- **SDI to HDMI** goes next to a TV or a projector.
 
-For a quick set of first checks, see [No Signal?](/guides/no-signal/). For the other plugs in the case, see [AV Cables by Picture](/guides/av-cables/).
+It’s easy to grab the wrong one, since they look the same. Read the label before you leave the shop, and again before you leave the room. Most converters need power, so pack the power supply with the box.
 
-## Start at the Destination
+## When the Picture Still Won’t Come Up
 
-Write down the switcher input format, then work back toward the laptop. For an SDI input and an HDMI source, choose a converter with HDMI in and SDI out. A unit labeled SDI to HDMI serves the reverse path unless it explicitly supports both directions.
+The laptop works on a small monitor, but the big screen stays black. That’s good news, because now you know the laptop is fine. Check the rest in order.
 
-A sample route is laptop, HDMI adapter, HDMI cable, powered HDMI-to-SDI converter, SDI cable, and switcher. If the final display accepts only HDMI, the output end may need another conversion.
+1. **Is the converter on?** Look for a light.
+2. **Is it facing the right way?** The laptop goes into the side marked HDMI in.
+3. **Does the format match?** Look at the laptop’s display settings, then at what the switcher expects.
 
-## Check the Exact Picture Format
+Number three catches a lot of people. Say the laptop sends 60 frames a second and the switcher wants 50. Everything is plugged in correctly, and nothing appears. A simple converter changes the plug, not the picture, so set the laptop to match. If you can’t change the laptop, you need a **scaler**, which can. [Blackmagic Design lists the formats](https://www.blackmagicdesign.com/products/microconverters/techspecs) each of its converters accepts.
 
-Suppose the show runs at 1080p59.94 and the laptop defaults to a 4K desktop. Check the supported formats for the adapter, converter, and switcher. A converter that changes the signal type may leave resolution and frame rate unchanged. Set a common format or specify a scaler that performs the required conversion.
+For more first checks, see [No Signal?](/guides/no-signal/). For the other plugs in the case, see [AV Cables by Picture](/guides/av-cables/).
 
-For a short direct connection to a compatible display, HDMI can simplify the setup. For a longer run through existing SDI infrastructure, verify the installed cable path at the required signal rate. Test the entire route instead of relying on a universal distance limit.
+## Try It before the Show
 
-## Rehearse a Source Swap
+Play a video with someone talking. Check three things: the picture, the sound, and whether the lips match the voice.
 
-Play a clip with speech. Confirm picture at the switcher and sound on the intended mixer channel. Switch to the second laptop and back. If the picture returns without audio, check which audio output the computer selected when the adapter reconnected.
+Then unplug the laptop, plug in a second one, and switch back. Laptops sometimes forget where to send the sound after a swap. It’s better to find that out now.
 
-Label each converter with its input and output, and include its power supply in the [signal flow diagram](/guides/signal-flow/).
+Stick a label on each converter that says what goes in and what comes out, and write the working settings on your [signal flow diagram](/guides/signal-flow/). Whoever takes over at lunch will thank you.
 
 ## Words You’ll Hear
 

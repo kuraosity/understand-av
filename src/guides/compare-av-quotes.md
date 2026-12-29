@@ -57,6 +57,8 @@ These numbers only show how the math works.
 
 The totals switched places once both columns covered the same day.
 
+It can go the other way, too. If you don’t need the early rehearsal, ask both companies to take it out, then compare again. Which offer suits your event depends on what your event needs.
+
 ## Read What Isn’t About Price
 
 - Did they ask you questions? A company that asks about your schedule has pictured your event.
@@ -66,7 +68,7 @@ The totals switched places once both columns covered the same day.
 
 ## Keep a Paper Trail
 
-Save both original quotes, the questions you sent, and the answers. Attach your [room brief](/guides/conference-av/) to the one you choose. If the schedule changes later, you’ll know which rows to ask about.
+Save both original quotes, the questions you sent, and the answers. [AVIXA’s guide to a statement of work](https://www.avixa.org/explore/articles/statement-of-work) shows how to write down who does what. Attach your [room brief](/guides/conference-av/) to the one you choose. If the schedule changes later, you’ll know which rows to ask about.
 
 [PCMA’s session on AV labor](https://www.pcma.org/event/december-lunch-learn-av-union-labor-and-your-budget-partnering-for-a-seamless-event/) looks at how crew time affects a plan.
 
@@ -74,25 +76,3 @@ Save both original quotes, the questions you sent, and the answers. Attach your 
 
 - **[Scope of work](/guides/av-glossary/#term-scope-of-work):** the written list of what a vendor will and won’t do.
 - **[Change order](/guides/av-glossary/#term-change-order):** a written change to something already approved.
-
-## Why Two Totals Can Trade Places
-
-For the 300-person conference, compare **first-morning breakout support only**. Both suppliers include an operator dedicated to the interview in Room C and a floater shared between B and D. Supplier B also includes a second technician in D while the floater tests B.
-
-At 10:12, the host in D reports a failed remote. If immediate help is essential, the original offers cover different jobs. Ask A to match B’s staffed hours in D.
-
-| Fictional cost | Bid A | Bid B |
-| --- | ---: | ---: |
-| Original morning support | $1,200 | $1,450 |
-| Additional coverage in D | $340 | Included |
-| Comparable subtotal | $1,540 | $1,450 |
-
-With immediate coverage, **B costs $90 less**. If the host can use a keyboard and wait for the floater, A meets the lower requirement and costs $250 less than B’s original offer. Ask whether B would also reduce its price if you remove that second position.
-
-The two offers match when A’s add-on is $250. The example leaves out venue fees and tax, and the amounts are made up to show the arithmetic. Which offer suits an event depends on what that event needs.
-
-**Send both bidders the same question**
-
-> Can you confirm who is physically present in D from 10:10 through the 10:30 opening? Include the full billable call, any minimum, and the price if the instructor in B needs an additional 15 minutes.
-
-Use [AVIXA’s guide to a statement of work](https://www.avixa.org/explore/articles/statement-of-work) to document the chosen responsibilities and assumptions. Carry the [venue’s confirmed access window](/guides/venue-walkthrough/) into that document so both quotes allow the same setup time.

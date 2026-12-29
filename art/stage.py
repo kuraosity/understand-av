@@ -8,7 +8,9 @@ for n in('show','still','house'):
     if not os.path.exists(p):print('no',n);continue
     # The top strip is empty ceiling. Nothing on the stage is cropped.
     i=Image.open(p).convert('RGB').crop((0,80,2400,1760))
-    i.save(os.path.join(OUT,'home-%s.webp'%n),quality=80,method=6)
+    # The moving show draws over the still at 1680 wide at most. The first picture also comes at 1280, for screens that don't need more.
+    (i.resize((1680,1176),Image.LANCZOS) if n=='still' else i).save(os.path.join(OUT,'home-%s.webp'%n),quality=80,method=6)
+    if n=='show':i.resize((1280,896),Image.LANCZOS).save(os.path.join(OUT,'home-show-1280.webp'),quality=82,method=6)
     if n!='house':i.resize((1080,756),Image.LANCZOS).save(os.path.join(OUT,'home-phone%s.webp'%('-still' if n=='still' else '')),quality=80,method=6)
     print(n)
 m=os.path.join(D,'mask.png')

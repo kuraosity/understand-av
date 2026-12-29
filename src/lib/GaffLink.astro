@@ -1,5 +1,4 @@
 ---
-// Gaff Roll, the tape rolling game: a card beside the other games on the homepage, Tools, and Quiz, and a banner on the Mini Golf page.
-const {banner}=Astro.props
+// The banner for this game at the end of another game’s page. The tiles and posters are in Arcade.astro.
 ---
-{banner?<a class="golf-link" href="/gaff-roll/"><img src="/gaff-roll-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Gaff Roll Next</b><span>Launch a runaway roll of tape and smash through load-in.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>:<a class="golf-link game" href="/gaff-roll/"><span class="game-pic"><img src="/gaff-roll-cover.webp" width="1280" height="720" alt="" loading="lazy"/></span><div><h3>Gaff Roll</h3><span>Launch a runaway roll of tape and smash through load-in.</span></div><b class="game-go" data-game="gaff">Play</b></a>}
+<a class="golf-link" href="/gaff-roll/"><img src="/gaff-roll-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Gaff Roll Next</b><span>Launch a runaway roll of tape and smash through load-in.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>

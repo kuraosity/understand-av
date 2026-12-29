@@ -22,6 +22,10 @@ const hue=(at,lift=0)=>{const q=((at%1+1)%1)*wheel.length,i=q|0,a=wheel[i],b=whe
 const gels=[['18,110,225','120,195,255'],['112,60,255','178,150,255'],['240,40,150','255,140,205'],['255,140,20','255,200,110'],['20,200,110','140,245,190'],['214,226,245','255,244,224']].map(g=>g.map(c=>c.split(',').map(Number)))
 // The desk's middle screen, as a box in fractions of the picture.
 const screen=[1082/2400,1312/1680,236/2400,109/1680]
+// A picture drawn once and used again. Filling gradients from scratch for every frame is what makes a slow computer struggle.
+const plate=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return [c,c.getContext('2d')]}
+// True when the browser draws with a graphics chip. Without one, the show starts in its simple form.
+const strong=()=>{try{const g=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true});g?.getExtension('WEBGL_lose_context')?.loseContext();return !!g}catch{return false}}
 export async function start(show,hold){
  if(!hold||show.querySelector('.live'))return
  const still=new Image()
@@ -38,49 +42,64 @@ export async function start(show,hold){
  // Where the cursor is, as a fraction of the picture. "on" eases between 0 (gone) and 1 (here).
  const mouse={x:.5,y:.6,on:0,tx:.5,ty:.6,ton:0}
  const place=lights.map(([a],i)=>[a<.5?1:-1,i>5?0:3-Math.min(i,5-i)])
- let t=0,last=0,held=false,seen=true,frame=0,scale=1
+ let t=0,last=0,held=false,seen=true,frame=0,scale=1,simple=!strong(),chosen=false,checks=0,slow=0,skip=2
  const level=Array.from({length:32},()=>.4)
  function size(){
-  const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5)
+  const r=c.getBoundingClientRect(),d=simple?Math.min(1,900/r.width):Math.min(devicePixelRatio||1,1.5)
   c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)
-  scale=c.width/W
+  scale=c.width/W;based='';film.width=FW=Math.round(wall[2]*W*scale);film.height=FH=Math.round(wall[3]*H*scale)
+  ;[lid,lidx]=plate(FW,FH);lidx.drawImage(cut,0,0,FW,FH)
   draw()
  }
- let gel=0
+ let based='',base,basex,lid,lidx,gel=0
  const lit=lights.map((l,i)=>[...gels[0][l[4].startsWith('18')?0:1]])
+ // One beam of each color, drawn once at the size it plays, with soft edges from nested cones. It is stored at a third of its brightness, so the bright end isn’t clipped, and laid down three times. It is drawn again only while the color changes.
+ const LONG=1000,cones=[0,1].map(()=>{const [c,g]=plate(1,1);return {c,g,key:'',at:0}})
+ function cone(i){
+  const o=cones[lights[i][4].startsWith('18')?0:1],color=lit[i].map(Math.round).join()
+  const key=color+scale;if(o.key===key)return o.c
+  o.key=key;const g=o.g;o.c.width=Math.ceil(LONG*scale);o.c.height=Math.ceil(126*scale);g.setTransform(scale,0,0,scale,0,63*scale);g.globalCompositeOperation='lighter'
+  for(let k=0;k<7;k++){
+   const w=(k+1)/7,f=g.createLinearGradient(0,0,LONG,0)
+   f.addColorStop(0,`rgba(${color},.14)`);f.addColorStop(.35,`rgba(${color},.0667)`);f.addColorStop(1,`rgba(${color},0)`)
+   g.fillStyle=f;g.beginPath();g.moveTo(0,-5*w);g.lineTo(LONG,-62*w);g.lineTo(LONG,62*w);g.lineTo(0,5*w);g.fill()
+  }
+  return o.c
+ }
  function beam([a,b,p,q,tone,power,lens],i){
   const color=lit[i].map(Math.round).join()
   // Left and right lights mirror each other, and each pair follows the last one a moment later.
   const [side,pair]=place[i],sway=side*(Math.sin(t*.42-pair*.6)*.055+Math.sin(t*.17-pair*.9)*.03)
   const aim=Math.atan2(q*H-b*H,p*W-a*W),turn=Math.atan2(mouse.y*H-b*H,mouse.x*W-a*W)-aim,angle=aim+sway+Math.max(-.075,Math.min(.075,turn*.16))*mouse.on,X=a*W+Math.cos(aim)*lens,Y=b*H+Math.sin(aim)*lens,reach=Math.hypot(q*H-Y,p*W-X)*1.02,glow=power*(.86+.14*Math.sin(t*.5+i*2.1))
   x.save();x.translate(X,Y);x.rotate(angle)
-  // Nested cones give the beam a soft edge.
-  for(let k=0;k<7;k++){
-   const w=(k+1)/7,g=x.createLinearGradient(0,0,reach,0)
-   g.addColorStop(0,`rgba(${color},${glow*.42})`);g.addColorStop(.35,`rgba(${color},${glow*.2})`);g.addColorStop(1,`rgba(${color},0)`)
-   x.fillStyle=g;x.beginPath();x.moveTo(0,-5*w);x.lineTo(reach,-62*w);x.lineTo(reach,62*w);x.lineTo(0,5*w);x.fill()
-  }
+  x.globalAlpha=glow;const lamp=cone(i);for(let k=0;k<3;k++)x.drawImage(lamp,0,-63,reach,126);x.globalAlpha=1
   x.restore()
   const s=x.createRadialGradient(X,Y,0,X,Y,16)
   s.addColorStop(0,'rgba(255,255,255,.95)');s.addColorStop(.35,`rgba(${color},.7)`);s.addColorStop(1,`rgba(${color},0)`)
   x.fillStyle=s;x.fillRect(X-16,Y-16,32,32)
  }
  // What plays on the wall: a ribbon of light over a gradient, never quite repeating.
- const film=document.createElement('canvas'),f=film.getContext('2d'),FW=film.width=small?460:920,FH=film.height=small?178:356
+ const [film,f]=plate(1,1),[wash,w]=plate(116,45)
+ let FW=1,FH=1
+ const pool=plate(96,96);let spilt=''
  function play(){
-  f.globalCompositeOperation='source-over';f.fillStyle='#0a1a40';f.fillRect(0,0,FW,FH)
-  f.globalCompositeOperation='screen'
+  // The pools are soft, so they are painted small and stretched.
+  const PW=wash.width,PH=wash.height
+  w.globalCompositeOperation='source-over';w.fillStyle='#0a1a40';w.fillRect(0,0,PW,PH)
+  w.globalCompositeOperation='screen'
   const now=t/LAP
   pools.forEach(([off,size,power,px,py,range,speed],i)=>{
-   const X=(px+Math.sin(t*speed*TAU+i*2)*range)*FW,Y=(py+Math.cos(t*speed*TAU*.8+i)*range)*FH,r=size*FW,g=f.createRadialGradient(X,Y,0,X,Y,r)
-   const color=hue(now+off,i===2||i===4?.3:0);g.addColorStop(0,`rgba(${color},${power})`);g.addColorStop(1,`rgba(${color},0)`);f.fillStyle=g;f.fillRect(0,0,FW,FH)
+   const X=(px+Math.sin(t*speed*TAU+i*2)*range)*PW,Y=(py+Math.cos(t*speed*TAU*.8+i)*range)*PH,r=size*PW,g=w.createRadialGradient(X,Y,0,X,Y,r)
+   const color=hue(now+off,i===2||i===4?.3:0);g.addColorStop(0,`rgba(${color},${power})`);g.addColorStop(1,`rgba(${color},0)`);w.fillStyle=g;w.fillRect(0,0,PW,PH)
   })
+  f.globalCompositeOperation='source-over';f.drawImage(wash,0,0,FW,FH)
   f.globalCompositeOperation='lighter';f.lineWidth=FW/760
   const thread=hue(now-.02,.68)
-  for(let k=0;k<30;k++){
+  const step=simple?2:1
+  for(let k=0;k<30;k+=step){
    const u=k/29*2-1
    f.beginPath()
-   for(let n=0;n<=46;n++){
+   for(let n=0;n<=46;n+=step){
     const p=n/46,twist=Math.sin(p*5.4-t*.24+.4)*.75+Math.sin(p*2.3+t*.15)*.35
     const y=.53+.13*Math.sin(p*4.7-t*.19)+.05*Math.sin(p*8.6+t*.13)+u*twist*.2
     n?f.lineTo(p*FW,y*FH):f.moveTo(0,y*FH)
@@ -88,11 +107,13 @@ export async function start(show,hold){
    f.strokeStyle=k===21?'rgba(255,190,80,.5)':`rgba(${k>24?'255,255,255':thread},${(.2+.7*Math.max(0,u)**3).toFixed(2)})`;f.stroke()
   }
   visit()
-  f.globalCompositeOperation='destination-in';f.drawImage(cut,0,0,FW,FH)
+  f.globalCompositeOperation='destination-in';f.drawImage(lid,0,0)
   x.drawImage(film,wall[0]*W,wall[1]*H,wall[2]*W,wall[3]*H)
   // The wall's color spills onto the stage floor and the front rows.
-  const spill=x.createRadialGradient(W/2,H*.62,0,W/2,H*.62,W*.36),s=hue(now)
-  x.globalCompositeOperation='lighter';spill.addColorStop(0,`rgba(${s},.13)`);spill.addColorStop(1,`rgba(${s},0)`);x.fillStyle=spill;x.fillRect(0,H*.4,W,H*.5);x.globalCompositeOperation='source-over'
+  const s=hue(now);if(s!==spilt){spilt=s;const g=pool[1].createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,`rgba(${s},1)`);g.addColorStop(1,`rgba(${s},0)`);pool[1].clearRect(0,0,96,96);pool[1].fillStyle=g;pool[1].fillRect(0,0,96,96)}
+  // Only the part between the back wall and the front rows is lit.
+  const R=W*.36,top=(H*.4-(H*.62-R))/(2*R),deep=H*.5/(2*R)
+  x.globalCompositeOperation='lighter';x.globalAlpha=.13;x.drawImage(pool[0],0,96*top,96,96*deep,W/2-R,H*.4,2*R,H*.5);x.globalAlpha=1;x.globalCompositeOperation='source-over'
  }
  // The bear floats across soon after the page opens, then every 30 seconds, from a different side and height. Halfway, he winks.
  const EVERY=30,STAY=12
@@ -106,12 +127,14 @@ export async function start(show,hold){
   f.drawImage(p>.46&&p<.56?wink:head,-w/2,-h/2,w,h);f.restore()
  }
  // Thin haze drifting through the beams.
+ const [puff,pg]=plate(96,96);{const g=pg.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,'rgba(70,140,255,1)');g.addColorStop(1,'rgba(70,140,255,0)');pg.fillStyle=g;pg.fillRect(0,0,96,96)}
  function haze(){
+  x.globalAlpha=.055
   for(let i=0;i<5;i++){
-   const X=((i*.23+t*.006*(1+i*.3))%1.5-.25)*W,Y=(.5+.09*Math.sin(t*.11+i*2))*H,r=300+i*34,g=x.createRadialGradient(X,Y,0,X,Y,r)
-   g.addColorStop(0,'rgba(70,140,255,.055)');g.addColorStop(1,'rgba(70,140,255,0)')
-   x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2)
+   const X=((i*.23+t*.006*(1+i*.3))%1.5-.25)*W,Y=(.5+.09*Math.sin(t*.11+i*2))*H,r=300+i*34
+   x.drawImage(puff,X-r,Y-r,r*2,r*2)
   }
+  x.globalAlpha=1
  }
  function meter(q,m){
   const at=(u,v)=>{const l=(a,b,k)=>a+(b-a)*k;return [l(l(q[0][0],q[1][0],u),l(q[3][0],q[2][0],u),v)*W,l(l(q[0][1],q[1][1],u),l(q[3][1],q[2][1],u),v)*H]}
@@ -134,23 +157,41 @@ export async function start(show,hold){
  }
  // The lamps' own glow is blue in the picture, so it takes on the chosen color here.
  function lens([a,b],i){
-  const g=x.createRadialGradient(a*W,b*H,0,a*W,b*H,44),color=lit[i].map(Math.round).join()
+  const x=basex,g=x.createRadialGradient(a*W,b*H,0,a*W,b*H,44),color=lit[i].map(Math.round).join()
   g.addColorStop(0,`rgba(${color},1)`);g.addColorStop(.5,`rgba(${color},.9)`);g.addColorStop(1,`rgba(${color},0)`)
   x.globalCompositeOperation='color';x.fillStyle=g;x.fillRect(a*W-44,b*H-44,88,88);x.globalCompositeOperation='source-over'
  }
+ // The dark stage with its lamps in the chosen color, kept at the size it plays.
+ function floor(){
+  const key=lit.map(c=>c.map(Math.round)).join();if(key===based)return
+  if(!based){[base,basex]=plate(c.width,c.height)}
+  based=key;basex.setTransform(scale,0,0,scale,0,0);basex.drawImage(still,0,0,W,H);lights.forEach(lens)
+ }
  function draw(){
-  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over'
-  x.setTransform(scale,0,0,scale,0,0);x.drawImage(still,0,0,W,H)
+  floor()
+  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.drawImage(base,0,0)
+  x.setTransform(scale,0,0,scale,0,0)
   play()
-  meters.forEach(meter);monitor();lights.forEach(lens)
+  meters.forEach(meter);monitor()
   x.globalCompositeOperation='lighter';lights.forEach(beam);haze()
+ }
+ // Every dozen pictures, check how long they take. A computer that can't keep up gets the simple show, and one that can't keep up with that gets a still picture with the play button. Someone who presses play decides for themselves.
+ function pace(gap){
+  if(skip){skip--;return true}
+  checks++;slow+=gap
+  if(gap<400&&checks<12)return true
+  const each=slow/checks;checks=slow=0
+  if(each<(simple?115:58)||chosen)return true
+  if(!simple){simple=true;skip=2;size();return true}
+  stop(true);return false
  }
  function tick(now){
   frame=0
   if(held||!seen||document.hidden||show.classList.contains('up'))return
   frame=requestAnimationFrame(tick)
   // 30 pictures a second is smooth enough at this pace.
-  if(now-last<32)return
+  if(now-last<(simple?64:32))return
+  if(!pace(now-last))return
   t+=Math.min(now-last,60)/1000;last=now
   for(const k of['x','y','on'])mouse[k]+=(mouse['t'+k]-mouse[k])*.055
   show.style.setProperty('--px',((.5-mouse.x)*12*mouse.on).toFixed(2)+'px');show.style.setProperty('--py',((.5-mouse.y)*7*mouse.on).toFixed(2)+'px')
@@ -168,7 +209,7 @@ export async function start(show,hold){
   const go=t<3?t*t/6:t-1.5
   set('--ax',(50+150*Math.sin(go*.55-.2014)).toFixed(1)+'%');set('--bx',(50-480*Math.sin(go*.4+3.6894)).toFixed(1)+'%')
  }
- const run=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
+ const run=()=>{if(!frame){skip=2;checks=slow=0;last=performance.now();frame=requestAnimationFrame(tick)}}
  size();addEventListener('resize',size)
  new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)run()}).observe(c)
  document.addEventListener('visibilitychange',run)
@@ -191,6 +232,7 @@ export async function start(show,hold){
  })
  tint.hidden=false
  hold.hidden=false
- hold.onclick=()=>{held=!held;hold.classList.toggle('still',held);hold.setAttribute('aria-label',held?'Play moving lights':'Pause moving lights');run()}
+ const stop=on=>{held=on;hold.classList.toggle('still',held);hold.setAttribute('aria-label',held?'Play moving lights':'Pause moving lights')}
+ hold.onclick=()=>{chosen=true;stop(!held);run()}
  show.classList.add('moving');run()
 }

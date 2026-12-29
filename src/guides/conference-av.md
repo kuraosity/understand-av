@@ -36,13 +36,15 @@ Start with the audience, not the gear. For every room, answer these.
 | Who needs captions, an interpreter, or a listening device? | Changes the seating, so ask early |
 | When can the crew get in? | Decides if it’s even possible |
 
-Count voices carefully. A panel of four with a host is five microphones, plus one for audience questions.
+Count voices carefully. A panel of four with a host is five microphones, plus one for audience questions. [Shure’s meeting audio guide](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31) shows how microphones and remote guests work together.
 
 ## Find the Tightest Changeover
 
 The hard part of a conference isn’t the sessions. It’s the gaps between them. Look down the agenda for the shortest gap with the most to do.
 
 Say four panelists finish at 10:25, and a guest joins by video at 10:30. In five minutes, someone has to move chairs, someone has to connect the call, and someone has to change the screen. Three jobs, so three people. And the call should be tested an hour earlier.
+
+Look for things that are double-booked, too. If the speaker’s laptop is on stage until 10:15 and another room needs it at 10:10, a fast walk won’t fix that. You need two laptops.
 
 Fix it on paper first. Moving one session by ten minutes can mean nobody has to be in two places at once.
 
@@ -98,24 +100,3 @@ Afterward, collect the recordings before the crew leaves. Write down what you’
 
 - **[General session](/guides/av-glossary/#term-general-session):** the part where everyone meets in the main room.
 - **[Changeover](/guides/av-glossary/#term-changeover):** the time between two sessions, when the room is reset.
-
-## When a Laptop Can’t Be Shared
-
-At this 300-person conference, the keynote speaker moderates a panel in Ballroom A from 9:45 to 10:15. The speaker needs the laptop to display audience questions through the last minute. Room B needs it for a software check from 10:10 to 10:20. Can the crew move it during the break?
-
-<figure class="clockPlan">
-<figcaption>One computer, two rooms. Brown shows the overlap.</figcaption>
-<div aria-hidden="true"><b>10:00</b><b>10:05</b><b>10:10</b><b>10:15</b><b>10:20</b></div>
-<strong>Ballroom A until 10:15</strong>
-<strong>B from 10:10</strong>
-</figure>
-
-**The laptop is already double-booked for five minutes.** Even if the rooms shared a door, the instructor could not run the 10:10 check. Put a second computer in B and have the instructor confirm the license, login, and files during rehearsal.
-
-If the instructor offers to check at 10:20 instead, time the transfer from the last audience question to a working demonstration. Five minutes must cover the disconnect, walk, reconnection, and login. An untested transfer is a risk worth pricing separately.
-
-**Copy into the room brief**
-
-> Please quote a dedicated demo computer for Room B from 10:10. Identify who supplies the software and who will verify the sample file. Keep the ballroom laptop in place until the moderator releases it.
-
-Use [Shure’s meeting audio guide](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=31) when deciding how the panel and remote interview will use microphones. Include each room’s first sound check in the same schedule.

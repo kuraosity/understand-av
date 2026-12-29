@@ -29,7 +29,8 @@ export const quiz:Record<string,Q[]>={
  'audio-mixers':[
   [1,'What can a digital mixer do that a simple analog mixer can’t?','Save a whole setup and recall it','Make a quiet microphone louder','Accept more than one microphone','Saved scenes help when sessions change all day.','audio-mixers'],
   [2,'A musician’s monitor should stay steady when the room is turned down. Which send do you use?','Pre-fader','Post-fader','No send at all','A pre-fader send takes its copy before the channel fader, so moving the fader doesn’t change it.'],
-  [2,'Four panel mics, one audience mic, and a stereo laptop. How many input channels is that?','Seven','Five','Six','Stereo uses one channel for the left and one for the right.']],
+  [2,'Four panel mics, one audience mic, and a stereo laptop. How many input channels is that?','Seven','Five','Six','Stereo uses one channel for the left and one for the right.'],
+  [1,'You’re done with a microphone for now. What’s the best thing to do on the mixer?','Mute its channel','Turn off the whole mixer','Unplug the speakers','An open mic nobody is using picks up noise and can start to ring.']],
  'di-box':[
   [1,'What is this blue box for?','Connecting an instrument to the sound system','Charging wireless mics between sessions','Sending one picture to two screens','A DI box turns an instrument’s signal into the balanced kind that can travel a long way.','di-box'],
   [2,'A laptop hums when its charger is plugged in. Which DI switch might stop it?','Ground lift','Pad','Power','Ground lift breaks the loop that causes many hums.'],
@@ -49,19 +50,23 @@ export const quiz:Record<string,Q[]>={
  'projection-screen-size':[
   [2,'The last row is 60 feet away. About how tall should the picture be for normal slides?','10 feet','3 feet','30 feet','Divide the distance by 6 for normal slides. Fine detail needs a larger picture.'],
   [3,'A widescreen picture is 16 feet wide. How tall is it?','9 feet','12 feet','16 feet','In 16:9, multiply the width by 9 and divide by 16.'],
-  [2,'What’s the best test of a screen size?','Read the smallest text from the last row','Look at the whole room from the stage','Compare the price with a smaller one','If the last row can’t read it, simplify the slide or use a larger picture.']],
+  [2,'What’s the best test of a screen size?','Read the smallest text from the last row','Look at the whole room from the stage','Compare the price with a smaller one','If the last row can’t read it, simplify the slide or use a larger picture.'],
+  [2,'Why can’t the bottom of the screen sit near the floor?','Heads in front block it','The picture gets blurry down there','The projector only aims up','People in the back look over everyone else, so keep the bottom edge above their heads.']],
  'slide-size':[
   [1,'Why does this slide have black bars at the sides?','It’s 4:3 on a 16:9 screen','The projector is too close to the screen','The HDMI cable is loose','The bars mean the whole slide is showing. That’s often better than cropping it.','slide-size'],
   [2,'What happens if you stretch a 4:3 slide to fill a widescreen?','Circles turn into ovals','The text gets sharper and easier to read','The sound falls behind the picture','Stretching distorts faces and diagrams.'],
-  [2,'Which shape is widescreen?','16:9','4:3','1:1','Sixteen units wide for every nine units high.']],
+  [2,'Which shape is widescreen?','16:9','4:3','1:1','Sixteen units wide for every nine units high.'],
+  [1,'When is the best time to check the shape of a slide deck?','Before the speaker starts designing','When the doors open','After the first session','Changing the shape later can move everything on every slide.']],
  imag:[
   [1,'What is IMAG?','A live camera picture on big screens in the room','A slide format made for very wide screens','A way to record several cameras','It lets the back rows see faces and details.','imag'],
   [2,'What’s the best way to show a software menu to a big room?','Send the laptop picture straight to the screen','Point a camera at the laptop from the aisle','Print the menu and hand it out','A camera adds a step and makes small labels harder to read.'],
-  [3,'On a 120 fps recording, the screen is six frames behind the stage. How late is it?','50 milliseconds','6 seconds','200 milliseconds','Six divided by 120 is 0.05 seconds.']],
+  [3,'On a 120 fps recording, the screen is six frames behind the stage. How late is it?','50 milliseconds','6 seconds','200 milliseconds','Six divided by 120 is 0.05 seconds.'],
+  [2,'You’re sitting up front, and the big screen looks a little late. What are you noticing?','The camera picture takes time to travel','The speaker is talking too fast','The screen is too big for the room','Every box the picture passes through adds a little delay.']],
  'confidence-monitor':[
   [1,'Who is this screen for?','The speaker on stage','Guests in the last row','People watching online','A confidence monitor faces the speaker and can show slides, notes, or a timer.','confidence-monitor'],
   [2,'The audience can see the speaker’s private notes. What probably happened?','The laptop’s two outputs are swapped','The confidence monitor is too bright','The slide file is too large','Show a holding slide, then swap the displays in the presentation settings.'],
-  [2,'Which timer is easiest for a speaker to act on?','Time left','Time used','Time of day','“Five minutes left” tells the speaker what to do next.']],
+  [2,'Which timer is easiest for a speaker to act on?','Time left','Time used','Time of day','“Five minutes left” tells the speaker what to do next.'],
+  [1,'Where does a confidence monitor usually go?','At the front edge of the stage, facing the speaker','On the back wall, behind the speaker','In the lobby, facing the guests','The speaker can glance down and still face the crowd.']],
  'live-streaming':[
   [1,'Which internet speed matters most when you’re sending a live stream?','Upload','Download','Neither','Your stream travels out of the building. Venues often advertise the download speed.'],
   [2,'Your stream and other traffic use 8 Mbps. What tested upload speed do many crews want?','At least 16 Mbps','Exactly 8 Mbps','4 Mbps','Twice the total leaves room for dips.'],
@@ -90,11 +95,13 @@ export const quiz:Record<string,Q[]>={
  'color-temperature':[
   [1,'Which light looks warmer?','3200 K','5600 K','They look the same','Lower numbers look more orange. Higher numbers look more blue.','color-temperature'],
   [2,'A speaker looks fine in the room but orange on screen. What do you check?','The camera’s white balance','The microphone','The slide size','The camera has to be told what counts as white under the show lights.'],
-  [3,'Two lights are set to the same kelvin number, but one looks slightly green. Is that possible?','Yes, the tint can differ','No, the same number always matches','Only when one is much brighter','Kelvin describes warm to cool. It doesn’t cover green or magenta tint.']],
+  [3,'Two lights are set to the same kelvin number, but one looks slightly green. Is that possible?','Yes, the tint can differ','No, the same number always matches','Only when one is much brighter','Kelvin describes warm to cool. It doesn’t cover green or magenta tint.'],
+  [1,'You want two stage lights to look the same. What should match?','Their kelvin number','Their cable length','Their height from the floor','Kelvin tells you how warm or cool a light is. Match the number first, then check by eye.']],
  uplighting:[
   [1,'What are these lights doing?','Coloring the wall from the floor','Lighting the speaker’s face from below','Marking the way to the exits','Uplights point up a wall or drape to add color to a room.','uplighting'],
   [2,'Which surface shows colored uplighting best?','A white wall','A black curtain','A window','Dark fabric soaks up most of the light.'],
-  [2,'There’s a dark gap between two uplights. What’s the simplest thing to try?','Move them closer together','Turn both of them down','Switch them to a second color','Moving both farther from the wall also makes each pool of light wider.']],
+  [2,'There’s a dark gap between two uplights. What’s the simplest thing to try?','Move them closer together','Turn both of them down','Switch them to a second color','Moving both farther from the wall also makes each pool of light wider.'],
+  [1,'Where does an uplight sit?','On the floor, near the wall','On the ceiling, near the stage','On each guest table','It shines up from below, which is how it got the name.']],
  'event-power':[
   [1,'What happens when a circuit carries too much?','The breaker switches off','The lights slowly get brighter','The power moves to another circuit','Everything on that circuit goes dark or silent at once.','event-power'],
   [2,'Which of these uses the most power?','A coffee urn','A laptop','A wireless mic receiver','Anything that makes heat can fill most of a circuit.'],
@@ -109,29 +116,43 @@ export const quiz:Record<string,Q[]>={
  'hybrid-events':[
   [2,'A remote guest hears their own voice come back late. What fixes it?','A mix-minus','A louder room mix','A faster download speed','Send the guest everything except their own voice.'],
   [1,'Who should watch the chat during a hybrid event?','A person with no other job','The audio operator, between cues','The moderator on stage','Online guests can’t catch the moderator’s eye, so give them a person in the room.','hybrid-events'],
-  [2,'What should every remote speaker wear?','Headphones or earbuds','A second microphone','A lavalier from the venue','Laptop speakers can feed the room’s sound back into their mic.']],
+  [2,'What should every remote speaker wear?','Headphones or earbuds','A second microphone','A lavalier from the venue','Laptop speakers can feed the room’s sound back into their mic.'],
+  [1,'What makes an event hybrid?','Some guests are in the room and some join online','It has two sponsors','It runs both day and night','Both groups should be able to see, hear, and ask questions.']],
  'conference-av':[
   [2,'Four panelists sit on stage and guests will ask questions. What’s the least number of mics to plan if nobody shares?','Five','Four','Two','Four on stage and one for the audience.'],
-  [1,'What should you start with when you plan AV?','The agenda','Last year’s equipment list','The size of the screen','Who is speaking and what people must see and hear decides the equipment.','conference-av']],
+  [1,'What should you start with when you plan AV?','The agenda','Last year’s equipment list','The size of the screen','Who is speaking and what people must see and hear decides the equipment.','conference-av'],
+  [2,'A laptop is on stage until 10:15. Another room needs it at 10:10. What’s the fix?','Bring a second laptop','Ask someone to walk faster','Start the second room without it','Nobody can move it before it’s free. Check the plan for anything needed in two places.'],
+  [2,'Which part of a conference schedule should you look at first?','The shortest gap with the most to do','The longest session','The first coffee break','The sessions are the easy part. The changes between them are where things slip.']],
  'conference-av-equipment-checklist':[
   [1,'When should you check off an item on an equipment list?','When someone has seen or heard it work','When the truck driver says it was loaded','When it has been ordered and paid for','A mic can be in the room and still be missing from the recording.'],
-  [2,'What do you do in the last 30 minutes before doors?','Stop changing things and test the opening','Install updates on the show laptop','Move the chairs and screens one last time','Turn off notifications and updates too.']],
+  [2,'What do you do in the last 30 minutes before doors?','Stop changing things and test the opening','Install updates on the show laptop','Move the chairs and screens one last time','Turn off notifications and updates too.'],
+  [1,'You’re packing a small kit for a meeting room. Which of these saves the most sessions?','A spare HDMI adapter','A second lectern','An extra banner','The small parts go missing first. Leave one in every room.'],
+  [2,'The room hears a microphone clearly. What should you still check?','The recording can hear it too','The microphone’s color','The size of the mixer','A mic can reach the speakers and never reach the recording.']],
  'av-rfp':[
   [2,'Which line helps a bidder most?','“Six people may speak at once. Two will walk around.”','“Good sound for a room of about 250 guests.”','“Standard microphones for our speakers.”','Say what must happen, and let each company suggest how.'],
-  [1,'What does RFP stand for?','Request for proposal','Room floor plan','Ready for production','It gives every company the same event to price.']],
+  [1,'What does RFP stand for?','Request for proposal','Room floor plan','Ready for production','It gives every company the same event to price.'],
+  [2,'You want useful answers from every company. What should you tell them?','What must happen in each room','The brand of every speaker','Only the date and the city','Describe the moment, and let each company suggest how to do it.'],
+  [2,'Who should get your answer when one company asks a question?','Every company','Only the one who asked','Nobody, until you decide','If everyone has the same facts, their plans are easier to compare.']],
  'event-av-cost':[
   [2,'What is a minimum call?','The shortest shift you can be billed for','The fewest people allowed on a crew','The earliest time a crew can start','A two-hour job can still cost a full minimum.'],
   [2,'Two events have 250 guests each. Which usually costs more to run?','Three rooms at the same time','One ballroom','They always cost the same','Each room needs its own sound, picture, and help.','breakout-rooms'],
-  [3,'Four crew cost $75 an hour each. What does one extra hour cost?','$300','$75','$750','Four people times $75. Check whether overtime applies too.']],
+  [3,'Four crew cost $75 an hour each. What does one extra hour cost?','$300','$75','$750','Four people times $75. Check whether overtime applies too.'],
+  [1,'Why does setup time show up in the price of an event?','The crew works those hours too','The equipment wears out faster','The venue is larger in the morning','The show may last an hour, but the crew is there long before and after.']],
  'compare-av-quotes':[
   [2,'Quote A has a lower total than Quote B. What might explain it?','They include different work','Quote B is out of date','Quote A was sent first','A missing operator or rehearsal can turn the low total into the high one.'],
-  [2,'A quote says “one technician.” What’s the most useful question?','Which hours and rooms?','Which company?','How many years of experience?','One person can’t start two rooms at the same time.']],
+  [2,'A quote says “one technician.” What’s the most useful question?','Which hours and rooms?','Which company?','How many years of experience?','One person can’t start two rooms at the same time.'],
+  [1,'One quote says nothing about recording. What should you do?','Ask that company the same question you asked the other','Assume it’s included','Cross recording off your list','“Not mentioned” isn’t a yes or a no.'],
+  [2,'What’s a change order?','A written change to something already approved','A list of who speaks when','A plan for moving the chairs','It keeps everyone clear about what changed and who agreed to it.']],
  'in-house-av':[
   [3,'A venue contract lists rigging as “exclusive.” What does that mean?','Only the house team may do it','You get a discount for ordering early','Any licensed crew may do it','Ask for these terms before you sign the room contract.'],
-  [2,'What is a liaison fee for?','A house technician who watches the outside crew','The first hour of parking for the truck','A deposit in case something breaks','Ask how many hours a day it covers.']],
+  [2,'What is a liaison fee for?','A house technician who watches the outside crew','The first hour of parking for the truck','A deposit in case something breaks','Ask how many hours a day it covers.'],
+  [1,'What is an in-house AV team?','A crew based at the venue','A crew that works from home','A crew that only does weddings','They know the building. An outside company comes in for your event.'],
+  [2,'Two teams will share one event. What does each room need?','One person in charge','Two of everything','A separate entrance','When something breaks, nobody should have to guess who to call.']],
  'venue-walkthrough':[
   [2,'The room opens at 8:00. Delivery takes 15 minutes, setup 35, and testing 20. When are you ready?','9:10','8:35','9:00','That adds up to 70 minutes, one step after another.'],
-  [1,'What should you bring to a venue walkthrough?','The seating plan and a sample slide','A spare projector and its cables','The final invoice for the room','Bring the latest agenda too, and photograph the view from the seats.','venue-walkthrough']],
+  [1,'What should you bring to a venue walkthrough?','The seating plan and a sample slide','A spare projector and its cables','The final invoice for the room','Bring the latest agenda too, and photograph the view from the seats.','venue-walkthrough'],
+  [1,'Which seat tells you the most when you visit a room?','The worst one, in the far corner','The best one, in the front row','The one nearest the door','If you can see and hear from there, everyone else can too.'],
+  [2,'The venue says, “Yes, the lights dim.” What’s your next move?','Ask to see it','Write down “yes”','Order more lights','It might mean every light at once, or a switch that nobody has the key to.']],
  'show-calling':[
   [1,'Who uses this headset?','The crew during a show','The audience during a film','Remote guests on a call','One person gives the timing, and everyone else listens for it.','show-calling'],
   [1,'Which word makes the change happen?','Go','Standby','Ready','That’s why nobody says it on headset for any other reason.'],
@@ -141,7 +162,8 @@ export const quiz:Record<string,Q[]>={
  'run-of-show':[
   [1,'What is a run of show?','A timed list of everything that happens and who does it','A list of the equipment and where each piece is stored','A map of the room with the seats marked','It gives the whole crew one shared sequence.','run-of-show'],
   [2,'What’s the best trigger for starting a video?','The host’s last words','The time on the clock','The first applause','If the talk runs long, the cue still lands in the right place.'],
-  [3,'A new item goes in after cue Q02. What do you call it?','Q02B','Q03, and renumber the rest','Q02 again','The other cue numbers stay the same, so nobody’s notes are wrong.']],
+  [3,'A new item goes in after cue Q02. What do you call it?','Q02B','Q03, and renumber the rest','Q02 again','The other cue numbers stay the same, so nobody’s notes are wrong.'],
+  [1,'You’re writing a cue. What should start it?','Something you can hear or see','A good feeling about the timing','Whoever is closest','A sentence or a handshake is hard to miss, and it still works if the show runs late.']],
  'stage-plot':[
   [1,'What does a stage plot show?','Where people and equipment go on stage','When each speaker goes on and comes off','Which seats have a clear view of the screen','Use the same labels on the drawing and the input list.'],
   [1,'Stage left is on whose left?','The performer facing the audience','The audience','The camera operator','From the seats, stage left is on your right.'],
@@ -149,10 +171,14 @@ export const quiz:Record<string,Q[]>={
   [3,'Stage left is the same side of the room as which one?','House right','House left','Upstage','House directions are from the audience’s view.']],
  'av-technician':[
   [2,'A video plays with no sound, but the mic works. What do you check first?','The playback channel on the mixer','The projector’s brightness setting','The microphone’s battery','If the channel shows no activity, look at the laptop’s sound output next.'],
-  [2,'Which note helps the next technician most?','“Slide seven has audio. Slides on input 1.”','“Everything is fine, nothing to report.”','“The mixer was acting up earlier.”','Say what works, what’s open, and what happens next.']],
+  [2,'Which note helps the next technician most?','“Slide seven has audio. Slides on input 1.”','“Everything is fine, nothing to report.”','“The mixer was acting up earlier.”','Say what works, what’s open, and what happens next.'],
+  [1,'It’s the end of a shift. What does a good technician leave behind?','A short note on what works and what doesn’t','An empty desk and no notes','Every light switched on','The next person can start without calling you.'],
+  [1,'What’s the first thing to do when a guest reports a problem?','Ask what they see or hear','Restart everything','Tell them it’s fine','A good description often points straight to the cause.']],
  'breakout-rooms':[
   [2,'One technician finishes at 9:57. The next room is two minutes away and starts at 10:00. How much time is left to set up?','One minute','Three minutes','Five minutes','Any delay in the first room breaks the plan.'],
-  [2,'Three rooms start at 10:00. Which one needs its own operator most?','The one with a live remote guest','The one with the most chairs','The one closest to the lobby','Match the crew to what could go wrong, not to the number of seats.']],
+  [2,'Three rooms start at 10:00. Which one needs its own operator most?','The one with a live remote guest','The one with the most chairs','The one closest to the lobby','Match the crew to what could go wrong, not to the number of seats.'],
+  [1,'A clicker stops working in a room with no technician. What should the host try first?','The arrow keys on the laptop','A different room','A new set of slides','The show goes on while help is on the way.'],
+  [2,'What’s the simplest way to let one technician cover two rooms?','Start one of them 15 minutes later','Ask both speakers to talk louder','Prop the doors open','It gives them time to finish, walk, and set up again.']],
  'how-to-mix-sound':[
   [1,'Someone new steps up to a microphone. What do you set first?','The gain','The master fader','The reverb','Gain decides how strong the voice is when it enters the mixer. Everything after that depends on it.'],
   [1,'The host is a little quiet during the show. What do you move?','The host’s fader','The host’s gain','The master fader','The gain stays where you set it. The fader is for changes during the show.'],
@@ -227,7 +253,8 @@ export const quiz:Record<string,Q[]>={
  'no-signal':[
   [1,'The TV says No Signal on HDMI 2. The cable is in the HDMI 1 socket. What do you do?','Change the input to HDMI 1','Restart the laptop','Buy a longer cable','The TV was listening to the wrong socket.','no-signal'],
   [2,'The big screen shows wallpaper but not your slides. What’s going on?','The laptop is set to Extend','The cable is broken','The screen is switched off','Extend makes a second desktop. Choose Duplicate to show the same picture on both.'],
-  [2,'A laptop works on a small monitor but not on the ballroom screen. What did you learn?','The laptop is fine','The laptop is broken','The slides are damaged','The fault is somewhere after the laptop, so look there next.']],
+  [2,'A laptop works on a small monitor but not on the ballroom screen. What did you learn?','The laptop is fine','The laptop is broken','The slides are damaged','The fault is somewhere after the laptop, so look there next.'],
+  [1,'A screen says No Signal. What does that tell you about the screen?','It’s switched on and waiting','It’s broken','It’s too far from the wall','The screen works. It just isn’t getting a picture yet.']],
  'av-cables':[
   [1,'Which plug has three pins and clicks into a microphone?','XLR','HDMI','RCA','The metal shell locks in place, so it’s hard to pull out by accident.'],
   [2,'Which cable runs from an amplifier to a passive speaker?','A speaker cable','A guitar cable','A microphone cable','An amplifier sends a lot of power, and thin cables can overheat.'],
@@ -241,7 +268,8 @@ export const quiz:Record<string,Q[]>={
  'signal-flow':[
   [1,'What does a signal flow diagram show?','The path from each source to each destination','The order of cues from the first to the last','The route from the loading dock to the stage','Start with every place someone needs to see or hear something.','signal-flow'],
   [2,'The room hears a video, but the recording is silent. Where do you look?','The mixer’s feed to the recorder','The speakers in the room','The laptop’s video settings','The shared part of the path works. Check the branch that goes to the recorder.'],
-  [2,'What’s the best place to start when a picture is missing?','The last point that still works','The most expensive piece of gear','The newest cable in the room','The problem is just after it.']],
+  [2,'What’s the best place to start when a picture is missing?','The last point that still works','The most expensive piece of gear','The newest cable in the room','The problem is just after it.'],
+  [1,'Which one is a source?','A microphone','A speaker','A big screen','A source is where the sound or picture starts. The others are where it ends up.']],
  'what-is-av':[
   [1,'What does AV stand for?','Audiovisual','All venues','Active video','It covers the systems that help people hear, see, and join in.','what-is-av'],
   [1,'Every AV system has a source, a control, and what else?','A destination','A sponsor','A stage','A speaker, a screen, and a stream are all destinations.'],

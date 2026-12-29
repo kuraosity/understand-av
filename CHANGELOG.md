@@ -1,3 +1,21 @@
+# 2.15.0 | Release 33 | Code Batch 20A | December 28, 2026
+
+There’s a fifth learning path, Plan an Event, with the Event Ready badge and a new profile picture. It has six games: count the microphones, walk the venue, cover every room, write a clear request, read the small print, and do the last check. They also open the six guides they belong to, with the older calculators underneath.
+
+Six more cartoons: why the mic cuts out, why a video guest hears an echo, why black bars appear, why two lights copy each other, why a longer cable doesn’t work, and why one person can’t cover three rooms.
+
+Every guide has a Quick Check, two questions with instant answers. It’s optional and doesn’t count toward badges. Every guide now has at least four quiz questions.
+
+Six guides are rewritten in a friendlier voice, and the example conference that was split across six guides is gone. Its useful parts moved into the guides and the new path.
+
+The homepage stage loads faster, with smaller pictures.
+
+The games have a new look on the homepage and the Games page. One big poster plays a short, silent clip, and bright tiles switch between games. A different game goes first each day, or the one you’ve already started, with your best score.
+
+Deleting an account moved into Manage Account, under Close Your Account.
+
+The footer shows Instagram, YouTube, and Facebook as icons.
+
 # 2.14.0 | Release 32 | Code Batch 19A | December 28, 2026
 
 Every guide picture now shows the equipment somewhere it belongs: on a stage, in a meeting room or ballroom, at a loading dock, or on a wooden table with a room behind it. The plain white and gray backgrounds are gone. Several pictures were also corrected. Side screens show what the camera sees, mixers and projectors stand on tables and carts, chairs are the right size for the screen, and the cost guide’s picture no longer shows prices.

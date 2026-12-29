@@ -174,3 +174,14 @@
 article figure.how{margin:24px 0}article figure.how img{display:block;width:100%;height:auto;border-radius:14px}
 @media(max-width:560px){article figure.wide{overflow-x:auto}article figure.wide img{min-width:620px}}
 
+/* Quick Check: two questions between the tool and the rest of the guide */
+.reading .check{margin:44px 0 0;padding:26px 28px 28px;border:2px solid #c2e0ff;border-radius:20px;background:var(--mist);scroll-margin-top:96px}
+.check-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}main .reading .check h2{margin:0;padding:0;border:0;font-size:clamp(22px,2.4vw,26px);line-height:1.2;letter-spacing:-.03em}main .check .check-head p{margin:0;font-size:16px;color:var(--slate)}
+.check-q{margin-top:22px}main .check .check-q>p:first-child{display:flex;gap:12px;margin:0 0 12px;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:-.02em;color:var(--ink);text-wrap:pretty}.check-q p b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--signal);color:var(--white);font-size:15px}
+.check-q>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+main .check button{display:flex;align-items:center;justify-content:center;min-height:60px;margin:0;padding:10px 14px;border:2px solid #c2e0ff;border-bottom-width:5px;border-radius:14px;background:var(--white);color:var(--ink);font:500 17px/1.3 Inter,Arial,sans-serif;letter-spacing:-.01em;text-align:center;cursor:pointer}
+main .check button:active:enabled{translate:0 3px;border-bottom-width:2px;margin-bottom:3px}main .check button:disabled{color:var(--slate);cursor:default}main .check button.yes{border-color:var(--deep);background:var(--signal);color:var(--white)}main .check button.no{border-color:#b4401f;background:var(--blush);color:#b4401f}
+main .check .check-why{min-height:3em;margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--slate)}main .check .check-q:last-child .check-why{margin-bottom:-12px}
+@media(hover:hover){main .check button:enabled:not(.yes):hover{border-color:var(--signal)}}
+@media(max-width:700px){.reading .check{padding:20px 18px 22px}.check-q>div{grid-template-columns:1fr;gap:8px}main .check button{min-height:52px}}
+@media print{.check{display:none!important}}

@@ -35,9 +35,6 @@ article .flow{margin-bottom:36px}.heading h1{flex:1 1 60%}article{overflow-wrap:
 .reading{display:grid;grid-template-columns:minmax(0,720px) minmax(220px,285px);gap:6%;justify-content:center;align-items:start}
 .reading article{margin:36px 0;overflow-wrap:anywhere;min-width:0}
 .rail{position:sticky;top:32px;margin-top:58px;border-top:3px solid var(--blue);padding-top:20px}
-.exercise{border-top:3px solid var(--blue);padding-top:22px;margin-top:42px;scroll-margin-top:16px}
-.exercise h2{margin-top:12px}
-.exercise th{background:var(--mist);color:var(--ink)}
 .continue,.jump{display:block;background:var(--white);padding:16px;border-radius:8px;line-height:1.5;margin:20px 0}
 header details nav{z-index:10}
 @media(max-width:950px){
@@ -50,11 +47,6 @@ header details nav{z-index:10}
  article table{font-size:14px}article td,article th{padding:8px 5px}
  .bar{gap:6px}.brand{font-size:20px}.brand img{width:30px;height:auto}
 }
-.clockPlan{margin:24px 0;padding:16px;background:var(--mist);border-radius:8px;color:var(--ink);font-size:clamp(12px,2vw,15px)}
-.clockPlan figcaption{font-weight:700}
-.clockPlan div{display:flex;justify-content:space-between;margin:16px 0 8px;font-variant-numeric:tabular-nums;font-size:.9em}
-.clockPlan strong{display:block;width:75%;padding:10px 6px;background:linear-gradient(90deg,var(--signal) 66.666%,var(--alert) 66.666%);color:var(--white);border-radius:8px}
-.clockPlan strong+strong{margin:4px 0 0 50%;width:50%;background:linear-gradient(90deg,var(--alert) 50%,var(--signal) 50%)}
 @media(min-width:951px){.hero{margin-bottom:46px}}
 
 /* Publication layout */
@@ -126,13 +118,12 @@ stage-lab output{white-space:pre-line;overflow-wrap:anywhere}stage-lab input:not
 :is(planning-lab,event-lab) output{white-space:pre-line;overflow-wrap:anywhere}:is(planning-lab,event-lab) label{min-width:0}:is(planning-lab,event-lab) input:not([type]){display:block;width:100%;margin-top:5px;border:1px solid var(--beam);border-radius:8px;padding:11px;font:16px Inter,Arial,sans-serif}:is(planning-lab,event-lab) select{min-width:0}@media print{:is(planning-lab,event-lab) button{display:none}:is(planning-lab,event-lab) output,:is(planning-lab,event-lab) output strong{background:var(--white);color:var(--ink)}}
 basics-lab:empty{display:none}basics-lab{display:flex;flex-wrap:wrap;align-items:end;gap:14px;background:var(--white);padding:20px;border-radius:14px;margin:24px 0;scroll-margin-top:100px;font:16px/1.55 Inter,Arial,sans-serif}basics-lab label{flex:1 1 175px;min-width:0;font-weight:650;font-size:14px}basics-lab input,basics-lab select,basics-lab button{display:block;width:100%;font:16px Inter,Arial,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);padding:12px;margin-top:5px}basics-lab button{width:auto;cursor:pointer}basics-lab output,basics-lab>small{flex-basis:100%;min-width:0}basics-lab small{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.pathsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:6px;margin-bottom:14px}.pathsteps div{padding:13px;background:var(--signal);border-radius:8px}.pathsteps small{color:var(--line)}.pathsteps strong{display:block;color:var(--white)}article ul.term-list{list-style:none;padding:0}article .term-list li{padding:14px 0;margin:0;border-bottom:1px solid var(--line)}article .term-list li[hidden]{display:none}
 
-/* GitHub 10 · navigation, exercises and reading */
+/* GitHub 10 · navigation and reading */
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0 4px}
 .quick a,.copy-brief{font:600 14px Inter,Arial,sans-serif;background:var(--mist);color:var(--signal);padding:12px 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
 .quick a:hover,.copy-brief:hover{color:var(--white);background:var(--signal)}
-.tasks p,.practice,.storage dd{line-height:1.6;color:var(--slate)}
+.tasks p,.storage dd{line-height:1.6;color:var(--slate)}
 .catalog .more{font-size:14px;color:var(--signal);border:none}
-.practice{font-size:15px;margin:-10px 0 30px;border-left:3px solid var(--signal);padding:5px 14px}
 .meter,.screen-fit{margin:18px auto;background:var(--line);border-radius:8px;overflow:hidden}
 .meter i{display:block;height:100%;min-height:16px}
 .meter i.tiles{background-color:var(--signal);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px)}
@@ -146,7 +137,7 @@ footer a.privacy-link{display:inline-block;margin-right:14px}
 footer a{text-transform:none}
 @media(max-width:1100px){.bar>nav{display:none}.bar details{display:block}.bar button{margin-left:auto}.bar details nav{position:absolute;top:100%;right:0;background:var(--white);padding:16px 26px;box-shadow:0 8px 30px #0b5ae822;flex-direction:column;z-index:10}}
 @media(max-width:520px){.quick a{flex:1 1 42%;text-align:center;padding:12px 6px}.bar{gap:4px}.bar summary,.bar button{padding:6px}.brand{gap:4px}.tasks p{margin:6px 0}.reading article{min-width:0}}
-@media print{header,footer,dialog,.analytics-choice,.rail,.jump,.copy-brief,.quick,.practice,.contents{display:none!important}article{max-width:none!important;font-size:11pt}h2,h3{break-after:avoid}tr,figure,output{break-inside:avoid}}
+@media print{header,footer,dialog,.analytics-choice,.rail,.jump,.copy-brief,.quick,.contents{display:none!important}article{max-width:none!important;font-size:11pt}h2,h3{break-after:avoid}tr,figure,output{break-inside:avoid}}
 @media(min-width:700px){:is(guide-tool[data-topic="led-pixel-pitch"],video-lab[data-topic="projection-screen-size"]) .labgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Workshop surfaces use explicit foregrounds to isolate them from article styles. */
@@ -197,14 +188,12 @@ footer a{text-transform:none}
 #workshop .meter:has(.tiles){min-height:1px}
 #workshop .tiles{min-height:1px}
 #workshop .picture b{padding:6px;font-size:13px}
-article .practice{margin:12px 0 34px;padding:4px 0 4px 14px;color:var(--slate);line-height:1.6;font-size:15px}
 #workshop :focus-visible,.kit a:focus-visible,.copy-brief:focus-visible,.series a:focus-visible{outline:3px solid var(--signal);outline-offset:3px;box-shadow:0 0 0 3px var(--white)}
 .kit a{display:flex;flex-direction:column;justify-content:space-between;gap:6px;border-color:var(--line);line-height:1.45}
 .kit a:hover{background:var(--white);border-color:var(--signal)}
 .kit a strong{color:var(--signal)}
 .kit a span{color:var(--slate);margin:0}
 .series a:focus-visible{outline-color:var(--beam)}
-article .exercise{border-color:var(--signal)}
 @container (max-width:465px){
  #workshop .labgrid,#workshop .pathsteps{grid-template-columns:minmax(0,1fr);gap:12px}
  #workshop .picks{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -231,7 +220,7 @@ article .clockPlan strong{color:var(--white);background-color:var(--signal);line
 #workshop .labgrid:has(button[aria-pressed]){align-items:stretch}
 #workshop .labgrid>button:last-child:nth-child(odd){grid-column:1/-1}
 #workshop :is(input,select,button){scroll-margin-block:92px}
-@media(max-width:460px){.kit a{padding:13px}.exercise .clockPlan{padding:10px}.exercise .clockPlan strong{font-size:13px}}
+@media(max-width:460px){.kit a{padding:13px}}
 
 /* Article navigation and decision aids */
 .guide-nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin:20px 0 28px;padding:8px 0;border-block:1px solid var(--line)}
@@ -530,7 +519,7 @@ h1,h2,h3,.brand,footer .wrap>strong{font-family:Inter,Arial,sans-serif;font-weig
  .reading article>h2,main>article>h2{margin-top:1.7em}
  .reading .rail{background:var(--mist);border-radius:14px;padding:24px}
  .reading .rail>small{margin-bottom:8px}
- .reading #workshop,.reading .kit,.reading .exercise{background:var(--mist);border:1px solid var(--line);border-radius:14px}
+ .reading #workshop,.reading .kit{background:var(--mist);border:1px solid var(--line);border-radius:14px}
  #workshop :is(input:not([type=radio],[type=checkbox],[type=range]),select,textarea),#contact13 :is(input,textarea),dialog[data-guide-search] input{border-radius:8px}
  dialog[data-guide-search]{border-radius:14px;background:var(--paper);color:var(--ink)}
  footer{border-color:var(--rule)}

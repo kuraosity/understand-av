@@ -62,7 +62,7 @@ main .me .me-list button{flex:none;padding:0 10px;border-color:transparent;font-
 /* The badge case: a dark cabinet, so earned badges shine */
 .me-case{padding:30px 32px 34px;border-radius:26px;background:var(--night);color:var(--white)}
 main .me-case h3{margin:0 0 14px;padding:0;border:0;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#c2e0ff}main .me-case ul+h3{margin-top:26px;padding-top:24px;border-top:1px solid #ffffff26}
-.me-case ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}.me-paths{grid-template-columns:repeat(4,minmax(0,1fr))}.me-medals{grid-template-columns:repeat(6,minmax(0,1fr))}.me-case li{margin:0}
+.me-case ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}.me-paths{grid-template-columns:repeat(5,minmax(0,1fr))}.me-medals{grid-template-columns:repeat(6,minmax(0,1fr))}.me-case li{margin:0}
 main .me-case a{display:block;padding:12px 4px;border-radius:18px;text-align:center;color:var(--white);text-decoration:none}
 .me-badge,.me-case .medal{display:block;margin:0 auto 10px;overflow:visible}.me-badge{width:min(168px,100%)}.me-badge svg{display:block;width:100%;height:auto;overflow:visible}.me-case .medal{width:min(124px,100%);height:auto}
 .me-badge .rim{stroke:var(--night);fill:#4a5a75}.me-badge .rim.on{fill:var(--beam)}.me-badge svg.lit .rim.on{fill:var(--metal)}

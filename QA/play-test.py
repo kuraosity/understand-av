@@ -62,6 +62,21 @@ def solve(p,slug):
         for r in range(6):
             q=g.locator('.q').inner_text()
             g.locator('.picks button').nth([x.strip().split('\n')[-1].strip() for x in g.locator('.picks button').all_inner_texts()].index(key[q])).click();b(re.compile('Next|Play again')).click() if r<5 else None
+    elif slug in ('conference-av','av-rfp','compare-av-quotes','conference-av-equipment-checklist'):
+        src=open('public/play-plan.js',encoding='utf-8').read();won=g.locator('.won')
+        for _ in range(12):
+            q=g.locator('.q').inner_text();x=re.match(r"(\d)|'([^']*)'",src[src.index("['"+q+"'")+len(q)+4:]);picks=g.locator('.picks button')
+            (picks.nth(int(x[1])) if x[1] else picks.filter(has_text=re.compile('^\\s*'+re.escape(x[2])+'\\s*$'))).click()
+            if won.count() and won.is_visible(): break
+            b('Next').click()
+    elif slug=='venue-walkthrough':
+        g.locator('[data-k=screen]').click(position={'x':10,'y':10});assert 'is fine' in say.inner_text();b('Give me a hint').click()
+        for k in ('lamp','window','column','cable','exit'): g.locator('[data-k=%s]'%k).click(position={'x':10,'y':10})
+    elif slug=='breakout-rooms':
+        lane=g.locator('.lane button')
+        def give(*who):
+            for i,n in enumerate(who): [lane.nth(i).click() for _ in range(n)]
+        give(1,1,1);assert 'overlap' in say.inner_text();lane.nth(2).click();b('Next').click();give(1,2,1,2);b('Next').click();give(1,1,2);g.locator('.job p button').nth(1).click()
     elif slug=='show-calling':
         # Press the button on the last cue word by watching the page itself.
         p.evaluate("""()=>{const r=document.querySelector('av-play').shadowRoot,c=r.querySelector('.call');c.click()
@@ -249,20 +264,13 @@ def solve(p,slug):
     elif slug=='presenting-on-stage':
         b('Clicker').click();assert 'That’s fine' in say.inner_text()
         for n in ('Name badge','Clip-on microphone','Phone in his pocket','Dangling cable','Where he’s standing'): b(n).click()
-    elif slug=='av-rfp':
-        for i in range(5): f(i,'Hall B test')
     elif slug=='av-technician':
         for i in range(4): f(i,'Audio lead')
-    elif slug=='breakout-rooms': f(0,5)
     elif slug=='captions': f(0,251);assert p.locator('#workshop-result strong').inner_text()=='11 receivers';f(0,250);assert p.locator('#workshop-result strong').inner_text()=='10 receivers'
-    elif slug=='compare-av-quotes': f(3,350);f(5,450);assert p.locator('#workshop-result strong').inner_text()=='A is $600.00 lower'
-    elif slug=='conference-av': [tick(i) for i in range(6)]
-    elif slug=='conference-av-equipment-checklist': [c(i,'Passed') for i in range(6)]
     elif slug=='event-av-cost': f(3,2)
     elif slug=='hybrid-events': tick(1);tick(3,False)
     elif slug=='in-house-av': [c(i,'Venue') for i in range(6)]
     elif slug=='live-streaming': f(0,12);f(3,0)
-    elif slug=='venue-walkthrough': f(0,80)
     elif slug=='what-is-av': [c(0,x) for x in ('Audience screen','Remote guest','Recording')]
     after(p,slug)
 def after(p,slug):

@@ -1,5 +1,4 @@
 ---
-// Truck Pack: a card beside the other games on the homepage, Games, Tools, and Quiz, and a banner on the Rug Roll page.
-const {banner}=Astro.props
+// The banner for this game at the end of another game’s page. The tiles and posters are in Arcade.astro.
 ---
-{banner?<a class="golf-link" href="/truck-pack/"><img src="/truck-pack-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Truck Pack Next</b><span>Pack it, drive it, and sling it on stage.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>:<a class="golf-link game" href="/truck-pack/"><span class="game-pic"><img src="/truck-pack-cover.webp" width="1280" height="720" alt="" loading="lazy"/></span><div><h3>Truck Pack</h3><span>Pack it, drive it, and sling it on stage.</span></div><b class="game-go" data-game="truck">Play</b></a>}
+<a class="golf-link" href="/truck-pack/"><img src="/truck-pack-cover.webp" width="1280" height="720" alt="" loading="lazy"/><div><b>Try Truck Pack Next</b><span>Pack it, drive it, and sling it on stage.</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>

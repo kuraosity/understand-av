@@ -25,45 +25,20 @@
    }
    target.after(button)
   }
+  // Quick Check: the answer and the reason show at once, and any answer can be tried again.
+  for(const q of article.querySelectorAll('.check-q')){
+   const why=q.querySelector('.check-why'),all=[...q.querySelectorAll('button')]
+   all.forEach((b,i)=>b.onclick=()=>{
+    if(q.classList.contains('right'))return
+    const ok=i===+q.dataset.right
+    b.className=ok?'yes':'no'
+    if(ok){q.classList.add('right');for(const x of all)if(x!==b)x.disabled=true}else b.disabled=true
+    why.textContent=ok?'Yes. '+why.dataset.why:'Not that one. Try another.'
+    if(!ok)all.find(x=>!x.disabled).focus({preventScroll:true})
+   })
+  }
   const workshop=article.querySelector('#workshop')
   if(['microphone-choice','feedback','signal-flow'].includes(workshop?.dataset.topic)&&!window.UAV_PREVIEW_INDEX)import('/visuals.js').then(m=>m.show(workshop,workshop.dataset.topic)).catch(()=>{})
-  if(workshop){
-   const note=document.createElement('div')
-   note.className='practice'
-   const hints={
-    'live-streaming':'Add a second backup stream at the same bitrate. Is there still room to spare?',
-    'hybrid-events':'Fix the setup, then break one path on purpose. Who would notice first?',
-    'event-power':'Add one coffee urn. How many lights would you have to remove to make room for it?',
-    'video-switchers':'Think of the last event you watched on a screen. Did the picture cut or fade, and why?',
-    'show-calling':'Call the standby on the very first line, then try it one line before the cue. Which is easier for the crew?',
-    'captions':'Try 200 seats, then 500, then 1,000. Does the number of receivers grow at the same rate?',
-    'breakout-rooms':'Add two minutes to the walk. Does the operator run out of time while walking or while setting up?',
-    'venue-walkthrough':'Try a 60-minute window with 15 minutes for delivery, 35 for setup, and 20 for testing. Which task crosses the deadline?',
-    'audio-mixers':'Use the arrow keys to move the fader by 1 dB. Watch which send stays at unity.',
-    'color-temperature':'Use the arrow keys in 100 K steps. Match both values, then change just the camera setting.',
-    'pa-system':'Aim the narrow speaker for the most seats, then switch to the wide one. Which change helped more?',
-    'stage-plot':'Stand in the room and point to stage left. Then switch to the stage view. Were you right?',
-    'uplighting':'Switch to the dark curtain. Can extra lights make up for the surface?',
-    'stage-lighting':'Turn on only the back light, then only the front. What does each one add?',
-    'paths':'Switch between the room and the remote guest. See where the two sound paths split.',
-    'terms':'Search by abbreviation or select a department. Clear goes back to one letter at a time.',
-    'conference-av':'Use the list during your room walk. Print the page before leaving to retain your checks.',
-    'run-of-show':'Compare the calls. Decide what the audience should see while the crew confirms readiness.',
-    'led-vs-projection':'You cleared the shadow three ways. Which would be easiest in your room?',
-    'dmx-lighting':'Start at 25 with 40 fixtures. Change each fixture from 12 to 14 channels. Which fixture is the first that cannot fit entirely in this universe?',
-    'led-pixel-pitch':'For square cabinets, compare 8 columns by 4 rows with 8 by 5. Watch the empty space move from the sides to the top and bottom.',
-    'projection-screen-size':'Look up in the next room you visit. What’s the lowest thing a screen would have to miss?',
-    'slide-size':'Switch from Fit to Fill. Which edges would lose a sponsor logo?',
-    'signal-flow':'After choosing a response, name the first point where you would listen to the recording feed.',
-    'feedback':'Before resetting, identify which speaker can still feed sound back to the microphone.'
-   }
-   if(!hints[workshop.dataset.topic])return
-   const tip=document.createElement('p')
-   tip.textContent=hints[workshop.dataset.topic]
-   note.append(tip)
-   if(workshop.dataset.topic==='terms')(article.querySelector('.tool-from')||workshop).before(note)
-   else workshop.after(note)
-  }
  }
  document.addEventListener('keydown',e=>{
   const menu=document.querySelector('header details[open]')
