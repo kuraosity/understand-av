@@ -2,7 +2,7 @@
 import {createVerify,X509Certificate} from 'node:crypto'
 import {store,read,today} from '../shared/counts.mjs'
 export const config={path:'/api/totals',rateLimit:{windowSize:60,windowLimit:60,aggregateBy:['ip','domain']}}
-// The address already on the site's contact page
+// The owner's Google sign-in
 const OWNER='kuraosity@gmail.com',PROJECT='understand-av',KEYS='https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com'
 const answer=(status,body)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json','cache-control':'no-store','x-robots-tag':'noindex'}})
 export async function isOwner(token,now=Date.now()/1000){

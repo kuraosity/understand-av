@@ -61,10 +61,8 @@ main .save-free button:hover,.badge-pop button:hover{background:var(--deep)}
 /* Invite others */
 .invite{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin:44px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:18px}
 main .invite h2{margin:0;font-size:21px;letter-spacing:-.025em}main .invite p{margin:3px 0 0;font-size:16px;line-height:1.45;color:var(--slate)}
-main button[data-invite],footer.site-foot .wrap button[data-invite]{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+main button[data-invite]{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border:1px solid var(--signal);border-radius:100px;background:var(--white);color:var(--signal);font:600 16px/1 Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer}
 main button[data-invite]:hover{background:var(--mist)}
-footer.site-foot .wrap button[data-invite]{margin-top:18px;border-color:var(--line);background:none;color:var(--white)}footer.site-foot .wrap button[data-invite]:hover{text-decoration:none!important;background:#ffffff21!important}
-footer.site-foot .wrap button[data-invite] span{color:inherit}
 [data-invite] svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 html:not([data-account]) [data-invite]{display:none!important}
 @media(max-width:560px){main .save-free{padding:16px}main .save-free button,main button[data-invite]{width:100%}}

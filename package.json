@@ -1,12 +1,12 @@
 {
   "name": "understand-av",
-  "version": "2.21.0",
+  "version": "2.22.0",
   "type": "module",
   "scripts": {
     "build": "astro build && node account/into-games.mjs && node check.mjs",
     "dev": "astro dev",
     "logo": "node art/logo.mjs",
-    "test": "node QA/analytics-test.mjs && node QA/count-test.mjs && node search-test.mjs && node QA/indexnow-test.mjs"
+    "test": "node QA/analytics-test.mjs && node QA/count-test.mjs && node search-test.mjs && node QA/indexnow-test.mjs && node QA/updates-test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

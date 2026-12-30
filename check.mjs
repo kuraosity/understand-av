@@ -25,7 +25,7 @@ for(const f of fs.readdirSync('src/guides').filter(f=>f.endsWith('.md'))){
  if(get('draft')==='false')published.set('/guides/'+get('slug')+'/',{lastmod:updated,cat:get('cat')})
 }
 for(const file of files){
- const html=read('dist/'+file),r=route(file),error=file==='404.html',own=r==='/profile/',expectedIndex=production&&!error&&!own
+ const html=read('dist/'+file),r=route(file),error=file==='404.html',own=['/profile/','/updates/'].includes(r),expectedIndex=production&&!error&&!own
  const title=html.match(/<title>(.+?)<\/title>/)?.[1],description=html.match(/name="description" content="([^"]+)"/)?.[1]
  assert(title&&!titles.has(title),file+' duplicate or missing title');titles.add(title)
  assert(description&&!descriptions.has(description),file+' duplicate or missing description');descriptions.add(description)
@@ -35,7 +35,7 @@ for(const file of files){
  const head=html.split('</head>')[0]
  assert.equal((html.match(/src="\/choices\.js"/g)||[]).length,1,file+' consent script count')
  assert(head.includes('src="/choices.js"'),file+' consent bootstrap absent from head')
- assert(head.includes('data-analytics="'+(analytics&&!error?'enabled':'disabled')+'"'),file+' analytics launch gate')
+ assert(head.includes('data-analytics="'+(analytics&&!error&&r!=='/updates/'?'enabled':'disabled')+'"'),file+' analytics launch gate')
  assert(head.includes('data-cmp="'+(cmp&&!error&&!own?'enabled':'disabled')+'"'),file+' CMP launch gate')
  // Google's own AdSense code sits in the head of every public page, after the consent defaults, exactly once.
  const ad='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028590679673254" crossorigin="anonymous"></script>'
@@ -168,6 +168,9 @@ for(const route13 of published.keys()){
  assert(markup.includes('class="next-up"')&&markup.includes('/contact/?topic=issue')&&/href="\/quiz\/\?topic=[a-z-]+"/.test(markup),route13+' missing a next step')
  assert(!/\b(?:real|human)\b/i.test(markup.replace(/<[^>]+>/g,'')),route13+' review editorial wording')
 }
+// Updates by email show on every page when Netlify has the mailing address and the key, and nowhere until then. Neither one may end up in a page.
+const mail=production&&!!process.env.RESEND_API_KEY&&!!process.env.MAIL_ADDRESS
+for(const file of files){const h=read('dist/'+file);assert.equal((h.match(/<form data-updates/g)||[]).length,mail?1:0,file+' sign-up box');assert(!/kuraosity/i.test(h),file+' shows the old email address');if(mail)assert(!h.includes(process.env.RESEND_API_KEY)&&!h.includes(process.env.MAIL_ADDRESS),file+' shows a private setting')}
 const contact13=read('dist/contact/index.html')
 for(const s of ['name="email"','name="form-name"','name="message"','name="bot-field"','data-netlify="true"','data-live="'+(production?'yes':'no')+'"'])assert(contact13.includes(s),s)
 // Brand colors live in src/styles/brand.css. 3D files may also use the few natural colors listed here, such as sunlight and sound meter lights.

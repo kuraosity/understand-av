@@ -10,7 +10,7 @@
 .row>summary>span{position:absolute;top:0}
 main .row>summary{background:none;border-radius:0;align-items:center;gap:16px;min-height:64px;padding:10px 4px;list-style:none;cursor:pointer;scroll-margin-top:12px;display:flex}
 .row>summary::-webkit-details-marker{display:none}
-.row>summary h2,.reading .row>summary h2,.topic-rows .row>summary h2{flex:1;margin:0!important;padding:0;border:0;font-size:19px!important;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--ink);scroll-margin-top:28px}
+.row>summary h2,.reading .row>summary h2,.topic-rows .row>summary h3{flex:1;margin:0!important;padding:0;border:0;font-size:19px!important;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--ink);scroll-margin-top:28px}
 .row>summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 8px 0 0;border:solid var(--signal);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .2s var(--ease)}
 .row[open]>summary::after{rotate:225deg;margin-top:5px}
 .row[open]>summary h2{color:var(--signal)!important}
@@ -29,7 +29,7 @@ main .row>summary{background:none;border-radius:0;align-items:center;gap:16px;mi
 .reading .rows-more:hover{text-decoration:underline;text-underline-offset:4px}
 .topic-rows{margin:44px 0 0;max-width:none}
 .topic-rows .row-in p{max-width:68ch;margin:0;font-size:17px;line-height:1.6;color:var(--slate)}
-.topic-rows .actions{margin:0!important}
+.topic-tools{margin:44px 0 0}.topic-tools h2{margin:0 0 14px}.topic-tools .actions{margin:0!important}
 /* 3D tools: the picture first. The plain form waits until someone asks for it. */
 #workshop.posed:not(.room-active,.plain,.has-play)>:not(h2,h2+p,av-goal,.poster,.plain-form,.lesson-notice){display:none!important}
 #workshop>.plain-form{display:none;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--signal);font-size:15px;font-weight:560;text-decoration:underline;text-underline-offset:4px}
@@ -54,7 +54,7 @@ main .row>summary{background:none;border-radius:0;align-items:center;gap:16px;mi
 .crew p b{font-size:20px}
 .crew-bar{height:8px;margin:8px 0 6px}
 @media(max-width:700px){
- .row>summary{min-height:58px}.reading .row>summary h2,.topic-rows .row>summary h2{font-size:18px!important}
+ .row>summary{min-height:58px}.reading .row>summary h2,.topic-rows .row>summary h3{font-size:18px!important}
  .rows{margin-top:44px}
  .hp-play{grid-template-columns:1fr;gap:12px;margin-top:20px}
  .hp-play a{display:grid;grid-template-columns:40% 1fr;align-items:center}

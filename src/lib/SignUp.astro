@@ -1,0 +1,6 @@
+---
+// The box for getting updates by email. It shows only when the mailing address and the Resend key are set in Netlify.
+const {id='updates',card=false}=Astro.props
+---
+<section class:list={['mail-up',card&&'mail-card']} aria-labelledby={id+'-name'}><div><h2 id={id+'-name'}>Understand AV Updates</h2><p>An AV question to answer, plus new guides and games. About once a month.</p></div>
+<form data-updates method="post" action="/updates/"><label for={id+'-email'}>Email address</label><div><input id={id+'-email'} name="email" type="email" autocomplete="email" maxlength="254" required/><button type="submit">Sign up</button></div><label hidden>Skip this field<input name="company" tabindex="-1" autocomplete="off"/></label><p role="status"></p><small>Unsubscribe anytime. <a href="/privacy/#updates">Privacy</a></small></form></section>

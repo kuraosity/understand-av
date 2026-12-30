@@ -1,0 +1,30 @@
+/* Updates by email: a slim row at the top of the footer, a card on Downloads, and the page its emails open. */
+.mail-up{display:grid;grid-template-columns:1fr minmax(0,440px);gap:20px 48px;align-items:center}
+.mail-up h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.03em}
+.mail-up div>p{margin:8px 0 0!important}
+.mail-up form>label:not([hidden]){display:block;margin:0 0 8px;font-size:15px;font-weight:600}
+.mail-up form>div{display:flex;gap:10px}
+.mail-up input[type=email]{flex:1 1 auto;margin:0!important;min-width:0;height:48px;padding:0 18px;border:1px solid var(--edge);border-radius:100px;background:var(--white);color:var(--ink);font:400 16px/1.4 Inter,Arial,sans-serif}
+.mail-up form button,.mail-page>button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex:none;height:48px!important;min-height:48px!important;margin:0;padding:0 24px!important;border:0!important;border-radius:100px!important;background:var(--signal)!important;color:var(--white)!important;font:600 16px/1 Inter,Arial,sans-serif!important;cursor:pointer}
+.mail-page>button[hidden]{display:none!important}
+.mail-up form button:disabled,.mail-page>button:disabled{opacity:.7;cursor:default}
+.mail-up form [role=status]{margin:10px 0 0!important;font-size:15px!important;line-height:1.5;max-width:none!important}
+.mail-up form [role=status]:empty{display:none}
+.mail-up form small{display:block;margin-top:10px;font:400 14px/1.5 Inter,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.mail-up form.sent-ok :is(div,label,small){display:none!important}
+.mail-up form.sent-ok [role=status]{margin:0!important;font-size:17px!important}
+.site-foot .mail-up{padding:0 0 36px!important;margin:0 0 36px!important;border-bottom:1px solid #ffffff24!important}
+.site-foot .mail-up :is(h2,label){color:var(--white)}
+footer.site-foot .wrap .mail-up small,footer.site-foot .wrap .mail-up small a{color:var(--line);font-size:14px}
+footer.site-foot .wrap .mail-up small a{display:inline;min-height:0;padding:0;margin:0;font-weight:500;letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
+.mail-card small a{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+footer.site-foot .wrap .mail-up form button:hover{background:var(--deep)!important;text-decoration:none!important}
+.mail-up input[type=email]:focus-visible,.mail-up form button:focus-visible{outline:3px solid var(--beam);outline-offset:2px}
+.mail-card{margin-top:48px;padding:clamp(24px,4vw,36px);border:1px solid var(--line);border-radius:18px;background:var(--mist)}
+.mail-card p,.mail-card small{color:var(--slate)}
+.mail-card form button:hover:enabled,.mail-page>button:hover:enabled{background:var(--deep)!important}
+.mail-page{min-height:46vh;padding:24px 0}
+.mail-page h1:focus{outline:none}
+.mail-page>button:not([hidden]){margin-top:12px}
+@media(max-width:760px){.mail-up{grid-template-columns:1fr}}
+footer.site-foot .wrap nav button[data-invite] span{color:var(--line)}footer.site-foot .wrap nav button[data-invite]:hover span{color:var(--white)}footer.site-foot .wrap nav button[data-invite]{display:inline;min-height:0;white-space:normal;border-radius:0}footer.site-foot .wrap .mail-up p{max-width:42ch}

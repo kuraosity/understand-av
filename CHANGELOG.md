@@ -1,3 +1,14 @@
+# 2.22.0 | Release 40 | Code Batch 27A
+
+The site’s contact address is info@understandav.com. If the contact form can’t send, its email link goes to feedback@ for corrections, website issues, and topic ideas, and to info@ for the rest.
+
+Understand AV Updates: people can sign up for email at the top of the footer and on Downloads. They confirm by email, get a welcome from info@ right away, a note from feedback@ after three days, and a three-question quiz after eight. Every email after the first has an Unsubscribe link (netlify/shared/mail.mjs, public/updates.js). The sign-up box stays hidden until RESEND_API_KEY and MAIL_ADDRESS are set in Netlify.
+
+The Privacy page covers Resend, email forwarding, and the updates.
+- The footer has four groups: Learn, Play, Topics, and About.
+- Guides end with one next step, then related guides and practice. Topic pages show their tools and group their questions.
+- Downloads, Learning Paths, Games, About, and Contact line up and lose their leftovers.
+
 # 2.21.0 | Release 39 | Code Batch 26A
 
 The quiz card on the homepage and the Games page is only the day’s question in large type and three answers. The picture, letters, and outlines are gone.

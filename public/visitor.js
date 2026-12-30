@@ -36,7 +36,7 @@ function initVisitor(){
   }catch{
    // Keep the message and offer the same text as an email.
    const mail=document.createElement('a')
-   mail.href='mailto:kuraosity@gmail.com?subject='+encodeURIComponent('Understand AV: '+fields.topic.value)+'&body='+encodeURIComponent(fields.message.value.slice(0,1500)+(fields.resource.disabled||!fields.resource.value?'':'\n\n'+fields.resource.value))
+   mail.href='mailto:'+([3,4,5].includes(fields.topic.selectedIndex)?'feedback':'info')+'@understandav.com?subject='+encodeURIComponent('Understand AV: '+fields.topic.value)+'&body='+encodeURIComponent(fields.message.value.slice(0,1500)+(fields.resource.disabled||!fields.resource.value?'':'\n\n'+fields.resource.value))
    mail.textContent='Send it as an email instead'
    status.replaceChildren('Your message didn’t go through, but it’s still here. ',mail,' or try again.')
    btn.disabled=false
