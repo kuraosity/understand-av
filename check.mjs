@@ -23,6 +23,8 @@ for(const f of fs.readdirSync('src/guides').filter(f=>f.endsWith('.md'))){
  assert.equal(date,new Date(date).toISOString().slice(0,10))
  assert(updated>=date&&updated===new Date(updated).toISOString().slice(0,10))
  assert(fs.existsSync('public/'+get('cat')+'.webp'))
+ // Two lines in a quote run together on the page unless the first one ends in a backslash.
+ const lines=data.split('\n'),said=l=>/^> *(?!\d+[.)] |[-*] )[^\s>]/.test(l||'');lines.forEach((l,i)=>assert(!said(l)||!said(lines[i+1])||l.endsWith('\\'),f+' lines run together: '+l))
  assert.equal(files.includes('guides/'+get('slug')+'/index.html'),get('draft')==='false')
  if(get('draft')==='false')published.set('/guides/'+get('slug')+'/',{lastmod:updated,cat:get('cat')})
 }
@@ -131,7 +133,7 @@ for(const file of files){
  const html=read('dist/'+file)
  for(const [,text] of html.matchAll(/<h[1-6]\b[^>]*>(.*?)<\/h[1-6]>/gs)){
   // A poll question is a sentence, so it keeps its own capitals.
-  if(file==='polls/index.html'&&text.trim().endsWith('?'))continue
+  if(['polls/index.html','index.html'].includes(file)&&text.trim().endsWith('?'))continue
   const words=text.replace(/<[^>]+>/g,'').trim().split(/\s+/)
   for(const [i,w] of words.entries()){
    if(w!=='speakON'&&/^[a-z]/.test(w))assert(i>0&&i<words.length-1&&exceptions.has(w.replace(/[.,]$/,'')),file+' check heading '+text)

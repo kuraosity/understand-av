@@ -1,26 +1,16 @@
 // The polls page: pick an answer, vote, and see what everyone else said. account.js counts the vote, and the rules in account/firestore.rules allow one from each person.
 // A guest can pick an answer. The vote counts once they sign in, so nothing is sent before that.
 import {votes} from './account.js'
+import {NEED,HELD,read,letter,mine,el,button,tally} from './poll-kit.js'
 const polls=JSON.parse(document.querySelector('#polls-data').textContent),big=document.querySelector('.poll-big'),side=big.querySelector('.poll-side'),head=big.querySelector('h2'),bear=big.querySelector('.poll-pet'),say=big.querySelector('.poll-say'),live=document.querySelector('.poll-live')
-const NEED=10,KEY='uav.polls.v1',HELD='uav.vote.held',calm=matchMedia('(prefers-reduced-motion:reduce)')
-const read=(k,s)=>{try{const v=JSON.parse(s.getItem(k));return v&&typeof v==='object'?v:{}}catch{return {}}}
-const letter=i=>'abcde'[i],mine=id=>{const at='abcde'.indexOf(read(KEY,localStorage)[id]?.[0]);return at<0?null:at}
-const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
-const button=(cls,text,go)=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',go);return b}
+const calm=matchMedia('(prefers-reduced-motion:reduce)')
 let now=polls[0],pick=null,view='',sums={},timer=0,looks=0
 const ASK=['No pressure. I only brought one pencil.','I’m not allowed to help. I asked.','Take your time. I’m paid in honey.','That tickles. Back to work.','I can bear the suspense.'],DONE=['Got it. Wrote it down twice.','Nice pick. I say that to everyone.','Your vote is safe with me. I have claws.','I counted that on my paws.','Bear with me, still counting.']
 let line=0
-bear.addEventListener('click',()=>{const l=view==='done'?DONE:ASK;say.textContent=l[line++%l.length];say.classList.remove('on');bear.classList.remove('go','up');void bear.offsetWidth;say.classList.add('on');bear.classList.add('go')})
+bear.addEventListener('click',()=>{const l=view==='done'?DONE:ASK;say.textContent=l[line++%l.length];say.classList.remove('on');bear.classList.remove('go','wink-now');void bear.offsetWidth;say.classList.add('on');bear.classList.add('go')})
 function wink(){
- bear.classList.remove('go','up');void bear.offsetWidth;bear.classList.add('up')
+ bear.classList.remove('go','wink-now');void bear.offsetWidth;bear.classList.add('wink-now')
  if(bear.getBoundingClientRect().top<0)bear.scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})
-}
-// Whole numbers that always add up to 100.
-export function shares(counts){
- const all=counts.reduce((a,b)=>a+b,0);if(!all)return counts.map(()=>0)
- const raw=counts.map(n=>n*100/all),out=raw.map(Math.floor);let left=100-out.reduce((a,b)=>a+b,0)
- raw.map((x,i)=>[x-out[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left-->0)out[i]++})
- return out
 }
 const next=()=>{const at=polls.indexOf(now);for(let i=1;i<polls.length;i++){const p=polls[(at+i)%polls.length];if(mine(p.id)===null)return p}return null}
 const sorry=t=>{const p=side.querySelector('.poll-oops')||side.appendChild(el('p','poll-oops'));p.setAttribute('role','alert');p.textContent=t}
@@ -48,7 +38,7 @@ function confirm(){
  const h=side.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true})
 }
 function done(focus){
- view='done';big.classList.add('done');const at=mine(now.id),sum=sums[now.id],counts=now.answers.map((_,i)=>Math.max(0,sum?.[letter(i)]||0)),all=counts.reduce((a,b)=>a+b,0),show=all>=NEED,part=shares(counts),old=[...side.querySelectorAll('.poll-bar i')].map(i=>i.style.width)
+ view='done';big.classList.add('done');const at=mine(now.id),sum=sums[now.id],{all,show,part}=tally(now,sum),old=[...side.querySelectorAll('.poll-bar i')].map(i=>i.style.width)
  side.replaceChildren();const list=el('ul','poll-bars')
  now.answers.forEach((a,i)=>{
   if(!show&&i!==at)return

@@ -23,8 +23,8 @@ A projector’s picture spreads out as it travels, like light from a flashlight.
 
 The number that sorts this out is the **[throw ratio](/guides/av-glossary/#term-throw-ratio)**: the distance to the screen, divided by the width of the picture.
 
-> Distance from the lens to the screen: 90 feet
-> Width of the screen: 18 feet
+> Distance from the lens to the screen: 90 feet\
+> Width of the screen: 18 feet\
 > 90 ÷ 18 = **5**
 
 So you need a lens that covers a 5 to 1 throw. A lens made for the middle of the floor won’t do it. Here’s what each one would give you from that same balcony.

@@ -1,0 +1,9 @@
+---
+// Today's Poll, on the homepage under the quiz question. The next poll in the list comes up each day, on the visitor's own date. public/today-poll.js counts the vote.
+import {polls} from './polls'
+const [first]=polls,list=polls.map(({id,at,q,answers,tone})=>({id,at,q,answers,tone}))
+---
+<section class="poll-today" data-tone={first.tone} data-poll={first.id}><div class="pt-ask"><p class="pt-kick">Today’s Poll</p><h3 id="pt-q">{first.q}</h3><a class="pt-all" href="/polls/">See All Polls</a></div>
+<div class="pt-side"><div class="pt-set">{first.answers.map(a=><a class="pt-one" href={'/polls/#'+first.at}>{a}</a>)}</div></div><p class="sr pt-live" role="status"></p></section>
+<script is:inline type="application/json" id="today-data" set:html={JSON.stringify(list).replaceAll('<','\\u003c')}/>
+<script is:inline>{const l=JSON.parse(document.getElementById('today-data').textContent),t=new Date(),p=l[Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)%l.length],b=document.querySelector('.poll-today');b.dataset.poll=p.id;b.dataset.tone=p.tone;b.querySelector('h3').textContent=p.q;b.querySelector('.pt-set').replaceChildren(...p.answers.map(x=>{const a=document.createElement('a');a.className='pt-one';a.href='/polls/#'+p.at;a.textContent=x;return a}))}</script>

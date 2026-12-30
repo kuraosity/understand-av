@@ -60,8 +60,8 @@ On bigger shows, one person looks after how the cameras look. That’s the **[sh
 
 The shader and the lighting operator share one job from two desks. During the show, it sounds like this:
 
-> **Shader:** “Lighting, she’s dark on the left side of the stage.”
-> **Lighting:** “Bringing up area one. Tell me when.”
+> **Shader:** “Lighting, she’s dark on the left side of the stage.”\
+> **Lighting:** “Bringing up area one. Tell me when.”\
 > **Shader:** “That’s good. Hold there.”
 
 Notice what the shader didn’t do. They could have opened the lens and said nothing. But then every other camera would need the same change, and it would all have to go back when she returned to the middle.

@@ -2,10 +2,10 @@
 // The quiz, on the homepage and the Games page: one question and three answers. Choosing an answer opens the quiz with it already answered. The question changes each day.
 import {quiz} from './quiz'
 const asks=[['pa-system',1],['video-switchers',0],['stage-lighting',1],['event-power',1],['show-calling',2],['festival-changeovers',0],['hdmi-vs-sdi',1]].map(([slug,n],i)=>{const q=quiz[slug as string][n as number],order=[[1,0,2],[2,1,0],[0,2,1]][i%3];return {q:q[1],picks:order.map(a=>[q[2+a],`/quiz/?q=${slug}&n=${n}&a=${a}`])}})
-const [first]=asks,{poll}=Astro.props as {poll?:boolean}
+const [first]=asks
 ---
 <section class="quiz-ad" id="quiz"><h2 class="qa-kick">Think You Know AV?</h2><p class="qa-ask">{first.q}</p>
 <div class="qa-picks">{first.picks.map(([t,href])=><a href={href} rel="nofollow"><span>{t}</span></a>)}</div>
-<p class="qa-more"><a href="/quiz/">Take the full quiz<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>{poll&&<a href="/polls/">Vote in a poll<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>}</p></section>
+<p class="qa-more"><a href="/quiz/">Take the full quiz<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></p></section>
 <script is:inline type="application/json" id="qa-data" set:html={JSON.stringify(asks).replaceAll('<','\\u003c')}/>
 <script is:inline>{const x=JSON.parse(document.getElementById('qa-data').textContent),d=x[Math.floor(Date.now()/864e5)%x.length],b=document.querySelector('.quiz-ad');b.querySelector('.qa-ask').textContent=d.q;b.querySelectorAll('.qa-picks a').forEach((a,i)=>{a.lastElementChild.textContent=d.picks[i][0];a.setAttribute('href',d.picks[i][1])})}</script>

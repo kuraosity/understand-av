@@ -67,8 +67,8 @@ Do it again after anyone unplugs a laptop, and once more with the backup laptop.
 
 The speaker’s screen is free until their first slide. Use it to say hello and answer the three things people worry about on the walk up:
 
-> **Welcome, Dana!**
-> Your clicker is on the lectern. Green goes forward.
+> **Welcome, Dana!**\
+> Your clicker is on the lectern. Green goes forward.\
 > Stand on the blue mark.
 
 It’s a small courtesy, and it calms people down. Keep it to a few big words, and make sure it’s only on their screen.

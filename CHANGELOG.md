@@ -1,3 +1,11 @@
+# 2.26.0 | Release 44 | Code Batch 31A
+
+Today’s Poll is on the homepage, under the quiz question. The next poll in the list comes up each day, and a tap on an answer votes. Guests are asked to sign in, and their answer waits for them. See All Polls opens the polls page (src/lib/TodayPoll.astro, public/today-poll.js). public/poll-kit.js holds what both share.
+
+My Votes shows how many polls you’ve answered and offers the next one.
+
+Fixes: the bear on the polls page stays his full size after a vote, and the card fits what’s in it. Lines no longer run together in How to Project from a Balcony, What Changes When You Add Cameras, and the confidence monitor guide, and check.mjs looks for that now. The page trail at the top of guides no longer starts a line with a slash.
+
 # 2.25.0 | Release 43 | Code Batch 30A
 
 Twenty new guides, each with a tool, a cover, quiz questions, and named sources: lighting for cameras, dark clothes on a black backdrop, camera focus and exposure, projecting from a balcony, air walls, ways to call a show, cue-to-cue, who runs the show, crew headsets, floor plans, room layouts, a speaker ready room, crew schedules, the tech table, trade show AV, booth sound, booth power, trade show move-in, show floor stages, and digital signs. That makes 108 guides.

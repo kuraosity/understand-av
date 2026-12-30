@@ -103,7 +103,7 @@ const load=()=>known||(known=import('/account-sdk.js').then(m=>{
  }))
 }).catch(e=>{known=null;throw e}))
 
-// ---- Polls. The polls page uses this. A vote and the poll's totals change in one step, and account/firestore.rules checks every one, so nobody can vote twice.
+// ---- Polls. The polls page and Today’s Poll on the homepage use this. A vote and the poll's totals change in one step, and account/firestore.rules checks every one, so nobody can vote twice.
 // The totals go up with increment, not a transaction. When many people vote in the same second, a transaction would turn most of them away.
 const where=poll=>[sdk.doc(db,'votes',user.uid,'polls',poll),sdk.doc(db,'totals',poll)]
 async function cast(poll,pick){

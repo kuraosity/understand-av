@@ -48,7 +48,9 @@ function stat(k,[n,of]){
 function votes(){
  let v={};try{v=JSON.parse(localStorage.getItem('uav.polls.v1'))||{}}catch{}
  const list=data.polls.filter(p=>p.answers['abcde'.indexOf(v[p.id]?.[0])]).sort((a,b)=>(v[b.id][1]||0)-(v[a.id][1]||0))
- $('#my-votes').hidden=!list.length
+ const next=data.polls.find(p=>!list.includes(p)),go=$('#mv-next'),bar=$('.mv-count')
+ bar.querySelector('p').textContent=list.length+' of '+data.polls.length+' polls answered';bar.querySelector('i i').style.width=100*list.length/data.polls.length+'%'
+ $('.mv-note').hidden=!list.length;go.hidden=!next;if(next){go.href='/polls/#'+next.at;go.dataset.tone=next.tone;go.querySelector('small').textContent=list.length?'Next Poll':'Your First Poll';go.querySelector('b').textContent=next.q}
  $('.me-votes').replaceChildren(...list.map(p=>{const li=el('li'),a=el('a');a.href='/polls/#'+p.at;a.append(el('span','',p.q),el('b','',p.answers['abcde'.indexOf(v[p.id][0])]));li.append(a);return li}))
 }
 let allLater=false
