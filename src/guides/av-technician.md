@@ -9,7 +9,7 @@ source: "U.S. Bureau of Labor Statistics, Broadcast, Sound, and Video Technician
 url: "https://www.bls.gov/ooh/Media-and-Communication/Broadcast-and-sound-engineering-technicians.htm"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [conference-av, led-vs-projection]
@@ -68,13 +68,9 @@ Say what works, what’s about to change, and what’s still broken.
 
 ## How to Get Started
 
-You don’t need a degree to begin. The [U.S. Bureau of Labor Statistics](https://www.bls.gov/ooh/Media-and-Communication/Broadcast-and-sound-engineering-technicians.htm) describes the range of jobs and how people train for them.
+You don’t need a degree to begin. Help somewhere that runs small events, learn a few skills well, and ask to follow someone for a day. Here’s [how to get started in AV](/careers/how-to-get-started-in-av/), with five ways in and what to say when you ask for a shift. You can also [compare the jobs](/careers/jobs-in-av/).
 
-- **Help somewhere that runs small events:** a school theater, a church, or a community center.
-- **Learn four skills well:** coil a cable, plug in a laptop, fit a microphone, and set a level.
-- **Ask to follow someone for a day.** Carry things, and watch.
-- **Read about [your first day on a crew](/guides/first-day-on-a-crew/)** so nothing surprises you.
-- **Know your limits.** Leave overhead rigging and building power to people trained for it.
+The [U.S. Bureau of Labor Statistics](https://www.bls.gov/ooh/Media-and-Communication/Broadcast-and-sound-engineering-technicians.htm) describes the range of jobs and how people train for them. The Department of Labor’s [O*NET page](https://www.onetonline.org/link/summary/27-4011.00) lists the daily tasks. It also shows the other names you’ll see in job ads, such as AV tech, media technician, and stagehand. Whatever you choose, leave overhead rigging and building power to people trained for it.
 
 ## Practice at Home This Week
 

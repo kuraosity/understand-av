@@ -1,5 +1,5 @@
 // My Profile: everything a reader saved or finished, from this device. account.js brings in the rest when they sign in.
-import {keep,pathNext,upNext} from './keep.js'
+import {keep,pathNext,planNext,upNext} from './keep.js'
 import {emblem} from './rank-art.js'
 import {career,clear,finished,lists,medal,settle,standing,totals} from './progress.js'
 import {LEVELS} from './levels.js'
@@ -49,11 +49,13 @@ function paint(){
  rank();hello()
  const later=keep.list().map(s=>guides.get(s)).filter(Boolean),done=new Set([...finished()].filter(s=>guides.has(s)))
  // Up next: one guide, always the same one the homepage suggests
- const up=$('#up-next'),next=upNext(data.guides),g=next?.all?null:next||{...guides.get('what-is-av'),why:'New to AV? Start here'}
+ const up=$('#up-next'),next=(!keep.list().length&&planNext([],data.guides))||upNext(data.guides),g=next?.all?null:next||{...guides.get('what-is-av'),why:'New to AV? Start here'}
  up.href=g?'/guides/'+g.slug+'/':'/quiz/';const pic='/'+(g?g.slug:'what-is-av')+'-card.webp';if(up.querySelector('img').getAttribute('src')!==pic)up.querySelector('img').src=pic
  up.querySelector('small').textContent=g?g.why:'You’ve finished every guide';up.querySelector('b').textContent=g?g.title:'Take the Quiz';up.querySelector('em').textContent=g?g.label+' · '+g.min+' min read':'Ten quick questions'
  // A learning path in progress comes first
  const on=pathNext(paths)
+ const plan=!on&&planNext(paths)
+ if(plan){up.href=plan.href;up.querySelector('img').src=plan.pic;for(const [t,x] of [['small',plan.why],['b',plan.title],['em',plan.meta]])up.querySelector(t).textContent=x}
  if(on){up.href=on.href;up.querySelector('img').src=on.pic;for(const [t,x] of [['small','Pick up where you left off'],['b',on.title],['em',on.why+' · '+on.meta]])up.querySelector(t).textContent=x}
  // Read Later
  const shown=allLater||later.length<6?later:later.slice(0,4)
@@ -73,7 +75,7 @@ function paint(){
  lists().then(async all=>{badges(all);if((await settle()).length){badges(all);rank()}}).catch(()=>{})
  paintGames()
  // Someone brand new gets three first wins in place of a row of zeros
- const fresh=!career().n;$('#first').hidden=!fresh;$('#stats').hidden=fresh;$('#me-next').hidden=fresh&&!later.length;$('.me-over').hidden=fresh
+ const fresh=!career().n;$('#first').hidden=!fresh;$('#stats').hidden=fresh;$('#me-next').hidden=fresh&&!later.length&&!plan;$('.me-over').hidden=fresh
 }
 $('#later-list').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return

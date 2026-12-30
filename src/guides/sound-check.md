@@ -9,6 +9,7 @@ source: "Yamaha, Seven Ways to Ensure a Smooth Sound Check"
 url: "https://hub.yamaha.com/proaudio/livesound/seven-ways-to-ensure-a-smooth-sound-check"
 author: Understand AV
 date: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [how-to-mix-sound, feedback, stage-plot]
@@ -43,6 +44,8 @@ Ask each person to talk or sing the way they will in the show, including the lou
 Turn up the gain until the meter sits in the green and touches yellow on the loud parts. Then raise the fader until you can hear them clearly. [How to Mix Sound](/guides/how-to-mix-sound/) covers those two controls.
 
 For a band, a common order is drums, bass, guitars and keyboards, then voices.
+
+Some engineers start with the voices instead. A [SoundGirls guide to sound checks](https://soundgirls.org/dialing-it-in-part-two-strategies-and-a-suggested-standard-operating-procedure-for-soundcheck/) suggests it for stage monitors, because most performers listen for the vocal first, and the band needs to hear you talk. Ask what works for the team.
 
 ## 3. Help the Stage Hear
 

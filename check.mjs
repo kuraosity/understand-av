@@ -31,22 +31,27 @@ for(const file of files){
  assert(description&&!descriptions.has(description),file+' duplicate or missing description');descriptions.add(description)
  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,file+' h1 count')
  assert.equal(html.includes('content="noindex"'),!expectedIndex,file+' indexing')
+ // Find Your Starting Point is in search, but it has no ads, so nothing sits beside the questions.
+ const noAds=own||r==='/start/'
  assert(!html.includes('name="referrer" content="no-referrer"'),file+' incompatible CMP referrer policy')
  const head=html.split('</head>')[0]
  assert.equal((html.match(/src="\/choices\.js"/g)||[]).length,1,file+' consent script count')
  assert(head.includes('src="/choices.js"'),file+' consent bootstrap absent from head')
  assert(head.includes('data-analytics="'+(analytics&&!error&&r!=='/updates/'?'enabled':'disabled')+'"'),file+' analytics launch gate')
- assert(head.includes('data-cmp="'+(cmp&&!error&&!own?'enabled':'disabled')+'"'),file+' CMP launch gate')
+ assert(head.includes('data-cmp="'+(cmp&&!error&&!noAds?'enabled':'disabled')+'"'),file+' CMP launch gate')
  // Google's own AdSense code sits in the head of every public page, after the consent defaults, exactly once.
  const ad='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028590679673254" crossorigin="anonymous"></script>'
- assert.equal(html.split(ad).length-1,cmp&&!error&&!own?1:0,file+' AdSense code')
- if(cmp&&!error&&!own)assert(head.indexOf(ad)>head.indexOf('/choices.js'),file+' AdSense code comes before the consent defaults')
+ assert.equal(html.split(ad).length-1,cmp&&!error&&!noAds?1:0,file+' AdSense code')
+ if(cmp&&!error&&!noAds)assert(head.indexOf(ad)>head.indexOf('/choices.js'),file+' AdSense code comes before the consent defaults')
  assert(!/<script[^>]+src="https?:\/\//.test(html.replace(ad,'')),file+' external script other than the AdSense code')
  assert(!html.includes('GTM-K8VWCZT7'),file+' duplicate GTM container')
  assert(!html.includes('data-search="'),file+' repeated full-text index')
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
  const article=schema.find(n=>n['@type']==='Article')
- assert.equal(Boolean(article),published.has(r),file+' Article schema')
+ // A careers page is an article too, though it isn't a guide.
+ const career=/^\/careers\/./.test(r)
+ assert.equal(Boolean(article),published.has(r)||career,file+' Article schema')
+ if(career)assert(article.citation?.length&&html.includes('id="sources"')&&html.includes('src="/'+r.split('/')[2]+'-cover.webp"'),file+' needs sources and a cover')
  if(article){
    assert.equal(article.mainEntityOfPage['@id'],site+r+'#page')
    assert.equal(article.articleSection,schema.find(n=>n['@type']==='BreadcrumbList').itemListElement[1].name)
@@ -84,7 +89,7 @@ const search=JSON.parse(read('dist/search-index.json')),searchKind=k=>search.fil
 assert.equal(new Set(search.map(p=>p.href)).size,search.length,'duplicate search records')
 for(const k of ['guide','tool'])assert.equal(searchKind(k).length,published.size,'search index '+k+' count')
 for(const p of searchKind('guide'))assert(published.has(p.href)&&p.body,'invalid/draft search record')
-assert(searchKind('file').length===13&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
+assert(searchKind('file').length===14&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
 // Every result must open a page, a section on it, or a file.
 for(const p of search){
  const [path,id]=p.href.split('#'),local='dist'+path+(path.endsWith('/')?'index.html':'')
@@ -130,7 +135,7 @@ for(const file of files){
  assert(html.includes('href="/cookies/#preferences"')&&html.includes('href="/privacy/"'),file+' missing privacy links')
  assert(html.includes('name="uav-release" content="github-13"'),file+' release marker')
  for(const [,href] of html.matchAll(/href="(\/[^"#]*#[^"]+|#[^"]+)"/g)){
-  const [path,id]=href.split('#')
+  const [from,id]=href.split('#'),path=from.split('?')[0]
   const target=path?read('dist'+path+'index.html'):html
   assert(target.includes('id="'+id+'"'),file+' missing target '+href)
  }
@@ -143,7 +148,7 @@ for (const file of files) {
  // At most one place is marked as the current page in each menu.
  assert((header.match(/aria-current="page"/g)||[]).length<=2,file+' marks two current pages')
 }
-const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-live-stream-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx','av-channel-list.xlsx','av-wireless-sheet.xlsx','av-troubleshooting.pdf']
+const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-live-stream-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx','av-channel-list.xlsx','av-wireless-sheet.xlsx','av-troubleshooting.pdf','av-access-checklist.pdf']
 const saved14=(page,file)=>[...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"'))
 for(const file of downloads14){
  assert(fs.statSync('dist/'+file).size>5000,file+' is empty')
@@ -166,7 +171,7 @@ for(const route13 of published.keys()){
  const markup=read('dist'+route13+'index.html')
  assert(directory13.includes('href="'+route13+'#workshop"'),route13+' absent from workshop directory')
  assert(markup.includes('class="next-up"')&&markup.includes('/contact/?topic=issue')&&/href="\/quiz\/\?topic=[a-z-]+"/.test(markup),route13+' missing a next step')
- assert(!/\b(?:real|human)\b/i.test(markup.replace(/<[^>]+>/g,'')),route13+' review editorial wording')
+ assert(!/\b(?:real|human)\b/i.test(markup.replace(/<[^>]+>/g,'').replaceAll('Department of Human Services','')),route13+' review editorial wording')
 }
 // Updates by email show on every page when Netlify has the mailing address and the key, and nowhere until then. Neither one may end up in a page.
 const mail=production&&!!process.env.RESEND_API_KEY&&!!process.env.MAIL_ADDRESS
@@ -253,6 +258,8 @@ for(const b of [...all.topics.map(t=>'data-medal="'+t.key),...all.paths.map(p=>'
 let n=0;for(const dir of ['guides','learn'])for(const x of fs.readdirSync('dist/'+dir)){const file='dist/'+dir+'/'+x+'/index.html';if(!fs.existsSync(file))continue;const h=read(file),m=h.slice(h.indexOf('<main'),h.indexOf('</main>')).replace(/<script[\s\S]*?<\/script>|<[^>]+>/g,' ')
  if(over.test(m)){n++;assert(m.includes('For education only')&&m.includes('Only qualified riggers should hang equipment overhead')&&(money.includes(x)||m.includes('not to scale')),dir+'/'+x+' talks about equipment overhead and needs the rigging note')}}
 for(const x of ['guides/event-power','guides/big-show-power','learn/light-a-stage','learn/run-a-big-show'])assert(read('dist/'+x+'/index.html').includes('Leave electrical work to a qualified electrician'),x+' needs the electrical note')
+// Every page with a footer sends people to their venue or AV partner, and no page shows a tag as text.
+for(const x of fs.readdirSync('dist',{recursive:true}).filter(x=>String(x).endsWith('index.html'))){const h=read('dist/'+x);if(h.includes('class="foot-legal"'))assert(h.includes('Please check your plans with your venue or AV partner'),x+' needs the education line');assert(!/&lt;a href/.test(h),x+' shows a link as code')}
 for(const t of all.topics){const h=read('dist/'+t.key+'/index.html');assert(h.includes('class="topic-notice"'),t.key+' needs the education note')}
 console.log(n+' pages about equipment overhead carry the rigging note')}
 for(const x of ['','learn/','profile/']){const h=read('dist/'+x+'index.html');for(const c of h.split('class="path-badge"').slice(1))assert(!c.slice(0,c.indexOf('</svg>')).includes('class="lit"'),'/'+x+' shows a badge as earned before anyone earns it')}

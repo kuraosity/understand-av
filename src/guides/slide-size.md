@@ -9,7 +9,7 @@ source: "Microsoft Support, Change the size of PowerPoint slides"
 url: "https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [led-pixel-pitch, led-vs-projection, imag, signal-flow]
@@ -48,7 +48,7 @@ If there’s time, change the deck itself. Make a copy first.
 - **Google Slides:** File, then Page setup, then Widescreen 16:9.
 - **Keynote:** Document, then Slide Size.
 
-Then look at every slide. Text boxes move, a one-line title becomes two, and photos can end up squashed. [Microsoft explains its choices here](https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides).
+Then look at every slide. Text boxes move, a one-line title becomes two, and photos can end up squashed. [Microsoft explains its choices here](https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides). Google’s list has 4:3, 16:9, 16:10, and [a custom size you can type in pixels](https://support.google.com/docs/answer/3447672).
 
 ## Fix It in the Room
 

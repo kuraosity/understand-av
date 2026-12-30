@@ -74,3 +74,5 @@ Let the cable go where it wants to. If a loop fights you, it’s twisted, so let
 - **[Strike](/guides/av-glossary/#term-strike):** take it down.
 
 Nobody learns these all at once. The [stage plot guide](/guides/stage-plot/) has a room where you can practice the directions, and [Show Day from Load-In to Load-Out](/guides/load-in-and-load-out/) walks you through what happens when.
+
+Wondering which job might suit you? Here’s [who does what in AV](/careers/jobs-in-av/), and [how to meet more people who do it](/careers/meeting-people-in-av/).

@@ -9,7 +9,7 @@ source: "Yamaha, PA beginners guide to a simple system"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/setting/simple-pa.html"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-26"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [pa-system, stage-lighting, conference-av]
@@ -70,6 +70,8 @@ At a small meeting, one **AV technician** may do everything. At a bigger event, 
 | Show caller | Tells everyone when to go |
 
 Titles change from one company to the next, so ask who does what. Our guide to the [AV technician’s job](/guides/av-technician/) follows one through a day.
+
+The work goes well beyond events. [AVIXA](https://www.avixa.org/about-avixa), the trade association for the AV industry, counts meetings, classrooms, sports arenas, and concerts among the places its members work.
 
 **You can help, even if you’re new.** When something goes wrong, say what works and what doesn’t. “The clip plays on the screen, but there’s no sound” helps much more than “the AV is broken.”
 

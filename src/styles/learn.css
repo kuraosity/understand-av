@@ -117,3 +117,19 @@ main ul.keep a{display:block;height:100%;overflow:hidden;border:1px solid var(--
 @media(max-width:760px){main .learn-can ul.keep{grid-template-columns:minmax(0,1fr);gap:12px}main ul.keep a{display:flex;align-items:center}main ul.keep img{flex:none;width:38%;aspect-ratio:4/3}ul.keep span{padding:10px 16px}}
 
 .on-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:0 0 34px}main .on-paths .on-path{margin:0!important}
+
+/* The quiz and the badges, one tap from the paths */
+.learn-also{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:clamp(22px,2.4vw,34px) 0 clamp(36px,4.5vw,56px)}
+main .learn-also a{display:flex;align-items:center;gap:18px;min-height:96px;padding:14px 20px 14px 14px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);text-decoration:none}
+main .learn-also a:hover{border-color:var(--beam)}
+.learn-also img{flex:none;width:112px;height:70px;object-fit:cover;border-radius:9px}.learn-medal{flex:none;display:grid;place-items:center;width:112px}.learn-medal svg{width:70px;height:70px}
+.learn-also span:not(.learn-medal){flex:1;min-width:0}.learn-also b{display:block;font-size:19px;letter-spacing:-.025em;color:var(--ink)}.learn-also small{display:block;margin-top:3px;font-size:15px;line-height:1.4;color:var(--slate)}
+.learn-also a>svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--signal);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.learn-also{grid-template-columns:1fr;gap:10px}.learn-also img,.learn-medal{width:84px}.learn-also img{height:56px}.learn-medal svg{width:58px;height:58px}main .learn-also a{gap:14px;min-height:80px;padding:12px 14px 12px 12px}}
+/* On a phone, the paths sit two across: picture, badge, and name */
+@media(max-width:599px){.big.path-cards.path-cards{grid-template-columns:1fr 1fr!important;gap:12px}main .big .path-card.path-card{padding:0 0 14px;border-radius:14px}main .big .path-card>img{aspect-ratio:16/10}.big .path-badge.path-badge{width:64px;margin:-34px 0 0 10px}.big .path-words.path-words{padding:6px 12px 0}main .big .path-words :is(h2,h3){font-size:17px!important;line-height:1.25}main .big .path-words p,main .big .path-card .path-words:has(.learn-meter[hidden]) small{display:none}main .big .path-card .path-words small{margin-top:4px}}
+/* The homepage shows three at a time, with arrows */
+@media(min-width:1000px){.path-cards.few.few{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+#learn .hp-head p a{color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.learn-more-head{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 18px}.learn-more-head h2{margin:0!important}
+main .golf-intro a{color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:.2em}

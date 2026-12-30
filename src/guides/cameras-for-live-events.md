@@ -9,6 +9,7 @@ source: "Nikon, Establishing, Medium, and Close-Up Shots"
 url: "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/video-composition-rules-establishing-medium-and-close-up-shots"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [imag, live-streaming, video-switchers]
@@ -44,7 +45,7 @@ The main camera goes in the middle of the room, facing the stage, on a platform 
 
 Put a second camera off to one side, closer to the front. Keep all your cameras on the **same side of the stage’s center line**, an invisible line running through the people who are talking. If you cross it, two people in a conversation seem to swap places when you cut.
 
-Before you settle on a spot, check three things:
+Before you settle on a spot, rehearse the shots from it. [Planning and rehearsing shots](https://nationalcareers.service.gov.uk/job-profiles/tv-or-film-camera-operator) is part of a camera operator’s job, according to the UK’s National Careers Service. Then check three things:
 
 1. **Can people walk in front of it?** Keep it out of the main aisle, or tape off a small area.
 2. **Does the floor shake?** A platform shared with guests moves when they do. Zoomed in, even footsteps show.

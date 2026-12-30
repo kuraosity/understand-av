@@ -212,7 +212,32 @@ export const paths:Path[]=[
     ['No sound, and eight parts in the chain.','Test the middle first','Swap everything','One test rules out half of it.'],
     ['You fixed it. What’s left?','Write down what it was','Forget about it','The next crew will thank you.']]]],
   final:{name:'Arena Night',text:'A full house, four trucks, and one very wide screen.'},
-  art:'<path d="M20 24h60v7H20z" fill="#ffffff"/><path d="M31 31v9M69 31v9" stroke="#ffffff" stroke-width="4"/><rect x="21" y="39" width="58" height="24" rx="3" fill="#7ccaff"/><path d="M50 41.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500-5.900-3.100-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.900z" fill="#ffffff"/><rect x="26" y="67" width="48" height="7" rx="3" fill="#ffffff"/>'}
+  art:'<path d="M20 24h60v7H20z" fill="#ffffff"/><path d="M31 31v9M69 31v9" stroke="#ffffff" stroke-width="4"/><rect x="21" y="39" width="58" height="24" rx="3" fill="#7ccaff"/><path d="M50 41.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500-5.900-3.100-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.900z" fill="#ffffff"/><rect x="26" y="67" width="48" height="7" rx="3" fill="#ffffff"/>'},
+ {slug:'welcome-every-guest',more:['captions','live-interpretation','presenting-on-stage'],title:'Welcome Every Guest',short:'Welcome Guests',search:'How to Make an Event Accessible, Step by Step',cover:'captioners-and-interpreters',badge:'Guest Ready',means:'You know how to set up a room so more people can take part.',tone:'event-planning',
+  desc:'Learn to welcome every guest in six quick games: the venue, Wi-Fi, seating, captions, and interpreters. Free, no sign-up.',
+  intro:'Walk the room, get everyone online, and make sure the words reach every seat.',
+  can:['Spot what would shut someone out','Decide which devices need a cable','Keep live captions running','Give an interpreter light, space, and a clear view'],
+  steps:[
+   ['venue-walkthrough','Walk the Venue','What would a guest notice?',[
+    ['The entrance has six steps.','Find the step-free way in','Put up a bigger sign','Then tell guests about it before they arrive.'],
+    ['A guest asks for a seat near the captions.','Save it, with a clear view','“Sit anywhere you like”','Check the view from that chair yourself.']]],
+   ['event-wifi','Get Everyone Online','Who gets the cable?',[
+    ['The captions run on one laptop.','Give it a cable','Put it on guest Wi-Fi','If it drops, the words stop.'],
+    ['You’re testing the Wi-Fi at noon. The room is empty.','Leave plenty to spare','Call it a pass','A full room is a much harder test.']]],
+   ['accessible-events','Open the Doors','Six things to fix.',[
+    ['A speaker who uses a wheelchair is on at noon.','Have the ramp in place','Plan to lift the chair','Carrying someone isn’t safe, and it isn’t welcoming.'],
+    ['The band wants a strobe light.','Leave it out, or tell guests first','Make it quick','Flashing can set off a seizure for some people.']]],
+   ['choose-captions','Choose the Captions','What should you ask?',[
+    ['A guest asked for a live captioner.','Book one','Turn on automatic captions','They told you what works.'],
+    ['You’re comparing two caption companies.','Try both with your own speakers','Watch their videos','Your names and your room are the test.']]],
+   ['live-captions-setup','Keep the Words Moving','Where did they stop?',[
+    ['The captions say “[Inaudible].”','Check the microphone','Restart the screen','The captioner is telling you something.'],
+    ['The laptop will sit still for an hour.','Turn off sleep mode','Close the lid','Nobody came to see a screen saver.']]],
+   ['captioners-and-interpreters','Set the Stage','Who goes where?',[
+    ['The room goes dark for a video.','Keep the interpreter’s light on','Turn off everything','They’re still working.'],
+    ['Someone wants to put a plant by the interpreter.','Keep it plain and clear','Add two','A busy background hides the hands.']]]],
+  final:{name:'Doors Open',text:'Every seat is taken, and everyone should be able to follow along.'},
+  art:'<path d="M33 27h34v48H33z" fill="#ffffff"/><path d="M33 27l22 7v47l-22-6z" fill="#7ccaff"/><circle cx="50" cy="56" r="3" fill="#0843b3"/><path d="M22 75h11M67 75h11" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M50 15v5M35 18l2.500 4.300M65 18l-2.500 4.300" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>'}
 ]
 const guide=(slug:string)=>posts.find(p=>p.slug===slug)!
 export const pathSteps=(p:Path)=>p.steps.map(([slug,name,what])=>({slug,name,what,g:guide(slug),min:minutes(guide(slug)),tool:tools[slug],ask:toolQuestions[slug]}))
@@ -232,7 +257,8 @@ const looks:Record<string,{edge:(a:number)=>number,tone:string,word:string}>={
  'plan-an-event':{edge:poly(5,0,.72),tone:'#0b5ae8',word:'EVENT'},
  'stream-an-event':{edge:a=>.93+.07*Math.cos(6*a),tone:'#3f9dff',word:'STREAM'},
  'run-a-concert':{edge:poly(8,0,.75),tone:'#0843b3',word:'CONCERT'},
- 'run-a-big-show':{edge:a=>.95+.05*Math.cos(10*a),tone:'#0b5ae8',word:'BIG SHOW'}
+ 'run-a-big-show':{edge:a=>.95+.05*Math.cos(10*a),tone:'#0b5ae8',word:'BIG SHOW'},
+ 'welcome-every-guest':{edge:a=>.94+.06*Math.cos(5*a),tone:'#0843b3',word:'WELCOME'}
 }
 const arc=(edge:(a:number)=>number,size:number,from:number,to:number)=>{const n=Math.round((to-from)/TAU*96);return Array.from({length:n+1},(_,i)=>{const a=from+(to-from)*i/n-Math.PI/2,r=size*edge(a+Math.PI/2);return (50+r*Math.cos(a)).toFixed(1)+' '+(47+r*Math.sin(a)).toFixed(1)}).join('L')}
 // A ribbon with folded ends. The medals on My Profile use it too.

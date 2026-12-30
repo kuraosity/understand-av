@@ -9,6 +9,7 @@ source: "ETCP, Rigger Certification"
 url: "https://etcp.esta.org/certify/certify_rigger.html"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [stage-plot, load-in-and-load-out, types-of-stage-lights]
@@ -24,7 +25,7 @@ Before there’s any sound or light, something has to hold it up and something h
 - **Stairs** need a handrail and white tape on the edge of each step.
 - **Railings** go along the back and sides, where someone could step off in the dark. The venue will know the local rules.
 - **The skirt** is the fabric around the front that hides the legs.
-- **The ramp** lets everyone get on stage. Ask for one early, because it takes up a lot of floor.
+- **The ramp** lets everyone get on stage. Ask for one early, because it [takes up a lot of floor](/guides/accessible-events/).
 
 How high should it be? Sit in the last row and look for the feet of someone on stage. For a flat room with a few hundred people, two feet is a common choice. A longer room needs a higher stage. A stage in the middle of the crowd follows other rules, covered in [stages in the round](/guides/stages-in-the-round/).
 
@@ -45,7 +46,9 @@ Every piece has a load rating, and the number changes with the length of the spa
 | Clip a light to a truss that’s on the ground, and add its safety cable | Lift the truss, or lower it |
 | Place sandbags where they’re told to | Change anything on a truss that’s in the air |
 
-In the United States and Canada, riggers can earn an ETCP certification for arena or theatre work. Some venues require one, and many send their own rigger. Ask for the name, and ask early.
+In the United States and Canada, riggers can earn an [ETCP certification](https://etcp.esta.org/certify/certify_rigger.html) for arena or theatre work. Some venues require one, and many send their own rigger. Ask for the name, and ask early.
+
+The industry also writes its own safety standards, and [you can download them free](https://tsp.esta.org/tsp/documents/published_docs.php). One covers the truss itself, one covers hanging equipment at events, and one covers fire safety. They’re written for professionals, but it helps to know they exist.
 
 **Never stand under something that’s moving up or down.** If you see a safety cable missing, a bent piece, or a tower that leans, say so and step back.
 
@@ -55,7 +58,7 @@ In the United States and Canada, riggers can earn an ETCP certification for aren
 
 - Put a weight on every base, even indoors. Someone will lean on it.
 - Keep it clear of exit signs, fire extinguishers, and sprinklers.
-- Ask for the fire-safety certificate. Venues want fabric that’s flame retardant, and in the United States the usual test is called NFPA 701.
+- Ask the drape company for its fire-safety certificate, and ask the venue which kind it accepts.
 - Hang lights away from it. Hot lamps and fabric don’t mix.
 - Black disappears. It’s the best color for anything you’d like people not to notice.
 

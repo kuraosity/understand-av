@@ -9,6 +9,7 @@ source: "Audio-Technica, Miking a Wedding Ceremony"
 url: "https://www.audio-technica.com/en-us/support/audio-solutions-question-of-the-week-how-do-you-mike-a-wedding-ceremony"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [pa-system, microphone-choice, feedback]
@@ -36,6 +37,8 @@ People say vows quietly, and they face each other instead of the guests. That’
 - **Set a microphone on a stand for readings,** off to one side, so nobody has to pass one around.
 
 Clip it on the chest, about a hand’s width below the chin, away from jewelry, flowers, and scarves. Each clip-on microphone has a small transmitter that needs a pocket or a waistband, so ask about clothes a week before. For more, see [how to choose a microphone](/guides/microphone-choice/).
+
+The transmitter sends the sound to a receiver, which is the box that plugs into the mixer. Shure recommends [a clear line of sight between the two](https://www.shure.com/en-US/insights/how-to-choose-the-right-wireless-microphone-system). Stand the receiver where no wall, floral arch, or row of standing guests will come between them.
 
 <p class="tip">Outdoors, put a foam or furry windscreen on every microphone. A light breeze sounds like thunder without one.</p>
 

@@ -82,15 +82,15 @@ main .cue .tint button:is([aria-pressed],[aria-pressed]:hover):enabled:enabled{b
 /* Phones and upright tablets: the headline sits over the dark ceiling of the picture, and the rest is centered under the desk. */
 @media(max-width:639.98px),(max-width:859.98px) and (orientation:portrait){
  .show>.wrap{display:flex;flex-direction:column;width:100%}
- .show-text{display:contents}
- .show h1{position:relative;z-index:3;order:-2}
+ .show-text,.show-text>div{display:contents}
+ .show h1{position:relative;z-index:3;order:-3}
  .show-frame{position:relative;order:-1;margin-top:-3.5vw}
  .show-text p,.show-go{position:relative;z-index:3}
  .stage{-webkit-mask:linear-gradient(transparent,#000 16%,#000 90%,transparent);mask:linear-gradient(transparent,#000 16%,#000 90%,transparent)}
  .show h1{margin:0;padding:26px 5% 0;text-align:center;font-size:clamp(46px,14vw,104px);line-height:.95}
  .show h1 em{margin-inline:auto;padding-left:.07em}
- .show-text p{margin:22px auto 0;width:90%;text-align:center;font-size:clamp(18px,2.6vw,22px);max-width:36ch}
- .show-go{justify-content:center;gap:10px;margin:24px 5% 44px}main .show-go a{padding:0 20px}main .show-go a:first-child{gap:7px;padding-right:15px}
+ .show-text p{margin:22px auto 40px;width:90%;text-align:center;font-size:clamp(18px,2.6vw,22px);max-width:36ch}
+ .show-go{order:-2;justify-content:center;gap:10px;margin:18px 5% 14px}main .show-go a{padding:0 20px}main .show-go a:first-child{gap:7px;padding-right:15px}
  .cue{position:relative;width:min(92%,340px);margin:-10px auto 0;padding:6px 0 10px;border-radius:12px}
  .cue-keys{flex-wrap:wrap;gap:4px 8px}
  .tint{justify-content:center;width:100%;margin:0}
@@ -121,3 +121,5 @@ main .cue .tint button:is([aria-pressed],[aria-pressed]:hover):enabled:enabled{b
 
 /* While the analytics notice is open, the stage ends above it, so the desk stays in reach. */
 @media(min-width:1000px){body:has(.analytics-choice:not([hidden])) .show{--h:max(560px,min(calc(100svh - 162px),58vw))}}
+/* On a phone the two buttons always take a row each, so the page stays still when the first one changes its words */
+@media(max-width:480px){main .show-go a{flex:1 1 100%;justify-content:center}}

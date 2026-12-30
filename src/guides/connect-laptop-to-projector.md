@@ -9,6 +9,7 @@ source: "Microsoft, How to use multiple monitors in Windows"
 url: "https://support.microsoft.com/en-us/windows/hardware/display-graphics/how-to-use-multiple-monitors-in-windows"
 author: Understand AV
 date: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [no-signal, av-cables, video-call-room]
@@ -42,6 +43,8 @@ Not every USB-C socket can send a picture. A small DisplayPort or lightning-bolt
 ## Duplicate or Extend?
 
 The laptop now has two screens. Tell it how to use them. On Windows, hold the Windows key and press P. On a Mac, open System Settings, choose Displays, click the big screen, and pick mirror or extended.
+
+If a Mac doesn’t see the big screen at all, Apple has [a hidden button for that](https://support.apple.com/en-us/102501). In the same Displays window, hold down the Option key and Detect Displays appears.
 
 <figure class="how"><img src="/display-modes.svg" width="1200" height="400" loading="lazy" alt="Four pairs of laptop and big screen. PC screen only: just the laptop shows the slide. Duplicate: both show it. Extend: the laptop shows notes and the big screen shows the slide. Second screen only: just the big screen shows it."/></figure>
 

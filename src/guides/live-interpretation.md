@@ -9,6 +9,7 @@ source: "AIIC, Organising a Multilingual Event"
 url: "https://aiic.org/site/world/recruit/organisingevent"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [captions, conference-av, remote-speakers]
@@ -38,8 +39,9 @@ The sound of the stage, in whatever language is being spoken, is called the **fl
 
 - **Clean sound.** They listen and talk at the same moment, so noise hurts more than it does for anyone else.
 - **A clear view** of the speaker and the slides. If the booth can’t see the stage, give them a screen.
-- **A partner.** It’s tiring work. Two people share each language and trade places about every 20 to 30 minutes.
-- **The material early.** Send slides, scripts, names, and short forms a week ahead.
+- **The right spot.** An [AVIXA article about large halls](https://www.avixa.org/explore/articles/designing-an-effective-audio-video-system-for-a-large-multipurpose-hall-considerations-and-best-practice) suggests a place that interpreters and technicians can reach easily, away from noise, where little sound leaks in or out.
+- **A partner.** It’s tiring work, so interpreters share each language and take turns. Ask how many people your day needs.
+- **The material early.** Send slides, scripts, names, and short forms as soon as you have them.
 - **A quiet booth,** with a light, water, and fresh air.
 
 ## Questions from the Audience
@@ -50,7 +52,7 @@ Put every question on a microphone. Then think about the other direction: if a g
 
 Count the guests for each language when they register. Bring some extra receivers and plenty of batteries, and set up a table by the door with a sign in every language. Collect them on the way out.
 
-Interpretation helps people who speak another language. [Captions and listening systems](/guides/captions/) help people who don’t hear well. Many events need all of them.
+Interpretation helps people who speak another language. [Captions and listening systems](/guides/captions/) help people who don’t hear well, and [sign language interpreters](/guides/captioners-and-interpreters/) work on the stage, not in a booth. Many events need all of them.
 
 ## Go Deeper: When a Booth Doesn’t Know the Language
 

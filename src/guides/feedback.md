@@ -9,7 +9,7 @@ source: "Shure, How to Control Feedback in a Sound System"
 url: "https://www.shure.com/en-US/insights/how-to-control-feedback-in-a-sound-system"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [pa-system, how-to-use-a-microphone, microphone-choice]
@@ -30,6 +30,8 @@ A presenter sounds fine at the lectern. They take three steps toward the audienc
 <figure class="dia"><p class="dia-t">The Loop That Rings</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Microphone<small>Hears the speaker</small></li><li class="wire">In</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Mixer<small>Turns it up</small></li><li class="wire">Out</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg>Speaker<small>Plays it back</small></li><li class="wire off">Back into the mic</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Same mic<small>Louder each time</small></li></ol><figcaption>Sound from the speaker gets back into the microphone and goes around again. Break any link and the ringing stops.</figcaption></figure>
 
 Shure’s guide suggests [cutting the ringing note by about 3 dB](https://www.shure.com/en-US/insights/how-to-control-feedback-in-a-sound-system) at a time. EQ helps, but it can’t rescue a microphone that’s standing in front of a speaker.
+
+Monitor engineers work in the same order. A [guide from SoundGirls](https://soundgirls.org/dialing-it-in-part-two-strategies-and-a-suggested-standard-operating-procedure-for-soundcheck/) says to move the stage speaker before you reach for the EQ.
 
 ## When It Rings Tells You Why
 

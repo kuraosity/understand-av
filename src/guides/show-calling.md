@@ -9,6 +9,7 @@ source: "Clear-Com, The Miss Manners of Intercom"
 url: "https://clearcom.com/Admin/Resources/the-miss-manners-of-intercom"
 author: Understand AV
 date: "2026-12-24"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [run-of-show, lighting-cues, video-switchers]
@@ -16,6 +17,8 @@ credit: Understand AV
 ads: false
 ---
 On a live event, the lights, the sound, and the video often need to change at the same second. The crew can’t shout across the room, so they wear headsets, and one person gives the timing. That person is the show caller. On a theater production, it’s usually the stage manager.
+
+The job has other names, too. In British theaters, the deputy stage manager often calls the show. The UK’s [National Careers Service](https://nationalcareers.service.gov.uk/job-profiles/stage-manager) lists giving cues to performers and coordinating the sound and lighting as part of a stage manager’s work.
 
 ## Standby, Then Go
 
@@ -50,14 +53,33 @@ The caller works from a page like this one. The words that trigger each cue matt
 
 Leave space between the lines. You’ll write notes there during rehearsal, usually in pencil.
 
+## Your First Time on a Headset
+
+1. **Turn the volume down** before you put it on, then bring it up until you can hear clearly.
+2. **Ask two things:** which channel you’re on, and who’s calling the show.
+3. **Say you’re there.** “Camera 2 on headset.”
+4. **Listen first.** If someone’s giving a cue, wait until it has gone.
+5. **Turn your microphone on, speak, and turn it off again.**
+
+Start with the person you want, then say who you are. That way they’re listening by the time you get to the point.
+
+| You want to | Say |
+| --- | --- |
+| Get someone’s attention | “Audio, this is stage left.” |
+| Report a problem | “Audio, the lectern microphone is off.” |
+| Step away | “Camera 2 off headset.” |
+| Come back | “Camera 2 back on headset.” |
+| Hear it again | “Say again?” |
+| Stop something unsafe | “Hold!” Then say why. |
+
+The last one never has to wait for a quiet moment.
+
 ## Headset Manners
 
-- **Say who you are** when you join, and announce when you’re taking the headset off.
 - **Keep your microphone off** unless you’re speaking. An open microphone sends the whole room into everyone’s ears.
 - **Stay quiet after a standby** until the cue has gone.
-- Say what you need in a few words. “Audio, the lectern microphone is off” is enough.
 - Assume that a speaker, a client, or a guest may be listening.
-- If you miss a call, say “say again.” Don’t guess.
+- If you miss a call, ask. Don’t guess.
 
 ## Choosing a Headset System
 

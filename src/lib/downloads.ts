@@ -1,9 +1,10 @@
-// The thirteen downloads, grouped the way the Downloads page shows them. Site search uses the same list.
+// The fourteen downloads, grouped the way the Downloads page shows them. Site search uses the same list.
 export const shelves:[string,string,any[]][]=[
  ['Plan the Room','For the visit, the drawing, and the outlets.',[
   {slug:'venue-walkthrough',title:'Venue Walkthrough Checklist',file:'av-venue-walkthrough.pdf',format:'PDF',size:'2 pages',note:'Three routes to walk, with space for each answer. Type in it or print it.'},
   {slug:'stage-plot',title:'Stage Plot and Input List',file:'av-stage-plot.pdf',format:'PDF',size:'2 pages',note:'A grid for drawing your stage, symbols to use, and a list for every mic.'},
   {slug:'event-power',title:'Event Power Worksheet',file:'av-power-worksheet.xlsx',format:'Excel',size:'2 tabs',note:'Add what plugs in and see how full each circuit gets.'},
+  {slug:'accessible-events',title:'Event Access Checklist',file:'av-access-checklist.pdf',format:'PDF',size:'2 pages',note:'Seats, the stage, captions, and slides, plus a page for who’s arranging what.'},
   {slug:'wireless-frequency-plan',title:'Wireless Channel Sheet',file:'av-wireless-sheet.xlsx',format:'Excel',size:'2 tabs',note:'List your mics and their channels. It points out any that clash.'}]],
  ['Run the Show','For the people at the desk and backstage.',[
   {slug:'run-of-show',title:'Run of Show',file:'av-run-of-show.xlsx',format:'Excel',size:'3 tabs',note:'Every cue in order. When one runs late, the times after it move too.'},

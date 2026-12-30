@@ -9,6 +9,7 @@ source: "Ticket Fairy, Changeovers in Eight Minutes"
 url: "https://www.ticketfairy.com/blog/changeovers-in-eight-minutes-a-festival-stage-managers-playbook"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [stage-plot, artist-riders, load-in-and-load-out]
@@ -38,6 +39,8 @@ Agree on what’s shared when the [riders](/guides/artist-riders/) come in, not 
 ## Plan the Inputs Once
 
 If each band gets its own order of inputs, someone has to replug everything between acts. So crews make one plan for the whole day, called a **[festival patch](/guides/av-glossary/#term-festival-patch)**. Kick drum is always input 1. Lead vocal is always the same number. Bands that don’t use an input leave it empty.
+
+It isn’t the only way. An engineer who works at UK festivals [explains the trade-off for SoundGirls](https://soundgirls.org/festival-guide-part-2-in-house-tech-engineer/). A shared plan is quicker for the festival’s own crew. Plugging in by each band’s own list is easier for visiting engineers who bring a saved show file. Decide with the crew before the first band arrives.
 
 | Input | Band 1 | Band 2 | Band 3 |
 | --- | --- | --- | --- |

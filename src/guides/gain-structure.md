@@ -9,6 +9,7 @@ source: "ProSoundWeb, Setting Mixing Console Gain Staging"
 url: "https://www.prosoundweb.com/setting-sound-system-and-mixing-console-gain-staging/"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [how-to-mix-sound, audio-mixers, sound-check]
@@ -37,6 +38,8 @@ The 0 on a fader doesn’t mean silence. It means “pass it on without changing
 - Red never lights up.
 
 On a digital mixer, the top of the meter is 0, and nothing can go past it. The numbers below it are negative. Many engineers aim for an average around −18 with peaks no higher than about −10. Check your mixer’s manual, because meters differ.
+
+Another way to set it comes from [Biamp](https://support.biamp.com/General/Audio/Gain_structure), which makes audio processors. Turn the gain up until the peak light just starts to flash on normal sound, then turn it back down by 12 dB. That leaves space for the moment someone gets excited.
 
 ## Ask for the Loud Part
 

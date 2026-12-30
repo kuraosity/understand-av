@@ -9,6 +9,7 @@ source: "Mix, Boston Pops Sound Reinforcement"
 url: "https://www.mixonline.com/live-sound/sound-reinforcement-boston-pops-miking-orchestra-368908"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [concert-speakers, outdoor-events, stage-lighting]
@@ -33,6 +34,8 @@ The numbers are rough. A wide, shallow room and a long, narrow one can hold the 
 Everything is close. The drums may be loud enough without a microphone, so the engineer builds the mix around what the room already hears. Ceilings are low, so lights stay small and speakers sit on stands or hang from brackets.
 
 Time is short too. Three bands may share one drum kit and one set of microphones.
+
+The crowd is close to the speakers, too. In Britain, the Health and Safety Executive [recommends keeping the audience 3 meters from any loudspeaker](https://www.hse.gov.uk/event-safety/noise.htm) where that’s practical, and never closer than 1 meter. Other countries have their own advice, so ask the venue what applies there.
 
 ## Arena and Stadium Tours
 

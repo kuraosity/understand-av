@@ -9,7 +9,7 @@ source: "AVIXA Xchange, How to pick the proper projector"
 url: "https://xchange.avixa.org/posts/how-to-pick-the-proper-projector"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [projector-setup, projection-screen-size, led-pixel-pitch]
@@ -30,6 +30,8 @@ An LED wall makes its own light. A projector throws light at a screen and hopes 
 | Cameras will film the screen | Either one, but test it on camera first |
 
 Neither is better in every room. A projector in a dim ballroom looks lovely, and an LED wall in a small meeting room can be too much.
+
+An [AVIXA article about large halls](https://www.avixa.org/explore/articles/designing-an-effective-audio-video-system-for-a-large-multipurpose-hall-considerations-and-best-practice) starts with the same two questions: how much light is in the room, and how far away are people sitting?
 
 ## How Bright Does It Need to Be?
 

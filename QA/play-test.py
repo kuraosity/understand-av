@@ -440,6 +440,22 @@ def solve(p,slug):
             g.locator('.picks button',has_text=good).click();b('Next').click()
         b('Check it').click();assert 'still hear' in g.locator('.say').inner_text();slide(g,10);b('Check it').click();b('Next').click()
         b('Change the battery on stage').click();b('Hand over the spare').click()
+    elif slug=='live-captions-setup':
+        for i,n in enumerate(('Turn on their mic','Turn up the captioner','Reconnect the laptop','Turn off the screen saver','Fix the big screen')):
+            for k in range(3): g.locator('.checks button').nth(k).click()
+            if i: g.locator('.fixes button').first.click();assert 'not it' in say.inner_text()
+            g.locator('.fixes button',has_text=n).click()
+            if i<4: b('Next problem').click()
+    elif slug=='choose-captions':
+        for _ in range(5): g.locator('.opts button').first.click()
+        assert g.locator('.paper li').count()>=10
+    elif slug=='captioners-and-interpreters':
+        for i,k in enumerate((0,1,2,0,0)):
+            g.locator('.picks button').nth((k+1)%3).click();g.locator('.picks button').nth(k).click()
+            if i<4: g.locator('.next').click()
+    elif slug=='accessible-events':
+        g.locator('.picks button',has_text='The captions').click();assert 'are on' in say.inner_text()
+        for k in range(6): g.locator('.picks button').nth(k).click()
     elif slug=='edid-explained':
         b('Connect').click();assert 'Still' in g.locator('.say').inner_text();b('1080p').click();b('Connect').click();b('Next').click()
         b('50').click();b('Connect').click();b('Next').click()

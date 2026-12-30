@@ -9,6 +9,7 @@ source: "Shure, In-Ear Monitors and Wedges"
 url: "https://www.shure.com/en-US/insights/10-reasons-why-in-ear-monitors-are-better-than-wedges"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [concert-speakers, feedback, audio-mixers]
@@ -59,6 +60,7 @@ Agree on the signals at [sound check](/guides/sound-check/), and keep watching t
 - Set a **[limiter](/guides/av-glossary/#term-limiter)** on every in-ear mix. It stops a dropped mic or a loud pop from hitting someone’s ears at full level.
 - Wear both earpieces. With one out, the open ear hears the loud stage, and people turn the other one up to match.
 - Start low and bring the level up slowly.
+- Listen on headphones or in-ears yourself while you mix for someone who wears them. A Seattle engineer [writing for SoundGirls](https://soundgirls.org/making-the-transition-from-wedges-to-in-ear-monitors/) does this to hear what the band hears, and moves each level much more slowly than with a speaker.
 - Give drummers a hand with bass. A shaker on the drum seat lets them feel it without more volume.
 
 ## Where to Put a Wedge

@@ -9,6 +9,7 @@ source: "Comrex, Mix-Minus and Eliminating Echo"
 url: "https://www.comrex.com/wp-content/uploads/2018/01/Mix-Minus-and-eliminating-Echo.pdf"
 author: Understand AV
 date: "2026-12-24"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [live-streaming, audio-mixers, breakout-rooms]
@@ -37,6 +38,8 @@ Sound takes a moment to cross the internet. If the mixer sends a remote guest’
 The fix is a **[mix-minus](/guides/av-glossary/#term-mix-minus)**. The audio operator builds a mix with everything in the room, minus the remote guest’s own voice, and sends that to the call. With two separate remote guests on two separate calls, each one gets their own mix.
 
 A remote guest can cause an echo too. If they use laptop speakers, their microphone may pick up the room and send it back. Ask every remote speaker to wear headphones or earbuds. [What to send them before the day](/guides/remote-speakers/) covers the rest.
+
+To find which guest is causing it, use [this test from Shure](https://www.shure.com/en-US/insights/how-to-fix-echo-and-calibrate-meeting-room-audio). Keep talking while each person on the call mutes, one at a time. When the echo stops, the person who just muted is the source.
 
 <p class="tip">“Everything except yourself.” That’s all a mix-minus is.</p>
 

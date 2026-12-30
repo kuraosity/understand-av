@@ -1,7 +1,7 @@
 /* Rows that open in place. Later guide sections, topic questions and tool lists all use them. */
 .rows{margin:56px 0 0;max-width:800px}
 .rows-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px}
-.g4 .rows-head h2{margin:0!important;scroll-margin-top:28px}
+.g4 .rows-head h2{margin:0!important;scroll-margin-top:28px}.rows-head small{margin:0 auto 0 -4px;padding-top:.35em;font-size:16px;font-weight:560;white-space:nowrap;color:var(--slate)}
 .reading .rows-head button{align-self:center;flex:none;min-height:44px;margin:0;padding:0 4px;border:0;background:none;color:var(--signal);font:600 15px/1.2 Inter,Arial,sans-serif;cursor:pointer}
 .rows-head button:hover{text-decoration:underline;text-underline-offset:4px}
 .row{display:block}
@@ -29,7 +29,12 @@ main .row>summary{background:none;border-radius:0;align-items:center;gap:16px;mi
 .reading .rows-more:hover{text-decoration:underline;text-underline-offset:4px}
 .topic-rows{margin:44px 0 0;max-width:none}
 .topic-rows .row-in p{max-width:68ch;margin:0;font-size:17px;line-height:1.6;color:var(--slate)}
-.topic-tools{margin:44px 0 0}.topic-tools h2{margin:0 0 14px}.topic-tools .actions{margin:0!important}
+.topic-lib{margin:44px 0 0}.topic-lib .browse-body{margin-bottom:0}.topic-lib .browse-body>h2,.topic-tools h2{margin:0 0 18px;font-size:clamp(26px,2.3vw,34px);letter-spacing:-.035em}
+@media(scripting:enabled){.topic-lib .browse:not(.ready) .browse-grid>:nth-child(n+7){display:none}}
+.topic-tools{margin:44px 0 0}.topic-tools h2{margin:0}.topic-tools .hp-head{margin-bottom:18px}.topic-tools .hp-head a{padding:12px 0;font-size:16px;font-weight:600;color:var(--signal);text-decoration:none}
+main .topic-tools .rooms3{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}main .topic-tools .rooms3 a{border:1px solid var(--line);background:var(--white);color:var(--ink)}main .topic-tools .rooms3 b{display:block;font-size:20px;line-height:1.25;letter-spacing:-.025em;color:var(--ink)}main .topic-tools .rooms3 p{color:var(--slate)}
+.row-more>summary{display:inline-flex;align-items:center;min-height:48px;padding:0;font-size:16px;font-weight:600;color:var(--signal);cursor:pointer;list-style:none}.row-more>summary::-webkit-details-marker{display:none}.row-more[open]>summary{display:none}
+@media(max-width:640px){.topic-tools .hp-head{grid-template-columns:1fr auto}main .topic-tools .rooms3{grid-template-columns:1fr;gap:10px}main .topic-tools .rooms3 b{font-size:17px}main .topic-tools .rooms3 a{display:grid;grid-template-columns:112px 1fr;align-items:center}main .topic-tools .rooms3 img{height:100%;min-height:76px;object-fit:cover}}
 /* 3D tools: the picture first. The plain form waits until someone asks for it. */
 #workshop.posed:not(.room-active,.plain,.has-play)>:not(h2,h2+p,av-goal,.poster,.plain-form,.lesson-notice){display:none!important}
 #workshop>.plain-form{display:none;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--signal);font-size:15px;font-weight:560;text-decoration:underline;text-underline-offset:4px}
@@ -63,3 +68,24 @@ main .row>summary{background:none;border-radius:0;align-items:center;gap:16px;mi
  .directory .crew{grid-template-columns:auto minmax(0,1fr)}
 }
 @media print{.row::details-content{height:auto;content-visibility:visible}.rows-head button,.row>summary::after{display:none}}
+
+/* Careers in AV */
+.careers .guideRow h2{margin:0;font-size:19px;line-height:1.28;letter-spacing:-.025em;color:var(--ink)}
+.careers-try{margin:34px 0 0;font-size:17px;color:var(--slate)}main .careers-try a{text-decoration:underline;text-underline-offset:.2em}
+main .careers-more{display:block;margin:52px 0 0}main .careers-more a{text-decoration:none}.careers>.library{margin-top:34px}.careers-more h2{margin:0 0 18px;font-size:clamp(26px,2.3vw,34px);letter-spacing:-.035em}
+.reading.careers .lib-list h3{font-size:18px!important;margin:0!important}
+@media(min-width:601px){.reading.careers .lib-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.careers article blockquote{margin:18px 0;padding:18px 22px;border-left:4px solid var(--beam);border-radius:0 12px 12px 0;background:var(--mist)}.careers blockquote p{margin:0}
+.job-fit{margin:30px 0 8px;padding:26px 28px 28px;border:1px solid var(--line);border-radius:18px;background:var(--mist)}
+.careers .job-fit h2{margin:0!important;font-size:26px;letter-spacing:-.035em}.careers .job-fit>p{margin:4px 0 18px!important;font-size:16px;color:var(--slate)}
+.fit>small{font-size:14px;font-weight:600;color:var(--slate)}.careers .fit h3{margin:4px 0 16px!important;font-size:22px!important;line-height:1.3;outline:none}
+.fit-set{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fit button{display:flex;align-items:center;justify-content:flex-start;min-height:56px;margin:0;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:600 17px/1.3 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.fit-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fit-two>div{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--white)}.fit-two img{display:block;width:100%;height:auto;border-radius:0}
+.fit-words{padding:16px 18px 14px}.fit-words b{font-size:20px;letter-spacing:-.025em}.fit-words p{margin:4px 0 8px!important;font-size:16px;line-height:1.5}.careers .fit-words a{display:block;padding:9px 0;font-size:16px;font-weight:600;text-decoration:none}
+.fit .fit-again{margin-top:14px;min-height:46px;padding:0 20px;border-radius:100px;color:var(--signal);font-size:16px}
+@media(hover:hover){.fit button:hover{border-color:var(--beam);background:#fff}}
+@media(max-width:600px){.job-fit{padding:20px 16px}.fit-set,.fit-two{grid-template-columns:1fr}}
+.careers .guide-fine>p:first-child{max-width:62ch;margin:0 0 26px}
+.files .file-shelf .browse-body>h2{margin:0 0 18px}
+@media(max-width:600px){.reading .rows-head{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:end}.reading .rows-head small{grid-row:2;margin:0;padding:2px 0 0}.reading .rows-head button{grid-row:1/3;align-self:end}}

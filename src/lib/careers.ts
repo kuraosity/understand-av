@@ -1,0 +1,4 @@
+// The Careers in AV pages: four short reads in src/careers. They sit outside the topics, so they have no badge, quiz, or guide count.
+export interface Career {order:number;slug:string;title:string;short:string;search:string;desc:string;card:string;alt:string;source:string;url:string;date:string;updated?:string;html:string;body:string}
+export const careers=Object.values(import.meta.glob('../careers/*.md',{eager:true})).map((m:any)=>({...m.frontmatter,html:m.compiledContent(),body:m.rawContent()}) as Career).sort((a,b)=>a.order-b.order)
+export const careersHome={title:'Careers in AV',search:'Careers in AV: Jobs, Training, and How to Start',desc:'Thinking about working in sound, video, lighting, or events? See what the jobs are, how people get started, which training helps, and where to meet a crew.',alt:'A stage door between road cases'}

@@ -9,7 +9,7 @@ source: "ARRI, Lighting Handbook"
 url: "https://www.arri.com/resource/blob/83996/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf#page=10"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [stage-lighting, imag, uplighting]
@@ -26,6 +26,8 @@ White light comes in shades. We measure them in **kelvin**, written as K. It run
 <figure class="how"><img src="/kelvin.svg" width="1200" height="330" loading="lazy" alt="A bar of white light from warm to cool. A candle is about 2000 K, a warm stage light 3200 K, daylight 5600 K, and shade 7000 K."/></figure>
 
 Kelvin only describes the color. It says nothing about how bright a light is.
+
+The room has its own color before you add anything. The [U.S. Department of Energy](https://www.energy.gov/cmei/femp/purchasing-energy-efficient-light-bulbs) lists 2,700 K as typical in homes and restaurants, and 4,100 K in offices and classrooms. So look up before you choose a number.
 
 ## Two Steps That Fix Most Problems
 

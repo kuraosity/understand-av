@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await
 const ok=(v,t)=>{if(!v){bad++;console.log('FAIL',t)}},guides=fs.readdirSync('dist/guides').filter(x=>fs.existsSync('dist/guides/'+x+'/index.html')).map(x=>'/guides/'+x+'/'),topics=['fundamentals','audio','video','lighting','production','concerts','event-planning'].map(x=>'/'+x+'/')
 const jobs=[1440,390].flatMap(w=>[...guides,...topics].map(u=>[w,u]))
 await Promise.all([0,1,2,3].map(async()=>{let job;while(job=jobs.shift()){const [w,u]=job,T=t=>w+' '+u+' '+t,p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>ok(0,T(e.message)))
- await p.goto(U+u);const total=await p.locator('details.row').count(),guide=u.startsWith('/guides/');ok(total>0,T('has rows'))
+ await p.goto(U+u);const total=await p.locator('details.row:not(.row-more .row)').count(),guide=u.startsWith('/guides/');ok(total>0,T('has rows'))
  ok(await p.locator('details.row[open]').count()===0,T('starts closed'));if(guide)ok(await p.locator('details.row:visible #common-questions').count()===1,T('common questions show'));ok(await p.locator('details.row:visible').count()===(guide&&total>8?7:total),T('rows showing '+await p.locator('details.row:visible').count()+'/'+total))
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),T('too wide'))
  await p.locator('details.row>summary').first().click();ok(await p.locator('.row-in').first().waitFor({timeout:12000}).then(()=>true,()=>false),T('opens'));await p.locator('details.row>summary').first().click()

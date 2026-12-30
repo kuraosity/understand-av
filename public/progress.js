@@ -1,5 +1,6 @@
 // What someone has finished and earned. Every page asks this file, so the header, the guides, and the Badge Case always agree.
 // A guide is finished when its tool is solved, on the guide or as a step on a learning path. Nobody can mark one by hand.
+import {mine} from './start-plan.js'
 import {LEVELS,PASS,RANKS,REST,TOP,medalHint,medalLevel,pathHint,pathLevel} from './levels.js'
 const CREW='uav.crew.v1',LEARN='uav.learn.v1',QUIZ='uav.quiz.v1',GUIDES='uav.guides.v1',BADGES='uav.badges.v1'
 const read=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:{}}catch{return {}}}
@@ -96,7 +97,9 @@ export function closest({topics,paths}){
   ...topics.map(t=>{const x=medal(t),open=t.guides.find(s=>!done.has(s)),guide=/guide/.test(x.hint);return {id:'medal/'+t.key,name:t.label+' badge',x,left:+(x.hint.match(/^\d+/)||[1])[0]+(/ and /.test(x.hint)?1:0),begun:x.n>0||x.score>=PASS,href:guide&&open?'/guides/'+open+'/#workshop':'/quiz/?topic='+t.key,guide:guide&&open}}),
   ...paths.map(p=>{const x=standing(p),i=x.steps.indexOf(false);return {id:'path/'+p.slug,name:p.badge+' badge',x,left:x.level?2:p.steps.length-x.n+1,begun:x.started,href:'/learn/'+p.slug+'/#'+(i<0?'final':'step-'+(i+1))}})
  ].filter(b=>b.x.hint&&!b.x.wait)
- return all.sort((a,b)=>b.begun-a.begun||a.left-b.left||a.x.level-b.x.level)[0]||null
+ // Before that, the badge on the path from their starting point
+ const first='path/'+mine.plan()?.path
+ return all.sort((a,b)=>b.begun-a.begun||!b.begun&&(b.id===first)-(a.id===first)||a.left-b.left||a.x.level-b.x.level)[0]||null
 }
 // Start Over on My Profile. Read Later, the picture and name, and the games stay.
 export function clear(){

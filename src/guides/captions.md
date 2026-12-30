@@ -9,9 +9,10 @@ source: "U.S. Access Board, ADA Standards, Chapter 2, Assistive Listening System
 url: "https://www.access-board.gov/ada/chapter/ch02/"
 author: Understand AV
 date: "2026-12-24"
+updated: "2026-12-30"
 draft: false
 featured: false
-related: [conference-av-equipment-checklist, hybrid-events, breakout-rooms]
+related: [live-captions-setup, choose-captions, captioners-and-interpreters]
 credit: Understand AV
 ads: false
 ---
@@ -32,15 +33,27 @@ Some guests need to read what’s being said. Others can follow well if the spea
 
 If a guest has asked for captions, ask them what works, and book a trained captioner. Captions don’t replace a **sign language interpreter**. Some guests need one and will tell you so.
 
+Two guides go further: [how to choose a captioning system](/guides/choose-captions/) and [how to set one up](/guides/live-captions-setup/).
+
 ## Three Kinds of Listening System
 
 | System | How the sound travels | Keep in mind |
 | --- | --- | --- |
-| Radio (FM or digital) | Radio signal to a receiver | Works across large rooms and outdoors. The signal can pass through walls. |
+| Radio (FM or digital) | Radio signal to a receiver | Can cover a room of any size, and outdoors. The signal can pass through walls, and other radios can interfere. |
 | Infrared | Invisible light to a receiver | Stays inside the room, which helps with private meetings. Needs a clear view, and sunlight can interfere. |
 | Induction loop | A wire around the room sends sound to a hearing aid’s telecoil | Guests with a telecoil need no extra receiver. Sound can spill into the next room, and nearby electrical equipment can interfere. |
 
 The Access Board has a longer [comparison of listening systems](https://www.access-board.gov/research/communication/assistive-listening-systems/comparisons-als/). Receivers come with earphones and with **neck loops**, which send sound to a hearing aid that has a telecoil setting. Have both.
+
+## What Auracast Is
+
+**[Auracast](/guides/av-glossary/#term-auracast)** is a newer Bluetooth feature. One transmitter sends sound to many people at once, and each person picks it up on their own earbuds or hearing aids, a little like joining a Wi-Fi network.
+
+The group that runs Bluetooth [expects it to become the next kind of assistive listening](https://www.bluetooth.com/auracast/). It’s still early. Many phones, earbuds, and hearing aids can’t join yet, so don’t count on it as the only way in. Ask the venue three things:
+
+- Which listening system does this room rely on today?
+- If it has Auracast, how does a guest join, and what do we hand to someone whose device can’t?
+- Who can help a guest at the door?
 
 ## How Many Receivers?
 
@@ -55,10 +68,12 @@ The number is a starting point for a conversation with your venue. It isn’t le
 1. **Ask on the registration form.** “Do you need captions, an interpreter, or a listening device?” Give a date to reply by.
 2. **Book the captioner and interpreter** as soon as you know. Good ones fill up.
 3. **Send names, slides, and scripts** a few days ahead.
-4. **Reserve seats** with a clear view of the captions and the interpreter.
+4. **Reserve seats** with a clear view of the speaker, the captions, and the interpreter. Here’s [where everyone goes](/guides/captioners-and-interpreters/).
 5. **Leave space on the screen.** Keep slide text out of the bottom, where captions usually go.
 6. **Put up a sign** at registration that says where to collect a receiver.
 7. **Test with the sound system on.** Walk the room with a receiver before doors open.
+
+<a class="continue" download="av-access-checklist.pdf" href="/av-access-checklist.pdf">Download the event access checklist (PDF)</a>
 
 <p class="tip">Use the microphone every time, even in a small room. “I don’t need one, I’m loud” leaves out everyone who’s depending on the feed.</p>
 
@@ -68,3 +83,4 @@ Captions help people read along. If guests need to listen in another language, s
 
 - **[CART captioning](/guides/av-glossary/#term-cart-captioning):** live captions typed by a trained captioner.
 - **[Hearing loop](/guides/av-glossary/#term-hearing-loop):** a wire around a seating area that sends sound straight to many hearing aids.
+- **[Assistive listening](/guides/av-glossary/#term-assistive-listening):** any system that sends clear sound to a receiver or a hearing aid.

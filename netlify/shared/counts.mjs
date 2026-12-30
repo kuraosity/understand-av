@@ -7,11 +7,14 @@ export const store=()=>getStore({name:'counts',consistency:'strong'})
 const DAY=864e5,MOST=400
 // Days follow Eastern time, like the site's Google Analytics reports.
 export const today=(back=0,now=Date.now())=>new Date(Date.parse(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now))-back*DAY).toISOString().slice(0,10)
-const PAGE=/^\/(?:[a-z0-9-]{1,80}\/){0,3}$/,DONE=/^(?:(?:tool|guide|quiz|game)\/[a-z0-9-]{1,60}|file\/[a-z0-9.-]{1,80}|step\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,60})$/
+const PAGE=/^\/(?:[a-z0-9-]{1,80}\/){0,3}$/,DONE=/^(?:(?:tool|guide|quiz|game)\/[a-z0-9-]{1,60}|file\/[a-z0-9.-]{1,80}|step\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,60}|start\/(?:signin|go)\/(?:event|plan|speak|job|crew|learn))$/
+// The answers on Find Your Starting Point. They match public/start-plan.js, and the test makes sure.
+export const START={why:['event','plan','speak','job','crew','learn'],level:['new','some','lots'],topic:['sound','light','screens','stream','crew','plan','concerts','any']}
 const DEVICES=['phone','tablet','computer'],SOURCES=['direct','search','social','ai','other']
 // Turns a message from the page into the names to count, or null if it isn't one we know.
 export function names(m){
  if(!m||typeof m!=='object')return null
+ if(m.start&&typeof m.start==='object'){const s=m.start;return Object.keys(START).every(k=>START[k].includes(s[k]))?['start',...Object.keys(START).map(k=>`start:${k}/${s[k]}`),`start:who/${s.why}-${s.level}`]:null}
  if(typeof m.done==='string')return DONE.test(m.done)?['done:'+m.done]:null
  if(typeof m.page!=='string'||!PAGE.test(m.page)||!DEVICES.includes(m.device))return null
  return ['view','page:'+m.page,...(SOURCES.includes(m.from)?['visit','from:'+m.from,'device:'+m.device]:[])]

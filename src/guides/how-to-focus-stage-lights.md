@@ -9,6 +9,7 @@ source: "University of Minnesota Duluth, Hang and Focus"
 url: "https://www.d.umn.edu/~mharvey/th1501hangandfocus.html"
 author: Understand AV
 date: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [types-of-stage-lights, stage-lighting, stage-plot]
@@ -62,6 +63,7 @@ One light is never the whole picture. Turn on the light beside it and walk slowl
 ## Stay Safe Up There
 
 - Only trained people go up a ladder or in a lift, and someone always stays at the bottom.
+- In Britain, official advice is that anyone on a ladder at work must [know how to use it safely, or be supervised while they learn](https://www.hse.gov.uk/work-at-height/ladders/when-how-to-use-ladders-safely.htm). It also suggests other equipment for any job that takes more than 30 minutes up there.
 - Clear the stage below before anyone works overhead.
 - Keep tools on a lanyard, and keep pockets empty.
 - Every hanging light needs a safety cable as well as its clamp.

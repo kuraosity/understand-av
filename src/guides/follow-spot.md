@@ -9,6 +9,7 @@ source: "Theatrecrafts, Followspotting Tips and Tricks"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/followspotting-tips-tricks/"
 author: Understand AV
 date: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [show-calling, types-of-stage-lights, first-day-on-a-crew]
@@ -16,6 +17,8 @@ credit: Understand AV
 ads: false
 ---
 A follow spot is a bright light on a stand, usually at the back of the room or up high. You aim it by hand and keep it on one person as they move. When it’s done well, the audience never thinks about you.
+
+No follow spot in the building? ETC, which makes stage lights, says that [a narrow spotlight with an iris can do the job](https://blog.etcconnect.com/stage-lighting-design-part-4). It suggests one with a beam of 5 or 10 degrees. Have a trained person mount it.
 
 ## Three Sizes to Know
 

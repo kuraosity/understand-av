@@ -1,3 +1,27 @@
+# 2.23.0 | Release 41 | Code Batch 28A
+
+Four new guides, each with a tool: How to Make an Event Accessible, How to Set Up Live Captions, How to Choose a Captioning System, and Working with Captioners and Sign Language Interpreters. Captions and Hearing Assistance and Event Wi-Fi go deeper. How to Call a Show covers the first time on a headset.
+
+A ninth learning path, Welcome Every Guest, with the Guest Ready badge. A fourteenth download, the Event Access Checklist (art/downloads/access.py).
+
+Power, rigging, stage, and interpretation guides name the source for each rule. Where good sources disagree, the number is gone. In-House AV compares the two choices without leaning either way.
+
+Find Your Starting Point (/start/): three quick questions, then a learning path with its badge, three guides, and a link to save the plan in a free account (public/start.js, public/start-plan.js). The homepage button, the menu, Learning Paths, All Guides, and the profile follow the plan. It’s saved on the device as uav.start.v1 and travels with an account. The visit counter keeps daily totals of each answer, never who gave it. Privacy explains all of it.
+
+Someone’s reason for coming changes the plan: a planner, a speaker, and a helper see different guides on the same topic, and one line says why. Planners and speakers see the guides before the hands-on path. The account comes last. Totals count how often each group opens the plan and signs in.
+
+Badge Case: each earned badge can be shared from a phone or saved as a picture on a computer.
+
+Every page says the site is for education only and not to scale, and asks people to check their plans with their venue or AV partner. Terms opens with the full version (/terms/#education). check.mjs keeps it there.
+
+32 guides that had one source now have two or more. YEARLY-CHECK.md lists the pages with rules, pay, dates, or screen steps to look at each January.
+
+Careers in AV: a small area with four pages (src/careers, src/lib/careers.ts), linked from the footer and the crew guides. It isn’t a topic, so it has no badge or quiz.
+
+Long lists show a few cards at a time. Topic pages sort their guides into groups (src/lib/topics.ts), and Downloads and the homepage’s learning paths use the same buttons and arrows. Topic pages show three tools and four questions, with a link to the rest.
+
+On phones, the homepage shows its main button before the picture, and the learning paths sit two across. The quiz is in the phone menu, and the quiz and badges are on the Learning Paths page. Guides say how many more sections they have.
+
 # 2.22.0 | Release 40 | Code Batch 27A
 
 The site’s contact address is info@understandav.com. If the contact form can’t send, its email link goes to feedback@ for corrections, website issues, and topic ideas, and to info@ for the rest.

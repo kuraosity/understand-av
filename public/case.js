@@ -12,6 +12,25 @@ function tell(spot,id,name,{level,hint},begun){
  if(em){em.textContent=hint||'That’s the top level.';if(em.closest('.me-case'))em.hidden=!begun}
  else spot.setAttribute('aria-label',name+': '+(level?LEVELS[level]:'not earned yet'))
 }
+// In the Badge Case, a badge someone has earned gets a button that makes a picture of it. A phone opens its share sheet, and a computer saves the file.
+const touch=matchMedia('(pointer:coarse)').matches
+function send(all){
+ for(const li of $$('li[data-send]')){
+  const spot=$('a',li),won=spot.classList.contains('won');let b=$('button',li)
+  if(!won){b?.remove();continue}
+  if(b)continue
+  const topic=all.topics.find(t=>t.key===spot.dataset.medal),name=topic?topic.label:$('b',spot).textContent,word=touch?'Share':'Save picture'
+  b=document.createElement('button');b.type='button';b.className='case-send';b.textContent=word;b.setAttribute('aria-label',word+': '+name+' badge')
+  b.onclick=async()=>{
+   const say=t=>{b.textContent=t;setTimeout(()=>b.textContent=word,2600)}
+   try{
+    const [{save},{me}]=await Promise.all([import('./badge-picture.js'),import('./me.js')]),x=topic&&medal(topic),lines=topic?[x.n+' '+name+' guide'+(x.n===1?'':'s'),...x.score==null?[]:['My best quiz score: '+x.score+' of 10']]:JSON.parse(li.dataset.send)
+    if(await save($('svg',spot),{badge:name,level:LEVELS[+spot.dataset.level],name:me.get().n,lead:topic?'I finished':lines[0],can:topic?lines:lines.slice(1)})==='saved')say('Saved')
+   }catch{say('Try again')}
+  }
+  li.append(b)
+ }
+}
 export function paint(all){
  for(const p of all.paths)for(const spot of $$('[data-badge="'+p.slug+'"]')){
   const x=standing(p),art=$('svg',spot)
@@ -19,6 +38,7 @@ export function paint(all){
   dress(art,x.level);tell(spot,'path/'+p.slug,p.badge,x,x.started||x.earned)
  }
  for(const t of all.topics)for(const spot of $$('[data-medal="'+t.key+'"]')){const x=medal(t);paintMedal($('.medal',spot),medalPieces(x.n,x.score),x.level);tell(spot,'medal/'+t.key,t.label+' badge',x,x.n>0||x.score!=null||x.level>0)}
+ send(all)
  // The badge that's nearest, and one tap to work on it
  const near=$('[data-near]'),b=near&&closest(all)
  if(near)near.hidden=!b

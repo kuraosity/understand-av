@@ -9,6 +9,7 @@ source: "NAMM, Jobs in Live Music Events"
 url: "https://www.namm.org/blog/music-industry-careers-jobs-in-live-music-events"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [artist-riders, load-in-and-load-out, av-technician]
@@ -60,7 +61,9 @@ The quickest way to be useful on a big crew is to take a question to the right p
 
 ## How People Get Started
 
-Most people start local: a club, a theater, a school, a place of worship, or a stagehand crew. Each [kind of show](/guides/types-of-concerts/) runs a little differently. You load trucks, coil cables, and watch how the day fits together. [Here’s what your first day looks like](/guides/first-day-on-a-crew/).
+Most people start local: a club, a theater, a school, a place of worship, or a stagehand crew. Each [kind of show](/guides/types-of-concerts/) runs a little differently. You load trucks, coil cables, and watch how the day fits together. [Here’s what your first day looks like](/guides/first-day-on-a-crew/). You can also read about [careers in AV](/careers/).
+
+The UK’s [National Careers Service](https://nationalcareers.service.gov.uk/job-profiles/roadie) says that people often begin by helping local bands for free, and that most touring crew work freelance. It suggests backstage work, casual shifts at venues and festivals, and jobs with equipment rental companies as ways to get experience.
 
 Rigging, electrical work, and pyrotechnics are different. Each one takes its own training, and many places ask for a license or a certificate.
 

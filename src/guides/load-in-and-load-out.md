@@ -9,7 +9,7 @@ source: "OSHA, Materials Handling and Storage"
 url: "https://www.osha.gov/sites/default/files/publications/OSHA2236.pdf"
 author: Understand AV
 date: "2026-12-27"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [first-day-on-a-crew, stages-truss-drape, venue-walkthrough]
@@ -54,6 +54,8 @@ A festival squeezes this same order into a few minutes, many times a day. See [h
 The dock is the narrowest part of the day. Two trucks and one door means somebody waits, so give each truck its own time.
 
 Cases usually carry a label that says where they go, such as “Audio” or “Stage left.” Read it, roll the case there, and turn it so the label faces out. Keep the empty cases together, and out of the fire exits. You’ll need them again tonight.
+
+Before you lift a case, ask for help or find a cart. OSHA, the U.S. workplace safety agency, suggests [two or more people for anything over 50 pounds](https://www.osha.gov/etools/electrical-contractors/materials-handling/heavy), and hand trucks or pallet jacks for moving heavy items.
 
 Stay away from the edge of the dock while a truck is moving. If a forklift is working, let its driver see you before you walk past.
 

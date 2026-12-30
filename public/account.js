@@ -2,11 +2,11 @@
 // Nothing here contacts Google until someone opens the sign-in window, or has signed in on this device before.
 // These values are public by design. The rules in account/firestore.rules decide who can read what.
 const CONFIG={apiKey:'AIzaSyBl-r7Kb69eSJr12A79viTNsE9Nj2e22Co',authDomain:'understand-av.firebaseapp.com',projectId:'understand-av',appId:'1:453229545738:web:77946d53cd92ced573d2f3'}
-const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance','av-golf:wavelength'],GAFF='uav.gaff.v1',RUG='uav.rugroll.v1',TRUCK='uav.truckpack.v1',FLIP='uav.roomflip.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',ME='uav.me.v1',BADGES='uav.badges.v1',KEYS=[...COURSES,'av-golf:course',GAFF,RUG,TRUCK,FLIP,GUIDES,QUIZ,CREW,LEARN,ME,BADGES]
+const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance','av-golf:wavelength'],GAFF='uav.gaff.v1',RUG='uav.rugroll.v1',TRUCK='uav.truckpack.v1',FLIP='uav.roomflip.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',ME='uav.me.v1',BADGES='uav.badges.v1',START='uav.start.v1',KEYS=[...COURSES,'av-golf:course',GAFF,RUG,TRUCK,FLIP,GUIDES,QUIZ,CREW,LEARN,ME,BADGES,START]
 const NOTE='uav.account.v1',SHORT='uav.account.short',NEXT='uav.account.next',LEAST=8
 const bar=document.querySelector('.save-bar'),stage=document.querySelector('.golf-stage')
 // This file runs in three places: on every page for the header button, on the game pages, and inside the games, where the build adds it.
-const profile=location.pathname==='/profile/'
+const profile=location.pathname==='/profile/',plan=location.pathname==='/start/'
 const inGame=/^\/(mini-golf|gaff-roll|rug-roll|truck-pack|room-flip)\/play\//.test(location.pathname),framed=self!==top
 const outer=()=>{try{return inGame&&framed&&parent.document.querySelector('.golf-stage')?parent:null}catch{return null}}
 const host=outer(),alone=inGame&&!framed
@@ -64,8 +64,8 @@ export function merge(aText,bText){
  if(a[q]&&b[q]){out[q]={...b[q]};for(const [k,n] of Object.entries(a[q]))if(!(out[q][k]>=n))out[q][k]=n}
  // A badge keeps its highest level, and the first day it got there.
  if(a[BADGES]&&b[BADGES]){const all={...b[BADGES]};for(const [k,x] of Object.entries(a[BADGES])){const y=all[k];if(!y||x[0]>y[0]||x[0]===y[0]&&x[1]&&!(y[1]&&y[1]<=x[1]))all[k]=x}out[BADGES]=all}
- // The newest picture and name win.
- if(a[ME]&&b[ME])out[ME]=(b[ME].t||0)>(a[ME].t||0)?b[ME]:a[ME]
+ // The newest picture and name win, and so do the newest starting point answers.
+ for(const k of [ME,START])if(a[k]&&b[k])out[k]=(b[k].t||0)>(a[k].t||0)?b[k]:a[k]
  for(const k of [CREW,LEARN])if(Array.isArray(a[k])&&Array.isArray(b[k]))out[k]=[...new Set([...b[k],...a[k]])]
  return pack(out)
 }
@@ -287,8 +287,8 @@ async function start(door){
   try{await load()}catch{return tell('We can’t reach the sign-in service. Check your connection.')}
   if(!box.open||view!=='wait')return
  }
- show(user?'home':'enter')
- if(view==='enter')load().catch(()=>tell('We can’t reach the sign-in service. Check your connection.'))
+ show(user?'home':door?.dataset?.view==='create'?'create':'enter')
+ if(!user)load().catch(()=>tell('We can’t reach the sign-in service. Check your connection.'))
 }
 
 // ---- Inside a game: one button on its start screen. It lives in its own shadow root, so the game’s styles and keys don’t reach it.
@@ -340,6 +340,6 @@ else{
 if(!host&&store.get(SHORT)&&!here())ending=finish().catch(()=>{}).finally(()=>{ending=null;paint()})
 else if(!host){
  paint()
- // The games and the profile keep in step on their own. Other pages wait for a click, unless this device has something new to save.
- if((bar||alone||profile)&&parse(store.get(NOTE))||!inGame&&parse(store.get(NOTE))&&differs())load().catch(()=>{state='bad';paint()})
+ // The games, the profile, and Find Your Starting Point keep in step on their own. Other pages wait for a click, unless this device has something new to save.
+ if((bar||alone||profile||plan)&&parse(store.get(NOTE))||!inGame&&parse(store.get(NOTE))&&differs())load().catch(()=>{state='bad';paint()})
 }

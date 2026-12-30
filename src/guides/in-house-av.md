@@ -5,18 +5,18 @@ label: Event Planning
 slug: in-house-av
 title: "In-House AV vs. Outside AV Providers"
 desc: "Venue AV team or outside company? See how they differ on labor, access, and equipment, and what to ask before the event."
-source: "Pinnacle Live, Westchester Marriott outside AV terms"
-url: "https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/westchester-marriott/PinnacleLive-Outside-AV-TC-Marriott-Westchester-020725.pdf"
+source: "AVIXA, statement of work guide"
+url: "https://www.avixa.org/explore/articles/statement-of-work"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [venue-walkthrough, av-rfp, compare-av-quotes]
 credit: Understand AV
 ads: false
 ---
-Many hotels and conference centers have their own AV team. You can often use them, bring your own company, or do a bit of both. Which one fits depends on the event and on the venue’s rules.
+Many venues have their own AV team. You can often use them, bring your own company, or do a bit of both. Which one fits depends on the event and on the venue’s rules.
 
 ## In-House, Outside, or Both?
 
@@ -50,13 +50,17 @@ Outside AV fees vary by building. These are the ones to look for in the terms.
 | Internet | A wired line or private network for the show | What speed is guaranteed, and who supports it? |
 | Loading and storage | Dock time and space for empty cases | Can cases stay in the building overnight? |
 
-## What One Hotel’s Terms Look Like
+## Dates to Ask About
 
-The [Westchester Marriott terms](https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/westchester-marriott/PinnacleLive-Outside-AV-TC-Marriott-Westchester-020725.pdf) dated February 2025 show how much a few lines can add. That hotel assigns a liaison to outside AV teams at $150 an hour with an eight-hour daily minimum, before service charge and tax. Setup day, one show day, and a separate removal day would come to **$3,600**.
+Every building sets its own deadlines, and a late form can cost more than the form itself. Ask when the venue needs:
 
-The same terms ask for 30 days’ notice of an outside provider, proof of insurance 30 days ahead, and a signed copy 21 days before room access. Power and rigging stay with the house team. Another hotel, the [Omni New Haven](https://s3.us-east-2.amazonaws.com/plimgrepo/pl-site/production-guidelines/omni-new-haven-hotel-at-yale/PinnacleLive-Production-Guidelines-Omni-New-Haven-Hotel-at-Yale-010124.pdf), requires its in-house team to make every connection to the house sound system.
+- The name of your outside company
+- Proof of insurance
+- Drawings, and anything that will hang
+- Orders for power and internet
+- Signed copies of the venue’s rules
 
-Those are two properties. Your venue’s current terms are the only ones that count for your event.
+Put the dates on one list and share it with everyone who has to meet them. Another venue’s dates and fees won’t tell you much about yours, even if the two look alike.
 
 ## Compare the Whole Bill
 
@@ -66,12 +70,12 @@ Check for doubles as well. If both quotes list a network technician, ask what ea
 
 ## If You Use Both
 
-It can work well, as long as nobody has to guess.
+It can work well, as long as nobody has to guess. Put it in writing. AVIXA, the AV industry’s association, calls that document a **[statement of work](https://www.avixa.org/explore/articles/statement-of-work)**. It says who does what, by when, and what isn’t included.
 
 - Give every room one lead, from one team.
 - Draw a line on the plan where one team’s cables stop and the other’s start.
 - Do the [venue walkthrough](/guides/venue-walkthrough/) together.
-- Try one failure in rehearsal. The laptop works, but the hotel’s screen stays black. Who has the key to the rack, and how fast can they get there?
+- Try one failure in rehearsal. The laptop works, but the room’s screen stays black. Who has the key to the rack, and how fast can they get there?
 
 ## Five Questions to Ask Before You Sign
 

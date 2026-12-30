@@ -41,7 +41,7 @@ def device(b,seed={},page='mini-golf',block=None,**o):
     c.route(lambda u:not u.startswith(ROOT) and u.startswith('http'),go)
     c.add_init_script("if(!sessionStorage.t0&&location.pathname!=='blank'){sessionStorage.t0=1;if(!localStorage.t0)for(const [k,v] of Object.entries(%s))if(localStorage[k]===undefined)localStorage[k]=JSON.stringify(v)}"%json.dumps(seed))
     c.add_init_script("localStorage.t0=1")
-    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or 'profile' in page or 'learn' in page or p.locator('.save-bar').wait_for();p.seen=seen
+    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or 'profile' in page or 'learn' in page or 'start' in page or p.locator('.save-bar').wait_for();p.seen=seen
     return p
 get=lambda p,k:json.loads(p.evaluate('k=>localStorage.getItem(k)',k) or 'null')
 press=lambda p,n:p.locator('.ac').get_by_role('button',name=n,exact=True).click()
@@ -86,7 +86,7 @@ def profile(b,done,shot):
     a.locator('header .door:not(.mine)').click();account(a,'reader@example.com');press(a,'Done');until(lambda:mine().get(L,{}).get('feedback',{}).get('s',0)>0,'first save');assert mine()[Q]=={'audio':6} and mine()[C]==['feedback','imag'] and mine()[P]==['run-sound/pa-system'];done('a guest list joins the account')
     a.goto(ROOT+'/guides/stage-plot/');keep(a,'s').click();until(lambda:mine()[L].get('stage-plot',{}).get('s',0)>0,'save from a guide');done('a guide saves by itself')
     z=device(b,{B:{'medal/audio':[1,300],'medal/video':[1,400],'path/run-sound':[3,700]},Q:{'audio':4,'video':9},C:['dmx-lighting'],P:['run-sound/feedback','join-a-crew/final']},page='profile');z.locator('#profile-door').click();title(z,'Sign In to Save');sign(z,'reader@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done')
-    z.locator('#later-list li').nth(1).wait_for();assert z.locator('[data-score=audio]').text_content()=='Best: 6 of 10' and z.locator('[data-score=video]').text_content()=='Best: 9 of 10' and z.locator('[data-stat=guides]').get_attribute('aria-label').startswith('4 of 84') and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];won=get(z,B);assert won['medal/audio']==[2,900] and won['medal/video']==[1,400] and won['path/run-sound']==[3,700],won;shot(z,'profile-in');done('a second device keeps the best of both')
+    z.locator('#later-list li').nth(1).wait_for();assert z.locator('[data-score=audio]').text_content()=='Best: 6 of 10' and z.locator('[data-score=video]').text_content()=='Best: 9 of 10' and z.locator('[data-stat=guides]').get_attribute('aria-label').startswith('4 of 88') and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];won=get(z,B);assert won['medal/audio']==[2,900] and won['medal/video']==[1,400] and won['path/run-sound']==[3,700],won;shot(z,'profile-in');done('a second device keeps the best of both')
     # The picture and name: picked on one device, shown on the other, and gone from a device after signing out
     z.locator('#me-edit').click();z.locator('input[value=platypus]').check();z.locator('#me-name').fill('Sam');z.locator('.me-box .ac-main').click();assert z.locator('h1').inner_text()=='Sam’s Profile';until(lambda:mine().get('uav.me.v1',{}).get('n')=='Sam','name');z.locator('header .door:not(.mine) .door-pic svg').wait_for();shot(z,'header-pic')
     a.goto(ROOT+'/profile/');a.locator('h1',has_text='Sam’s Profile').wait_for();a.locator('#me-edit').click();a.locator('input[value=robot]').check();a.locator('.me-box .ac-main').click();until(lambda:mine()['uav.me.v1']['a']=='robot' and mine()['uav.me.v1']['n']=='Sam','newest picture');z.reload();z.wait_for_function("()=>JSON.parse(localStorage.getItem('uav.me.v1')).a==='robot'");done('the picture and name follow the account')
@@ -95,6 +95,25 @@ def profile(b,done,shot):
     a.wait_for_function("()=>document.querySelector('#read-count').textContent.startsWith('Choose')");assert not get(a,L) and not get(a,Q) and not get(a,P) and not get(a,B) and not get(a,'uav.me.v1') and a.locator('h1').inner_text()=='My Profile' and mine()[B]['medal/audio']==[2,900];done('sign out clears this device only')
     for x in (a,z): assert not x.errors,x.errors
     b.close();print('profile passed')
+def start(b,done,shot):
+    # Find Your Starting Point: a guest answers, makes an account from the plan, and finds the plan on another device. The newest answers win, and clearing them clears them everywhere.
+    K='uav.start.v1';mine=lambda:next((v[1].get(K,{}) for v in saves().values()),{})
+    def until(f,why):
+        for _ in range(60):
+            if f(): return
+            a.wait_for_timeout(250)
+        raise AssertionError((why,saves()))
+    def answer(p,*words):
+        for w in words: p.locator('.start-set button',has_text=w).click()
+        p.locator('.start-path').wait_for()
+    a=device(b,page='start');a.evaluate("()=>{window.said=[];addEventListener('uav-done',e=>said.push(e.detail))}");answer(a,'planning an event','helped a few','Planning');a.wait_for_timeout(1500);assert not [u for u in a.seen if 'google' in u],'a guest contacts nobody';assert not saves()
+    a.locator('.start-join').click();title(a,'Create an Account');sign(a,'start@example.com');press(a,'Create account');title(a,'Your Account');until(lambda:mine().get('why')=='plan','answers saved');press(a,'Done');a.locator('.start-save',has_text='Saved to Your Account').wait_for();shot(a,'start-in');assert a.evaluate('said')==['start/signin/plan'];done('a new account from the plan keeps the answers')
+    z=device(b,page='start');z.wait_for_timeout(300);z.evaluate("()=>dispatchEvent(new CustomEvent('uav-account-open',{detail:document.querySelector('header .door')}))");title(z,'Sign In to Save');sign(z,'start@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done');z.locator('.start-path[href="/learn/plan-an-event/"]').wait_for();done('the plan shows up on a second device')
+    z.locator('.start-back',has_text='Change').click();answer(z,'speaking','None yet','Pick one');until(lambda:mine().get('why')=='speak','newest answers');a.reload();a.locator('.start-path[href="/learn/run-the-screens/"]').wait_for();done('the newest answers win')
+    a.locator('.start-back',has_text='Clear').click();until(lambda:'why' not in mine(),'cleared');z.reload();z.locator('.start-set').wait_for();done('clearing works on both')
+    answer(z,'already work','all the time','Working on');until(lambda:mine().get('why')=='crew','again');z.goto(ROOT+'/profile/');z.locator('#profile-who',has_text='signed in').wait_for();z.locator('#profile-door').click();title(z,'Your Account');press(z,'Sign out');z.locator('#profile-who',has_text='this device').wait_for();assert not get(z,K) and mine()['why']=='crew';done('signing out clears this device only')
+    for x in (a,z): assert not x.errors,x.errors
+    b.close();print('start passed')
 def rug(b,done,shot):
     # Rug Roll: sign in from inside the game on a phone, save a round, and find it on another device with the best of both.
     K='uav.rugroll.v1';o=lambda n,w,best,met:{'n':n,'wins':w,'modes':{'classic':{'n':n,'w':w,'best':best}},'met':met,'topStreak':w}
@@ -178,6 +197,7 @@ def main(part):
         if part=='flip': return flip(b,done,shot)
         if part=='phones': return phones(b,done,shot)
         if part=='profile': return profile(b,done,shot)
+        if part=='start': return start(b,done,shot)
         if part=='stay': return stay(b,done,shot)
         if part=='edges': return edges(b,done,shot)
         # A guest: nothing is sent.

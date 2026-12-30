@@ -1,5 +1,6 @@
 import {share} from './share.js'
-import {finished,medal} from './progress.js'
+import {finished,learn,medal} from './progress.js'
+import {mine} from './start-plan.js'
 import {LEVELS,medalPieces,paintMedal} from './levels.js'
 // Guides a reader saved for later. The list stays on this device. If they sign in, account.js saves it to their account too.
 const KEY='uav.guides.v1',ok=/^[a-z0-9-]{1,60}$/
@@ -36,6 +37,15 @@ export function pathNext(paths){
   return {href:'/learn/'+p.slug+'/#'+(last?'final':'step-'+(at+1)),pic:'/'+p.cover+'-card.webp',why:p.title,title:last?p.final:p.names[at],meta:last?'One challenge left':'Step '+(at+1)+' of '+p.steps.length}
  }
  return null
+}
+
+// Their starting point, for someone with no path in progress: the path that fits their answers, then the guides picked for them.
+export function planNext(paths,guides){
+ const a=mine.plan();if(!a)return null
+ const p=paths.find(p=>p.slug===a.path),done=finished(),v=learn.list()
+ if(p&&!v.some(x=>x.startsWith(p.slug+'/')))return {href:'/learn/'+p.slug+'/',pic:'/'+p.cover+'-card.webp',why:'Your starting point',title:p.title,meta:p.steps.length+' quick games and a badge'}
+ const g=guides&&a.guides.filter(s=>!done.has(s)).map(s=>guides.find(g=>g.slug===s)).find(Boolean)
+ return g?{...g,why:'Picked for you'}:null
 }
 
 // The end of a guide loads a little more only for readers who have finished one.

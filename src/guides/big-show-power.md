@@ -9,6 +9,7 @@ source: "ETCP, Entertainment Electrician Exam Topics"
 url: "https://etcp.esta.org/certify/examination_electrical.html"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [event-power, outdoor-events, stages-truss-drape]
@@ -39,7 +40,7 @@ It helps the neutral wire, too. With ordinary loads, balanced legs mostly cancel
 
 ## Leave Room
 
-Loads that run for hours are planned at no more than 80 percent of the breaker. On a 200-amp supply, that’s 160 amps on each leg.
+In the United States, loads that run for three hours or more are generally [planned at no more than 80 percent](https://iaeimagazine.org/2016/may2016/100-vs-80-choosing-the-right-ocpd-solution/) of the breaker. On a 200-amp supply, that’s 160 amps on each leg.
 
 Turn equipment on in steps. Hundreds of lights starting at the same second pull far more than they do a moment later. That surge is one of the things [event power suppliers plan for](https://www.trystar.com/article/temporary-power-for-events-entertainment-three-3-keys-to-know/), along with long cables and the way LED lights use power.
 

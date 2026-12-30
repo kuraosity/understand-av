@@ -15,6 +15,8 @@ function from(){
 const view=()=>send({page:location.pathname,device:matchMedia('(pointer:coarse)').matches?Math.min(screen.width,screen.height)<600?'phone':'tablet':'computer',from:from()})
 document.prerendering?document.addEventListener('prerenderingchange',view,{once:true}):view()
 addEventListener('uav-done',e=>send({done:e.detail}))
+// Find Your Starting Point: three answers, added to the day's totals
+addEventListener('uav-start',e=>send({start:e.detail}))
 document.addEventListener('click',e=>{
  const a=e.target.closest?.('a[download],.golf-play');if(!a)return
  send({done:a.matches('.golf-play')?'game/'+location.pathname.split('/')[1]:'file/'+(a.download||a.pathname.split('/').pop()).toLowerCase()})

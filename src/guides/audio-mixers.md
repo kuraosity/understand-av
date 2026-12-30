@@ -9,7 +9,7 @@ source: "Yamaha, Aux Sends and Returns"
 url: "https://hub.yamaha.com/proaudio/livesound/aux-sends-and-returns/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [pa-system, signal-flow, di-box]
@@ -54,6 +54,8 @@ Learn one channel and you’ve learned them all. A 32-channel desk is the same c
 ## Count before You Choose
 
 Count the inputs: every microphone, plus two for each laptop if it plays in stereo. Then add a few spare. Check how many of the sockets take microphones, because some only take laptops and players.
+
+The labels tell you which is which. A socket marked **mic** expects a tiny signal, and one marked **line** expects a much stronger one. Shure’s [guide for meetings](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf) says a player plugged into a mic input will overload it, unless you press the channel’s **pad** button to turn the signal down.
 
 Next, count the mixes. The room is one. A stage speaker, a stream, a recording, and a remote guest each need their own. A remote guest should hear everyone except themselves, or they’ll hear an echo.
 

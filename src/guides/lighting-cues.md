@@ -9,6 +9,7 @@ source: "ETC, Eos Family Online Help"
 url: "https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/04_System_Basics/Important_Concepts.htm"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [small-stage-lighting, show-calling, dmx-lighting]
@@ -67,6 +68,8 @@ Write the numbers on the [cue sheet](/guides/av-glossary/#term-cue-sheet) beside
 > **LX 20** — Host says “please welcome” — Speaker look, 3 seconds
 
 LX is short for lighting. The person calling the show will say “Standby lights 20,” wait, and then say “Lights 20, go.” [Here’s how that works](/guides/show-calling/).
+
+In a theater, that person is often the stage manager. In a TV studio, it’s often the floor manager. The UK’s [National Careers Service](https://nationalcareers.service.gov.uk/job-profiles/lighting-technician) lists taking cues from both as part of a lighting technician’s job.
 
 ## Run the Show
 

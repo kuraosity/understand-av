@@ -1,14 +1,14 @@
 ---
-// One header for every page. The laptop bar and the phone menu are built from the same list, in the same order. On a laptop the bar keeps to four links: the glossary and downloads are in the Guides menu, and badges are on the Learn page.
+// One header for every page. The laptop bar and the phone menu are built from the same list, in the same order. On a laptop the bar keeps to four links: the glossary and downloads are in the Guides menu, and the quiz and badges are on the Learn page.
 import {topics} from '../lib/topics'
 import {posts,categoryPosts} from '../lib/content'
 const {category,guide}=Astro.props as {category?:string,guide?:string}
 const path=Astro.url.pathname
 const glossary='/guides/av-glossary/'
 const inGuides=!!category||path==='/articles/'||path==='/downloads/'||!!guide
-const tucked=[glossary,'/downloads/','/badges/']
-const pages=[['/learn/','Learn'],['/tools/','Tools'],['/badges/','Badges'],['/games/','Games'],['/downloads/','Downloads'],[glossary,'Glossary']]
-const play=/^\/(quiz|mini-golf|gaff-roll|rug-roll|truck-pack|room-flip)\/$/
+const tucked=[glossary,'/downloads/','/badges/','/quiz/']
+const pages=[['/learn/','Learn'],['/tools/','Tools'],['/quiz/','Quiz'],['/badges/','Badges'],['/games/','Games'],['/downloads/','Downloads'],[glossary,'Glossary']]
+const play=/^\/(mini-golf|gaff-roll|rug-roll|truck-pack|room-flip)\/$/
 const here=(href:string)=>path===href?'page':href==='/games/'&&play.test(path)?'true':href==='/learn/'&&path.startsWith(href)?'true':undefined
 const count=(key:string)=>categoryPosts(key).length
 const openTopic=category||posts.find(p=>p.slug===guide)?.cat
@@ -16,13 +16,13 @@ const openTopic=category||posts.find(p=>p.slug===guide)?.cat
 <header><div class="wrap bar"><a class="brand" href="/"><img src="/logo.svg" width="40" height="40" alt=""/>Understand <span>AV</span></a>
 <nav class="nav-main" aria-label="Main"><details class="pick"><summary class={inGuides?'on':undefined}>Guides</summary><div class="mega">
 <ul class="nav-topics">{topics.map(t=><li><a href={'/'+t.key+'/'} class:list={{near:openTopic===t.key&&path!==glossary}} aria-current={here('/'+t.key+'/')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon}/></svg><span><b>{t.label}</b><i>{count(t.key)} guides</i></span></a></li>)}</ul>
-<div class="mega-end"><a href="/guides/what-is-av/"><b>New to AV?</b> Start here</a><a href={glossary} aria-current={here(glossary)}>Glossary</a><a href="/downloads/" aria-current={here('/downloads/')}>Downloads</a><a href="/articles/" aria-current={here('/articles/')}>All {posts.length} guides</a></div></div></details>
-{pages.filter(([href])=>!tucked.includes(href)).map(([href,name])=><a href={href} aria-current={here(href)||(href==='/learn/'&&path==='/badges/'?'true':undefined)}>{name}</a>)}</nav>
+<div class="mega-end"><a href="/start/" aria-current={here("/start/")}><b>New to AV?</b> Start here</a><a href={glossary} aria-current={here(glossary)}>Glossary</a><a href="/downloads/" aria-current={here('/downloads/')}>Downloads</a><a href="/articles/" aria-current={here('/articles/')}>All {posts.length} guides</a></div></div></details>
+{pages.filter(([href])=>!tucked.includes(href)).map(([href,name])=><a href={href} aria-current={here(href)||(href==='/learn/'&&(path==='/badges/'||path==='/quiz/')?'true':undefined)}>{name}</a>)}</nav>
 <button class="find" type="button" aria-label="Search the site" data-search-open><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><span>Search</span></button>
 <a class="door mine" href="/profile/" data-mine="saved" title="My Profile" aria-haspopup="dialog" hidden>My Profile</a><button class="door" type="button" aria-haspopup="dialog" data-account>Sign in</button>
 <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a class="menu-me" href="/profile/" data-mine="card" aria-haspopup="dialog" hidden><span class="menu-words"><b>My Profile</b><small>Your stats and settings</small></span></a><strong>Guides</strong>
 <ul class="nav-topics">{topics.map(t=><li><a href={'/'+t.key+'/'} class:list={{near:openTopic===t.key&&path!==glossary}} aria-current={here('/'+t.key+'/')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon}/></svg><span><b>{t.label}</b></span></a></li>)}</ul>
-<div class="mega-end"><a href="/guides/what-is-av/"><b>New to AV?</b> Start here</a><a href="/articles/" aria-current={here('/articles/')}>All {posts.length} guides</a></div>
+<div class="mega-end"><a href="/start/" aria-current={here("/start/")}><b>New to AV?</b> Start here</a><a href="/articles/" aria-current={here('/articles/')}>All {posts.length} guides</a></div>
 <div class="menu-pages">{pages.map(([href,name])=><a href={href} aria-current={here(href)}>{name}</a>)}<a href="/profile/" data-mine="menu">My Profile</a><button type="button" aria-haspopup="dialog" data-account>Sign in</button></div></nav></details></div></header>
 <dialog class="search" data-guide-search aria-label="Search the site"><div class="search-top"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><input type="search" aria-label="Search the site" autofocus autocomplete="off" spellcheck="false" placeholder="Why does the mic squeal?"/><form method="dialog"><button aria-label="Close search"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form></div>
 <p class="sr" data-search-status role="status"></p><div class="search-body" data-search-results></div></dialog>

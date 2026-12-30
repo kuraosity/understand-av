@@ -9,7 +9,7 @@ source: "Yamaha, Basic audio signal flow"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Basic-Audio.pdf#page=2"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [di-box, what-is-av, pa-system, slide-size]
@@ -38,6 +38,8 @@ Look for the places where a line splits. This laptop feeds the room and a record
 <figure class="dia"><p class="dia-t">One Laptop, Two Destinations</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Laptop<small>Video clip</small></li><li class="wire">Sound</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M6.5 13h3M10.5 10h3M14.5 14h3"/></svg>Mixer<small>Splits the signal</small></li><li class="wire">Room send</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg>Speakers<small>In the room</small></li><li class="wire hdmi">Record send</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Recorder<small>A separate path</small></li></ol><figcaption>The mixer splits the sound. If the room is fine and the recording is silent, look at the second path.</figcaption></figure>
 
 If the room sounds fine and the recording is silent, the laptop is fine. So is the cable into the mixer. The problem has to be after the split. You just skipped half the work.
+
+While you draw, write down how strong each signal is. A microphone sends a tiny one, called **mic level**. A laptop or player sends a much stronger one, called **line level**. [Shure’s guide](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf) explains what happens when they’re swapped: a player in a mic input overloads it, and a microphone in a line input can barely be heard.
 
 ## Tracing a Fault from the Last Working Point
 

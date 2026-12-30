@@ -106,13 +106,36 @@ export const quiz:Record<string,Q[]>={
   [1,'What happens when a circuit carries too much?','The breaker switches off','The lights slowly get brighter','The power moves to another circuit','Everything on that circuit goes dark or silent at once.','event-power'],
   [2,'Which of these uses the most power?','A coffee urn','A laptop','A wireless mic receiver','Anything that makes heat can fill most of a circuit.'],
   [3,'A projector uses 600 watts at 120 volts. How many amps is that?','5','20','72','Watts divided by volts gives amps.'],
-  [3,'For gear that runs for hours, how much of a 20-amp, 120-volt circuit do US planners commonly use?','1,920 watts','2,400 watts','600 watts','That’s 80 percent of the 2,400-watt maximum.'],
+  [3,'In the US, how much of a 20-amp, 120-volt circuit do you generally plan for gear that runs three hours or more?','1,920 watts','2,400 watts','600 watts','That’s 80 percent of the 2,400-watt maximum.'],
   [2,'A breaker trips during the show. What’s the right move?','Unplug something and call the venue','Keep resetting it until it holds','Plug in a longer power strip','A power strip adds outlets, not power.']],
  captions:[
   [1,'Who types CART captions?','A trained captioner','Speech recognition software','The speaker’s assistant','Send names and technical words early so the captioner can prepare.','captions'],
   [2,'An audience member asks a question without a mic. What do the captions show?','Nothing, or very little','The full question','The question, a few seconds late','Captions and listening systems both depend on the microphone.'],
   [3,'Which listening system stays inside the room, which helps with private meetings?','Infrared','FM radio','Induction loop','It travels as invisible light, so walls stop it. Sunlight can interfere.'],
   [2,'Where should you leave space on slides if captions will be shown?','At the bottom','At the top left','Down the middle','That’s where captions usually go.']],
+ 'accessible-events':[
+  [1,'What’s the best way to find out what a guest needs?','Ask everyone when they register','Guess from last year','Wait until they arrive','You don’t need to know why. You need to know what works.','accessible-events'],
+  [1,'Where should wheelchair spaces go?','In different parts of the room, with a clear view','All together at the back','Wherever the chairs run out','Everyone likes a choice of seats.'],
+  [2,'A guest can’t see the slides. What helps most?','The speaker says what’s on them','A brighter projector','Handing out more pens','It helps the whole room follow along.'],
+  [2,'Why ask before you use a strobe light?','Flashing can set off a seizure for some people','It uses too much power','It’s hard to aim','Tell guests in advance, or leave it out.'],
+  [3,'A stage is 24 inches high. By U.S. public ramp standards, how long is the ramp at least?','24 feet','12 feet','2 feet','One inch of rise for every 12 inches of length.']],
+ 'live-captions-setup':[
+  [1,'Where should a captioner’s sound come from?','Straight from the mixer','A laptop mic at the back','The loudspeakers','A mic in the room hears everything else, too.','live-captions-setup'],
+  [1,'The captions say “[Inaudible].” What do you check?','The speaker’s microphone','The screen’s brightness','The captioner’s keyboard','It’s a message to you: they can’t hear.'],
+  [2,'The captioner can hear you, but the screen is stuck. Where’s the problem?','On the way back to the screen','On the way out from the mic','In the speaker’s slides','The sound is getting there. The words aren’t getting back.'],
+  [2,'What’s the best way to test captions?','Talk on every mic and read along','Tap the mic twice','Check that the laptop is on','Captions need words. A tap doesn’t test much.'],
+  [3,'What does a caption encoder do?','Puts captions inside the video signal','Types what people say','Makes the microphone louder','Then each viewer can turn them on or off.']],
+ 'choose-captions':[
+  [1,'A guest asks for captions. What do you do first?','Ask what works for them','Pick the newest software','Wait and see','Start with the person, not the product.','choose-captions'],
+  [2,'What often trips up automatic captions?','Names, accents, and noise','Short sentences','A dark room','So test them with your own speakers.'],
+  [2,'A speaker says 100 words, and 4 come out wrong. How accurate is that?','96 percent','4 percent','60 percent','Then check which four. A wrong name matters more than a missing “the.”'],
+  [3,'The meeting is private. What do you ask a caption company?','Where the sound and text go, and who can read them','Which font they use','How many offices they have','Ask before you send any sound.']],
+ 'captioners-and-interpreters':[
+  [1,'Where does a sign language interpreter usually work?','Beside the speaker, facing the guests','In a booth at the back','Behind the screen','Guests need to see both of them at once.','captioners-and-interpreters'],
+  [1,'The lights go down for a video. Which light stays on?','The one on the interpreter','None of them','The one on the lectern','Without light, the signing disappears.'],
+  [2,'What makes a good background for an interpreter?','A plain, solid color','A sunny window','A bright video wall','Bright or busy backgrounds hide the hands.'],
+  [2,'You’re talking with a deaf guest through an interpreter. Who do you look at?','The guest','The interpreter','Your notes','You’re talking to the guest.'],
+  [3,'Why do sign language interpreters work in teams?','It’s tiring, so they take turns','One signs, and one types','One is there to learn','Ask how many people your day needs.']],
  'hybrid-events':[
   [2,'A remote guest hears their own voice come back late. What fixes it?','A mix-minus','A louder room mix','A faster download speed','Send the guest everything except their own voice.'],
   [1,'Who should watch the chat during a hybrid event?','A person with no other job','The audio operator, between cues','The moderator on stage','Online guests can’t catch the moderator’s eye, so give them a person in the room.','hybrid-events'],
@@ -345,7 +368,7 @@ export const quiz:Record<string,Q[]>={
  'live-interpretation':[
   [1,'What’s the difference between an interpreter and a translator?','One speaks, and one writes','None at all','One works faster','You may need both.','live-interpretation'],
   [1,'What do guests use to listen?','A small receiver and earpiece','The main speakers','Their own voice','Each language has its own channel.'],
-  [2,'Why are there two interpreters for one language?','They trade places, because it’s tiring','One is a spare','One speaks for each side of the room','About every 20 to 30 minutes.'],
+  [2,'Why are there two interpreters for one language?','They trade places, because it’s tiring','One is a spare','One speaks for each side of the room','Taking turns keeps the quality high.'],
   [2,'A guest shouts a question without a mic. Who misses it?','The interpreters, and everyone listening to them','Only the back row','Nobody','Put every question on a microphone.'],
   [3,'The French booth doesn’t know Japanese. What can it do?','Listen to the English booth','Guess from the slides','Wait until the end','That’s called relay.']],
  'stages-in-the-round':[
@@ -359,7 +382,7 @@ export const quiz:Record<string,Q[]>={
   [1,'What does a distro do?','Splits one big supply into many circuits','Makes electricity','Stores batteries','It’s a box full of breakers.'],
   [2,'Why balance the legs?','So one doesn’t trip while the others rest','To keep the box level','To match the colors','Spread the work evenly and write it down.'],
   [2,'Sound buzzes whenever the lights dim. What might have helped?','Separate power for sound','Louder speakers','Longer cables','Lights and motors put noise on a line.'],
-  [3,'A breaker is 200 amps. What do you plan for on a long show?','160 amps','200 amps','220 amps','That’s 80 percent.']],
+  [3,'In the US, a breaker is 200 amps. What do you generally plan for on a long show?','160 amps','200 amps','220 amps','That’s 80 percent.']],
  'wireless-frequency-plan':[
   [1,'What’s frequency coordination?','Planning channels so nothing clashes','Tuning the piano','Counting the speakers','On a big show, it’s one person’s job.','wireless-frequency-plan'],
   [1,'What should be switched on when you scan?','Everyone else’s wireless gear','Nothing at all','Only the lights','You want to see what’s really there on show day.'],

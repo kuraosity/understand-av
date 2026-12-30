@@ -9,7 +9,7 @@ source: "CHAUVET Professional, WELL Fit fixture specifications"
 url: "https://chauvetprofessional.com/product/well-fit/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [stage-lighting, gobos-and-haze, color-temperature]
@@ -48,6 +48,8 @@ You might also skip the long wall and light the columns or the corners. Two ligh
 | Glass or shiny panels | Reflects the light itself, so you see dots |
 
 Always test one light on the wall itself before you decide on a color.
+
+Most of these lights mix their colors from red, green, and blue LEDs, and many add white or amber. Two at once make a new color: red and green make yellow, and red and blue make magenta. [ETC explains color mixing](https://blog.etcconnect.com/stage-lighting-design-part-6), and says darker colors give less light. If the room looks dim, try a paler shade before you add more lights.
 
 ## Be Kind to Faces
 

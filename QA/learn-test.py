@@ -6,7 +6,7 @@ exec(compile(src.split("\ndef main")[0] if "\ndef main" in src else src.split("\
 U='http://127.0.0.1:8640';SHOTS=os.environ.get('SHOTS')
 final=open(os.path.join(os.path.dirname(__file__),'../public/play-final.js')).read();final,hard=final.split('const TOUGH=')
 FIRST={};GOLD={};ENCORE={}
-for name in ('run-sound','join-a-crew','light-a-stage','run-the-screens','plan-an-event','stream-an-event','run-a-concert','run-a-big-show'):
+for name in ('run-sound','join-a-crew','light-a-stage','run-the-screens','plan-an-event','stream-an-event','run-a-concert','run-a-big-show','welcome-every-guest'):
     part=final[final.index("'"+name+"':{"):];part=part[:part.index(']]}')+3]
     FIRST[name]=[(re.search(r"\[\['[a-z-]+','([^']+)'",x)[1],re.search(r",\['([^']+)','([^']+)','([^']+)'\],'[^']*'\]",x).groups()) for x in part.split('\n  [')[1:]]
     part=hard[hard.index("'"+name+"':{"):];part=part[:part.index(']]}')+3]
@@ -120,7 +120,7 @@ def run(b,path,phone):
 if __name__=='__main__':
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=os.environ.get('CHROME'))
-        for path in (sys.argv[1:2] or ['run-sound','join-a-crew','light-a-stage','run-the-screens','plan-an-event','stream-an-event','run-a-concert','run-a-big-show']):
+        for path in (sys.argv[1:2] or ['run-sound','join-a-crew','light-a-stage','run-the-screens','plan-an-event','stream-an-event','run-a-concert','run-a-big-show','welcome-every-guest']):
             for phone in {'pc':[False],'phone':[True]}.get(''.join(sys.argv[2:3]),(False,True)): run(b,path,phone)
         p=b.new_page();p.goto(U+'/');assert not p.locator('header .door.mine').is_visible(),'no profile link before anything is saved'
         b.close()

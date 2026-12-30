@@ -9,6 +9,7 @@ source: "ETCP, Arena Rigger Exam Outline"
 url: "https://etcp.esta.org/certify/documents/rigging/ETCP_Handbook_Rigging.pdf"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [stages-truss-drape, venue-walkthrough, load-in-and-load-out]
@@ -17,7 +18,7 @@ ads: false
 ---
 A **[rigging plan](/guides/av-glossary/#term-rigging-plan)** is a map of the ceiling. It shows every place where something hangs, what it is, how high it goes, and how much weight pulls on that spot.
 
-You don’t have to be a rigger to read one. Planners, stage managers, and video crews all use it. Making the plan, approving it, and hanging anything is work for qualified riggers and the venue.
+You don’t have to be a rigger to read one. Planners, stage managers, and video crews all use it. Making the plan, approving it, and hanging anything is work for qualified riggers and the venue. The live event industry has [its own published standard](https://tsp.esta.org/tsp/documents/published_docs.php) for hanging equipment at events, called ES1.18, and they’ll know it.
 
 ## What’s on the Page
 
@@ -49,7 +50,7 @@ Every shackle, strap, and motor has a **[working load limit](/guides/av-glossary
 
 ## Send It Early
 
-Venues check these plans, and many ask for them two to four weeks before you arrive. Some have their own riggers do all of the work above the floor. Send:
+Venues check these plans, and they often want them weeks before you arrive. Ask for the date as soon as you book. Some have their own riggers do all of the work above the floor. Send:
 
 1. The plan, drawn on the venue’s own floor plan
 2. A weight for every point

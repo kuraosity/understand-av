@@ -3,6 +3,7 @@ import {emblem} from './rank-art.js'
 import {share} from './share.js'
 import {LEVELS,TOP,dress} from './levels.js'
 import {crown,learn,settle,standing} from './progress.js'
+import {mine as plan} from './start-plan.js'
 import {career,crew,playAs,shell,shuffle} from './play-kit.js'
 export {learn,standing}
 
@@ -17,6 +18,9 @@ const fill=(box,s)=>{$$('.rim',box).forEach((x,i)=>x.classList.toggle('on',!!(s.
 // ---- The cards on the Learning Paths page, the homepage, and My Profile, and the badge list on the Learning Paths page
 function cards(){
  const save=$('#learn-save');if(save)save.hidden=!info.paths.some(p=>standing(p).started)
+ // The link to the three questions becomes their plan once they've answered
+ const link=$('[data-start-link]'),mine=link&&plan.plan(),fit=mine&&info.paths.find(p=>p.slug===mine.path)
+ if(link){$('b',link).textContent=fit?'Your starting point: '+fit.title:'Not sure which one?';$('small',link).textContent=fit?'See your plan, or change your answers.':'Answer three quick questions to find your starting point.'}
  for(const p of info.paths){
   const c=$('[data-path-card="'+p.slug+'"]');if(!c)continue
   const s=standing(p)
@@ -49,7 +53,7 @@ if(info&&!customElements.get('quick-ask'))customElements.define('quick-ask',Ask)
 
 // ---- One path
 // Which file each step plays. The one in OWN was made for the paths, so it doesn't count on the crew pass.
-const PLAY={'rigging-plan':'points','big-show-power':'legs','wireless-frequency-plan':'plan-rf','media-servers':'blend','gain-structure':'stages','av-troubleshooting':'half','artist-riders':'rider','concert-speakers':'array','stage-monitors':'wedge','concert-lighting':'song','stage-effects':'clear','festival-changeovers':'swap','microphone-choice':'rounds','how-to-use-a-microphone':'mic',feedback:'feedback','wireless-microphones':'channel','how-to-mix-sound':'mix','first-day-on-a-crew':'coil','av-cables':'cables','load-in-and-load-out':'build','run-of-show':'rounds','show-calling':'show','pa-system':'cover','stage-plot':'marks','stage-lighting':'light',uplighting:'wash','led-vs-projection':'beam','color-temperature':'color','event-power':'circuit','dmx-lighting':'dmx','projection-screen-size':'size','hdmi-vs-sdi':'rounds','no-signal':'wake','slide-size':'fit','confidence-monitor':'notes','video-switchers':'switch','conference-av':'plan','av-rfp':'plan','compare-av-quotes':'plan','conference-av-equipment-checklist':'plan','venue-walkthrough':'walk','breakout-rooms':'crew','cameras-for-live-events':'frame','live-stream-sound':'home','remote-speakers':'guest','record-an-event':'backup','live-streaming':'upload',captions:'words'},OWN=['circuit']
+const PLAY={'choose-captions':'asklist','accessible-events':'open','live-captions-setup':'relay','captioners-and-interpreters':'seats','rigging-plan':'points','big-show-power':'legs','wireless-frequency-plan':'plan-rf','media-servers':'blend','gain-structure':'stages','av-troubleshooting':'half','artist-riders':'rider','concert-speakers':'array','stage-monitors':'wedge','concert-lighting':'song','stage-effects':'clear','festival-changeovers':'swap','microphone-choice':'rounds','how-to-use-a-microphone':'mic',feedback:'feedback','wireless-microphones':'channel','how-to-mix-sound':'mix','first-day-on-a-crew':'coil','av-cables':'cables','load-in-and-load-out':'build','run-of-show':'rounds','show-calling':'show','pa-system':'cover','stage-plot':'marks','stage-lighting':'light',uplighting:'wash','led-vs-projection':'beam','color-temperature':'color','event-power':'circuit','event-wifi':'rounds','dmx-lighting':'dmx','projection-screen-size':'size','hdmi-vs-sdi':'rounds','no-signal':'wake','slide-size':'fit','confidence-monitor':'notes','video-switchers':'switch','conference-av':'plan','av-rfp':'plan','compare-av-quotes':'plan','conference-av-equipment-checklist':'plan','venue-walkthrough':'walk','breakout-rooms':'crew','cameras-for-live-events':'frame','live-stream-sound':'home','remote-speakers':'guest','record-an-event':'backup','live-streaming':'upload',captions:'words'},OWN=['circuit']
 function path(p){
  const items=$$('.trail .stop'),bar=$('.learn-now'),go=$('.learn-go'),last=items.length-1
  const goTo=i=>{const el=items[i],trail=el.parentElement;trail.classList.add('jump');setTimeout(()=>trail.classList.remove('jump'),600);for(const x of items)$('details',x).open=x===el;requestAnimationFrame(()=>{el.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});$('summary',el).focus({preventScroll:true})})}

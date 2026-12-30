@@ -9,6 +9,7 @@ source: "Learn Stage Lighting, What Angles Are Best"
 url: "https://learnstagelighting.com/blog/what-angles-are-best-for-lighting%2F"
 author: Understand AV
 date: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [lighting-cues, how-to-focus-stage-lights, uplighting]
@@ -28,6 +29,8 @@ Split the stage into two areas, and light each one the same way.
 - **Let the two areas overlap** by a step or two, so nobody crosses a dark stripe.
 
 Put the front lights up high and off to the sides, about halfway between level and straight up. Lower than that, they shine in people’s eyes. Higher, and eyes turn into dark holes.
+
+That halfway point is about 45 degrees, up and to each side. A lighting designer named Stanley McCandless published the idea in 1932, and theaters still use it. ETC’s [guide to lighting angles](https://blog.etcconnect.com/stage-lighting-design-part-5) shows why: faces are easy to see, and they still have shape.
 
 ## Fewer Lights? Do This First
 

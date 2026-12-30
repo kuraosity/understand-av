@@ -1,3 +1,4 @@
+import {careers} from '../lib/careers'
 import {workshops,questions} from '../lib/workshops'
 import {posts} from '../lib/content'
 import {topics} from '../lib/topics'
@@ -13,6 +14,7 @@ export function GET(){
   ['/articles/','All Guides','Every guide on the site, grouped by topic.','articles list browse library'],
   ['/tools/','AV Tools and Calculators','Every hands-on tool, 3D room, and calculator.','tool games game play interactive simulator calculator calculators 3d watts amps breaker speaker delay milliseconds throw ratio lens blend overlap pixels'],
   ['/learn/','Learning Paths','Pick a goal and learn it step by step.','learn learning path paths course courses class classes training lesson lessons beginner start study teach badge'],
+  ['/start/','Find Your Starting Point','Three quick questions, then a path and guides that fit you.','start begin beginner new here goal goals questions questionnaire survey recommend suggestion where which path help me choose'],
   ...paths.map(p=>['/learn/'+p.slug+'/',p.title,p.steps.length+' quick games, then a show of your own.','learn learning path course training lesson beginner badge '+(p.slug==='light-a-stage'?'lights lighting theater theatre school talent show spotlight designer operator':p.slug==='run-the-screens'?'video screens slides powerpoint projector switcher no signal presentation meeting operator':p.slug==='plan-an-event'?'planner planning conference meeting organizer coordinator venue quote rfp checklist breakout':p.slug==='stream-an-event'?'live stream streaming livestream webcast broadcast camera church youtube virtual hybrid recording':p.slug==='run-sound'?'sound audio volunteer church wedding dj engineer mixer':'crew stagehand technician job career roadie become first gig')] as [string,string,string,string]),
   ['/quiz/','The AV Quiz','Ten quick questions on sound, video, and lighting.','test trivia questions game score'],
   ['/games/','Games','Mini Golf, Gaff Roll, Rug Roll, Truck Pack, Room Flip, and quick AV games.','game games play fun arcade free browser break'],
@@ -26,6 +28,8 @@ export function GET(){
   ['/profile/','My Profile','Your saved guides, finished guides, scores, and games.','account login sign in saved save read later bookmark bookmarks progress finished member'],
   ['/contact/','Contact Us','Ask a question or report a problem.','email message help support question correction'],
   ['/credits/','Credits','The fonts and software we use, and their licenses.','credit license licenses copyright open source font fonts attribution'],
+  ['/careers/','Careers in AV','Jobs, first steps, training, and meeting people.','career careers job jobs work hire hiring employment start in av'],
+  ...careers.map(c=>['/careers/'+c.slug+'/',c.title,c.card,'career careers job jobs work pay salary training certificate cts network networking volunteer apprentice freelance resume'] as [string,string,string,string]),
   ['/about/','About Understand AV','Who publishes this site and why.','who author company'],
   ...topics.map(t=>['/'+t.key+'/',t.label.replace('Concerts','Concert')+' Guides',t.intro,t.search] as [string,string,string,string])]
  const records=[

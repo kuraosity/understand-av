@@ -9,6 +9,7 @@ source: "ProSoundWeb, The Technical Rider"
 url: "https://www.prosoundweb.com/how-to-maximize-the-effectiveness-of-the-technical-rider/2/"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [stage-plot, concert-crew, venue-walkthrough]
@@ -73,6 +74,7 @@ Keep it short, and keep it current.
 - Put the date and a version number on every page.
 - Separate what you must have from what you’d like.
 - Say what you bring yourself.
+- List every drum, and say who sings. [SoundGirls](https://soundgirls.org/how-to-make-an-awesome-audio-rider/) points out that a band with drums, bass, guitar, and three vocals could be anywhere from three to six people.
 - Add a phone number that someone answers.
 
 [Make a stage plot](/guides/stage-plot/) first. The rest of the rider follows from it.

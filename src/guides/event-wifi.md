@@ -5,11 +5,11 @@ label: Event Planning
 slug: event-wifi
 title: "Event Wi-Fi: What to Ask the Venue"
 desc: "The questions to ask about event Wi-Fi, who needs a cable, and how to test it before guests arrive. Sort six devices and see who gets which connection."
-source: "BizBash, 7 Ways to Ensure Wi-Fi Connectivity at Events"
-url: "https://www.bizbash.com/production-strategy/strategy/article/13233103/checklist-7-ways-to-ensure-wifi-connectivity-at-events"
+source: "Apple, designing Wi-Fi for many devices"
+url: "https://support.apple.com/guide/deployment/optimize-your-wi-fi-networks-dep2af1caf35/web"
 author: Understand AV
 date: "2026-12-27"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [venue-walkthrough, live-streaming, hybrid-events]
@@ -34,9 +34,17 @@ A cable doesn’t compete with the crowd, and it doesn’t care how many people 
 
 <p class="tip">Whatever has to play on stage, save it on the laptop. A video on the desktop can’t buffer.</p>
 
+## Why a Full Room Slows Down
+
+An [access point](/guides/av-glossary/#term-access-point) is the box on the ceiling that sends out the Wi-Fi. Everyone near it shares the same **[channel](/guides/av-glossary/#term-wi-fi-channel)**, like people sharing one microphone. The more devices there are, [the slower each one gets](https://support.apple.com/guide/deployment/optimize-your-wi-fi-networks-dep2af1caf35/web).
+
+So a strong signal isn’t enough. You can have full bars and wait a minute for a page. What a crowded room needs is **more access points, planned to work together**, not one stronger box.
+
+Apple’s guide for people who build networks says most business-grade access points can handle up to 50 devices. Picture 300 guests with two devices each. That’s 600 devices, or at least 12 access points for one room by that measure. Yours may need more or fewer, so let the venue’s network team work it out. The sum just shows you why “We have Wi-Fi” isn’t an answer.
+
 ## Seven Questions for the Venue
 
-1. How many devices can the Wi-Fi in this room handle at once? Ask about devices, not people. Many guests bring two or three.
+1. How many devices can the Wi-Fi in this room handle at once, and has it done that before? Ask about devices, not people. Many guests bring two or three.
 2. How much of the connection is ours alone, and how much is shared with the rest of the building?
 3. What are the upload and download speeds? Streaming and video calls need the upload.
 4. Where are the wired connections, and which ones are switched on?
@@ -46,7 +54,7 @@ A cable doesn’t compete with the crowd, and it doesn’t care how many people 
 
 Get the answers in writing, with the name of the room. The lobby and the ballroom may be very different. [BizBash has a longer checklist](https://www.bizbash.com/production-strategy/strategy/article/13233103/checklist-7-ways-to-ensure-wifi-connectivity-at-events) if you’re planning something big.
 
-Ask early. Extra lines or equipment can take a venue weeks to arrange.
+Ask early. Extra lines or equipment can take time to arrange. If you’re comparing internet prices, ask what each one includes: the speed, the number of devices, and the help on the day.
 
 ## Test It Where You’ll Use It
 
@@ -57,7 +65,7 @@ Stand in the exact spot, with the exact laptop, at the same time of day.
 - Open the actual pages, apps, and video calls you’ll use. Some venue networks block them.
 - Walk to the back corners and the check-in table and try again.
 
-An empty room flatters every network, so leave plenty to spare. For a stream, aim for [at least twice the upload it uses](/guides/live-streaming/).
+An empty room flatters every network. Apple’s advice is to check the design with people in the building, because bodies soak up signal. You can’t do that on a site visit, so ask how it went at the last full event, and leave plenty to spare. For a stream, aim for [at least twice the upload it uses](/guides/live-streaming/).
 
 ## Take the Load Off
 
@@ -67,6 +75,8 @@ You can make the Wi-Fi better without buying anything.
 - Send the agenda and big files before the day.
 - Don’t ask the whole room to open a website at the same second. Put the link on screen a minute early.
 - Ask the venue whether nearby rooms have events that day, too.
+- Keep the list of network names short. One for the crew and one for guests is plenty.
+- Ask the crew not to start their own hotspots in the room. They crowd the same air.
 - Check whether your wireless microphones use 2.4 GHz. That range is shared with a lot of Wi-Fi, so [test them with the room full](/guides/wireless-microphones/).
 
 ## Have a Plan B
@@ -84,9 +94,30 @@ Put the network name and password on the welcome slide, on a sign by the door, a
 
 The crew’s own equipment needs a network, too. See [AV networks](/guides/av-networks/).
 
+## Go Deeper: Three Bands, Three Trade-Offs
+
+Wi-Fi uses three groups of frequencies, called **[bands](/guides/av-glossary/#term-wi-fi-band)**. These notes are for North America. Other places have their own channel plans.
+
+| Band | What it’s good at | What gets in the way |
+| --- | --- | --- |
+| **2.4 GHz** | Reaching farther and through walls | Only three channels don’t overlap: 1, 6, and 11. Microwaves and other gadgets use it too. |
+| **5 GHz** | Many devices in one closed room | Walls block it more, so each access point covers less |
+| **6 GHz** | Many clear channels, and less traffic | Only newer devices can use it |
+
+That’s why a network team may turn 2.4 GHz off on some access points in a packed ballroom. It’s also why they may choose **narrower channels**: each one carries less, but there are more to share out.
+
+Here are three good things to ask them:
+
+- Which bands will guests use in this room?
+- Which channels are in use nearby, and will our gear clash with them?
+- Is there a separate network for the show, so a busy lobby can’t slow it down?
+
+If you’re counting up what the show needs, streaming platforms publish [the upload each picture size takes](https://support.google.com/youtube/answer/2853702). Add your streams together, then double it.
+
 ## Words You’ll Hear
 
 - **[Upload speed](/guides/av-glossary/#term-upload-speed):** how fast you can send, which is what a stream needs.
 - **[Bandwidth](/guides/av-glossary/#term-bandwidth):** how much the connection can carry at once.
 - **[Access point](/guides/av-glossary/#term-access-point):** the box on the ceiling or wall that sends out the Wi-Fi.
 - **[Latency](/guides/av-glossary/#term-latency):** the delay before something arrives.
+- **[Wi-Fi band](/guides/av-glossary/#term-wi-fi-band):** a group of frequencies that Wi-Fi uses.

@@ -9,6 +9,7 @@ source: "Chauvet Professional, The Art of Busking"
 url: "https://chauvetprofessional.com/tech-talk-how-to-master-the-art-of-busking/"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [lighting-cues, gobos-and-haze, types-of-stage-lights]
@@ -65,6 +66,7 @@ At a festival, the lights are already hanging. Ask for the list of lights and th
 - Check that each light answers, group by group.
 - Set your positions again. The stage is a different size here.
 - Find front light first. Everything else can wait.
+- Learn which moving lights are spots and which are washes. [ETC’s guide](https://blog.etcconnect.com/stage-lighting-design-part-4) describes the difference: a spot can throw patterns and have a crisp edge, and a wash has a soft one.
 
 [See how lights get their numbers](/guides/dmx-lighting/).
 

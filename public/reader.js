@@ -262,7 +262,7 @@ function addWorkshopView(box,fields,out){
    const value=x.type==='checkbox'?(x.checked?'Confirmed':'Open'):x.getAttribute('aria-valuetext')||x.value.trim()||'To confirm'
    return name+' — '+value
   })
-  const text=[box.getAttribute('aria-label'),'For education only. Visuals are not to scale. Verify all results before use.',...lines,'',out.innerText,'','https://understandav.com'+(window.UAV_PREVIEW_INDEX?location.hash.slice(1).split('#')[0]:location.pathname)].join('\n')
+  const text=[box.getAttribute('aria-label'),'For education only, and not to scale. Please check your plans with your venue or AV partner.',...lines,'',out.innerText,'','https://understandav.com'+(window.UAV_PREVIEW_INDEX?location.hash.slice(1).split('#')[0]:location.pathname)].join('\n')
   try{await navigator.clipboard.writeText(text);msg.textContent='Copied to clipboard.';const was=copy.textContent;copy.textContent='Copied';copy.classList.add('done');copy.disabled=true;setTimeout(()=>{copy.textContent=was;copy.classList.remove('done');copy.disabled=false},1600)}
   catch{
    const field=el('textarea','')

@@ -9,6 +9,7 @@ source: "Yamaha, How to Improve the Sound on Your Livestreams"
 url: "https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/How-to-Improve-the-Sound-on-Your-Livestreams.pdf"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [live-streaming, audio-mixers, how-to-mix-sound]
@@ -74,5 +75,7 @@ Film someone clapping, and watch the stream on another device. If you hear the c
 3. Ask someone to talk, play a video, and clap.
 4. Check that you heard all three, at about the same volume.
 5. Look at the lips. Do they match?
+
+YouTube gives [the same advice](https://support.google.com/youtube/answer/2853702). Test before you start, with sound and movement like the ones you’ll have on the day, and keep an eye on the stream’s health while it’s live.
 
 <p class="tip">Give one person headphones and a single job: listen to the stream all day. They’ll hear a problem long before a viewer writes in.</p>

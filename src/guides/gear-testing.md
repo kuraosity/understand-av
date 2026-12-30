@@ -9,6 +9,7 @@ source: "OSHA, 1910.334 Use of Equipment"
 url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.334"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [av-cables, load-in-and-load-out, av-troubleshooting]
@@ -33,6 +34,8 @@ Take it out of use if you see:
 - Burn marks, or a plug that feels hot
 
 Don’t wrap it in tape and carry on. Tape hides the damage and doesn’t repair it. **[Tag it](/guides/av-glossary/#term-tag-out)**, put it somewhere nobody will grab it, and let a qualified person repair or replace it.
+
+Looking comes first for a reason. Britain’s Health and Safety Executive says that [most electrical safety faults can be found by eye](https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm), and that some can only be found by testing. So look every time, and leave the electrical testing to someone trained to do it.
 
 ## Signal Cables
 

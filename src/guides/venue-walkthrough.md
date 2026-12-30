@@ -46,7 +46,7 @@ Take the seating plan, your busiest slide, a tape measure, and someone from the 
 - How far is the last seat from the screen?
 - Is there a column or a chandelier in the way?
 - Can the windows be covered?
-- Does the wheelchair seating have a clear view?
+- Does the wheelchair seating have a clear view? Here’s [what else to look for](/guides/accessible-events/).
 - Can you hear the kitchen, the room next door, or the air system?
 
 ## Sit Down in the Worst Seat

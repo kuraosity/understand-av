@@ -9,7 +9,7 @@ source: "Musicians Institute, live concert planning and stage plots"
 url: "https://www.mi.edu/in-the-know/plan-live-concert-beginners-guide-show-advance-stage-plots-load/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [run-of-show, stages-truss-drape, microphone-choice]
@@ -57,6 +57,8 @@ The laptop isn’t on the stage, but its sound still needs a line on the list. T
 6. Add the event, room, date, version number, and a phone number for questions.
 
 Pencil and paper are fine. A rough drawing with the right number of chairs beats a beautiful one with the wrong number.
+
+For a band, the least you need is where everyone stands. [SoundGirls](https://soundgirls.org/how-to-prepare-for-a-tour/), a nonprofit for people in live sound, suggests adding where the power goes, how far the drums are from the front edge, and the names and numbers of the engineers.
 
 ## One Page for Each Setup
 

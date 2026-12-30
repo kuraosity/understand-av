@@ -47,6 +47,8 @@ for(const box of document.querySelectorAll('.browse')){
  // Coming back from a guide opens the same page of cards at the same spot.
  grid.addEventListener('click',e=>{if(e.target.closest('a'))save(scrollY)})
  const was=history.state?.browse?.[noun]
+ // A link such as /tools/?topic=audio#all opens the list on that topic.
+ const asked=new URLSearchParams(location.search).get('topic');if(opener&&keys.some(b=>b.dataset.topic===asked))topic=asked
  if(was){topic=keys.some(b=>b.dataset.topic===was.topic)?was.topic:'';level=levels.some(b=>b.dataset.level===was.level)?was.level:'';page=Math.max(0,Math.min(last(),was.page|0))}
  if(opener&&(was?.open||location.hash==='#all'))show();else draw()
  box.classList.add('ready')

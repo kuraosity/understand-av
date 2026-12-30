@@ -9,6 +9,7 @@ source: "Audinate, Dante Information for Network Admins"
 url: "https://community.extremenetworks.com/zxxfm75553/attachments/zxxfm75553/ExtremeSwitching_VSP_Fabric_Engine/2790/2/Dante-information-for-network-admins.pdf"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [event-wifi, signal-flow, hdmi-vs-sdi]
@@ -69,6 +70,8 @@ Some gear has two network sockets, primary and secondary. Each goes to its own s
 ## Go Deeper: Does It Fit?
 
 A common network link carries 1,000 megabits a second. A Dante sound connection uses about 6, and it can hold up to four channels.
+
+[Biamp’s Dante notes](https://support.biamp.com/General/Networking/Dante) give the limit for sound alone. One 1,000-megabit link can carry 512 channels each way. An older 100-megabit link carries 48.
 
 | What | Each | How many | Total |
 | --- | --- | --- | --- |

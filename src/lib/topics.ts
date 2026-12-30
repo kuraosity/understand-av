@@ -15,5 +15,31 @@ export const topics = [
   {key:'concerts',label:'Concerts',search:'Concert Sound, Lighting, and Crew Guides',meta:'See how concerts work, from clubs to festivals: who does what, speakers and monitors, artist riders, quick changeovers, lighting a song, and safe effects.',intro:'A concert goes up in a day and comes down the same night. Here’s how each part works.',pillar:'concert-crew',
    path:['concert-crew','types-of-concerts','artist-riders','concert-speakers','stage-monitors','concert-lighting','stage-effects','festival-changeovers'],icon:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0z'},
   {key:'event-planning',label:'Event Planning',search:'Event AV Planning Guides and Checklists',meta:'Plan the AV for an event, step by step: the conference plan, venue walkthrough, power, Wi-Fi, speakers, hybrid guests, captions, and paperwork.',intro:'Start with the agenda and work out what each room needs.',pillar:'conference-av',
-   path:['conference-av','venue-walkthrough','event-power','event-wifi','presenting-on-stage','remote-speakers','hybrid-events','captions','live-interpretation','conference-av-equipment-checklist','av-rfp','event-av-cost','compare-av-quotes','in-house-av'],icon:'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4'}
+   path:['conference-av','venue-walkthrough','event-power','event-wifi','presenting-on-stage','remote-speakers','hybrid-events','accessible-events','captions','live-captions-setup','choose-captions','captioners-and-interpreters','live-interpretation','conference-av-equipment-checklist','av-rfp','event-av-cost','compare-av-quotes','in-house-av'],icon:'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4'}
 ]
+
+// The buttons on a topic page. Every guide but the first one sits in exactly one group.
+export const groups:Record<string,[string,string[]][]>={
+ fundamentals:[['Connect a Laptop',['connect-laptop-to-projector','no-signal','edid-explained','video-call-room']],
+  ['Cables and Signals',['signal-flow','av-cables','hdmi-vs-sdi','av-networks']],
+  ['Fixes and Terms',['av-troubleshooting','av-glossary']]],
+ audio:[['Microphones',['microphone-choice','how-to-use-a-microphone','panel-microphones','wireless-microphones','wireless-frequency-plan']],
+  ['Mixing',['how-to-mix-sound','audio-mixers','di-box','gain-structure']],
+  ['At the Event',['feedback','sound-check','live-stream-sound','wedding-sound']]],
+ video:[['Screens and Projectors',['projection-screen-size','projector-setup','slide-size','led-pixel-pitch','media-servers','projection-mapping']],
+  ['Cameras and Streaming',['imag','cameras-for-live-events','video-switchers','live-streaming','record-an-event']],
+  ['For the Speaker',['confidence-monitor','teleprompters']]],
+ lighting:[['Choose Your Lights',['types-of-stage-lights','uplighting','small-stage-lighting','follow-spot','gobos-and-haze']],
+  ['Set Them Up',['how-to-focus-stage-lights','color-temperature','dmx-lighting','lighting-cues']]],
+ production:[['Join the Crew',['first-day-on-a-crew','load-in-and-load-out','gear-testing']],
+  ['Run the Show',['run-of-show','show-calling','breakout-rooms']],
+  ['Build the Stage',['stages-truss-drape','stage-plot','outdoor-events','rigging-plan','big-show-power','stages-in-the-round']]],
+ concerts:[['Plan the Show',['types-of-concerts','artist-riders','festival-changeovers']],
+  ['Sound',['concert-speakers','stage-monitors']],
+  ['Lights and Effects',['concert-lighting','stage-effects']]],
+ 'event-planning':[['The Venue',['venue-walkthrough','event-power','event-wifi','conference-av-equipment-checklist']],
+  ['Speakers and Guests',['presenting-on-stage','remote-speakers','hybrid-events','live-interpretation']],
+  ['Access and Captions',['accessible-events','captions','live-captions-setup','choose-captions','captioners-and-interpreters']],
+  ['Quotes and Budget',['av-rfp','event-av-cost','compare-av-quotes','in-house-av']]]
+}
+export const groupOf=(topic:string,slug:string)=>{const i=groups[topic].findIndex(([,list])=>list.includes(slug));if(i<0)throw new Error(slug+' has no group on the '+topic+' page');return 'g'+i}
