@@ -9,6 +9,7 @@ source: "Blackmagic Design, Getting Started with ATEM Mini"
 url: "https://www.blackmagicdesign.com/products/atemmini/gettingstarted"
 author: Understand AV
 date: "2026-12-24"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [hdmi-vs-sdi, imag, live-streaming]
@@ -22,6 +23,8 @@ A video switcher takes in several pictures, such as two cameras and a slide comp
 <figure class="dia"><p class="dia-t">Many Pictures In, One Picture Out</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="m15.5 11 6-3v8l-6-3"/></svg>Cameras<small>One or more</small></li><li class="wire">SDI</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>You choose here</small></li><li class="wire">Program</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Screen<small>What people see</small></li></ol><figcaption>Every source goes into the switcher. In this basic setup, the program picture goes to the screen, the stream, and the recorder.</figcaption></figure>
 
 **Program** is the picture the audience sees right now. Its button lights red. **Preview** is the picture you’re getting ready. On many switchers its button lights green. In the tool here, preview says Next.
+
+On bigger switchers, the crew member at the desk [keeps one hand on the preview row and the other on Cut and Auto](https://www.provideocoalition.com/imag-101-part-2/).
 
 The safe habit is always the same:
 

@@ -154,7 +154,7 @@ def solve(p,slug):
               s.value=at;s.dispatchEvent(new Event('input'));return at}""")
             b('Lock it in').click()
             if r<2: b('Next light').click()
-    elif slug in ('microphone-choice','di-box','run-of-show','hdmi-vs-sdi','av-glossary','event-wifi'):
+    elif slug in ('microphone-choice','di-box','run-of-show','hdmi-vs-sdi','av-glossary','event-wifi','who-runs-the-show','ways-to-call-a-show','room-layouts','support-presenters','trade-show-av','booth-power','show-floor-stage'):
         known={}
         for _ in range(60):
             q=g.locator('.q').inner_text();picks=g.locator('.picks button')
@@ -465,6 +465,52 @@ def solve(p,slug):
         for i,n in enumerate(('Tag it out','Pack it','Clean it','Tag it out','Clean it','Pack it','Tag it out','Pack it')):
             b('Clean it' if n!='Clean it' else 'Pack it').click();b(n).click()
             if i<7: b('Next item').click()
+    elif slug=='lighting-for-cameras':
+        q=lambda:g.locator('.say').inner_text();slide(g,60,0);slide(g,40,1);slide(g,50,2);b('Turn on the LED wall').click();slide(g,35,1);slide(g,55,2)
+    elif slug=='black-backdrop':
+        q=lambda:g.locator('.say').inner_text();b('Turn up the front light').click();assert 'worse' in q()
+        for i,n in enumerate(('Add a light behind him','Light the curtain','Try the gray hoodie','Front light down, camera open')):
+            b(n).click()
+            if i<3: b('Next').click()
+    elif slug=='camera-focus-and-exposure':
+        b('Finish the lights').click();slide(g,3);b('Zoom in on his eyes').click();slide(g,50);b('Turn up the gain').click();b('Add light, close the lens a little').click()
+    elif slug=='projecting-from-a-balcony':
+        q=lambda:g.locator('.say').inner_text();b('1.5 to 1',exact=True).click();assert 'big' in q();b('5 to 1',exact=True).click();slide(g,6);slide(g,11);b('Tilt the projector down more').click();b('Use lens shift').click()
+    elif slug=='air-walls':
+        g.get_by_role('button',name='Lectern').click()
+        for n in ('Speaker on a stand','Long cable','Spare stage piece','Last row of chairs','Road cases'): g.get_by_role('button',name=n).click()
+    elif slug=='crew-headsets':
+        q=lambda:g.locator('.say').inner_text();b('Lights').click();b('Talk').click();assert 'missed it' in q();[b(n).click() for n in ('Sound','Video','Stage')];b('Talk').click();b('Next').click()
+        b('Video').click();b('Lights').click();b('Talk').click();assert 'didn’t need' in q();b('Lights').click();b('Talk').click();b('Next').click()
+        for need in (['Stage'],['Sound','Stage'],['Lights','Sound','Video','Stage']): [b(n).click() for n in need];b('Talk').click();b('Next').click() if len(need)<4 else None
+    elif slug=='cue-to-cue':
+        q=lambda:g.locator('.say').inner_text();a=lambda n:g.get_by_role('button',name=n).click();a('The keynote');a('The host’s ten');assert b('Run the rehearsal').is_disabled();a('The keynote');a('The host’s ten')
+        a('Opening:');b('Run the rehearsal').click();assert 'one surprise' in q();a('Four chairs');a('Award winners');a('The last song');b('Run the rehearsal').click()
+    elif slug in ('event-floor-plan','tech-table'):
+        q=lambda:g.locator('.say').inner_text();t=lambda i:g.locator('.spot[data-id=%s]'%i).click()
+        order=('stage','load','foh','truss','screen','drape') if slug=='event-floor-plan' else ('sound','slides','video','lights','caller','sound')
+        t(order[1]);assert 'That’s' in q()
+        for k,i in enumerate(order):
+            t(i);assert ('Found it' if k==0 else 'Right') in q()
+            if k<5: b('Next').click()
+    elif slug=='crew-schedule':
+        q=lambda:g.locator('.say').inner_text();a=lambda n,k,d='later':[g.get_by_role('button',name=n+' '+d,exact=True).click() for _ in range(k)]
+        b('Try this plan').click();assert 'Not under the lights' in q();a('Stage and screens',2);a('Cameras and desk',2);b('Try this plan').click();assert 'nothing to test' in q()
+        a('Test everything',4);b('Try this plan').click();assert 'Test first' in q();a('Rehearsal',4);b('Try this plan').click();assert 'Test first' in q();a('Rehearsal',1);b('Try this plan').click();assert '2 spare hours' in q();b('Show day').click()
+        b('Try this plan').click();assert 'isn’t here yet' in q();a('Hang the lights',2);a('Stage and screens',2);a('Cameras and desk',2);a('Test everything',2);a('Rehearsal',2);b('Try this plan').click()
+    elif slug=='booth-sound':
+        q=lambda:g.locator('.say').inner_text();v=lambda n:g.locator('input').evaluate("(e,n)=>{e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}))}",n)
+        b('Start the demo').click();assert 'walked over' in q();b('Front edge, facing in').click();v(62);b('Start the demo').click();assert 'can’t hear' in q();v(78);b('Start the demo').click();b('Next').click()
+        v(80);b('Start the demo').click();b('Next').click();v(84);b('Start the demo').click();assert 'limit' in q();b('Two small ones, right beside guests').click();v(80);b('Start the demo').click()
+    elif slug=='trade-show-move-in':
+        q=lambda:g.locator('.say').inner_text();b('Carpet').click();assert 'aren’t down' in q()
+        for n in ('Power and internet cables','Carpet','Back wall','Lights and screen','Counter and products','Label the empty cases'): b(n).click()
+    elif slug=='digital-signs':
+        q=lambda:g.locator('.say').inner_text();a=lambda n:g.get_by_role('button',name=n).first.click();b('Walk past it').click();assert 'walked past' in q();a('Take off: Registration');b('Walk past it').click();assert 'check in' in q();a('Put back: Registration')
+        for k,off in enumerate((('Welcome','Please','Sponsored'),('We’re','A look','Phones'),('Lighting','Thank','Follow'))):
+            for n in off: a('Take off: '+n)
+            b('Walk past it').click()
+            if k<2: b('Next').click()
     elif slug=='festival-changeovers':
         q=lambda:g.locator('.say').inner_text();b('Start the changeover').click();assert 'Too much' in q()
         g.get_by_role('button',name='Line check').click();assert 'wait' in q()

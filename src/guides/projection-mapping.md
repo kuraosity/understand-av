@@ -25,6 +25,7 @@ Look at the object before you think about the picture.
 - **Shape:** Every ledge casts a shadow. Two projectors from different sides can fill each other’s.
 - **Light around it:** Streetlights and signs wash the picture out. Ask who can switch them off.
 - **Daylight:** Plan to start after dark. No projector beats the sun.
+- **Weather:** Christie, which makes projectors, says that [rain can darken a pale surface](https://www.christiedigital.com/projection-mapping) and dull the colors. Have a second date.
 
 ## From Building to Picture
 

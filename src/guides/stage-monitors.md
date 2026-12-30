@@ -69,6 +69,21 @@ Put it where the microphone hears the least. A [cardioid](/guides/av-glossary/#t
 
 <p class="tip">Stand where the performer will stand, and talk into their mic. If it sounds clear to you there, you’re close.</p>
 
+## When a Speaker or Panel Needs One
+
+Talks and panels use small stage speakers too. The crew may call this **foldback**, which is an older word for the same thing. One event sound engineer [puts small monitors on stage](https://www.prosoundweb.com/same-but-different-working-corporate-events/2/) because what presenters hear from behind the main speakers sounds nothing like what the audience hears, and it can distract them.
+
+Someone on stage may need to hear:
+
+- **A video,** so they know when it ends.
+- **A guest on a video call.** Without it, the panel can’t answer them.
+- **Questions from the floor.**
+- **Each other,** when the panel is wide or the room is loud.
+
+Send those sounds to the stage. Leave the presenter’s own microphone out, or keep it very low, because [a mic near its own speaker can squeal](/guides/feedback/). The same engineer sends each microphone to every speaker except the one beside it. That’s called a **[mix-minus](/guides/av-glossary/#term-mix-minus)**.
+
+Put the speaker in front of the person, facing them, and try it with the video playing before the doors open.
+
 ## When Something’s Wrong
 
 **“I can’t hear anything.”** Check that the pack is on, the battery is charged, and it’s set to the right channel.

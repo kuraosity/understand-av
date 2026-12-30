@@ -9,7 +9,7 @@ source: "Clarity Experiences, Breakout session design and AV"
 url: "https://www.clarityexperiences.com/blog/breakout-sessions-that-work-format-room-design-av-clarity-experiences"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [conference-av-equipment-checklist, av-technician, compare-av-quotes, run-of-show]
@@ -56,6 +56,12 @@ Send your most experienced person to the most complicated room, not the biggest 
 - **Load every deck early.** Ask speakers for files the day before, and keep a copy in each room.
 
 <p class="tip">Tape a card inside each room’s door with the room name, the Wi-Fi name, and the support number. Helpers always look there first.</p>
+
+## Check What’s Between the Rooms
+
+Two breakouts are often one ballroom, split by an [air wall](/guides/air-walls/). Sound comes through it. Keep a loud video away from a quiet workshop, and find out who’s opening the wall, and when, before you plan a changeover.
+
+The [layout](/guides/room-layouts/) matters, too. A discussion around tables needs different microphones from a talk to rows of chairs.
 
 ## Help the Host Help You
 

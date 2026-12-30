@@ -60,6 +60,6 @@ for(const [q,href] of Object.entries(first)){
  const r=a.rank(q).slice(0,3).map(p=>p.href.split('#')[0]),want=href.split('#')[0]
  assert(r.includes(want),'"'+q+'" should find '+href+', got '+r.join(', '))
 }
-for(const [q,slug] of [['240-pixel','slide-size'],['foh','av-glossary'],['throw ratio','led-vs-projection'],['projector','projection-screen-size']])assert(a.rank(q).some(p=>p.href.includes(slug)),q)
+for(const [q,slug] of [['240-pixel','slide-size'],['foh','av-glossary'],['throw ratio','projector-setup'],['projector','projection-screen-size']])assert(a.rank(q).some(p=>p.href.includes(slug)),q)
 assert.equal(a.rank('impossiblezz').length,0)
 console.log('Passed: search loads on demand, finds guides, tools, files, terms and pages, answers '+Object.keys(first).length+' everyday searches, works offline and recovers from a failure')

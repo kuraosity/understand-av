@@ -9,6 +9,7 @@ source: "ETC, Types of Lights"
 url: "https://blog.etcconnect.com/stage-lighting-design-part-4"
 author: Understand AV
 date: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [stage-lighting, how-to-focus-stage-lights, gobos-and-haze]
@@ -40,7 +41,7 @@ You’ll hear a few names for it: ellipsoidal, profile, or Leko. They all mean t
 
 ## Fresnels and PARs: The Soft Ones
 
-A **Fresnel** (say “fruh-NEL”) has a lens with rings on it, like the lamp in a lighthouse. A knob slides the lamp inside, so the pool goes from narrow to wide. The edge stays soft, which makes it easy to blend two together. Metal flaps on the front, called barn doors, keep light off places you don’t want it.
+A **Fresnel** (say “fruh-NEL”) has a lens with rings on it, like the lamp in a lighthouse. A knob slides the lamp inside, so the pool goes from narrow to wide. ETC, which makes stage lights, gives [10 to 55 degrees as a typical range](https://blog.etcconnect.com/stage-lighting-design-part-4). The edge stays soft, which makes it easy to blend two together. Metal flaps on the front, called barn doors, keep light off places you don’t want it.
 
 A **PAR** is the simplest light on the list. It’s a round can with a lens on the front. It has no shutters and no focus knob. Most new ones use LEDs, so one light can make almost any color.
 

@@ -11,7 +11,7 @@ const PLANS={
  light:['light-a-stage','stage-lighting types-of-stage-lights uplighting','how-to-focus-stage-lights color-temperature lighting-cues','dmx-lighting gobos-and-haze concert-lighting'],
  screens:['run-the-screens','connect-laptop-to-projector projection-screen-size no-signal','projector-setup video-switchers confidence-monitor','media-servers led-pixel-pitch projection-mapping'],
  stream:['stream-an-event','live-streaming event-wifi cameras-for-live-events','live-stream-sound remote-speakers record-an-event','hybrid-events imag av-networks'],
- crew:['join-a-crew','av-technician first-day-on-a-crew load-in-and-load-out','run-of-show stages-truss-drape show-calling','av-troubleshooting big-show-power rigging-plan'],
+ crew:['join-a-crew','av-technician first-day-on-a-crew load-in-and-load-out','who-runs-the-show crew-headsets cue-to-cue','av-troubleshooting big-show-power rigging-plan'],
  plan:['plan-an-event','conference-av venue-walkthrough accessible-events','event-power av-rfp captions','compare-av-quotes breakout-rooms live-interpretation'],
  concerts:['run-a-concert','concert-crew types-of-concerts stage-plot','stage-monitors concert-speakers festival-changeovers','artist-riders concert-lighting stage-effects'],
  basics:['run-sound','what-is-av av-cables signal-flow','hdmi-vs-sdi edid-explained av-troubleshooting','av-networks av-troubleshooting media-servers']
@@ -23,7 +23,7 @@ const PICK={event:'sound',plan:'plan',speak:'screens',job:'crew',crew:'crew',lea
 const FIRST={
  plan:{
   sound:'microphone-choice conference-av-equipment-checklist|panel-microphones venue-walkthrough|compare-av-quotes panel-microphones',
-  light:'venue-walkthrough stage-lighting|uplighting event-power|stages-truss-drape compare-av-quotes',
+  light:'venue-walkthrough stage-lighting|uplighting lighting-for-cameras|stages-truss-drape compare-av-quotes',
   screens:'projection-screen-size led-vs-projection|slide-size confidence-monitor|imag led-pixel-pitch',
   stream:'live-streaming event-wifi|remote-speakers captions|hybrid-events choose-captions',
   crew:'av-technician event-av-cost|run-of-show in-house-av|compare-av-quotes breakout-rooms',
@@ -51,8 +51,8 @@ export function plan(a){
  const topic=a.topic==='any'?PICK[a.why]:a.topic,at=['new','some','lots'].indexOf(a.level),[path,...levels]=PLANS[topic],sets=levels.map(s=>s.split(' '))
  return {
   // Someone who runs shows all the time gets the big show, where it covers their topic, and not the first steps.
-  // Someone who already plans events gets the path about access.
-  path:a.level==='lots'&&topic==='plan'?'welcome-every-guest':a.level==='lots'&&['sound','screens','crew','basics'].includes(topic)&&!['plan','speak'].includes(a.why)?'run-a-big-show':path,
+  // Someone who already plans events gets the path about access. Someone who has helped on a crew a few times can learn to call the show.
+  path:a.level==='lots'&&topic==='plan'?'welcome-every-guest':a.level==='some'&&topic==='crew'&&a.why!=='plan'?'call-a-show':a.level==='lots'&&['sound','screens','crew','basics'].includes(topic)&&!['plan','speak'].includes(a.why)?'run-a-big-show':path,
   // What fits their reason, then their own level, the levels after it, and the ones before it
   guides:[...new Set([...first(a.why,topic,at),...sets.slice(at),...sets.slice(0,at)].flat())],
   why:reason(a,topic),
@@ -74,7 +74,7 @@ function reason(a,topic){
  return who+(a.why==='event'?'Here’s what you’ll use on the day, starting with '+t+'.':'Here’s a good way into '+t+'.')
 }
 // Everything a plan can name, so the build can check that each page exists
-export const used=()=>({paths:[...Object.values(PLANS).map(p=>p[0]),'run-a-big-show','welcome-every-guest'],guides:[...Object.values(PLANS).flatMap(p=>p.slice(1)),...Object.values(FIRST).flatMap(f=>typeof f==='string'?f:Object.values(f))].join(' ').split(/[ |]/),also:Object.values(ALSO).map(x=>x[0])})
+export const used=()=>({paths:[...Object.values(PLANS).map(p=>p[0]),'run-a-big-show','welcome-every-guest','call-a-show'],guides:[...Object.values(PLANS).flatMap(p=>p.slice(1)),...Object.values(FIRST).flatMap(f=>typeof f==='string'?f:Object.values(f))].join(' ').split(/[ |]/),also:Object.values(ALSO).map(x=>x[0])})
 
 const KEY='uav.start.v1'
 export const mine={

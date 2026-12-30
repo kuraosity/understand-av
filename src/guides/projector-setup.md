@@ -9,6 +9,7 @@ source: "Epson, Projector Buyer’s Guide: Image Position and Adjustment"
 url: "https://epson.com/projector-guide-how-to-buy-a-projector-image-position-adjustment"
 author: Understand AV
 date: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [projection-screen-size, led-vs-projection, connect-laptop-to-projector]
@@ -67,6 +68,16 @@ Let it warm up for a few minutes before the final focus. The picture can drift s
 Behind the screen, the picture has to be flipped left to right. On the ceiling, it’s turned upside down. Both settings are in the menu, usually under a name like Projection, Orientation, or Rear.
 
 <p class="tip">Stand in front of the screen and look for your own shadow. If a presenter would block the light there, mark the floor with tape and ask them to stay behind it.</p>
+
+## Keep Heads Out of the Picture
+
+If the projector is behind people, its light passes over them. Someone stands up, and there’s a head on the screen.
+
+1. Sit in the seat right under the beam. Then stand up and raise a hand.
+2. If your shadow shows, raise the projector and use lens shift to bring the picture back down.
+3. If it can’t go higher, take out the seats under the beam, or move the aisle there.
+
+From high up, the beam clears everyone, but the lens and the angle change. That’s covered in [projecting from a balcony](/guides/projecting-from-a-balcony/).
 
 ## Keep It Happy
 

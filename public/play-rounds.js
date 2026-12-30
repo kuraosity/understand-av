@@ -5,7 +5,96 @@ const MIC=['Handheld','Lavalier','Headset']
 const NET=['Own cable','Staff Wi-Fi','Guest Wi-Fi']
 const box=(k,c)=>'<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f1f7ff"/>'+k+'</svg>',arcs=(x,y,c)=>'<g fill="none" stroke="'+c+'" stroke-width="6" stroke-linecap="round"><path d="M'+(x-11)+' '+(y-12)+'a16 16 0 0 1 22 0M'+(x-22)+' '+(y-24)+'a32 32 0 0 1 44 0"/></g><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'
 const LINES=[box('<path d="M0 44H44" stroke="#0b5ae8" stroke-width="9"/><rect x="40" y="26" width="42" height="36" rx="6" fill="#0f1b36"/><rect x="80" y="32" width="18" height="24" rx="3" fill="#c2e0ff" stroke="#7488a6" stroke-width="3"/><path d="M84 38h10M84 44h10M84 50h10" stroke="#ffbe50" stroke-width="3"/>'),box(arcs(42,58,'#0b5ae8')+'<rect x="76" y="42" width="26" height="20" rx="4" fill="#0f1b36"/><path d="M81 42v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#0f1b36" stroke-width="5"/>'),box(arcs(38,58,'#0b5ae8')+[74,94].map(x=>'<rect x="'+x+'" y="30" width="16" height="30" rx="4" fill="#0f1b36"/><rect x="'+(x+3)+'" y="34" width="10" height="20" fill="#7ccaff"/>').join(''))]
+const pic=k=>box(k)
+const WHO=[pic('<path d="M36 34a24 24 0 0 1 48 0" fill="none" stroke="#0f1b36" stroke-width="7"/><rect x="28" y="32" width="15" height="24" rx="6" fill="#0b5ae8"/><rect x="77" y="32" width="15" height="24" rx="6" fill="#0b5ae8"/><path d="M36 56c0 12 10 14 20 14" fill="none" stroke="#0f1b36" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="70" r="5" fill="#0f1b36"/>'),
+ pic('<path d="M0 0h44c0 24-10 44-22 62H0z" fill="#0b5ae8"/><path d="M12 0c0 24-4 44-12 58M30 0c0 20-6 40-16 58" stroke="#0843b3" stroke-width="4" fill="none"/><path d="M0 64h120v16H0z" fill="#ffbe50"/><path d="M56 44h34m-10-11l12 11-12 11" fill="none" stroke="#0f1b36" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'),
+ pic('<path d="M60 10l9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" fill="#ffbe50"/>'),
+ pic('<rect x="26" y="22" width="68" height="46" rx="6" fill="#0b5ae8"/><path d="M26 38h68M44 22v46M76 22v46" stroke="#7ccaff" stroke-width="4"/><path d="M48 22v-8h24v8" fill="none" stroke="#0f1b36" stroke-width="6" stroke-linejoin="round"/>')]
+const CLOCK=[WHO[0],
+ pic('<path d="M46 60V22l34-8v38" fill="none" stroke="#0b5ae8" stroke-width="6" stroke-linejoin="round"/><ellipse cx="38" cy="60" rx="10" ry="8" fill="#0b5ae8"/><ellipse cx="72" cy="53" rx="10" ry="8" fill="#0b5ae8"/>'),
+ pic('<rect x="22" y="24" width="50" height="34" rx="6" fill="#0f1b36"/><path d="M74 34l22-10v34L74 48z" fill="#0b5ae8"/><circle cx="36" cy="34" r="5" fill="#ff5a50"/>'),
+ pic('<path d="M24 62h72" stroke="#0f1b36" stroke-width="7" stroke-linecap="round"/><rect x="42" y="38" width="36" height="22" rx="8" fill="#3cd296"/><path d="M60 8v20m-9-9l9 10 9-10" fill="none" stroke="#0b5ae8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')]
+const FOUR='.picks.pics{grid-template-columns:repeat(4,1fr)}@media(max-width:600px){.picks.pics{grid-template-columns:1fr 1fr}}'
+const seat=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="9" height="8" rx="2" fill="#0b5ae8"/>'
+const bar='<rect x="34" y="6" width="52" height="8" rx="3" fill="#0f1b36"/>'
+const ring=(x,y,half)=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#7ccaff"/>'+(half?[20,55,90,125,160]:[0,60,120,180,240,300]).map(a=>'<circle cx="'+(x+17*Math.cos(a*Math.PI/180)).toFixed(1)+'" cy="'+(y+17*Math.sin(a*Math.PI/180)).toFixed(1)+'" r="3.500" fill="#0b5ae8"/>').join('')
+const ROOM=[pic(bar+[0,1,2,3].flatMap(r=>[0,1,2,3,4].map(c=>seat(27+c*15,26+r*14))).join('')),
+ pic(bar+[0,1,2].map(r=>'<rect x="22" y="'+(24+r*20)+'" width="76" height="6" rx="2" fill="#7ccaff"/>'+[0,1,2,3,4].map(c=>seat(24+c*16,32+r*20)).join('')).join('')),
+ pic(bar+ring(36,48,true)+ring(84,48,true)),
+ pic('<path d="M34 18v50h52V18" fill="none" stroke="#7ccaff" stroke-width="9" stroke-linejoin="round"/>'+[0,1,2].map(i=>seat(14,20+i*17)+seat(97,20+i*17)).join('')+[0,1,2].map(i=>seat(38+i*17,77)).join(''))]
+const POWER=[pic('<rect x="30" y="20" width="60" height="50" rx="12" fill="#ffffff" stroke="#0b5ae8" stroke-width="6"/><path d="M50 34v12M70 34v12" stroke="#0f1b36" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="56" r="4" fill="#0f1b36"/>'),
+ pic('<path d="M74 52a26 26 0 1 1-24-34 21 21 0 0 0 24 34z" fill="#ffbe50"/><path d="M80 22v14M73 29h14M94 48v10M89 53h10" stroke="#0b5ae8" stroke-width="4" stroke-linecap="round"/>'),
+ pic('<rect x="36" y="22" width="48" height="44" rx="7" fill="#0b5ae8"/><path d="M46 34v14M53 34v14M60 34v14M67 34v14M74 34v14" stroke="#ffffff" stroke-width="3.500"/><rect x="50" y="54" width="20" height="12" fill="#0f1b36"/><path d="M60 66v16" stroke="#0f1b36" stroke-width="6"/>'),
+ pic('<rect x="28" y="28" width="58" height="34" rx="7" fill="#ffffff" stroke="#0f1b36" stroke-width="5"/><rect x="88" y="38" width="7" height="14" rx="3" fill="#0f1b36"/><rect x="34" y="34" width="34" height="22" rx="3" fill="#2fb57c"/>')]
+const BOOTH=[pic('<rect x="22" y="14" width="76" height="48" rx="5" fill="#0f1b36"/><rect x="27" y="19" width="66" height="38" fill="#0b5ae8"/><path d="M53 28l18 10-18 10z" fill="#ffffff"/><path d="M60 62v16M42 80h36" stroke="#0f1b36" stroke-width="6" stroke-linecap="round"/>'),
+ pic('<rect x="38" y="22" width="44" height="30" rx="4" fill="#0f1b36"/><rect x="42" y="26" width="36" height="22" fill="#7ccaff"/><rect x="24" y="54" width="72" height="9" rx="3" fill="#0843b3"/><rect x="32" y="63" width="56" height="20" fill="#0b5ae8"/>'),
+ pic('<path d="M32 44a28 28 0 0 1 56 0" fill="none" stroke="#0f1b36" stroke-width="7"/><rect x="25" y="42" width="16" height="26" rx="7" fill="#0b5ae8"/><rect x="79" y="42" width="16" height="26" rx="7" fill="#0b5ae8"/>'),
+ pic('<path d="M60 14v14M44 28h32l12 26H32z" fill="#0f1b36" stroke="#0f1b36" stroke-width="5" stroke-linejoin="round"/><path d="M36 60h48M42 70h36M48 80h24" stroke="#ffbe50" stroke-width="6" stroke-linecap="round"/>')]
+const LISTEN=[pic('<rect x="38" y="12" width="44" height="66" rx="8" fill="#0f1b36"/><circle cx="60" cy="30" r="8" fill="#7ccaff"/><circle cx="60" cy="56" r="14" fill="#7ccaff"/>'),BOOTH[2],
+ pic('<rect x="20" y="20" width="80" height="48" rx="6" fill="#0f1b36"/><rect x="26" y="26" width="68" height="36" fill="#0b5ae8"/><path d="M34 46h52M42 55h36" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>')]
 const SETS={
+ 'room-layouts':{title:'Set the Room',intro:'Six events, one ballroom. How would you set it?',win:'Every seat has a reason.',same:['Rows of chairs','Rows of tables','Half-round tables','A U of tables'],icons:ROOM,plain:true,total:6,style:FOUR,rounds:[
+  ['A keynote for as many people as the room can hold.',0,'No tables, and everyone faces forward.'],
+  ['A training day. Everyone brings a laptop.',1,'They need a surface to write on, and power nearby.'],
+  ['Dinner, then speeches and awards.',2,'The seats nearest the stage stay empty, so nobody has their back to it.'],
+  ['Fifteen managers and one presenter, talking all morning.',3,'They can see each other, and the screen goes at the open end.'],
+  ['A panel, then questions from the floor.',0,'Add two aisles, so a crew member can get a microphone to anyone.'],
+  ['A software class with exercises.',1,'Tape down the power cables before the tables go in.'],
+  ['Lunch with a short film.',2,'Everyone can eat and watch without turning around.'],
+  ['A workshop where people discuss as a group.',3,'It’s easy to talk across the middle.']]},
+ 'support-presenters':{title:'Look After a Speaker',intro:'She’s on in fifteen minutes. What would you do?',win:'She walked on smiling.',total:6,rounds:[
+  ['Her slides are on her own laptop.','Load them on the show computer, and check them together',['Plug in her laptop and hope','Ask her to skip the slides'],'Fonts, videos, and sizes can change between computers.'],
+  ['It’s time to put the clip-on mic on her jacket.','Tell her what you’re doing, and ask first',['Clip it on while she’s talking','Do it on stage'],'Offer to let her do it, too.'],
+  ['She’s never been on this stage.','Walk it with her for one minute',['Send her a map','Tell her it’s easy'],'In, the mark, the clicker, the screen, and out.'],
+  ['“How long do I have?”','“You end at 10:25”',['“Plenty of time”','“We’ll wave at you”'],'An end time is easier to follow than a length.'],
+  ['“What if the screen goes dark?”','“Keep talking. We’ll already be fixing it.”',['“That never happens”','“Stop, and wait”'],'Now it won’t feel like an emergency.'],
+  ['She’s in the wings, looking at her feet.','Say hello, and tell her everything’s ready',['Look at your phone','Tell her how many people came'],'One calm face helps more than any advice.'],
+  ['The clicker stops working.','Move the slides from the desk',['Run on stage with a new one','Let her walk back and forth'],'She only has to say “next, please.”'],
+  ['She’s finished, and she’s walking off.','Turn off the pack, then take the mic',['Let her go to lunch with it on','Take it back tomorrow'],'Nobody wants the room to hear what she says next.']]},
+ 'trade-show-av':{title:'Plan the Booth',intro:'Six booths, six goals. What does each one need?',win:'Nothing extra, and nothing missing.',same:['A big screen facing the aisle','A small screen on a counter','Headphones','A couple of small lights'],icons:BOOTH,plain:true,total:6,style:FOUR,rounds:[
+  ['Nobody’s stopping. They need to see what we do from far away.',0,'A short video, with the words on the screen.'],
+  ['We want to show one person at a time how the software works.',1,'Two or three people can stand close and see.'],
+  ['Our product makes music, and the booth next door is a bank.',2,'Your guest hears everything. The bank hears nothing.'],
+  ['The product looks gray and flat on the shelf.',3,'Aim them at the shelf, and away from the screen.'],
+  ['We’ve got a great ten-second clip.',0,'Let it loop, with no gap.'],
+  ['Guests want to try the app themselves.',1,'Put it at a height that works for people sitting down, too.'],
+  ['Our film has a voice in it, and the hall is loud.',2,'Or add captions, and skip the sound.'],
+  ['Our team’s faces are in shadow.',3,'One light from each side, a little above the eyes.']]},
+ 'booth-power':{title:'What Does It Need?',intro:'You’re filling in the order form. Choose one for each.',win:'The order’s in, and nothing’s forgotten.',same:['A normal outlet','An outlet that’s on all night','A wired internet line','Nothing. It has a battery'],icons:POWER,plain:true,total:6,style:FOUR,rounds:[
+  ['A TV that plays a video from a USB drive.',0,'No internet needed. The video’s already there.'],
+  ['A small fridge with samples in it.',1,'If the power goes off at night, so does the fridge.'],
+  ['A live demo that can’t fail.',2,'Hall Wi-Fi is shared by everyone. Keep an offline copy, too.'],
+  ['A wireless clicker.',3,'Pack a spare battery.'],
+  ['Three clip-on lights.',0,'Add up the watts, and put them on the same drawing.'],
+  ['Tablets that charge after closing.',1,'Ask if the power stays on when the hall goes dark.'],
+  ['A video call with the head office at noon.',2,'Noon is when the Wi-Fi is busiest.'],
+  ['A flashlight for looking under the counter.',3,'Charge it before you leave home.']]},
+ 'show-floor-stage':{title:'Speakers or Headphones?',intro:'You’re on a noisy show floor. How will people follow along?',win:'They heard you, and the hall didn’t.',same:['Small speakers, close by','Headphones for everyone','Captions on the screen'],icons:LISTEN,plain:true,total:6,rounds:[
+  ['A five-minute demo for people walking past.',0,'Nobody has to stop and put anything on.'],
+  ['Two stages, side by side, at the same time.',1,'Each guest hears one of them.'],
+  ['A video with nobody presenting it.',2,'People can follow it from the aisle.'],
+  ['A thirty-minute class, right beside a loud booth.',1,'Close to the ear beats louder in the room.'],
+  ['Twelve people around a table, trying a product.',0,'They’re close. Keep it low.'],
+  ['A guest says he can’t hear well, even close up.',2,'Offer a headset as well. Different things help different people.'],
+  ['The neighbors have complained twice today.',1,'The sound stops being theirs to hear.']]},
+ 'who-runs-the-show':{title:'Who Do You Ask?',intro:'Six things come up on show day. Who’s the right person?',win:'You know who runs what.',same:['Show caller','Stage manager','Show director','Technical director'],icons:WHO,plain:true,total:6,style:FOUR,rounds:[
+  ['The lights, the video, and the music all have to change on the same word.',0,'One voice, one “go.”'],
+  ['The next speaker is missing, and she’s on in five minutes.',1,'They look after everyone beside the stage.'],
+  ['The opening feels slow. Should the blackout be shorter?',2,'How it feels to the audience is the director’s call.'],
+  ['We’re short one projector, and the truck leaves at six.',3,'Equipment, crew, and what goes on the truck.'],
+  ['The standby has been given. Who says “go”?',0,'Nobody moves until they do.'],
+  ['The winner is standing in the wings. Who sends them on?',1,'They hear the cue on headset and send the person out.'],
+  ['Can this stage hold a car? The client is asking.',3,'They’ll check it with the venue and a qualified engineer.'],
+  ['Should the CEO walk on from the left or through the audience?',2,'That’s about what the audience sees.']]},
+ 'ways-to-call-a-show':{title:'Who Has the Timing?',intro:'Six moments from six shows. What do you follow?',win:'You can work any kind of show.',same:['The show caller','The music’s clock','The video director','You decide'],icons:CLOCK,plain:true,total:6,style:FOUR,rounds:[
+  ['The keynote ends, and three teams have to change at once.',0,'Several teams, one moment: wait for “go.”'],
+  ['Forty light changes in a three-minute song, the same every night.',1,'Nobody can say “go” that fast. The clock runs with the song.'],
+  ['You’re on camera two. When do you go live?',2,'Listen for “ready two,” then “take two.”'],
+  ['The band starts a song nobody programmed.',3,'You play the lights along with them. That’s busking.'],
+  ['You’re running a small meeting alone, and the next video is coming up.',3,'No headset, same habit. Get it ready early, then press.'],
+  ['A play. The lights fade on the last word of the scene.',0,'In a theater, that’s the stage manager or a deputy.'],
+  ['The tour’s video wall changes on every drum hit.',1,'The clock lands it in the same place each time.'],
+  ['The panel is talking. Who picks the close-up?',2,'They’re watching every camera at once.']]},
  'event-wifi':{title:'Who Gets the Cable?',intro:'Six things want to be online. Think about what happens if each one drops.',win:'The show stays online.',same:NET,icons:LINES,plain:true,total:6,style:'.picks.pics button{white-space:nowrap}@media(max-width:600px){.picks.pics button{font-size:14px;letter-spacing:-.03em}}',rounds:[
   ['The laptop that sends the live stream',0,'If it drops, everyone watching from home loses the show.'],
   ['A guest speaker who joins by video call',0,'The whole room waits if the call freezes. Give it a cable.'],

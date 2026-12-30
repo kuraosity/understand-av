@@ -6,6 +6,7 @@ import {shelves} from '../lib/downloads'
 import {terms} from '../lib/glossary'
 import {words} from '../lib/words'
 import {paths} from '../lib/paths'
+import {polls} from '../lib/polls'
 // Everything site search can find. Data is fetched only when visitors open search. No query goes to a server.
 // k is the kind: guide, tool, file, term, or page. "also" holds words people may type that the page itself doesn't use.
 const plain=(s:string)=>s.replace(/\]\([^)]+\)/g,']').replace(/<[^>]*>/g,' ').replace(/[\[\]*#|]+/g,' ').replace(/\s+/g,' ')
@@ -17,6 +18,7 @@ export function GET(){
   ['/start/','Find Your Starting Point','Three quick questions, then a path and guides that fit you.','start begin beginner new here goal goals questions questionnaire survey recommend suggestion where which path help me choose'],
   ...paths.map(p=>['/learn/'+p.slug+'/',p.title,p.steps.length+' quick games, then a show of your own.','learn learning path course training lesson beginner badge '+(p.slug==='light-a-stage'?'lights lighting theater theatre school talent show spotlight designer operator':p.slug==='run-the-screens'?'video screens slides powerpoint projector switcher no signal presentation meeting operator':p.slug==='plan-an-event'?'planner planning conference meeting organizer coordinator venue quote rfp checklist breakout':p.slug==='stream-an-event'?'live stream streaming livestream webcast broadcast camera church youtube virtual hybrid recording':p.slug==='run-sound'?'sound audio volunteer church wedding dj engineer mixer':'crew stagehand technician job career roadie become first gig')] as [string,string,string,string]),
   ['/quiz/','The AV Quiz','Ten quick questions on sound, video, and lighting.','test trivia questions game score'],
+  ['/polls/','Polls','Vote, then see what everyone else said.','poll polls vote voting votes survey opinion question questions results favorite fun bear '+polls.map(p=>p.q+' '+p.answers.join(' ')).join(' ')],
   ['/games/','Games','Mini Golf, Gaff Roll, Rug Roll, Truck Pack, Room Flip, and quick AV games.','game games play fun arcade free browser break'],
   ['/mini-golf/','AV Mini Golf','72 holes on four courses, free to play.','game games golf putt putt putting play fun minigolf 3d bear patch bay dry run white balance wavelength desert snow island'],
   ['/gaff-roll/','Gaff Roll','Launch a runaway roll of tape and smash through a 3D load-in.','game games gaff gaffer tape roll rolling smash play fun arcade 3d load in'],

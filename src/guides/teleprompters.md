@@ -9,6 +9,7 @@ source: "Autocue, How a Prompter Works"
 url: "https://www.autocue.com/education/tutorials/how-a-prompter-works/"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [presenting-on-stage, confidence-monitor, cameras-for-live-events]
@@ -29,7 +30,7 @@ A **[teleprompter](/guides/av-glossary/#term-teleprompter)** shows a speaker the
 
 The glass is partly a mirror. A screen lies flat below it, facing up, and the glass leans over it at 45 degrees. The speaker sees the words reflected. From the other side, it looks like a clear pane.
 
-The words on the screen are backward, so the reflection reads the right way around.
+The words on the screen are backward, so the reflection reads the right way around. TV Tech tells [where the idea came from](https://www.tvtechnology.com/miscellaneous/choosing-the-right-prompter-for-the-job): the script was taped into one long strip of paper, rolled past a camera, and shown on a screen under the glass.
 
 With two panes, the speaker can look left, then right, and never lose their place. Both show the same words.
 
@@ -46,6 +47,7 @@ Most people read a speech at about 120 to 160 words a minute, but nobody holds o
 
 - Short sentences. One idea in each.
 - Break lines where you’d take a breath.
+- Change any word that feels stiff. Videomaker’s example is [saying “get” when the script says “receive.”](https://www.videomaker.com/how-to/shooting/composition/how-to-read-from-a-teleprompter-like-a-professional/)
 - Write numbers the way you’d say them: “two and a half million.”
 - Spell hard names the way they sound.
 - Put notes such as [PAUSE] in brackets, so nobody reads them out loud.

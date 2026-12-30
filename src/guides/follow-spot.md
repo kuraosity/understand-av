@@ -72,7 +72,7 @@ A caller will tell you who, where, how big, and what to do.
 - “**Fade out in three.**” Close the douser slowly while you count to three.
 - “**Ballyhoo!**” Swing the spot around the crowd in figure eights. It doesn’t happen often. Enjoy it.
 
-Stage left is the performer’s left, so it’s on your right when you face the stage. New operators mix this up all the time, so [practice it](/guides/stage-plot/). There’s more about cues in [show calling](/guides/show-calling/).
+Stage left is the performer’s left, so it’s on your right when you face the stage. New operators mix this up all the time, so [practice it](/guides/stage-plot/). There’s more about cues in [show calling](/guides/show-calling/), and about the headset itself in [how crew headsets work](/guides/crew-headsets/).
 
 ## Before the Doors Open
 

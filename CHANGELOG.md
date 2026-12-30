@@ -1,3 +1,21 @@
+# 2.25.0 | Release 43 | Code Batch 30A
+
+Twenty new guides, each with a tool, a cover, quiz questions, and named sources: lighting for cameras, dark clothes on a black backdrop, camera focus and exposure, projecting from a balcony, air walls, ways to call a show, cue-to-cue, who runs the show, crew headsets, floor plans, room layouts, a speaker ready room, crew schedules, the tech table, trade show AV, booth sound, booth power, trade show move-in, show floor stages, and digital signs. That makes 108 guides.
+
+Two learning paths. Call a Show has the Cue Ready badge, and Run a Trade Show Booth has the Booth Ready badge. That makes eleven of each.
+
+Polls (/polls/): ten questions, one vote per account, results once ten people have voted. My Votes is private, inside the profile. The page says it’s just for fun and isn’t a survey. account/firestore.rules has new rules for votes, and they have to be pasted into Firebase before this batch goes live. The page stays out of search and has no ads until there are results.
+
+Two downloads: a cue sheet with a strike checklist, and a booth AV planner.
+
+How to Call a Show has a clearer title, a tool called Call the Show Live, and a script to read from. Presenter guides cover confidence monitors, monitor speakers, and timers people will follow.
+
+Twenty-six guides and the careers page have new sections or links: risers, light from overhead, uplights and back lights, heads in the beam, sightlines, exits, and what changes when cameras come in.
+
+Every guide links at least one claim to its source, right where the claim is. The end of each guide lists them all. YEARLY-CHECK.md has the new pages with fire, power, sound, and venue rules.
+
+Every shared picture now states its size and has a description, and guide pictures name Understand AV as the maker in the page data. check.mjs keeps both there.
+
 # 2.24.0 | Release 42 | Code Batch 29A
 
 Guides offer to save progress right after something worth saving: a solved tool, both Quick Check answers, or Save for later (public/invite.js). One offer at a time, only for guests, and never over the page. Not now hides them for a week. The offers open Create an Account, with Google first. Daily totals count which offer led to a sign-in.

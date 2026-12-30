@@ -9,6 +9,7 @@ source: "Shure, Ceiling or Table Microphones"
 url: "https://www.shure.com/en-US/insights/ceiling-or-table-microphones-how-to-choose-for-different-meeting-spaces"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [connect-laptop-to-projector, remote-speakers, event-wifi]
@@ -37,6 +38,8 @@ Work on them in that order. People will stay on a call with a poor picture. They
 - **The microphone** goes on the table, near the people talking. Keep it away from papers, laptop fans, and air vents, and don’t set anything on top of it.
 - **The speaker** can be the screen’s own, a sound bar, or one built into the table microphone.
 - **The seats** go along the sides and the far end, with nobody sitting beside the camera and out of the picture.
+
+Some rooms have microphones in the ceiling instead. Shure, which makes both kinds, [compares them](https://www.shure.com/en-US/insights/ceiling-or-table-microphones-how-to-choose-for-different-meeting-spaces): a table microphone is closer to people, so it hears less of the room, but papers and laptops can cover it. A ceiling one keeps the table clear, but it’s farther from everyone.
 
 A speakerphone or an all-in-one video bar puts the microphone, speaker, and camera in one box. They’re made for small rooms. Check how far the microphone reaches, and seat people inside that distance.
 

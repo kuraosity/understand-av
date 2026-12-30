@@ -36,7 +36,9 @@ In a small room, one person does all of it. On a big show, each job has its own 
 | **Lighting** | What’s lit, how bright, and what color |
 | **Camera** | The live shots |
 | **Stage** | Who and what goes on stage, and when |
-| **Show caller** | Tells everyone when to go |
+| **[Show caller](/guides/show-calling/)** | Tells everyone when to go |
+
+These people usually sit together at the [tech table](/guides/tech-table/). A show with a bigger crew also has a project manager, a stage manager, and sometimes a technical director. Those titles get mixed up, so here’s [who runs what](/guides/who-runs-the-show/).
 
 Most people start with a bit of everything, then find the part they like.
 

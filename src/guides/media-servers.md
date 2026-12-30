@@ -9,6 +9,7 @@ source: "Dataton, WATCHOUT Edge Blending"
 url: "https://docs.dataton.com/guide/watchout/devices/edge-blending.html"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [led-vs-projection, slide-size, video-switchers]
@@ -27,7 +28,7 @@ Inside the canvas are smaller boxes, often called windows. One holds the slides,
 
 If two projectors only touch edge to edge, you’ll see a line or a gap. So each one shines a little way into the next one’s picture.
 
-That overlap is twice as bright, so the server fades one picture out while the other fades in. It’s called **[edge blending](/guides/av-glossary/#term-edge-blending)**. Done well, nobody can tell where one ends.
+That overlap is twice as bright, so the server fades one picture out while the other fades in. It’s called **[edge blending](/guides/av-glossary/#term-edge-blending)**. Done well, nobody can tell where one ends. Some projectors can do it without a server. Epson’s manual has you [pick the edge, set how wide the blend is, and choose a gradient](https://files.support.epson.com/docid/cpd6/cpd61218/source/adjustments/tasks/multi_projector_tasks/multi_projector_edge_blending.html).
 
 <figure class="dia"><p class="dia-t">Two Projectors, One Picture</p><ol class="path"><li class="dev">Left picture<small>Fades out at its right edge</small></li><li class="wire">Overlap</li><li class="dev key">Right picture<small>Fades in at its left edge</small></li></ol><figcaption>An overlap of about 10 to 20 percent of the width gives the fade enough room.</figcaption></figure>
 

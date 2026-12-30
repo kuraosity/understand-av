@@ -211,7 +211,7 @@ main .quiz-ad .qa-ask{max-width:24ch;margin:10px auto 0;font-size:clamp(30px,3.6
 main .qa-picks a{display:grid;place-items:center;min-height:84px;padding:14px 18px;border-radius:16px;background:var(--mist);color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.018em;line-height:1.28;text-decoration:none!important;text-wrap:balance;transition:background-color .25s,color .25s}
 main .qa-picks a span{color:inherit}
 main .quiz-ad .qa-more{max-width:none;margin:18px 0 0}
-main .qa-more a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--signal);font-size:18px;font-weight:500;text-decoration:none!important}.qa-more svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s}
+@media(min-width:761px){main .qa-more a+a{margin-left:26px}}@media(max-width:760px){.qa-more{display:grid;justify-items:center}}main .qa-more a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--signal);font-size:18px;font-weight:500;text-decoration:none!important}.qa-more svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s}
 @media(hover:hover){main .qa-picks a:hover{background:var(--signal);color:var(--white)}main .qa-more a:hover{color:var(--deep)}.qa-more a:hover svg{translate:3px 0}}
 main .qa-picks a:active{background:var(--deep);color:var(--white)}
 @media(max-width:760px){main .quiz-ad{padding:44px 20px 20px!important}main .quiz-ad .qa-kick{font-size:17px}.qa-picks{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}main .qa-picks a{min-height:62px;padding:12px 18px;font-size:17px}main .quiz-ad .qa-more{margin-top:12px}}

@@ -29,6 +29,22 @@ Before there’s any sound or light, something has to hold it up and something h
 
 How high should it be? Sit in the last row and look for the feet of someone on stage. For a flat room with a few hundred people, two feet is a common choice. A longer room needs a higher stage. A stage in the middle of the crowd follows other rules, covered in [stages in the round](/guides/stages-in-the-round/).
 
+## Risers: Small Stages for One Job
+
+A **[riser](/guides/av-glossary/#term-riser)** is a platform that lifts one person, one group, or one piece of equipment above everything around it. It’s built from the same kind of decks, and the word covers several jobs.
+
+| Riser | What it’s for | Think about |
+| --- | --- | --- |
+| **Drum riser** | Lets people see the drummer over the band | A solid top that doesn’t shake, and a way to stop the drums from sliding |
+| **Choir risers** | Wide steps, so every face shows | How people get on and off, and whether there’s a rail at the back |
+| **Camera riser** | Lifts the camera over people’s heads | Who’s sitting behind it, and keeping everyone else off |
+| **Tech riser** | Lets the crew see the stage over a standing crowd | Cables, chairs near the edge, and the view behind |
+| **Seating riser** | Lifts the back rows | It has to be approved for people, not only for equipment |
+
+Bands sometimes put [a drum kit on a riser with wheels](/guides/festival-changeovers/), so a whole setup can roll on at once.
+
+Every riser needs what a stage needs: a weight limit, steady legs, a clear edge, and a safe way up. If guests or performers will use it, plan [a way up for everyone](/guides/accessible-events/). The supplier and the venue decide the height and the rails, so tell them who’ll be on it and what they’ll be doing.
+
 ## What Truss Does
 
 [Truss](/guides/av-glossary/#term-truss) is the metal frame that looks like a ladder folded into a box. It’s light for its size, and it’s made to hold lights, speakers, and screens above the stage.
@@ -60,7 +76,8 @@ The industry also writes its own safety standards, and [you can download them fr
 - Keep it clear of exit signs, fire extinguishers, and sprinklers.
 - Ask the drape company for its fire-safety certificate, and ask the venue which kind it accepts.
 - Hang lights away from it. Hot lamps and fabric don’t mix.
-- Black disappears. It’s the best color for anything you’d like people not to notice.
+- Black disappears. It’s the best color for anything you’d like people not to notice. That includes [a speaker in a black jacket](/guides/black-backdrop/).
+- If it covers a door, mark the door on the [floor plan](/guides/event-floor-plan/) and ask the venue first.
 
 ## Read a Stage Before You Walk on It
 

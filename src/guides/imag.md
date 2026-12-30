@@ -9,7 +9,7 @@ source: "Ross Video, Mosaic video processing for IMAG"
 url: "https://www.rossvideo.com/products/production-switchers/mosaic/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [confidence-monitor, led-vs-projection, stage-lighting, run-of-show]
@@ -33,7 +33,7 @@ There’s no exact distance. Judge it from the seat, not from the headcount.
 
 <figure class="dia"><p class="dia-t">From the Stage to the Big Screen</p><ol class="path"><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="m15.5 11 6-3v8l-6-3"/></svg>Camera<small>Films the stage</small></li><li class="wire">SDI</li><li class="dev key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h2M11 10h2M16 10h2M6 14h2M11 14h2M16 14h2"/></svg>Switcher<small>Picks the shot</small></li><li class="wire">Program</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></svg>Processor<small>Fits the screen</small></li><li class="wire">Video</li><li class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Side screen<small>Shows it live</small></li></ol><figcaption>Each step adds a little delay. The tool shows how to measure it.</figcaption></figure>
 
-You need someone on the camera and someone choosing the shot. You also need good light on the face, because a camera shows every shadow. A remote-controlled camera lets one person run several.
+You need someone on the camera and someone choosing the shot. That’s also [the smallest crew a video trade site lists](https://www.provideocoalition.com/imag-101-part-2/): a director who works the switcher, and camera operators. You also need good light on the face, because a camera shows every shadow. A remote-controlled camera lets one person run several.
 
 IMAG isn’t a recording. If you want to keep the video, [plan the recording](/guides/record-an-event/) too.
 
@@ -68,7 +68,7 @@ To check it, film the stage and the screen together on a phone while someone cla
 
 - Frame from the chest up. Leave a little space above the head.
 - Keep the camera at eye level. Too low, and you’re looking up someone’s nose. [More on shots and camera spots](/guides/cameras-for-live-events/).
-- Move slowly, and only between shots if you can.
+- Move slowly, and only between shots if you can. The same trade site asks for [slow and steady moves while a camera is live](https://www.provideocoalition.com/imag-101-part-2/), and quick ones when it isn’t.
 - Don’t show a shot of the screen itself. You’ll get a tunnel of screens.
 - Warn the speaker. Fine stripes shimmer, and [a few other things](/guides/presenting-on-stage/) do too.
 

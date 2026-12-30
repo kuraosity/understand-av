@@ -1,13 +1,13 @@
 ---
-// One header for every page. The laptop bar and the phone menu are built from the same list, in the same order. On a laptop the bar keeps to four links: the glossary and downloads are in the Guides menu, and the quiz and badges are on the Learn page.
+// One header for every page. The laptop bar and the phone menu are built from the same list, in the same order. On a laptop the bar keeps to four links: the glossary and downloads are in the Guides menu, and the quiz and badges are on the Learn page. The polls are in the footer and the phone menu.
 import {topics} from '../lib/topics'
 import {posts,categoryPosts} from '../lib/content'
 const {category,guide}=Astro.props as {category?:string,guide?:string}
 const path=Astro.url.pathname
 const glossary='/guides/av-glossary/'
 const inGuides=!!category||path==='/articles/'||path==='/downloads/'||!!guide
-const tucked=[glossary,'/downloads/','/badges/','/quiz/']
-const pages=[['/learn/','Learn'],['/tools/','Tools'],['/quiz/','Quiz'],['/badges/','Badges'],['/games/','Games'],['/downloads/','Downloads'],[glossary,'Glossary']]
+const tucked=[glossary,'/downloads/','/badges/','/quiz/','/polls/']
+const pages=[['/learn/','Learn'],['/tools/','Tools'],['/quiz/','Quiz'],['/polls/','Polls'],['/badges/','Badges'],['/games/','Games'],['/downloads/','Downloads'],[glossary,'Glossary']]
 const play=/^\/(mini-golf|gaff-roll|rug-roll|truck-pack|room-flip)\/$/
 const here=(href:string)=>path===href?'page':href==='/games/'&&play.test(path)?'true':href==='/learn/'&&path.startsWith(href)?'true':undefined
 const count=(key:string)=>categoryPosts(key).length

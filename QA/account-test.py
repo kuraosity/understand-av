@@ -41,7 +41,7 @@ def device(b,seed={},page='mini-golf',block=None,**o):
     c.route(lambda u:not u.startswith(ROOT) and u.startswith('http'),go)
     c.add_init_script("if(!sessionStorage.t0&&location.pathname!=='blank'){sessionStorage.t0=1;if(!localStorage.t0)for(const [k,v] of Object.entries(%s))if(localStorage[k]===undefined)localStorage[k]=JSON.stringify(v)}"%json.dumps(seed))
     c.add_init_script("localStorage.t0=1")
-    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or 'profile' in page or 'learn' in page or 'start' in page or p.locator('.save-bar').wait_for();p.seen=seen
+    p=c.new_page();p.set_default_timeout(25000);p.errors=[];p.on('pageerror',lambda e:p.errors.append(str(e)));p.goto(ROOT+('/%s/'%page if page else '/'),wait_until='domcontentloaded',timeout=25000);'play' in page or not page or 'guides' in page or 'profile' in page or 'learn' in page or 'start' in page or 'polls' in page or p.locator('.save-bar').wait_for();p.seen=seen
     return p
 get=lambda p,k:json.loads(p.evaluate('k=>localStorage.getItem(k)',k) or 'null')
 press=lambda p,n:p.locator('.ac').get_by_role('button',name=n,exact=True).click()
@@ -86,7 +86,7 @@ def profile(b,done,shot):
     a.locator('header .door:not(.mine)').click();account(a,'reader@example.com');press(a,'Done');until(lambda:mine().get(L,{}).get('feedback',{}).get('s',0)>0,'first save');assert mine()[Q]=={'audio':6} and mine()[C]==['feedback','imag'] and mine()[P]==['run-sound/pa-system'];done('a guest list joins the account')
     a.goto(ROOT+'/guides/stage-plot/');keep(a,'s').click();until(lambda:mine()[L].get('stage-plot',{}).get('s',0)>0,'save from a guide');done('a guide saves by itself')
     z=device(b,{B:{'medal/audio':[1,300],'medal/video':[1,400],'path/run-sound':[3,700]},Q:{'audio':4,'video':9},C:['dmx-lighting'],P:['run-sound/feedback','join-a-crew/final']},page='profile');z.locator('#profile-door').click();title(z,'Sign In to Save');sign(z,'reader@example.com');press(z,'Sign in');title(z,'Your Account');press(z,'Done')
-    z.locator('#later-list li').nth(1).wait_for();assert z.locator('[data-score=audio]').text_content()=='Best: 6 of 10' and z.locator('[data-score=video]').text_content()=='Best: 9 of 10' and z.locator('[data-stat=guides]').get_attribute('aria-label').startswith('4 of 88') and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];won=get(z,B);assert won['medal/audio']==[2,900] and won['medal/video']==[1,400] and won['path/run-sound']==[3,700],won;shot(z,'profile-in');done('a second device keeps the best of both')
+    z.locator('#later-list li').nth(1).wait_for();assert z.locator('[data-score=audio]').text_content()=='Best: 6 of 10' and z.locator('[data-score=video]').text_content()=='Best: 9 of 10' and z.locator('[data-stat=guides]').get_attribute('aria-label').startswith('4 of 108') and sorted(get(z,P))==['join-a-crew/final','run-sound/feedback','run-sound/pa-system'];won=get(z,B);assert won['medal/audio']==[2,900] and won['medal/video']==[1,400] and won['path/run-sound']==[3,700],won;shot(z,'profile-in');done('a second device keeps the best of both')
     # The picture and name: picked on one device, shown on the other, and gone from a device after signing out
     z.locator('#me-edit').click();z.locator('input[value=platypus]').check();z.locator('#me-name').fill('Sam');z.locator('.me-box .ac-main').click();assert z.locator('h1').inner_text()=='Sam’s Profile';until(lambda:mine().get('uav.me.v1',{}).get('n')=='Sam','name');z.locator('header .door:not(.mine) .door-pic svg').wait_for();shot(z,'header-pic')
     a.goto(ROOT+'/profile/');a.locator('h1',has_text='Sam’s Profile').wait_for();a.locator('#me-edit').click();a.locator('input[value=robot]').check();a.locator('.me-box .ac-main').click();until(lambda:mine()['uav.me.v1']['a']=='robot' and mine()['uav.me.v1']['n']=='Sam','newest picture');z.reload();z.wait_for_function("()=>JSON.parse(localStorage.getItem('uav.me.v1')).a==='robot'");done('the picture and name follow the account')
@@ -186,6 +186,44 @@ def stay(b,done,shot):
     # Ticked: closing the browser changes nothing
     k=device(b);sign_in(k,'shared@example.com');status(k,'saved to your account');assert not cookies(k) and get(k,S) is None;k.context.clear_cookies();k.reload();status(k,'saved to your account');done('ticked: still signed in')
     b.close();print('stay passed')
+def polls(b,done,shot):
+    KEY='uav.polls.v1';big=lambda p:p.locator('.poll-big')
+    def rest(path): return call(DB+path,token='owner')
+    def sums(poll):
+        c,d=rest('/totals/'+poll);return ''.join(d['fields'][k]['integerValue'] for k in 'abcde') if c==200 else None
+    def pick(p,answer): big(p).get_by_label(answer,exact=True).check();big(p).get_by_role('button',name='Vote',exact=True).click()
+    def confirm(email):
+        c,d=call(AUTH+'/identitytoolkit.googleapis.com/v1/projects/understand-av/accounts:query','POST',{},'owner');u=[x for x in d['userInfo'] if x['email']==email][0]['localId']
+        assert call(AUTH+'/identitytoolkit.googleapis.com/v1/projects/understand-av/accounts:update','POST',{'localId':u,'emailVerified':True},'owner')[0]==200;return u
+    # A guest can look around and pick, and nothing is sent.
+    p=device(b,page='polls');google=lambda p:[u for u in p.seen if 'google' in u or 'firebase' in u]
+    assert big(p).get_by_role('button',name='Vote',exact=True).is_disabled() and not p.locator('.poll-card:visible',has_text='best spot').count();shot(p,'polls')
+    p.locator('.poll-pet').click();assert p.locator('.poll-say.on').inner_text();pick(p,'Up in the balcony');p.get_by_role('heading',name='Sign In to Count Your Vote').wait_for()
+    assert not google(p) and get(p,KEY) is None;done('a guest picks, and nothing is sent')
+    # A new address has to be confirmed first. The vote waits for it.
+    p.get_by_role('button',name='Sign in free').click();title(p,'Sign In to Save');press(p,'Create an account');title(p,'Create an Account');sign(p,'one@example.com');press(p,'Create account');p.get_by_role('heading',name='Confirm Your Email First').wait_for();assert not p.locator('.ac[open]').count();shot(p,'polls-confirm')
+    big(p).get_by_role('button',name='Count my vote').click();p.wait_for_timeout(700);assert p.get_by_role('heading',name='Confirm Your Email First').is_visible() and sums('p1') is None
+    one=confirm('one@example.com');big(p).get_by_role('button',name='Count my vote').click();p.locator('.poll-foot p',has_text='Results show at 10 votes').wait_for()
+    assert sums('p1')=='00100' and get(p,KEY)['p1'][0]=='c' and p.locator('.poll-bar').all_inner_texts()[0].replace('\n',' ')=='Up in the balcony Your pick';done('confirm the email, then the vote counts')
+    # Nine more people: the results open, and the shares add up to 100.
+    call(DB+'/totals/p1?updateMask.fieldPaths=a','PATCH',{'fields':{'a':{'integerValue':'9'}}},'owner')
+    p.goto(ROOT+'/polls/#concert-spot');p.reload();p.locator('.poll-foot p',has_text='10 votes').wait_for();texts=p.locator('.poll-bar b').all_inner_texts();assert sum(int(x.split()[-1][:-1]) for x in texts)==100,texts;p.wait_for_timeout(800);shot(p,'polls-done')
+    # Change the vote: one comes off, one goes on.
+    p.get_by_role('button',name='Change my vote').click();pick(p,'Side of the stage');p.locator('.poll-bar.on',has_text='Side of the stage').wait_for();assert sums('p1')=='90010',sums('p1');done('results at ten votes, and a changed vote')
+    # The next poll opens from the button, a card, and a link.
+    p.get_by_role('button',name='Next poll').click();assert big(p).locator('h2').inner_text()=='Which show effect never gets old?' and p.url.endswith('#show-effect');pick(p,'Confetti');p.locator('.poll-foot p',has_text='Results show').wait_for();assert sums('p2')=='10000'
+    p.locator('.poll-card',has_text='LED wall or projector').click();assert big(p).get_by_role('radio').count()==2 and p.locator('.poll-card',has_text='best spot').locator('span').inner_text()=='See results';done('next poll, cards, and links')
+    # Another device with the same account sees the same votes, and the same person can't be counted twice.
+    p.wait_for_timeout(2500);c=device(b,{KEY:{}},page='profile');c.locator('#profile-door').click();title(c,'Sign In');sign(c,'one@example.com');press(c,'Sign in');title(c,'Your Account');press(c,'Done');c.locator('.me-votes a').nth(1).wait_for()
+    assert [x.replace('\n',' ') for x in c.locator('.me-votes a').all_inner_texts()]==['Which show effect never gets old? Confetti','Where’s the best spot at a concert? Side of the stage'];c.locator('#my-votes').scroll_into_view_if_needed();shot(c,'my-votes');c.evaluate('k=>localStorage.removeItem(k)',KEY)
+    c.goto(ROOT+'/polls/#show-effect');pick(c,'Confetti');c.locator('.poll-bar.on').wait_for();assert sums('p2')=='10000';done('My Votes on another device, and no double count');c.context.close()
+    # Signing out clears the list here. Closing the account takes the votes out.
+    q=device(b,page='profile');q.locator('#profile-door').click();title(q,'Sign In');sign(q,'one@example.com');press(q,'Sign in');title(q,'Your Account');press(q,'Manage account');q.locator('.ac summary').click();assert 'poll votes' in q.locator('.ac').inner_text();press(q,'Delete my account');title(q,'Delete Your Account?');q.locator('#ac-password').fill(PW);press(q,'Delete my account');title(q,'Account Deleted')
+    for _ in range(60):
+        if sums('p1')=='90000' and sums('p2')=='00000': break
+        q.wait_for_timeout(200)
+    assert sums('p1')=='90000' and sums('p2')=='00000' and get(q,KEY) is None and not saves() and not rest('/votes/%s/polls'%one)[1].get('documents');done('closing the account takes the votes out');assert not p.errors+q.errors,p.errors+q.errors
+    b.close();print('polls passed')
 def main(part):
     call(AUTH+'/emulator/v1/projects/understand-av/accounts','DELETE',token='owner');call('http://127.0.0.1:8085/emulator/v1/projects/understand-av/databases/(default)/documents','DELETE')
     with sync_playwright() as pw:
@@ -198,6 +236,7 @@ def main(part):
         if part=='phones': return phones(b,done,shot)
         if part=='profile': return profile(b,done,shot)
         if part=='start': return start(b,done,shot)
+        if part=='polls': return polls(b,done,shot)
         if part=='stay': return stay(b,done,shot)
         if part=='edges': return edges(b,done,shot)
         # A guest: nothing is sent.

@@ -63,8 +63,8 @@ Bring double what you need. That covers a day that runs long, and the second cop
 
 ## What Stops a Recording
 
-- **A time limit.** Some photo cameras stop by themselves after about 30 minutes. Look up yours, and test it for as long as your longest talk.
-- **Heat.** Small cameras can shut down in a hot room or under lights.
+- **A time limit.** Some photo cameras stop by themselves. Sony lists [about 29 minutes](https://helpguide.sony.net/ilc/1710/v1/en/contents/TP0001653203.html) for its a7R III, for example. Look up yours, and test it for as long as your longest talk.
+- **Heat.** Small cameras can shut down in a hot room or under lights. Sony’s advice for the same camera is to keep it out of the sun, and to turn it off between uses.
 - **A full card.** Swap it at a break, never in the middle of a talk.
 - **A flat battery.** Use wall power, and keep a charged battery in as a spare.
 - **Nobody pressed the button.** Look for the red light and a counter that’s moving. Then say “recording” out loud.

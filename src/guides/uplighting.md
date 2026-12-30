@@ -51,6 +51,28 @@ Always test one light on the wall itself before you decide on a color.
 
 Most of these lights mix their colors from red, green, and blue LEDs, and many add white or amber. Two at once make a new color: red and green make yellow, and red and blue make magenta. [ETC explains color mixing](https://blog.etcconnect.com/stage-lighting-design-part-6), and says darker colors give less light. If the room looks dim, try a paler shade before you add more lights.
 
+## Light the Curtain, the Columns, and the Set
+
+Walls aren’t the only place to put one. An uplight at the bottom of a curtain picks out every fold. One on each side of a column makes it look taller. A light behind a set piece or a big plant turns a flat stage into a deep one.
+
+Pale fabric takes color best. If the curtain is black, light something in front of it, or hang a lighter one.
+
+## An Uplight Isn’t a Back Light
+
+They get mixed up, because both sit behind the speaker.
+
+| | Uplight | Back light |
+| --- | --- | --- |
+| **Where it is** | On the floor, pointing up | Up high, behind the person |
+| **What it lights** | The wall or the curtain | The person’s hair and shoulders |
+| **What it’s for** | Color and mood | Making them stand out |
+
+You can use both. A person in dark clothes needs one or the other, or [they’ll fade into a dark curtain](/guides/black-backdrop/).
+
+## Check the Color on Camera
+
+If the event is filmed, look at the wall on a screen before you settle on a color. One church video director has seen blue, magenta, and several purples on stage [all turn blue on camera](https://www.churchproduction.com/education/want-better-video-improve-your-lighting/). Choose the one that works in both places.
+
 ## Be Kind to Faces
 
 Colored light on a wall is lovely. On a face, it’s not. Keep strong color a few feet from where people sit, stand, or pose for photos. Green and deep blue are the hardest on skin. If there’s a photo wall, give it plain white light from the front.

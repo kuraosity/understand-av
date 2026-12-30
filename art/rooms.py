@@ -480,4 +480,108 @@ def _():
     c=grp((.5,-.2,.765));cyl(.042,.09,white,(0,0,.045),parent=c,bev=.006,seg=48);torus(.026,.006,white,(.052,0,.048),(math.pi/2,0,0),c)
     nb=grp((.42,.45,.765),(0,0,-.2));box(.2,.28,.02,mat('nb',hexc('0b5ae8'),.6),(0,0,.01),parent=nb,bev=.005)
     plant(grp((2.35,3.5,0)),1.25);shoot((-.42,-2.75,1.92),(.02,2.2,1.22),29,3.6,f=5)
+@cover('crew-schedule')
+def _():
+    # The ballroom half way through setup: the stage is ready, one side of the chairs is out, the rest are in stacks, and the day is posted on a board
+    ballroom();stage(s_title,lect=None,seats=False);cm=chair()
+    def put(x,y,z=0,r=0):o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(x,y,z);o.rotation_euler=(0,0,r)
+    for r in range(7):
+        for s in(-1,1):
+            for i in range(8):
+                if s<0 or r<2 or(r==2 and i<3):put(s*(.85+i*.56),-1.9-r*.98+random.uniform(-.015,.015),0,random.uniform(-.03,.03))
+    for i,(x,y) in enumerate(((1.35,-5.9),(2.05,-5.95),(2.75,-5.88),(3.45,-5.93))):
+        for k in range((8,7,8,5)[i]):put(x,y-k*.012,k*.115,random.uniform(-.012,.012))
+    for s in(-1,1):g=grp((s*5.6,-.1,0),(0,0,s*-.25));pole(g,1.9);speaker(grp((0,0,1.9),parent=g),.42,.38,.72)
+    g=grp((5.4,-4.0,0),(0,0,.12));rcase(g,1.2,.75,.8);rcase(grp((.05,0,.93),(0,0,-.06),parent=g),1.0,.65,.5,'7ccaff',False);rcase(grp((6.0,-5.6,0),(0,0,-.2)),1.1,.7,1.0)
+    def f(im,d,F):
+        d.rectangle((0,0,900,900),fill='white');d.rectangle((0,0,900,200),fill=BL);d.text((64,48),'Show Day',font=F(100),fill='white')
+        for i,(t,x) in enumerate((('8:00','Truck'),('10:30','Stage'),('3:00','Rehearsal'),('5:00','Doors'))):
+            y=236+i*156
+            if i==1:d.rounded_rectangle((28,y-4,872,y+138),18,fill=SKY)
+            d.text((64,y+28),t,font=F(76),fill=BL);d.text((350,y+28),x,font=F(76,500),fill=NAVY)
+    g=grp((-1.45,-9.35,0),(0,0,.24));t=grp((0,0,1.6),(-.13,0,0),parent=g);box(.95,.03,.95,mat('brd',hexc('0f1b36'),.5),(0,.02,0),parent=t,bev=.008);panel(.9,.9,tex('sday',900,900,f,1.05),(0,0,0),(math.pi/2,0,0),t);box(1.0,.09,.03,satin,(0,-.01,-.49),parent=t,bev=.006)
+    for s in(-1,1):rod((s*.1,.12,2.15),(s*.46,-.08,0),.016,satin,g)
+    rod((0,.14,2.1),(0,.75,0),.016,satin,g)
+    key((-1.6,-12.4,3.4),(-1,-10,1.4),60,1.8);shoot((.35,-12.9,2.75),(.35,-3,1.3),31,f=8,focus=4.5)
+@cover('support-presenters')
+def _():
+    # A speaker ready room: laptops on a table to check slides, one larger screen, chairs, water, and a sign by the wall
+    ballroom(W=11,B=3.4,F0=-7.5,H=4.2,dim=.42);seatf.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*hexc('2f6fc0'),1);cm=chair()
+    for x in(-1.25,1.25):
+        t=grp((x,.6,0));table(t,2.3,.8,.75)
+        for k,sl in((-.55,s_title if x<0 else s_agenda),(.55,s_chart if x<0 else s_open)):
+            laptop(grp((k,.05,.775),(0,0,random.uniform(-.06,.06)),.42,t),slide(sl,1.15))
+            o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(x+k,-.42,0);o.rotation_euler=(0,0,random.uniform(-.12,.12))
+        for k in(-.05,.08):cyl(.032,.11,mat('gl',(.75,.88,.95),.12),(k,.16,.83),parent=t,r2=.036,bev=.004,seg=40)
+    def nx(im,d,F):
+        d.rectangle((0,0,1600,900),fill=PALE);d.rectangle((0,0,1600,200),fill=BL);d.text((90,48),'Speakers Today',font=F(96),fill='white')
+        for i,(t,x,r) in enumerate((('9:00','Keynote','Slides checked'),('10:15','Panel','Slides checked'),('11:30','Awards','Arrives 10:30'))):y=270+i*200;d.text((90,y),t,font=F(92),fill=BL);d.text((420,y),x,font=F(92),fill=NAVY);d.text((900,y+12),r,font=F(72,500),fill=MUT)
+    screen(grp((0,2.7,0)),2.6,1.46,tex('nx',1600,900,nx,1.2),True,1.95)
+    def sg(im,d,F):
+        d.rectangle((0,0,700,1000),fill=BL)
+        for i,w in enumerate(('Speaker','Ready','Room')):d.text((70,150+i*170),w,font=F(136),fill='white')
+        d.text((70,790),'Check your slides',font=F(62,500),fill=SKY)
+    g=grp((-3.35,.9,0),(0,0,.3));box(.76,.03,1.06,white,(0,.02,1.45),parent=g,bev=.008);panel(.7,1.0,tex('srr',700,1000,sg,1.0),(0,0,1.45),(math.pi/2,0,0),g);rod((0,.06,0),(0,.06,1.5),.018,satin,g);cyl(.2,.025,satin,(0,.06,.012),parent=g)
+    plant(grp((3.6,2.3,0)),1.4);key((-1.5,-3.6,3.2),(0,.4,.9),70,2);shoot((-.75,-4.7,2.05),(-.25,1.0,1.12),29,f=7,focus=5)
+def hall():
+    # An exhibit hall: a wide, tall room with the show carpet
+    ballroom(W=26,B=7,F0=-14,H=8,dim=.9)
+def booth(x,y,c,name,w=3.6,d=3.0,scr=None,wall='f3f7fd'):
+    # A back wall, two low side walls, and a carpet
+    m=mat('bwl'+wall,hexc(wall),.85);box(w,d,.03,mat('bcp'+c,hexc(c),.95),(x,y-d/2,.015),bev=.01);box(w,.1,2.5,m,(x,y,1.25),bev=.02);box(w,.12,.34,mat('bhd'+c,hexc(c),.6),(x,y-.02,2.36),bev=.01)
+    for s in(-1,1):box(.06,d*.55,1.0,m,(x+s*(w/2-.03),y-d*.275,.5),bev=.012)
+    text(name,.2,mat('btx',(1,1,1),.5,emit=(1,1,1),es=.35),(x,y-.09,2.36),(math.pi/2,0,0),.002)
+    if scr:screen(grp((x,y-.12,0)),1.7,.956,scr,False,1.5)
+def bcount(x,y,r=0):
+    c=grp((x,y,0),(0,0,r));box(1.1,.5,.94,mat('bct',hexc('0a1a40'),.5),(0,0,.47),parent=c,bev=.02);box(1.2,.6,.05,wood('bctw'),(0,0,.965),parent=c,bev=.012);return c
+@cover('tech-table')
+def _():
+    # The control desk at the back of the room, looking at the stage: sound on the left, graphics in the middle, video on the right
+    ballroom();stage(s_title);seats(5,8,-2.2)
+    g=grp((0,-8.9,0));table(g,3.7,1.0,.76)
+    deskgear(grp((-1.12,-.02,.785),(0,0,.1),.92,g),w=1.05)
+    def f(im,d,F):d.rectangle((0,0,1030,620),fill=(8,67,179));d.text((70,190),'Next Up',font=F(64),fill=(124,202,255));d.text((68,276),'Opening Video',font=F(104),fill='white')
+    laptop(grp((-.08,.04,.79),(0,0,.02),.78,g),tex('ttl2',1030,620,f,1.15))
+    s=grp((1.06,-.2,.79),(0,0,-.12),.82,g);box(1.0,.5,.1,satin,(0,0,.05),parent=s,bev=.025)
+    for r,y in enumerate((.11,-.11)):
+        for k in range(6):
+            on=(r,k) in((0,1),(1,2));mm=emis(hexc('ff5a50' if r==0 else '4fe39a'),1.7) if on else mat('key3',(.72,.77,.84),.45);box(.12,.14,.04,mm,(-.38+k*.152,y,.115),parent=s,bev=.012)
+    def v(im,d,F):
+        d.rectangle((0,0,1280,720),fill=(8,14,32))
+        for i,(n,c) in enumerate((('Camera 1',(11,90,232)),('Slides',(20,96,190)),('Camera 2',(33,120,220)),('Video',(86,169,232)))):x,y=14+i%2*632,14+i//2*352;d.rectangle((x,y,x+620,y+340),fill=c);d.text((x+310,y+170),n,font=F(82),fill='white',anchor='mm')
+    screen(grp((1.12,.24,.78),(0,0,-.12),1,g),.86,.484,tex('mv2',1280,720,v,1.15),True,.36)
+    key((-1,-11,2.9),(0,-8.8,1),70,1.8);shoot((.05,-11.75,2.3),(.0,-7.2,1.2),33,f=5,focus=3.0)
+@cover('booth-sound')
+def _():
+    # Two booths side by side. The left one has small speakers at the aisle, turned to point back into the booth, and rings on the carpet show where the sound goes.
+    hall()
+    def a(im,d,F):d.rectangle((0,0,1280,720),fill=(8,67,179));d.text((90,220),'Live Demo',font=F(170),fill='white');d.text((96,430),'Every hour',font=F(92),fill=(124,202,255))
+    def b(im,d,F):d.rectangle((0,0,1280,720),fill=(241,247,255));d.text((640,360),'Welcome',font=F(180),fill=BL,anchor='mm')
+    booth(-1.95,2.6,'0b5ae8','Your Booth',3.7,3.2,tex('bsa',1280,720,a,1.1));booth(1.95,2.6,'4a5a75','Next Door',3.7,3.2,tex('bsb',1280,720,b,.95))
+    for x in(-6.2,6.2):booth(x,2.6,'2f6fc0','',3.7,3.2,None,'dde8f5')
+    bcount(-1.95,1.2);bcount(2.3,1.0,-.15)
+    rg=emis(hexc('7ccaff'),2.2)
+    for x,t in((-3.35,-.62),(-.55,.62)):
+        g=grp((x,-.3,.03),(0,0,math.pi+t));pole(g,1.75);speaker(grp((0,0,1.75),(.2,0,0),1,g),.34,.3,.56)
+        for k in(.55,.95,1.35):
+            q=torus(k,.022,rg,(x,-.3,.05),(0,0,0),None,(math.pi/2+t-.55,math.pi/2+t+.55))
+    plant(grp((4.05,-.2,.0)),1.0,4)
+    key((-2,-4.5,4),(-1.9,1,1),120,2.4);shoot((-.5,-6.1,2.7),(-.5,1.1,1.0),35,f=8,focus=6.5)
+@cover('show-floor-stage')
+def _():
+    # A small stage in an exhibit hall: a low platform, a big screen, short wide rows, booths on both sides, and a table of headsets at the back
+    hall()
+    for x in(-6.6,6.6):booth(x,3.4,'4a5a75','',3.8,3.0,None,'dde8f5')
+    box(6.4,2.4,.3,riser,(0,2.3,.15),bev=.02);box(6.44,.03,.04,emis(hexc('3f9dff'),5),(0,1.09,.27),bev=0);box(6.8,.12,3.6,mat('sbk',hexc('0b5ae8'),.8),(0,3.6,1.8),bev=.02)
+    def f(im,d,F):d.rectangle((0,0,1600,900),fill=(10,26,64));d.text((110,240),'Next Talk',font=F(180),fill='white');d.text((116,480),'2:00',font=F(150),fill=(255,190,80));d.text((116,690),'Headsets: Channel 1',font=F(92),fill=(124,202,255))
+    screen(grp((.75,3.45,.3)),3.3,1.86,tex('sf2',1600,900,f,1.15),False,1.85);lectern(grp((-2.2,2.1,.3)))
+    cm=chair()
+    for r in range(3):
+        for i in range(10):
+            x=(i-4.5)*.58+(.3 if i>4 else -.3);y=-.2-r*1.02;o=bpy.data.objects.new('c',cm);col.objects.link(o);o.location=(x,y,0);o.rotation_euler=(0,0,random.uniform(-.03,.03))
+    g=grp((-.1,-4.15,0));table(g,2.5,.75,.76)
+    for i,x in enumerate((-.88,-.4,.08)):headset_flat(grp((x,-.04+.04*(i%2),.785),(0,0,(.12,-.1,.08)[i]),.5,g),False)
+    def h(im,d,F):d.rectangle((0,0,900,620),fill='white');d.rectangle((0,0,900,150),fill=BL);d.text((450,300),'Take a Headset',font=F(104),fill=NAVY,anchor='mm');d.text((450,460),'Bring it back after',font=F(74,500),fill=MUT,anchor='mm')
+    q=grp((.78,.02,.93),(-.2,0,-.1),1,g);box(.46,.012,.32,white,(0,.008,0),parent=q,bev=.003);panel(.45,.31,tex('hds',900,620,h,1.0),(0,0,0),(math.pi/2,0,0),q)
+    key((-1,-5.8,3.4),(0,-3.5,.9),70,1.8);key((-1,-3.5,4.5),(0,0,.8),110,2.6);shoot((-.25,-6.75,2.0),(.02,.6,1.18),31,f=6,focus=3.4)
 S[A['name']]()

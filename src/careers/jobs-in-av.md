@@ -10,6 +10,7 @@ alt: "Four crew passes on a table, marked Audio, Video, Lighting, and Stage"
 source: "O*NET, U.S. Department of Labor, audio and video technicians"
 url: "https://www.onetonline.org/link/summary/27-4011.00"
 date: "2026-12-30"
+updated: "2026-12-30"
 ---
 Every live event needs people to run the sound, the screens, the lights, and the stage. Some work for one venue. Others travel, or work for a different company every week.
 
@@ -24,6 +25,9 @@ Every live event needs people to run the sound, the screens, the lights, and the
 | **[Lighting technician](/guides/stage-lighting/)** | Hangs, aims, and runs the lights |
 | **[Stagehand](/guides/load-in-and-load-out/)** | Moves, builds, and packs the equipment |
 | **[Show caller](/guides/show-calling/)** | Tells everyone when to go |
+| **[Project manager](/guides/crew-schedule/)** | Plans the crew, the gear, and the day |
+| **[Technical director](/guides/who-runs-the-show/)** | Answers for the technical side, or runs the video switcher |
+| **[Shader](/guides/lighting-for-cameras/)** | Keeps the cameras matched |
 | **[Event planner](/guides/conference-av/)** | Turns the agenda into a plan |
 | **[Live captioner](/guides/captioners-and-interpreters/)** | Types what’s said, as it’s said |
 

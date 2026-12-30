@@ -9,6 +9,7 @@ source: "Shure, Audio Systems Guide for Meetings and Conferences"
 url: "https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=15"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [microphone-choice, how-to-mix-sound, feedback]
@@ -43,7 +44,7 @@ Not sure what a guest will wear? Bring a handheld for them. [Choosing a micropho
 
 ## Leave Room Between Them
 
-Two microphones that hear the same voice can make it sound hollow, as if it’s coming through a pipe. Shure’s guide gives an easy way to avoid it, called the **[3-to-1 rule](/guides/av-glossary/#term-3-to-1-rule)**. Keep any two open microphones at least three times as far apart as each one is from its own talker.
+Two microphones that hear the same voice can make it sound hollow, as if it’s coming through a pipe. [Shure’s guide for conferences](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=15) gives an easy way to avoid it, called the **[3-to-1 rule](/guides/av-glossary/#term-3-to-1-rule)**. Keep any two open microphones at least three times as far apart as each one is from its own talker.
 
 | Mic to mouth | Next open mic at least |
 | --- | --- |
@@ -66,7 +67,7 @@ Shure’s guide recommends both. Whichever you choose, ask the host to repeat a 
 
 ## Keep the Mix Clean
 
-Every open microphone brings in more of the room, and each time the number doubles you lose about 3 decibels of safety before [feedback](/guides/feedback/). So keep the host up, bring in whoever’s talking, and lower the rest.
+Every open microphone [brings in more of the room](https://content-files.shure.com/publications/educationalPublications/en/audio-systems-guide-for-meetings-and-conferences.pdf#page=25), and each time the number doubles you lose about 3 decibels of safety before [feedback](/guides/feedback/). So keep the host up, bring in whoever’s talking, and lower the rest.
 
 An **[automatic mixer](/guides/av-glossary/#term-automatic-mixer)** can do that for you. It listens for voices and turns the quiet microphones down. Many digital mixers have one built in. To practice by hand, [mix a panel](/guides/how-to-mix-sound/) yourself.
 

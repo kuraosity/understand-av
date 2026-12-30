@@ -15,6 +15,8 @@ for(const f of fs.readdirSync('src/guides').filter(f=>f.endsWith('.md'))){
  const data=read('src/guides/'+f)
  const get=k=>data.match(new RegExp('^'+k+': (.+)$','m'))?.[1]
  for(const k of ['title','desc','slug','label','cat','source','url','credit','date','author','id'])assert(get(k),f+k)
+ // The end of a guide lists its sources, and at least one is linked where its claim is.
+ assert(/\]\(https?:|href="https?:/.test(data.split(/^---$/m).slice(2).join('')),f+' needs a source linked beside a claim')
  assert(!ids.has(get('id'))&&!slugs.has(get('slug')),f+' duplicate slug/id')
  ids.add(get('id'));slugs.add(get('slug'))
  const date=JSON.parse(get('date')),updated=get('updated')?JSON.parse(get('updated')):date
@@ -25,7 +27,7 @@ for(const f of fs.readdirSync('src/guides').filter(f=>f.endsWith('.md'))){
  if(get('draft')==='false')published.set('/guides/'+get('slug')+'/',{lastmod:updated,cat:get('cat')})
 }
 for(const file of files){
- const html=read('dist/'+file),r=route(file),error=file==='404.html',own=['/profile/','/updates/'].includes(r),expectedIndex=production&&!error&&!own
+ const html=read('dist/'+file),r=route(file),error=file==='404.html',own=['/profile/','/updates/','/polls/'].includes(r),expectedIndex=production&&!error&&!own
  const title=html.match(/<title>(.+?)<\/title>/)?.[1],description=html.match(/name="description" content="([^"]+)"/)?.[1]
  assert(title&&!titles.has(title),file+' duplicate or missing title');titles.add(title)
  assert(description&&!descriptions.has(description),file+' duplicate or missing description');descriptions.add(description)
@@ -61,6 +63,8 @@ for(const file of files){
    assert.equal(url,site+r,file+' canonical mismatch')
    assert(!canonical.has(url),file+' duplicate canonical');canonical.add(url)
    const image=html.match(/property="og:image" content="([^"]+)"/)?.[1]
+   assert(/property="og:image:alt" content="[^"]{10,}"/.test(html)&&/og:image:width/.test(html),file+' share picture needs a description and a size')
+   for(const tag of html.replace(/<script[\s\S]*?<\/script>/g,'').match(/<img\b[^>]*>/g)||[])assert(/\salt(=|\s|>)/.test(tag)&&/\swidth=/.test(tag),file+' picture needs a description and a size: '+tag)
    if(published.has(r)){
     const hero=html.match(/<img[^>]*fetchpriority="high"[^>]*>/)?.[0]||''
     assert(/alt="[^"]{20,160}"/.test(hero),file+' cover needs a picture description')
@@ -89,7 +93,7 @@ const search=JSON.parse(read('dist/search-index.json')),searchKind=k=>search.fil
 assert.equal(new Set(search.map(p=>p.href)).size,search.length,'duplicate search records')
 for(const k of ['guide','tool'])assert.equal(searchKind(k).length,published.size,'search index '+k+' count')
 for(const p of searchKind('guide'))assert(published.has(p.href)&&p.body,'invalid/draft search record')
-assert(searchKind('file').length===14&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
+assert(searchKind('file').length===17&&searchKind('term').length>130&&searchKind('page').length>10,'search index is missing a kind')
 // Every result must open a page, a section on it, or a file.
 for(const p of search){
  const [path,id]=p.href.split('#'),local='dist'+path+(path.endsWith('/')?'index.html':'')
@@ -126,6 +130,8 @@ let checked=0
 for(const file of files){
  const html=read('dist/'+file)
  for(const [,text] of html.matchAll(/<h[1-6]\b[^>]*>(.*?)<\/h[1-6]>/gs)){
+  // A poll question is a sentence, so it keeps its own capitals.
+  if(file==='polls/index.html'&&text.trim().endsWith('?'))continue
   const words=text.replace(/<[^>]+>/g,'').trim().split(/\s+/)
   for(const [i,w] of words.entries()){
    if(w!=='speakON'&&/^[a-z]/.test(w))assert(i>0&&i<words.length-1&&exceptions.has(w.replace(/[.,]$/,'')),file+' check heading '+text)
@@ -148,7 +154,7 @@ for (const file of files) {
  // At most one place is marked as the current page in each menu.
  assert((header.match(/aria-current="page"/g)||[]).length<=2,file+' marks two current pages')
 }
-const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-live-stream-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx','av-channel-list.xlsx','av-wireless-sheet.xlsx','av-troubleshooting.pdf','av-access-checklist.pdf']
+const downloads14=['av-venue-walkthrough.pdf','av-stage-plot.pdf','av-power-worksheet.xlsx','av-run-of-show.xlsx','av-call-sheet.docx','av-checklist.pdf','av-live-stream-checklist.pdf','av-budget.xlsx','av-quote-comparison.xlsx','av-rfp.docx','av-channel-list.xlsx','av-wireless-sheet.xlsx','av-troubleshooting.pdf','av-access-checklist.pdf','av-cue-sheet.pdf','av-strike-checklist.pdf','av-booth-planner.pdf']
 const saved14=(page,file)=>[...read('dist/'+page).matchAll(/<a [^>]+>/g)].some(([a])=>a.includes('href="/'+file+'"')&&a.includes('download="'+file+'"'))
 for(const file of downloads14){
  assert(fs.statSync('dist/'+file).size>5000,file+' is empty')

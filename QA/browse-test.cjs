@@ -14,8 +14,8 @@ await Promise.all([[1440,0],[390,1]].flatMap(([w,ph])=>[['/tools/','main '],['/a
  ok(await vis()===size,T('first page '+await vis()));const before=loads
  await p.click(B+'.browse [data-step="1"]');await wait();ok((await say()).startsWith((size+1)+'–'),T('next '+await say()))
  // Fast clicks land on the last page and stop there.
- for(let i=0;i<9;i++)await p.locator(B+'.browse [data-step="1"]').click({force:true});await wait();ok((await say()).includes('–'+total+' of '+total),T('end '+await say()));ok(await vis()===(total%size||size),T('last page count'))
- for(let i=0;i<9;i++)await p.locator(B+'.browse [data-step="-1"]').click({force:true});await wait();ok((await say()).startsWith('1–'),T('back to start'))
+ for(let i=0;i<Math.ceil(total/size)+2;i++)await p.locator(B+'.browse [data-step="1"]').click({force:true});await wait();ok((await say()).includes('–'+total+' of '+total),T('end '+await say()));ok(await vis()===(total%size||size),T('last page count'))
+ for(let i=0;i<Math.ceil(total/size)+2;i++)await p.locator(B+'.browse [data-step="-1"]').click({force:true});await wait();ok((await say()).startsWith('1–'),T('back to start'))
  if(ph){const g=await p.locator(B+'.browse-grid').boundingBox();await p.evaluate(B=>{const g=document.querySelector(B+'.browse-grid'),t=(n,x)=>{const o=new Touch({identifier:1,target:g,clientX:x,clientY:300});g.dispatchEvent(new TouchEvent(n,{touches:n==='touchend'?[]:[o],changedTouches:[o],bubbles:true}))};t('touchstart',300);t('touchend',120)},B);await wait();ok((await say()).startsWith((size+1)+'–'),T('swipe'))}
  if(!open){
   await p.locator('.filter button',{hasText:'Video'}).click();await wait();const n=+(await say()).split(' of ')[1];ok(n>=8&&await vis()===Math.min(9,n),T('video '+await say()))

@@ -44,9 +44,16 @@ function stat(k,[n,of]){
  b.dataset.n=n;if(calm||n<2||document.hidden){b.textContent=n;return}
  const t0=performance.now(),tick=t=>{if(b.dataset.n!==String(n))return;const k=Math.min(1,Math.max(0,(t-t0)/700));b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(tick)};b.textContent=0;requestAnimationFrame(tick)
 }
+// The polls they voted in, newest first
+function votes(){
+ let v={};try{v=JSON.parse(localStorage.getItem('uav.polls.v1'))||{}}catch{}
+ const list=data.polls.filter(p=>p.answers['abcde'.indexOf(v[p.id]?.[0])]).sort((a,b)=>(v[b.id][1]||0)-(v[a.id][1]||0))
+ $('#my-votes').hidden=!list.length
+ $('.me-votes').replaceChildren(...list.map(p=>{const li=el('li'),a=el('a');a.href='/polls/#'+p.at;a.append(el('span','',p.q),el('b','',p.answers['abcde'.indexOf(v[p.id][0])]));li.append(a);return li}))
+}
 let allLater=false
 function paint(){
- rank();hello()
+ rank();hello();votes()
  const later=keep.list().map(s=>guides.get(s)).filter(Boolean),done=new Set([...finished()].filter(s=>guides.has(s)))
  // Up next: one guide, always the same one the homepage suggests
  const up=$('#up-next'),next=(!keep.list().length&&planNext([],data.guides))||upNext(data.guides),g=next?.all?null:next||{...guides.get('what-is-av'),why:'New to AV? Start here'}

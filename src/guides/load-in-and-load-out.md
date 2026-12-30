@@ -77,6 +77,8 @@ Everyone is tired, and it’s tempting to throw things in a box. The next crew h
 6. Load the truck in reverse order, so the first thing you’ll need next time goes in last.
 7. Walk the empty room once. Look under the stage and behind the curtain.
 
+<a class="continue" download="av-strike-checklist.pdf" href="/av-strike-checklist.pdf">Download the strike checklist (PDF)</a>
+
 The room has to be empty by the time in the venue’s agreement, so check that time before the show, not after it. The [venue walkthrough](/guides/venue-walkthrough/) guide shows what to ask.
 
 Back at the shop, everything gets checked before it goes out again. See [how to test AV gear](/guides/gear-testing/).

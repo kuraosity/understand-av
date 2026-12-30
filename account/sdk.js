@@ -1,3 +1,3 @@
 export {initializeApp} from 'firebase/app'
 export {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserPopupRedirectResolver,GoogleAuthProvider,EmailAuthProvider,onAuthStateChanged,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,reauthenticateWithCredential,reauthenticateWithPopup,signOut,deleteUser} from 'firebase/auth'
-export {getFirestore,doc,runTransaction,deleteDoc,serverTimestamp} from 'firebase/firestore/lite'
+export {getFirestore,doc,runTransaction,deleteDoc,serverTimestamp,collection,getDoc,getDocs,writeBatch,increment} from 'firebase/firestore/lite'

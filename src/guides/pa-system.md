@@ -9,7 +9,7 @@ source: "Yamaha, PA Beginners Guide: Speakers"
 url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/equipments/speaker.html"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-25"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [audio-mixers, wedding-sound, feedback]
@@ -69,7 +69,7 @@ A 60-degree speaker covers a width of about 23 feet at 20 feet away, and about 4
 - **Wide room:** start with one main on each side.
 - **First rows between the mains:** add [front fills](/guides/av-glossary/#term-front-fill).
 - **Long room:** add [delay speakers](/guides/av-glossary/#term-delay-speaker) partway back.
-- **Balcony or side section:** give it a speaker of its own.
+- **Balcony or side section:** give it a speaker of its own. [Here’s how to plan one](#balconies-and-the-seats-below).
 
 Raise the speakers above people’s heads and aim them at the seats, not the walls. Then try it yourself in the [3D room](#workshop).
 
@@ -102,6 +102,19 @@ Do this before the doors open, with the doors closed and the air conditioning on
 6. **Record a minute if you’re recording the event.** Listen on headphones. The recording can miss a sound that’s fine in the room.
 
 **If a microphone is silent but the music plays,** the speakers are working. Check that microphone’s channel before you touch the master, then [trace the signal from the last place it worked](/guides/signal-flow/#tracing-a-fault-from-the-last-working-point).
+
+## Balconies and the Seats Below
+
+A balcony makes two hard spots: the seats up on it, and the seats underneath, where the ceiling is low and the main speakers are out of sight.
+
+- **Under the balcony,** add small speakers near its front edge. They only need to help the main speakers along.
+- **On the balcony,** use speakers aimed at those seats, if the main ones don’t reach.
+- **Delay both** so their sound arrives just after the sound from the stage. Biamp’s design guide says to set the delay so voices [still seem to come from the stage](https://support.biamp.com/Design_Library/Large_Venues/Multi-Level_Venue_design_consierations).
+- **Mind the view.** Keep every speaker above the line from the last row to the stage.
+
+Then walk the main floor and listen again. In one large church, balcony speakers were spraying sound back over the people below, who heard it as an echo. An acoustics consultant [turned the balcony speakers off](https://acoustics.org/1paa6-listening-for-solutions-to-a-speech-intelligibility-problem-anthony-hoover-fasa/), and speech on the main floor got clearer right away.
+
+Speakers that hang or attach to a balcony need approval from the venue and a qualified person.
 
 ## Go Deeper: Why the Back Row Gets So Little
 

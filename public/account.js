@@ -2,7 +2,7 @@
 // Nothing here contacts Google until someone opens the sign-in window, or has signed in on this device before.
 // These values are public by design. The rules in account/firestore.rules decide who can read what.
 const CONFIG={apiKey:'AIzaSyBl-r7Kb69eSJr12A79viTNsE9Nj2e22Co',authDomain:'understand-av.firebaseapp.com',projectId:'understand-av',appId:'1:453229545738:web:77946d53cd92ced573d2f3'}
-const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance','av-golf:wavelength'],GAFF='uav.gaff.v1',RUG='uav.rugroll.v1',TRUCK='uav.truckpack.v1',FLIP='uav.roomflip.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',ME='uav.me.v1',BADGES='uav.badges.v1',START='uav.start.v1',KEYS=[...COURSES,'av-golf:course',GAFF,RUG,TRUCK,FLIP,GUIDES,QUIZ,CREW,LEARN,ME,BADGES,START]
+const COURSES=['av-golf:patch-bay','av-golf:dry-run','av-golf:white-balance','av-golf:wavelength'],GAFF='uav.gaff.v1',RUG='uav.rugroll.v1',TRUCK='uav.truckpack.v1',FLIP='uav.roomflip.v1',GUIDES='uav.guides.v1',QUIZ='uav.quiz.v1',CREW='uav.crew.v1',LEARN='uav.learn.v1',ME='uav.me.v1',BADGES='uav.badges.v1',START='uav.start.v1',POLLS='uav.polls.v1',KEYS=[...COURSES,'av-golf:course',GAFF,RUG,TRUCK,FLIP,GUIDES,QUIZ,CREW,LEARN,ME,BADGES,START,POLLS]
 const NOTE='uav.account.v1',SHORT='uav.account.short',NEXT='uav.account.next',LEAST=8
 const bar=document.querySelector('.save-bar'),stage=document.querySelector('.golf-stage')
 // This file runs in three places: on every page for the header button, on the game pages, and inside the games, where the build adds it.
@@ -66,6 +66,8 @@ export function merge(aText,bText){
  if(a[BADGES]&&b[BADGES]){const all={...b[BADGES]};for(const [k,x] of Object.entries(a[BADGES])){const y=all[k];if(!y||x[0]>y[0]||x[0]===y[0]&&x[1]&&!(y[1]&&y[1]<=x[1]))all[k]=x}out[BADGES]=all}
  // The newest picture and name win, and so do the newest starting point answers.
  for(const k of [ME,START])if(a[k]&&b[k])out[k]=(b[k].t||0)>(a[k].t||0)?b[k]:a[k]
+ // My Votes keeps the newest answer to each poll.
+ if(a[POLLS]&&b[POLLS]){const all={...b[POLLS]};for(const [k,x] of Object.entries(a[POLLS]))if(!all[k]||(x[1]||0)>=(all[k][1]||0))all[k]=x;out[POLLS]=all}
  for(const k of [CREW,LEARN])if(Array.isArray(a[k])&&Array.isArray(b[k]))out[k]=[...new Set([...b[k],...a[k]])]
  return pack(out)
 }
@@ -100,6 +102,41 @@ const load=()=>known||(known=import('/account-sdk.js').then(m=>{
   paint();done()
  }))
 }).catch(e=>{known=null;throw e}))
+
+// ---- Polls. The polls page uses this. A vote and the poll's totals change in one step, and account/firestore.rules checks every one, so nobody can vote twice.
+// The totals go up with increment, not a transaction. When many people vote in the same second, a transaction would turn most of them away.
+const where=poll=>[sdk.doc(db,'votes',user.uid,'polls',poll),sdk.doc(db,'totals',poll)]
+async function cast(poll,pick){
+ const [mine,sum]=where(poll),had=await sdk.getDoc(mine),old=had.exists()?had.data().pick:null
+ if(old===pick)return
+ const w=sdk.writeBatch(db),at=sdk.serverTimestamp()
+ pick?w.set(mine,{pick,at}):w.delete(mine)
+ w.set(sum,{...Object.fromEntries([...'abcde'].map(k=>[k,sdk.increment((k===pick)-(k===old))])),at},{merge:true})
+ await w.commit()
+}
+export const votes={
+ // Is someone signed in? Loads the sign-in service only for people who used it on this device before.
+ async who(){if(parse(store.get(NOTE)))await load();return !!user},
+ on:()=>!!user,
+ signIn:from=>start(from),
+ close(){if(box?.open)box.close()},
+ // Returns 'ok', or 'confirm' when a new email address hasn't been confirmed yet.
+ async cast(poll,pick){
+  if(!(await user.getIdTokenResult()).claims.email_verified){await user.reload();if(!user.emailVerified)return 'confirm';await user.getIdToken(true)}
+  // Two open tabs can cross. Look again once before giving up.
+  try{await cast(poll,pick)}catch(e){if(e.code!=='permission-denied')throw e;await cast(poll,pick)}
+  const all=parse(store.get(POLLS))||{};all[poll]=[pick,Date.now()];store.set(POLLS,JSON.stringify(all));dispatchEvent(new Event('uav-progress'))
+  return 'ok'
+ },
+ async totals(poll){const d=await sdk.getDoc(where(poll)[1]);return d.exists()?d.data():null},
+ resend:()=>sdk.sendEmailVerification(user)
+}
+// Closing an account takes its votes back out of the totals first. If the polls were never set up, there's nothing to take out.
+async function unvote(uid){
+ let list
+ try{list=await sdk.getDocs(sdk.collection(db,'votes',uid,'polls'))}catch(e){if(e.code==='permission-denied')return;throw e}
+ for(const d of list.docs)await cast(d.id,null)
+}
 
 // ---- Keep me signed in. Without it, a cookie that ends with the browser marks the visit. When the cookie is gone, the next page signs them out.
 const here=()=>/(^|; )uav_visit=1/.test(document.cookie)
@@ -213,7 +250,7 @@ const VIEWS={
  reset:()=>['Reset Your Password','We’ll email you a link to choose a new one.','<form data-do="reset">'+field('email','Email','email','email')+'<button class="ac-main">Send the link</button></form><div class="ac-links"><button type="button" data-go="'+(user?'more">Back':'enter">Back to sign in')+'</button></div>'],
  sent:()=>['Check Your Email','If that address has an account, a link is on its way. Look in your spam folder too.','<button type="button" class="ac-main" data-go="'+(user?'home">Back':'enter">Back to sign in')+'</button>'],
  home:()=>['Your Account','<b class="ac-name"></b><b class="ac-who"></b>'+(user.emailVerified||usesGoogle()?'':'<br>We sent a link to confirm your email. Open it when you can.'),(bar||inGame?'':profile?'':'<div class="ac-games"><a href="/profile/">Open my profile</a></div>')+back()+'<div class="ac-links"><button type="button" data-do="out">Sign out</button><button type="button" data-go="more">Manage account</button></div><p class="ac-small">Signing out removes your progress and saved guides from this device. They stay in your account.</p>'],
- more:()=>['Manage Account','You sign in with '+(usesPassword()?'an email and password':'Google')+'.',(usesPassword()?'<div class="ac-links ac-row"><button type="button" data-go="reset">Change my password</button></div>':'')+'<button type="button" class="ac-main" data-go="home">Back</button><details class="ac-leave"><summary>Close your account</summary><p>This erases your badges, scores, and saved guides from every device you sign in on. If you only want a break, sign out instead.</p><button type="button" data-go="drop">Delete my account</button></details>'],
+ more:()=>['Manage Account','You sign in with '+(usesPassword()?'an email and password':'Google')+'.',(usesPassword()?'<div class="ac-links ac-row"><button type="button" data-go="reset">Change my password</button></div>':'')+'<button type="button" class="ac-main" data-go="home">Back</button><details class="ac-leave"><summary>Close your account</summary><p>This erases your badges, scores, saved guides, and poll votes from every device you sign in on. If you only want a break, sign out instead.</p><button type="button" data-go="drop">Delete my account</button></details>'],
  drop:()=>['Delete Your Account?','This deletes your account and the progress saved in it. You can’t undo it. The progress on this device stays.',usesPassword()?'<form data-do="drop">'+field('password','Your password','password','current-password')+'<button class="ac-main ac-stop">Delete my account</button></form><div class="ac-links"><button type="button" data-go="home">Keep my account</button></div>':'<button type="button" class="ac-main ac-stop" data-do="drop">Confirm with Google and delete</button><div class="ac-links"><button type="button" data-go="home">Keep my account</button></div>'],
  gone:()=>['Account Deleted','You can keep using everything as a guest.',back()]
 }
@@ -256,8 +293,8 @@ const DO={
   if(busy)await busy
   clearTimeout(timer);timer=0
   const u=user
-  await sdk.deleteDoc(sdk.doc(db,'saves',u.uid));await sdk.deleteUser(u)
-  store.cut(NOTE);state='idle';show('gone')
+  await unvote(u.uid);await sdk.deleteDoc(sdk.doc(db,'saves',u.uid));await sdk.deleteUser(u)
+  store.cut(NOTE);store.cut(POLLS);state='idle';show('gone')
  }
 }
 async function run(name,data){

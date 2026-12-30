@@ -36,6 +36,7 @@ Take the seating plan, your busiest slide, a tape measure, and someone from the 
 **2. From the stage to the control desk**
 
 - How big is the stage, and how high is the ceiling above it?
+- Where can the [control desk](/guides/tech-table/) go, so the crew can see and hear?
 - Where is the power, and [which outlets share a circuit](/guides/event-power/)?
 - Who controls the room lights? Can the ones near the screen dim on their own?
 - Is there [wired internet](/guides/event-wifi/) for the show?
@@ -46,6 +47,8 @@ Take the seating plan, your busiest slide, a tape measure, and someone from the 
 - How far is the last seat from the screen?
 - Is there a column or a chandelier in the way?
 - Can the windows be covered?
+- Is one side an [air wall](/guides/air-walls/)? Who’ll be behind it, and what are they doing?
+- Where are the exits? Mark each one on your [floor plan](/guides/event-floor-plan/), and keep the way to it clear.
 - Does the wheelchair seating have a clear view? Here’s [what else to look for](/guides/accessible-events/).
 - Can you hear the kitchen, the room next door, or the air system?
 

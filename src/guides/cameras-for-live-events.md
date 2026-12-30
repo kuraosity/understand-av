@@ -41,7 +41,7 @@ Two cameras change more than any other step up. While viewers watch one, the oth
 
 ## Where to Put Them
 
-The main camera goes in the middle of the room, facing the stage, on a platform high enough to see over people’s heads. Set the lens at about the speaker’s eye level. A camera far below the stage looks up their nose.
+The main camera goes in the middle of the room, facing the stage, on a [riser](/guides/stages-truss-drape/#risers-small-stages-for-one-job) high enough to see over people’s heads. But a camera platform in the seats [can block the guests behind it](https://www.churchproduction.com/magazine/how-churches-can-use-ptz-and-pov-cameras-to-capture-dynamic-/), so put it at the back, or leave the seats behind it empty. Set the lens at about the speaker’s eye level. A camera far below the stage looks up their nose.
 
 Put a second camera off to one side, closer to the front. Keep all your cameras on the **same side of the stage’s center line**, an invisible line running through the people who are talking. If you cross it, two people in a conversation seem to swap places when you cut.
 
@@ -65,10 +65,9 @@ You don’t need every menu. Set these the same on every camera, and set them by
 - **Frame rate:** pick one, such as 30 frames a second, and match it to your switcher and stream.
 - **Shutter:** start at double the frame rate, so 1/60 of a second at 30 frames. If an LED wall shows moving bands, adjust the shutter a little until they fade.
 - **White balance:** set every camera under the show lights. Otherwise one looks orange and the next looks blue. [Here’s how to match them](/guides/color-temperature/).
-- **Exposure:** set it for the face, not the screen behind it. A bright screen fools the automatic setting, and the speaker turns into a shadow.
-- **Focus:** zoom all the way in on the eyes, focus, and zoom back out.
+- **Focus and exposure:** set both by hand, for the face. [This guide shows how](/guides/camera-focus-and-exposure/), and when to check them again.
 
-<p class="tip">Cameras need more light than eyes do. If the picture looks grainy, turning up the <a href="/guides/stage-lighting/">front light</a> helps more than any setting.</p>
+<p class="tip">Cameras need more light than eyes do. If the picture looks grainy, turning up the front light helps more than any setting. Here’s <a href="/guides/lighting-for-cameras/">what changes when you add cameras</a>.</p>
 
 ## A Five-Minute Camera Check
 

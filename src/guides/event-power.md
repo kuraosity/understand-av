@@ -50,6 +50,8 @@ Heating elements use the most. Coffee urns, warming trays, and space heaters can
 
 Add the answers to your [venue walkthrough](/guides/venue-walkthrough/) notes. Give the AV provider the same list, because their crew will turn it into a power plan.
 
+At a trade show, power usually comes from an order form, not the nearest wall. Here’s [how booth power works](/guides/booth-power/).
+
 ## Split the Load Sensibly
 
 | Circuit | Good to put together | Why |

@@ -25,6 +25,8 @@ A sound check is two jobs in one. First you find out whether everything works. T
 
 <figure class="how"><img src="/check-order.svg" width="1200" height="400" loading="lazy" alt="Four steps in order. 1. Lines: one microphone reaches one channel. 2. Levels: a meter in the green. 3. Stage: a floor speaker pointed at the performer. 4. Room: a listener in the back row."/></figure>
 
+A sound check isn’t a rehearsal of the show. That’s a [cue-to-cue](/guides/cue-to-cue/), where the whole crew practices the changes. Do the sound check first, and ask the other teams for quiet while it runs.
+
 ## 1. Check the Lines
 
 You need two people: one on stage and one at the mixer. Start with every channel muted.

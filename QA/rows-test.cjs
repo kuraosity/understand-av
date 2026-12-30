@@ -17,7 +17,7 @@ await Promise.all([0,1,2,3].map(async()=>{let job;while(job=jobs.shift()){const 
 const c=await b.newContext({javaScriptEnabled:false}),q=await c.newPage();await q.goto(U+'/guides/av-technician/');ok(await q.locator('details.row:visible').count()===9,'without scripts');await q.locator('details.row>summary').last().click();await q.waitForTimeout(400);ok(await q.locator('.row-in').last().isVisible(),'opens without scripts')
 // Glossary: one letter at a time, search looks everywhere, and a link to a word shows it.
 const g=await b.newPage(),shown=()=>g.locator('.term-list li:visible').count();await g.goto(U+'/guides/av-glossary/');const a=await shown(),all=await g.locator('.term-list li').count();ok(a>0&&a<20,'one letter '+a)
-await g.locator('.letters a',{hasText:'S'}).click();ok((await g.locator('.term-list li:visible').first().getAttribute('id')).startsWith('term-s'),'letter S')
-await g.locator('basics-lab input').fill('monitor');ok(await shown()>1,'search '+await shown());await g.locator('basics-lab button').first().click();ok(await shown()<40,'clear')
+await g.locator('.letters a',{hasText:'S'}).click();ok((await g.locator('.term-list li:visible').first().getAttribute('id')).startsWith('term-s'),'letter S');const letterS=await shown()
+await g.locator('basics-lab input').fill('monitor');ok(await shown()>1,'search '+await shown());await g.locator('basics-lab button').first().click();ok(await shown()===letterS,'clear '+await shown())
 await g.goto('about:blank');await g.goto(U+'/guides/av-glossary/#term-xlr');await g.waitForTimeout(500);ok(await g.locator('#term-xlr').isVisible()&&await g.evaluate(()=>{const y=document.getElementById('term-xlr').getBoundingClientRect().top;return y>40&&y<500}),'word link');console.log(all+' terms, '+n+' pages')
 await b.close();console.log(bad?bad+' failed':'rows passed');process.exit(bad?1:0)})()

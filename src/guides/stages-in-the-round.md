@@ -9,6 +9,7 @@ source: "ETC, Lighting Design for Theatre in the Round"
 url: "https://blog.etcconnect.com/2021/04/lighting-design-for-theatre-in-the-round"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [stages-truss-drape, stage-lighting, pa-system]
@@ -29,7 +30,7 @@ On a stage **[in the round](/guides/av-glossary/#term-in-the-round)**, the audie
 
 ## Screens Go Up
 
-A screen on the stage blocks somebody. So the screens hang above it, one facing each side, all showing the same thing. Keep the bottom edge high enough that the back row sees under it to the far side of the stage, and low enough that the front row doesn’t have sore necks.
+A screen on the stage blocks somebody. So the screens hang above it, one facing each side, all showing the same thing. Check the [sightlines](/guides/av-glossary/#term-sightline) from every side. Keep the bottom edge high enough that the back row sees under it to the far side of the stage, and low enough that the front row doesn’t have sore necks.
 
 ## Sound from the Middle
 
@@ -39,7 +40,7 @@ A headset microphone works best. Presenters turn around all the time, and it tur
 
 ## Light Every Face
 
-At one end, you light the front of a face. In the middle, a light that’s in front for one side is behind for the other. So lights come from four or more directions, at steep angles, so they don’t shine into the eyes of the people across the stage.
+At one end, you light the front of a face. In the middle, a light that’s in front for one side is behind for the other. A theater lighting designer who works in the round [chooses four lights for each area, a quarter turn apart](https://blog.etcconnect.com/2021/04/lighting-design-for-theatre-in-the-round), because three can look patchy. So plan for light from four or more directions, at steep angles, so they don’t shine into the eyes of the people across the stage.
 
 ## Keep the Stage Low and Clear
 

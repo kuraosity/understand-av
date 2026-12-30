@@ -3,8 +3,8 @@ id: AV035
 cat: production
 label: Production
 slug: show-calling
-title: "Crew Headsets and Show Calling"
-desc: "What a show caller says on headset, why “go” always comes last, and how a crew hits every cue together. Then try calling a show yourself."
+title: "How to Call a Show on Headset"
+desc: "What a show caller says, why “go” always comes last, how to mark a script, and what to do when a cue goes wrong. Then try calling a show yourself."
 source: "Clear-Com, The Miss Manners of Intercom"
 url: "https://clearcom.com/Admin/Resources/the-miss-manners-of-intercom"
 author: Understand AV
@@ -12,11 +12,11 @@ date: "2026-12-24"
 updated: "2026-12-30"
 draft: false
 featured: false
-related: [run-of-show, lighting-cues, video-switchers]
+related: [crew-headsets, cue-to-cue, run-of-show]
 credit: Understand AV
 ads: false
 ---
-On a live event, the lights, the sound, and the video often need to change at the same second. The crew can’t shout across the room, so they wear headsets, and one person gives the timing. That person is the show caller. On a theater production, it’s usually the stage manager.
+On a live event, the lights, the sound, and the video often need to change at the same second. One person gives the timing on [headset](/guides/crew-headsets/). That person is the show caller. On a theater production, it’s usually the stage manager, and [other titles exist, too](/guides/who-runs-the-show/).
 
 The job has other names, too. In British theaters, the deputy stage manager often calls the show. The UK’s [National Careers Service](https://nationalcareers.service.gov.uk/job-profiles/stage-manager) lists giving cues to performers and coordinating the sound and lighting as part of a stage manager’s work.
 
@@ -81,28 +81,35 @@ The last one never has to wait for a quiet moment.
 - Assume that a speaker, a client, or a guest may be listening.
 - If you miss a call, ask. Don’t guess.
 
-## Choosing a Headset System
+## Mark Up Your Script
 
-- **Wired party line.** A belt pack on a cable. Everyone on a channel hears everyone else. It’s dependable and has no battery to run out.
-- **Wireless.** Better for stage crew who move. It needs charged batteries and its own frequencies, so tell the audio operator.
-- **Two-way radios.** Fine for loading in and parking. Only one person can talk at a time, which makes them a poor choice for calling cues.
-- **Phone apps.** Useful for small events, but they depend on the network.
+A caller’s script has more on it than the speaker’s copy does. Give the words one side and the cues the other, with a line from each cue to the exact word that sets it off. In a theater, this copy is called [the prompt book](https://theatrecrafts.com/pages/home/topics/stage-management/the-prompt-book/).
 
-Larger shows split people onto two or more channels, so the video team can talk without interrupting the caller.
+- **Write in pencil.** Cues move at every rehearsal.
+- **Draw a box around each “go,”** so your eye finds it in the dark.
+- **Mark the standby too,** a few lines earlier.
+- **Join cues that go together** with one bracket, and give them one standby.
+- **Note the exits.** If the speaker skips this page, which cue comes next?
 
-A wired belt pack usually has a **Talk** button that turns your microphone on, a **Call** button that lights a signal on the other packs on your channel, and a **volume** knob for your ears only. If someone has taken the headset off, the Call light can get their attention.
+<a class="continue" download="av-cue-sheet.pdf" href="/av-cue-sheet.pdf">Download the cue sheet and rehearsal plan (PDF)</a>
 
-### When Someone Can’t Wear a Headset
+## How Early Should a Standby Be?
 
-A **cue light** does the same job without sound. It suits someone waiting next to an open microphone, or a presenter about to walk on. Systems differ. Some have one light for standby and another for go. On others, the light comes on for standby and goes off for go. Agree on the meaning before the show, and test it from where the person will stand.
+Early enough to get ready, and late enough to stay ready. One university’s handbook teaches [30 to 60 seconds](https://www.ccsu.edu/sites/default/files/2025-08/Updated%20SM%20and%20ASM%20Handbook%202025%20mf.pdf) before the cue. A button press needs less. A scene change [needs more](https://theatrecrafts.com/pages/home/topics/stage-management/the-prompt-book/), because people have to walk into place.
 
-## Check the Headsets Before Doors Open
+Speakers make this harder, because nobody knows when they’ll finish. Listen for “finally,” “before I go,” and a hand reaching for water.
 
-1. Put on every headset and have each person say their name and position.
-2. Press Call and make sure the other packs light up.
-3. Check the far spots, such as backstage and the back of the room, with the doors closed.
-4. Turn every microphone off and listen. If you still hear the room, someone’s is on.
-5. Agree on what to do if the headsets fail. A hand signal or a phone group is enough for a small show.
+If a standby has been hanging for minutes, let people relax: “Everyone, stand down. I’ll warn you again.”
+
+## When You Have to Stop
+
+In rehearsal, anyone can call “hold.” Then the caller asks who called it, sorts it out, and says exactly where to start again: “From the end of the video, please.”
+
+During the show, you rarely stop. If a cue goes wrong, say what happens next in as few words as you can:
+
+> “Skip video 4. Next is lights 15.”
+
+Stop the show if someone could get hurt. Agree before doors open on who can call that, and what the crew does.
 
 ## Calling Your First Show
 
@@ -110,8 +117,11 @@ A **cue light** does the same job without sound. It suits someone waiting next t
 2. Mark **where the standby goes**, not only the cue. A line or two earlier works for most speeches.
 3. Write down the exact word or action that triggers the go.
 4. Practice the hard sequences out loud with the operators.
-5. During the show, look at the stage as much as the page. Speakers skip lines.
+5. Run a [cue-to-cue](/guides/cue-to-cue/), even a short one.
+6. During the show, look at the stage as much as the page. Speakers skip lines.
 
 <p class="tip">If something goes wrong, the caller says what happens next, not who caused it. There’s time for that after the show.</p>
+
+Plays, concerts, and live video each do this a little differently. [See how they compare](/guides/ways-to-call-a-show/).
 
 <p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-comms"><b>Comms</b></a>. It means the headset system the crew talks on.</p>

@@ -9,6 +9,7 @@ source: "Toastmasters, The Power of Sound"
 url: "https://www.toastmasters.org/magazine/articles/the-power-of-sound"
 author: Understand AV
 date: "2026-12-27"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [how-to-use-a-microphone, confidence-monitor, slide-size]
@@ -24,23 +25,32 @@ You know your talk. This page covers the other part: the microphone, the clicker
 | Easy on stage | Harder on stage |
 | --- | --- |
 | Plain, solid colors | Tight stripes and tiny checks, which shimmer on camera |
-| A color that stands out from the backdrop | Black in front of a black curtain |
+| A color that stands out from the backdrop | Black in front of a black curtain. [You can seem to vanish](/guides/black-backdrop/). |
 | A jacket, a collar, or a waistband | A soft top with no edge to clip to |
 | A bare lapel | A name badge, a long necklace, or a scarf near the microphone |
 
 **Bring your slides twice.** Put them on your laptop and on a USB stick, with any videos saved inside. Ask what [shape the screen is](/guides/slide-size/) before you design them. Bring your charger, and the adapter for your laptop.
 
-<p class="tip">Take off your name badge before you go on. It knocks against a clip-on microphone and shines in the photos.</p>
+<p class="tip">Take off your name badge before you go on. It shines in the photos, and it knocks against a clip-on microphone. So do loose necklaces, which can <a href="https://www.toastmasters.org/magazine/articles/the-power-of-sound">make rattling sounds that everyone hears</a>, says an audio engineer writing for Toastmasters.</p>
 
 ## Meet the Crew First
 
-Come to the tech check, even if you’ve spoken a hundred times. Ten minutes is enough.
+Come to the tech check, even if you’ve spoken a hundred times. Ten minutes is enough. Here’s [what a good crew will do for you](/guides/support-presenters/).
 
 1. Click through every slide on the big screen, and play every video with sound.
 2. Say your first few lines at the volume you’ll use, from the spot where you’ll stand.
 3. Ask where to walk on, where to stand, and where to walk off.
 4. Ask how you’ll know your time is up.
 5. Tell them your first and last words, so they know when to switch the screen.
+
+## The Lights Will Feel Bright
+
+That’s normal. It means people can see you. Try it during the tech check, with the stage lights on the way they’ll be for the show.
+
+- Give your eyes a minute. They adjust.
+- You may not see many faces. Look toward the seats anyway, a little below the lights.
+- Don’t shade your eyes with your hand. It hides your face.
+- If one light shines right at you, say so. Moving it is easy in the morning and hard at showtime.
 
 ## Use the Clicker
 

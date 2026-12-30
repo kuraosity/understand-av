@@ -9,7 +9,7 @@ source: "Theatrecrafts, Designing and Focussing a General Cover"
 url: "https://theatrecrafts.com/pages/home/topics/lighting/lighting-focussing-a-general-wash/"
 author: Understand AV
 date: "2026-12-21"
-updated: "2026-12-25"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [dmx-lighting, av-technician, pa-system]
@@ -25,6 +25,14 @@ Here’s the same lectern under one light at a time. Look at which parts are bri
 <ol class="looks"><li><img src="/lit-front.webp" width="960" height="720" loading="lazy" alt="A pale lectern lit from high in front. Its face is bright."/><b>Front Light</b>Shows the face. Set it first.</li><li><img src="/lit-side.webp" width="960" height="720" loading="lazy" alt="The same lectern lit from the right. Only the right edge is bright."/><b>Side Light</b>Adds shape to one side.</li><li><img src="/lit-back.webp" width="960" height="720" loading="lazy" alt="The same lectern lit from behind. The top edge is bright and the face is dark."/><b>Back Light</b>Draws a bright edge around the speaker.</li><li><img src="/lit-all.webp" width="960" height="720" loading="lazy" alt="The same lectern with all three lights on. The face and the edges are bright."/><b>All Three</b>Clear, and it stands out from the curtain.</li></ol>
 
 A common starting point is two [front lights](/guides/av-glossary/#term-front-light), each about 45 degrees up and 45 degrees to the side. If a light is too high, it puts shadows under the eyes and nose. If it’s too low, it shines in the speaker’s eyes and throws a shadow on the screen or curtain. ETC, a lighting maker, [shows how each angle changes the picture](https://blog.etcconnect.com/stage-lighting-design-part-5).
+
+## Watch Out for Light from Straight Overhead
+
+Hotels and meeting rooms are full of it, and it’s usually already on. Light from right above lands on the forehead and leaves the eyes dark. The same ETC guide says that top light [casts big shadows in the eye sockets](https://blog.etcconnect.com/stage-lighting-design-part-5), and suggests using it sparingly.
+
+Stand someone on the spot and look only at their eyes. If they’re dark, turn down the light above them. Then bring your front light from farther out in the room, so it comes in lower.
+
+## What Key and Fill Light Mean
 
 **Key light** and **fill light** are names from film and TV. The [key light](/guides/av-glossary/#term-key-light) is the main light on the face. The fill light is softer, and it lifts the shadows the key light leaves. On a conference stage, your two front lights often share those jobs.
 
@@ -46,7 +54,7 @@ A common starting point is two [front lights](/guides/av-glossary/#term-front-li
 
 1. Mark where they’ll stand with tape. Mark how far they’ll walk too.
 2. Set the two front lights so both eyes are clear.
-3. Add [back light](/guides/av-glossary/#term-back-light) until the shoulders stand out from the curtain. If they roam, a [follow spot](/guides/follow-spot/) can stay with them.
+3. Add [back light](/guides/av-glossary/#term-back-light) until the shoulders stand out from the curtain. It matters most with [dark clothes on a black curtain](/guides/black-backdrop/). If they roam, a [follow spot](/guides/follow-spot/) can stay with them.
 4. Ask them to look down at their notes, then turn to the screen. Their face should stay easy to see.
 
 **For a panel:**
@@ -74,7 +82,7 @@ Check with a dark photo. A white slide hides spill, and a dark one shows it righ
 
 ## Check It on Camera
 
-A camera can’t handle bright and dark together as well as your eyes can. A stage that looks fine in the room can look wrong in the video.
+Cameras change nearly everything about lighting, so they have [a guide of their own](/guides/lighting-for-cameras/). A camera can’t handle bright and dark together as well as your eyes can. A stage that looks fine in the room can look wrong in the video.
 
 - **Is the background too bright?** The face will look dark. Dim the wall or the curtain before you add more front light.
 - **Does one chair look brighter than the rest?** Even them out, or the picture will jump at every camera change.

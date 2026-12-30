@@ -407,6 +407,93 @@ export const quiz:Record<string,Q[]>={
   [2,'Where do you test first on a long signal path?','In the middle','At the very end','Anywhere you like','You rule out half of it in one test.'],
   [2,'You swapped a cable, and nothing changed. What next?','Put the first one back, then try the next part','Swap three more things','Leave it and hope','Change one thing at a time.'],
   [3,'There are 16 parts in a line, and one is bad. How many half-split tests?','4','8','15','Eight left, then four, then two, then one.']],
+ 'lighting-for-cameras':[
+  [1,'What should be finished before you set up the cameras?','The lights','The recording','The guest list','Every camera setting depends on the light. Set them in the other order and you’ll do it twice.','lighting-for-cameras'],
+  [2,'On camera, a bright LED wall makes the speaker look dark. What do you try first?','Turn the wall down','Turn off the front light','Zoom out','The camera closes down for the brightest thing in the picture. Make that thing less bright.'],
+  [2,'What does a shader look after?','How bright and matched the cameras look','The shades on the windows','The shadows on the floor','They adjust each camera from a remote panel, so nobody’s face changes color at a cut.'],
+  [2,'Front light comes from too low an angle. What will the presenter say?','“It’s in my eyes”','“I’m too cold”','“My shoes look dark”','Raise the angle, but not so far that their eyes fall into shadow.']],
+ 'black-backdrop':[
+  [1,'A speaker in a black suit stands in front of a black curtain. What helps the most?','A light behind them','A brighter light in front','A bigger screen','Back light draws an edge around the head and shoulders.','black-backdrop'],
+  [2,'Why does more front light make a “floating head” worse?','The camera closes down and dark things get darker','The curtain reflects it','The lens gets too warm','The face is bright already. The jacket and the curtain need the help.'],
+  [1,'Which jacket stands out best against black drape?','Gray','Black','Navy so dark it looks black','A mid-tone makes its own edge.']],
+ 'camera-focus-and-exposure':[
+  [1,'When should you focus the camera?','After the exposure is set','Before the lights are up','Only when the picture looks soft','The lens opening changes how much stays sharp, so set it first.','camera-focus-and-exposure'],
+  [2,'Which one lets in more light?','f/2.8','f/5.6','f/11','The numbers run backward. A smaller number is a bigger opening.'],
+  [2,'A speaker goes soft every time they step forward. What’s the best fix?','Add light and close the lens a little','Turn up the gain','Open the lens all the way','A smaller opening keeps more of the stage sharp, and the extra light makes up for it.'],
+  [3,'The shot is sharp zoomed in and soft zoomed out. What needs adjusting?','The back focus','The white balance','The frame rate','It lines up the lens with the sensor, so focus holds through the whole zoom.']],
+ 'projecting-from-a-balcony':[
+  [2,'The balcony is 90 feet from an 18-foot-wide screen. Which throw ratio fits?','5 to 1','1.5 to 1','3 to 1','Divide the distance by the width. 90 ÷ 18 = 5.','projecting-from-a-balcony'],
+  [2,'You move a projector farther back and keep the same lens. What happens to the picture?','It gets bigger and dimmer','It gets smaller and brighter','It stays the same','The same light spreads over a larger area.'],
+  [1,'Who decides if a projector can go on a balcony rail?','The venue and a qualified person','The person who carries it up','Whoever is closest','The rail was built for people to lean on. Ask before anything goes near it.']],
+ 'air-walls':[
+  [1,'Does an air wall block all the sound from the next room?','No, some still gets through','Yes, if it’s closed','Yes, if you’re quiet','Test it with both rooms on. Low sounds are the hardest to hold back.','air-walls'],
+  [2,'Your cable run crosses an air wall’s track. When do you move it?','Before the wall closes','After the wall closes','It can stay','Nothing can be in the track. Plan another way around.'],
+  [2,'The wall is closed, and your mic comes out of the speakers next door. What’s wrong?','The rooms are still set to work as one','The mic is too loud','The wall is upside down','Rooms that divide often share a sound system. Someone has to split it.'],
+  [2,'Who should move the air wall?','The venue’s crew','Whoever has a free hand','The first speaker','The panels are big, and there’s an order to it.']],
+ 'who-runs-the-show':[
+  [1,'Who gives every cue during the show?','The show caller','The loudest person','The first speaker','One voice gives the timing, so everyone moves together.','who-runs-the-show'],
+  [1,'You’re speaking next. Who tells you when to walk on?','The stage manager','The camera operator','The caterer','They hear the cue on headset and send you out.'],
+  [2,'On a live video crew, what does the technical director usually run?','The video switcher','The sound mixer','The front door','At a business event, the same title often means something wider.']],
+ 'crew-headsets':[
+  [1,'What does the Call button on a belt pack do?','Flashes a light on the other packs','Phones the client','Turns up the volume','It gets the attention of someone who has taken the headset off.','crew-headsets'],
+  [2,'The camera team keeps talking over the show caller. What helps?','Give them their own channel','Turn everyone up','Take their headsets away','Split the crew by job, and keep cues on the show channel.'],
+  [2,'Why don’t two-way radios suit calling cues?','Only one person can talk at a time','They’re too heavy','They need a stage','Nobody can answer, or call a stop, while the button is held.']],
+ 'cue-to-cue':[
+  [1,'What does a cue-to-cue skip?','The speeches between the changes','The lights','The opening','It jumps from one change to the next, because that’s where things go wrong.','cue-to-cue'],
+  [1,'Who can stop a rehearsal if something isn’t safe?','Anyone','Only the show caller','Only the client','Say so at the start. New people won’t stop it unless someone tells them they can.'],
+  [2,'You have twenty minutes on stage before doors. What do you run first?','The opening','The longest speech','The lunch announcement','It has the most changes at once, and everybody sees it.'],
+  [2,'What’s a dry tech?','A rehearsal for the crew, without performers','A show without a bar','A test of the rain cover','With performers there, it’s called wet.']],
+ 'ways-to-call-a-show':[
+  [2,'What does a video director say to put camera two on the screen?','“Take two”','“Standby two”','“Two, please”','“Ready” warns the camera. “Take” makes the change.','ways-to-call-a-show'],
+  [2,'Why do many concerts use timecode?','The changes come too fast to call','It’s louder','Nobody owns a headset','A clock that runs with the music lands every change in the same place.'],
+  [2,'The band plays a song nobody planned. What does the lighting operator do?','Plays along by hand','Turns the lights off','Asks them to stop','It’s called busking, and a good show file always has a page for it.']],
+ 'event-floor-plan':[
+  [1,'What does “to scale” mean?','Everything is shrunk by the same amount','It’s printed in color','It shows the weight of the stage','That’s why you can measure the room with a ruler.','event-floor-plan'],
+  [1,'A curtain on the plan covers a door. What do you do?','Ask the venue before you order it','Hide the door sign, too','Nothing. It’s only a drawing','Exits and aisles are the first thing the fire office checks.'],
+  [2,'Which drawing shows whether the balcony blocks the screen?','A section, from the side','A floor plan, from above','A seating chart','A plan can’t show heights.'],
+  [2,'You printed the plan smaller to fit the page. What’s wrong with your ruler?','The scale is no longer right','It’s too short','Nothing','Check it against something you know, such as an eight-foot table.']],
+ 'room-layouts':[
+  [1,'Which layout is best for a talk to a big group?','Theater style','One large table','Banquet rounds','Rows of chairs fit the most people, and everyone faces forward.','room-layouts'],
+  [1,'Dinner with speeches. How do you stop guests from sitting with their backs to the stage?','Leave the stage side of each table empty','Turn off the lights','Put the stage in the kitchen','Those are called crescent rounds.'],
+  [2,'A room “seats 300.” What should you ask?','Is that with a stage, or without one?','Are the chairs blue?','Is that per hour?','The stage, screens, and control desk all take up seats.']],
+ 'support-presenters':[
+  [1,'Which computer should you check a speaker’s slides on?','The one that will run the show','The speaker’s own','Any of them','Fonts, videos, and sizes can change from one computer to the next.','support-presenters'],
+  [1,'Before you clip a mic on somebody, what do you do?','Ask first','Do it fast','Do it on stage','Say what you’re about to do, and offer to let them do it.'],
+  [2,'What’s the clearest way to give a speaker their time?','“You end at 10:25”','“You have a while”','“Don’t be long”','An end time is easier to follow than a length.'],
+  [2,'The clicker dies in the middle of a talk. What now?','The desk moves the slides','The speaker runs back','Stop the show','They only have to say “next, please.”']],
+ 'crew-schedule':[
+  [1,'What’s the best place to start when you plan a crew?','The gear list','The lunch menu','A round number','Each item has to be carried, built, tested, run, and taken down.','crew-schedule'],
+  [1,'Why leave spare time before doors open?','Something will run late','To take photos','To pack early','If the truck is an hour late, you’ve already paid for that hour.'],
+  [2,'You’re running behind. What should you protect?','The test','The long rehearsal','The group photo','An untested microphone is a problem in front of everybody.'],
+  [2,'Who looks after the client on show day?','The project manager','The follow spot operator','The rigger','That way, the crew can keep working.']],
+ 'tech-table':[
+  [1,'Why does the sound operator sit among the audience?','To hear what guests hear','To get a snack','To save power','In a corner or behind glass, it sounds different.','tech-table'],
+  [1,'You can’t hear the speaker. What should you do?','Tell the crew at the tech table','Wait for next year','Shout at the stage','They’d much rather know.'],
+  [2,'At a streamed show, where might the video team be?','In another room, watching screens','On the stage','In the front row','They follow the pictures, not the stage.']],
+ 'trade-show-av':[
+  [1,'Your booth video plays in a loud hall. How do you make it work?','Put the words on the screen','Turn it all the way up','Make it longer','Most people won’t hear it, so let them read it.','trade-show-av'],
+  [1,'What should you read before you order booth equipment?','The show’s exhibitor manual','The weather','Last year’s menu','It sets the limits on height, light, and sound.'],
+  [2,'Why do projectors struggle in an exhibit hall?','The hall lights stay on','They’re too quiet','The floor is too hard','A screen that makes its own light holds up better.']],
+ 'booth-sound':[
+  [1,'Which way should a booth speaker point?','Into your own booth','Across the aisle','At the ceiling lights','Then the neighbors don’t have to listen to you.','booth-sound'],
+  [1,'Guests can’t hear you in a busy booth. What do you try first?','Move the speaker closer','Turn it all the way up','Shout','Closer beats louder, and it stays in your booth.'],
+  [2,'A show has a sound limit. What else do you need to know?','Where they measure it','Who’s playing','What color the meter is','A meter at the edge of the booth reads very differently from one beside the speaker.']],
+ 'booth-power':[
+  [1,'There’s an outlet on a column beside your booth. Can you use it?','Only if you’ve ordered it','Yes, it’s closest','Yes, after lunch','On a show floor, power is a service you order.','booth-power'],
+  [1,'What’s the safest way to run a live demo?','A wired line, with a copy that works offline','The hall’s Wi-Fi','A phone','Hall Wi-Fi is shared by everyone in the building.'],
+  [2,'What should you send with your power order?','A drawing that shows where each outlet goes','A photo of your team','Your logo','Cables go down before the carpet, and moving one later is slow.']],
+ 'trade-show-move-in':[
+  [1,'What goes in before the carpet?','The power and internet cables','The chairs','The flowers','Otherwise somebody has to lift it later.','trade-show-move-in'],
+  [1,'What do you do with an empty case at move-in?','Label it and send it to storage','Hide it behind the wall','Leave it in the aisle','It comes back when the show closes.'],
+  [2,'What’s a marshaling yard for?','Trucks wait there for their turn','Crew sleep there','Booths are built there','It keeps the loading dock from filling up.']],
+ 'show-floor-stage':[
+  [1,'Two stages sit side by side on a show floor. What helps most?','Headphones for the guests','A louder mixer','Fewer chairs','Everyone hears one talk, and the stages don’t fight.','show-floor-stage'],
+  [2,'When should you rehearse a show floor talk?','While the hall is open','Before anybody arrives','At midnight','An empty hall is quiet, and it’ll fool you.'],
+  [2,'Why does a headphone audience feel strange to a presenter?','Nobody seems to react right away','They face backward','They can’t see','Give the presenter a small speaker or an earpiece.']],
+ 'digital-signs':[
+  [1,'Which sign is easiest to read as you walk past?','“Keynote. 9:00. Hall A.”','A paragraph about the keynote','The whole week’s schedule','A sign gets a glance, not a read.','digital-signs'],
+  [1,'Where’s the best place for an arrow?','Just before people have to choose','After the corner','Inside the room','That’s when they’re looking for it.'],
+  [2,'A session moves to another room. Who should hear about it first?','The person who updates the signs','The caterer','The sponsor','A wrong sign is worse than no sign.']],
  'panel-microphones':[
   [1,'Four guests and a host are on stage. Who else needs a microphone?','The audience','The person at the door','Nobody','Without one, only the front row hears the question.','panel-microphones'],
   [1,'A panelist’s microphone dies during the show. What’s first?','Hand over the spare','Change the battery on stage','Stop the show','You can look at the broken one backstage.'],

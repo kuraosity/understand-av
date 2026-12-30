@@ -9,6 +9,7 @@ source: "ProSoundWeb, A Methodical Troubleshooting Approach"
 url: "https://www.prosoundweb.com/e-d-t-c-a-methodical-troubleshooting-approach-to-identify-address-system-problems/"
 author: Understand AV
 date: "2026-12-29"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [signal-flow, no-signal, av-cables]
@@ -27,11 +28,11 @@ The third answer solves a surprising number of problems.
 
 ## Check the Simple Things
 
-Power, mute, volume, input. It takes 20 seconds, and it’s often the answer. Nobody on a good crew is embarrassed to look.
+Power, mute, volume, input. It takes 20 seconds, and it’s often the answer. Nobody on a good crew is embarrassed to look. An audio teacher writing for ProSoundWeb [starts there too](https://www.prosoundweb.com/e-d-t-c-a-methodical-troubleshooting-approach-to-identify-address-system-problems/): a pulled power cord, something switched off, or a computer that crashed.
 
 ## Cut the Problem in Half
 
-Every signal passes through a line of parts. Don’t start at one end and test them all. Test in the **middle**.
+Every signal passes through a line of parts. Don’t start at one end and test them all. Test in the **middle**. The same teacher [splits a sound system at the mixer](https://www.prosoundweb.com/e-d-t-c-a-methodical-troubleshooting-approach-to-identify-address-system-problems/), then works along the signal, one step at a time.
 
 <figure class="dia"><p class="dia-t">Is It Good Here?</p><ol class="path"><li class="dev">Mic</li><li class="wire">Cable</li><li class="dev">Stage box</li><li class="wire">Cable</li><li class="dev key">Mixer<small>Test here first</small></li><li class="wire">Cable</li><li class="dev">Amplifier</li><li class="wire">Cable</li><li class="dev">Speaker</li></ol><figcaption>If the meter moves at the mixer, everything before it is fine. Look after it.</figcaption></figure>
 

@@ -31,6 +31,8 @@ A concert is built in a day, played in two hours, and packed into trucks the sam
 | **Backline tech** | The band’s instruments and amps | Just behind the amps |
 | **[Rigger](/guides/av-glossary/#term-rigger)** | Everything that hangs overhead | Up high, or at the motor controls |
 
+If there are cameras, a video director picks the shots, and a [shader](/guides/lighting-for-cameras/#meet-the-shader) keeps the pictures matched. Some of these titles mean something else at a conference. Here’s [how they compare](/guides/who-runs-the-show/).
+
 At a small show, one person may do three of these jobs. On a stadium tour, one of these lines can be a team of twenty.
 
 ## How a Show Day Runs

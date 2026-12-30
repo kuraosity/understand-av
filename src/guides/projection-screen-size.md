@@ -9,7 +9,7 @@ source: "AVIXA, display image size calculators for different viewing tasks"
 url: "https://www.avixa.org/resources/display-image-size-calculators/analytical-and-basic-decision-making-calculations"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [led-vs-projection, slide-size, imag]
@@ -62,6 +62,8 @@ A 12-foot-wide screen is 6 feet 9 inches tall. Start it at 4 feet and the top la
 ## Test It from the Worst Seat
 
 Put up the busiest slide you have. Go to the last row, then to the far end of the front row. Ask someone who hasn’t seen the slide to read you the smallest number.
+
+You’re checking the [sightline](/guides/av-glossary/#term-sightline), the straight line from a guest’s eyes to the screen. Three things tend to block it: the head in front, something on the stage, and something hanging from the ceiling. A [floor plan](/guides/event-floor-plan/) shows the seats that are too far to one side, and a drawing from the side shows the heads.
 
 If heads hide the bottom line, move the words up the slide. If the picture looks washed out, turn off the lights nearest the screen before you ask for a brighter projector. [How to Set Up a Projector](/guides/projector-setup/) shows how to get it straight and sharp.
 

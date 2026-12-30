@@ -32,6 +32,8 @@ Put the front lights up high and off to the sides, about halfway between level a
 
 That halfway point is about 45 degrees, up and to each side. A lighting designer named Stanley McCandless published the idea in 1932, and theaters still use it. ETC’s [guide to lighting angles](https://blog.etcconnect.com/stage-lighting-design-part-5) shows why: faces are easy to see, and they still have shape.
 
+If the front lights are on stands among the seats, watch for heads. When somebody in the front row stands up, their shadow lands on the stage. Raise the stands, or move them to the side walls.
+
 ## Fewer Lights? Do This First
 
 | You have | Put them here |
@@ -57,7 +59,7 @@ Write the four names on tape beside the buttons. On Sunday morning or opening ni
 
 ## Look Good on the Live Stream
 
-A camera needs more help than your eyes do.
+A camera needs more help than your eyes do. [What Changes When You Add Cameras](/guides/lighting-for-cameras/) goes further.
 
 - Light faces first. A bright wall behind a dim face makes the face look darker.
 - Use one kind of white on every face. Mixing a warm lamp with cool daylight makes people look orange or blue. Here’s [how to match them](/guides/color-temperature/).

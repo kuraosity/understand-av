@@ -4,12 +4,12 @@ cat: video
 label: Video
 slug: confidence-monitor
 title: "What Is a Confidence Monitor?"
-desc: "A confidence monitor is the screen that faces the speaker. See what goes on it, how to connect it, and how to keep private notes off the big screen."
+desc: "A confidence monitor is the screen that faces the speaker. See what goes on it, how to keep notes private, and how to run a speaker timer people follow."
 source: "Craft Productions, confidence monitors for presenters"
 url: "https://craft.productions/blog/audio-visual-equipment/what-is-a-confidence-monitor/"
 author: Understand AV
 date: "2026-12-22"
-updated: "2026-12-28"
+updated: "2026-12-30"
 draft: false
 featured: false
 related: [imag, run-of-show, stage-plot]
@@ -63,15 +63,36 @@ Do it again after anyone unplugs a laptop, and once more with the backup laptop.
 
 <p class="tip">A splitter can’t do this. It copies one picture to two screens, so both would show the same thing. You need two separate outputs.</p>
 
-## A Clock People Will Follow
+## Greet Them on Their Own Screen
 
-A clock only works if everyone knows what it means. Agree on three things first.
+The speaker’s screen is free until their first slide. Use it to say hello and answer the three things people worry about on the walk up:
+
+> **Welcome, Dana!**
+> Your clicker is on the lectern. Green goes forward.
+> Stand on the blue mark.
+
+It’s a small courtesy, and it calms people down. Keep it to a few big words, and make sure it’s only on their screen.
+
+## A Speaker Timer People Will Follow
+
+A speaker timer, or countdown clock, tells the person on stage how long they have left. There are three common kinds:
+
+| Kind | Good for | Keep in mind |
+| --- | --- | --- |
+| **A countdown on the speaker’s screen** | Stages with a crew | Whoever runs it needs a clear view of the stage |
+| **A small clock at the lectern** | Meeting rooms | Someone who walks around can’t see it |
+| **Yellow and red cards from the front row** | No equipment, or a backup | Someone has to hold them up, and the speaker has to look |
+
+A clock only works if everyone knows what it means. Agree on these before the day:
 
 1. **It counts down.** “Five minutes left” is easier to act on than “25 minutes used.”
-2. **It changes color.** For a 30-minute talk, try yellow at five minutes and red at one.
-3. **Someone acts at zero.** Maybe the moderator steps in, or the speaker gets one last line.
+2. **It changes color.** Yellow means wrap up, and red means finish. The times are up to you. One timer company suggests [yellow at two minutes and red at 30 seconds](https://stagetimer.io/use-cases/conference-and-speaker-timer/). A longer talk needs more warning.
+3. **Someone runs it.** That’s often a person at the control desk. They start it when the speaker starts, not when the schedule says so.
+4. **Someone acts at zero.** Maybe the moderator steps in, or the speaker gets one last line.
 
-If a session starts late, reset the clock to the time that’s left, not the time that was planned.
+Show the speaker where the clock is before they go on. One contestant at a world speaking championship [saw the light turn yellow and missed the red](https://www.toastmasters.org/magazine/magazine-issues/2025/feb/manage-your-speaking-time). He believes he ran over and was disqualified.
+
+If a session starts late, reset the clock to the time that’s left, not the time that was planned. Then tell the speaker, so the new number isn’t a surprise.
 
 ## If It Goes Blank Mid-Talk
 
@@ -89,3 +110,5 @@ Have a simple plan, and tell the speaker before they walk on. The operator puts 
 <p class="tip">A word you’ll hear: <a href="/guides/av-glossary/#term-clicker"><b>Clicker</b></a>. It means the small remote a speaker uses to change slides.</p>
 
 If the speaker wants every word in front of them, that’s a different tool. See [how teleprompters work](/guides/teleprompters/).
+
+A screen helps them see. To help them hear a video or a remote guest, see [sound for speakers and panels](/guides/stage-monitors/#when-a-speaker-or-panel-needs-one).

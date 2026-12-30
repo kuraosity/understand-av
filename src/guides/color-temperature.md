@@ -49,6 +49,10 @@ Then turn off **auto white balance**. On auto, the camera keeps changing its min
 | Faces look green or pink | A cheap or old LED or tube. Swap it, or turn it off. |
 | The color changes when a slide changes | A bright screen is lighting them. Move them forward. |
 
+## Strong Colors Can Change, Too
+
+White isn’t the only thing a camera sees differently. Blue, magenta, and purple light can [all look blue on screen](https://www.churchproduction.com/education/want-better-video-improve-your-lighting/), according to one church video director. If your colors matter, such as a sponsor’s purple, check them on camera while you can still change them.
+
 ## Watch the Window
 
 Daylight is the light you can’t control. It’s cooler than most stage lamps, and it changes all afternoon.

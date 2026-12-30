@@ -51,7 +51,7 @@ The laptop isn’t on the stage, but its sound still needs a line on the list. T
 
 1. Draw a rectangle for the stage and write its width, depth, and height.
 2. Put the audience at the bottom. Label stage left and stage right.
-3. Add what can’t move, such as stairs, screens, columns, and exits.
+3. Add what can’t move, such as stairs, screens, columns, doors, and exits. The [floor plan](/guides/event-floor-plan/) shows the rest of the room.
 4. Add furniture, people, and microphones. Give each one a short label.
 5. Mark monitors and every place that needs power.
 6. Add the event, room, date, version number, and a phone number for questions.

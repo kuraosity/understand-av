@@ -23,6 +23,11 @@ Most guides explain how things work, and that doesn’t change much. The pages b
 | /guides/types-of-concerts/ | HSE noise page (3 meters and 1 meter from loudspeakers) |
 | /guides/stage-effects/, /guides/outdoor-events/, /guides/rigging-plan/ | HSE and industry pages they link to |
 | /careers/av-training/ | CTS, ETCP, and CRC: names, who runs them, who they’re for |
+| /guides/event-floor-plan/ | San Francisco, Portland, and Clark County fire pages on floor plans |
+| /guides/trade-show-av/, /guides/trade-show-move-in/, /guides/show-floor-stage/ | Shoptalk display rules, and convention center rules on booths, exits, and fire |
+| /guides/booth-sound/ | NAMM sound policy, and the CDC page on 85 decibels |
+| /guides/booth-power/ | Tampa, Austin, and OSHA pages on booth power and cords |
+| /guides/crew-schedule/ | HSE page on tired workers |
 
 ## Steps on a screen
 | Page | What to check |
