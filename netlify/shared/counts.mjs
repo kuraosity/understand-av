@@ -7,7 +7,7 @@ export const store=()=>getStore({name:'counts',consistency:'strong'})
 const DAY=864e5,MOST=400
 // Days follow Eastern time, like the site's Google Analytics reports.
 export const today=(back=0,now=Date.now())=>new Date(Date.parse(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now))-back*DAY).toISOString().slice(0,10)
-const PAGE=/^\/(?:[a-z0-9-]{1,80}\/){0,3}$/,DONE=/^(?:(?:tool|guide|quiz|game)\/[a-z0-9-]{1,60}|file\/[a-z0-9.-]{1,80}|step\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,60}|start\/(?:signin|go)\/(?:event|plan|speak|job|crew|learn))$/
+const PAGE=/^\/(?:[a-z0-9-]{1,80}\/){0,3}$/,DONE=/^(?:(?:tool|guide|quiz|game)\/[a-z0-9-]{1,60}|file\/[a-z0-9.-]{1,80}|step\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,60}|start\/(?:signin|go)\/(?:event|plan|speak|job|crew|learn)|join\/(?:tool|check|later|guide))$/
 // The answers on Find Your Starting Point. They match public/start-plan.js, and the test makes sure.
 export const START={why:['event','plan','speak','job','crew','learn'],level:['new','some','lots'],topic:['sound','light','screens','stream','crew','plan','concerts','any']}
 const DEVICES=['phone','tablet','computer'],SOURCES=['direct','search','social','ai','other']

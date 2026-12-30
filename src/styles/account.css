@@ -58,6 +58,7 @@ main .save-free p{flex:1 1 220px;max-width:none;margin:0;font-size:16px;line-hei
 main .save-free button,.badge-pop button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:100px;background:var(--signal);color:var(--white);font:600 16px/1 Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer}
 main .save-free button:hover,.badge-pop button:hover{background:var(--deep)}
 .save-free[hidden],html:not([data-account=""]) .save-free,html:not([data-account=""]) .badge-pop button{display:none}
+.save-now{margin:18px 0 0;border:1px solid #c2e0ff}main .save-now p{font-size:17px}main .save-free .save-no,main .save-free .save-no:hover{padding:0 8px;background:none;color:var(--signal)}.save-now+.check{margin-top:26px}#workshop .save-now{box-sizing:border-box;width:100%;margin:18px 0}#workshop .save-now b{all:unset;color:var(--ink);font-weight:650}#workshop .save-now button{border-radius:100px}#workshop .lesson-notice strong,main .lesson-notice strong{all:unset;font-weight:700;color:var(--ink)}#workshop .save-now button,#workshop .save-now button:enabled:hover{margin:0;border:0;background:var(--signal);color:var(--white);font-size:16px}#workshop .save-now button:not(.save-no):hover{background:var(--deep)}#workshop .save-now .save-no,#workshop .save-now .save-no:enabled:hover{background:none;color:var(--signal)}#workshop.tucked .save-now{display:flex}html:not([data-account=""]) #workshop .save-now{display:none!important}
 /* Invite others */
 .invite{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin:44px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:18px}
 main .invite h2{margin:0;font-size:21px;letter-spacing:-.025em}main .invite p{margin:3px 0 0;font-size:16px;line-height:1.45;color:var(--slate)}
@@ -66,6 +67,7 @@ main button[data-invite]:hover{background:var(--mist)}
 [data-invite] svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 html:not([data-account]) [data-invite]{display:none!important}
 @media(max-width:560px){main .save-free{padding:16px}main .save-free button,main button[data-invite]{width:100%}}
+@media(max-width:560px){main .save-free .save-no{flex:0 0 auto;width:auto;padding:0 12px}main .save-now button:not(.save-no){flex:1;width:auto}}
 @media print{.save-free,.invite{display:none}}
 /* The Edit Profile window */
 .me-box{width:min(560px,calc(100vw - 24px))}

@@ -477,6 +477,10 @@ def solve(p,slug):
     after(p,slug)
 def after(p,slug):
     p.locator('av-play .won, av-goal .won').first.wait_for(timeout=8000)
+    # The offer to save sits right under the win, before anything else in the tool.
+    if '/guides/' in p.url:
+        p.locator('.save-now[data-kind=tool]').wait_for();assert p.evaluate("()=>{const b=document.querySelector('.save-now');return b.previousElementSibling.matches('av-play,av-goal')&&b.offsetHeight<150&&getComputedStyle(b.querySelector('button')).color==='rgb(255, 255, 255)'}"),'the offer is out of place'
+        if os.environ.get('SHOTS') and slug in ('feedback','in-house-av','video-switchers'): p.locator('.save-now').scroll_into_view_if_needed();p.wait_for_timeout(500);p.screenshot(path=os.environ['SHOTS']+'/win-'+slug+'.png')
     more=p.locator('#workshop>.deeper')
     if more.count():
         # The second tool stays out of the way until someone asks for it.

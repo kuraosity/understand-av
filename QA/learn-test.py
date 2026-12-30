@@ -60,7 +60,7 @@ def run(b,path,phone):
     assert re.search(r'You earned the .* Ready badge',f.locator('.won').inner_text());assert p.locator('.learn-badge.earned').count()==1
     assert p.locator('[data-badge-pic]').is_visible() and p.locator('[data-badge-share]').is_visible()
     # Silver takes a clean run. Then the tough show opens, for Gold.
-    small=p.locator('.learn-badge small');assert small.inner_text()=='Bronze earned' and p.locator('.levels .on').count()==1
+    small=p.locator('.learn-badge small');assert small.inner_text()=='Bronze earned'
     f.get_by_role('button',name='Go for Silver').click()
     for first,fixes in FIRST[path]: f.get_by_role('button',name=first,exact=True).click();f.get_by_role('button',name=fixes[0],exact=True).click()
     assert 'in Silver' in f.locator('.won').inner_text() and small.inner_text()=='Silver earned' and p.locator('.learn-go').inner_text()=='Go for Gold'
@@ -71,9 +71,9 @@ def run(b,path,phone):
             f.get_by_role('button',name=jobs[1],exact=True).click();assert 'more urgent' in say.inner_text()
         for x in (*jobs,fixes[0]): f.get_by_role('button',name=x,exact=True).click()
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    assert 'in Gold' in f.locator('.won').inner_text() and small.inner_text()=='Gold earned' and p.locator('.levels .on').count()==3
+    assert 'in Gold' in f.locator('.won').inner_text() and small.inner_text()=='Gold earned'
     # Platinum takes the tough show with no wrong turns. The last level shows up then, and opens a week later.
-    assert p.locator('.levels li:visible b').all_inner_texts()==['Bronze','Silver','Gold','Platinum'] and 'ridium' not in p.locator('main').inner_text()
+    assert p.locator('.levels').count()==0 and 'ridium' not in p.locator('main').inner_text()
     f.get_by_role('button',name='Go for Platinum').click()
     for jobs,fixes in GOLD[path]:
         for x in (*jobs,fixes[0]): f.get_by_role('button',name=x,exact=True).click()
@@ -90,7 +90,7 @@ def run(b,path,phone):
             if not lap and n==2: f.get_by_role('button',name=jobs[1],exact=True).click()
             for x in (*jobs,fix): f.get_by_role('button',name=x,exact=True).click()
         if not lap: assert 'no wrong turns' in f.locator('.won').inner_text() and small.inner_text()=='Platinum earned';f.get_by_role('button',name='Try again').click()
-    assert 'in Iridium' in f.locator('.won').inner_text() and small.inner_text()=='Iridium earned' and p.locator('.levels .on').count()==5
+    assert 'in Iridium' in f.locator('.won').inner_text() and small.inner_text()=='Iridium earned'
     pop=p.locator('.badge-pop.metal');pop.locator('b',has_text='Iridium').wait_for();assert pop.locator('.extra').count()==2
     if SHOTS: p.wait_for_timeout(300);p.screenshot(path=SHOTS+'/iridium-'+tag+'.png')
     if SHOTS: p.evaluate('scrollTo(0,0)');p.wait_for_timeout(300);p.screenshot(path=SHOTS+'/done-'+tag+'.png')

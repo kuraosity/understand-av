@@ -72,15 +72,9 @@ function path(p){
   s.steps.forEach((on,i)=>{items[i].classList.toggle('done',on);items[i].classList.toggle('now',i===at)})
   items[last].classList.toggle('done',s.final);items[last].classList.toggle('now',next<0&&!s.final)
   $('i',bar).style.width=100*(s.n+(s.final?1:0))/items.length+'%'
-  $('span',bar).textContent=s.earned?[,'You finished the path. Now try for Silver.','Silver! The tough show is open.','Gold! Now run the tough show with no wrong turns.','Platinum! '+s.hint+'.',LEVELS[TOP]+'. That’s the top level.'][s.level]:next<0?'One challenge left.':s.n?s.n+' of '+p.steps.length+' steps done':'About two minutes a step'
+  $('span',bar).textContent=s.earned?[,'You finished the path. Play it with no wrong turns for Silver.','Silver! Beat the tough show for Gold.','Gold! Beat the tough show with no wrong turns for Platinum.','Platinum! '+s.hint+'.',LEVELS[TOP]+'. That’s the top level.'][s.level]:next<0?'One challenge left.':s.n?s.n+' of '+p.steps.length+' steps done':'About two minutes a step'
   go.textContent=s.earned?[,'Go for Silver','Go for Gold','Go for Platinum',s.open?'Play the encore':'Play it again','Play it again'][s.level]:next<0?'Play '+p.final:s.started?'Continue':'Start playing';go.dataset.at=at;go.href='#'+items[at].id
   const b=$('.learn-badge');b.classList.toggle('earned',s.earned);fill(b,s);$('.badge-do').hidden=!s.earned;$('small',b).textContent=s.earned?LEVELS[s.level]+' earned':s.final?'Finish every step to earn it':s.n?s.n+' of '+p.steps.length+' pieces filled':'Each step fills in a piece'
-  // The list shows how to earn the next level. The one after Platinum joins it once someone has Platinum.
-  $$('.levels li').forEach((x,i)=>{
-   x.classList.toggle('on',i<s.level);x.hidden=i+1===TOP&&s.level<TOP-1;if(x.hidden)return
-   $('b',x).textContent=LEVELS[i+1]
-   $('span',x).textContent=i+1===TOP?s.level===TOP?'Play the encore with no wrong turns.':s.hint+'.':i<=s.level?['Finish the path.','Run '+p.final+' with no wrong turns.','Beat the tough show.','Beat the tough show with no wrong turns.'][i]:'Opens after '+LEVELS[i]+'.'
-  })
   $('#badge-save').hidden=!s.earned;prize(s.earned)
   $('#path-save').hidden=s.earned||!s.n
   return s

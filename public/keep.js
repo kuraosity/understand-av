@@ -60,9 +60,14 @@ if(save){
   paintMedal(art,medalPieces(m.n,m.score),m.level)
   end.querySelector('b').textContent=d?'You finished this guide':ask
   end.querySelector('p span').textContent=d?(m.level?LEVELS[m.level]+' ':'')+end.dataset.topic+' badge: '+(m.hint||'that’s the top level')+'.':how
-  end.querySelector('[data-play]').hidden=d;end.querySelector('[data-case]').hidden=!d;document.querySelector('#guide-save').hidden=!d
+  end.querySelector('[data-play]').hidden=d;end.querySelector('[data-case]').hidden=!d;if(d&&ending.hidden)offer(m=>m.total(ending.querySelector('p')));ending.hidden=!d
  }
- save.addEventListener('click',()=>{say.textContent=keep.set(slug,!keep.is(slug))?'':'Your browser couldn’t save this.';paint()})
+ // A guest gets a small offer to save, right after something worth saving. The code loads only then.
+ const root=document.documentElement,offer=go=>{if(root.dataset.account==='')import('./invite.js').then(go).catch(()=>{})},ending=document.querySelector('#guide-save'),tool=document.querySelector('#workshop'),check=document.querySelector('.check')
+ save.addEventListener('click',()=>{const on=!keep.is(slug),kept=keep.set(slug,on);say.textContent=kept?'':'Your browser couldn’t save this.';paint();if(on&&kept)offer(m=>m.invite('later',save.parentElement))})
+ addEventListener('uav-done',e=>{if(e.detail==='tool/'+slug&&tool)offer(m=>m.invite('tool',document.querySelector('.reading av-play,.reading av-goal')||tool))})
+ check?.addEventListener('click',()=>{if(!check.dataset.done&&!check.querySelector('.check-q:not(.right)')){check.dataset.done='';offer(m=>m.invite('check',check))}})
+ ending.querySelector('button').addEventListener('click',()=>offer(m=>m.track('guide')))
  const send=document.querySelector('[data-share]');send.addEventListener('click',()=>share(send,{url:location.pathname}))
  paint();for(const b of [save.parentElement,end])b.hidden=false
  for(const e of ['pageshow','storage','uav-progress','uav-account-changed'])addEventListener(e,paint)

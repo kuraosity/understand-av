@@ -1,3 +1,11 @@
+# 2.24.0 | Release 42 | Code Batch 29A
+
+Guides offer to save progress right after something worth saving: a solved tool, both Quick Check answers, or Save for later (public/invite.js). One offer at a time, only for guests, and never over the page. Not now hides them for a week. The offers open Create an Account, with Google first. Daily totals count which offer led to a sign-in.
+
+Learning paths no longer list the badge levels. The Badge Case shows how to reach the next one.
+
+The disclaimer beside tools is the same size on every guide.
+
 # 2.23.0 | Release 41 | Code Batch 28A
 
 Four new guides, each with a tool: How to Make an Event Accessible, How to Set Up Live Captions, How to Choose a Captioning System, and Working with Captioners and Sign Language Interpreters. Captions and Hearing Assistance and Event Wi-Fi go deeper. How to Call a Show covers the first time on a headset.
