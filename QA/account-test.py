@@ -204,7 +204,7 @@ def polls(b,done,shot):
     p.get_by_role('button',name='Sign in free').click();title(p,'Sign In to Save');press(p,'Create an account');title(p,'Create an Account');sign(p,'one@example.com');press(p,'Create account');p.get_by_role('heading',name='Confirm Your Email First').wait_for();assert not p.locator('.ac[open]').count();shot(p,'polls-confirm')
     big(p).get_by_role('button',name='Count my vote').click();p.wait_for_timeout(700);assert p.get_by_role('heading',name='Confirm Your Email First').is_visible() and sums('p1') is None
     one=confirm('one@example.com');big(p).get_by_role('button',name='Count my vote').click();p.locator('.poll-foot p',has_text='Results show at 10 votes').wait_for()
-    assert sums('p1')=='00100' and get(p,KEY)['p1'][0]=='c' and p.locator('.poll-bar').all_inner_texts()[0].replace('\n',' ')=='Up in the balcony Your pick';p.wait_for_timeout(500);bear=p.locator('.poll-bear').bounding_box();assert bear['width']>150,bear;done('confirm the email, then the vote counts')
+    assert sums('p1')=='00100' and get(p,KEY)['p1'][0]=='c' and p.locator('.poll-bar').all_inner_texts()[0].replace('\n',' ')=='Up in the balcony Your pick';p.wait_for_timeout(500);bear=p.locator('.poll-bear').bounding_box();assert round(bear['width'])==235,bear;done('confirm the email, then the vote counts')
     # Nine more people: the results open, and the shares add up to 100.
     call(DB+'/totals/p1?updateMask.fieldPaths=a','PATCH',{'fields':{'a':{'integerValue':'9'}}},'owner')
     p.goto(ROOT+'/polls/#concert-spot');p.reload();p.locator('.poll-foot p',has_text='10 votes').wait_for();texts=p.locator('.poll-bar b').all_inner_texts();assert sum(int(x.split()[-1][:-1]) for x in texts)==100,texts;p.wait_for_timeout(800);shot(p,'polls-done')

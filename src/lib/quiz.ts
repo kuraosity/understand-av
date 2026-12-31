@@ -18,11 +18,11 @@ export const quiz:Record<string,Q[]>={
   [2,'Where should the main speakers be?','In front of the mic, pointed away from it','Behind the mic, pointed straight at it','Right beside the mic, facing the stage','When the mic sits behind the speakers, it hears much less of them.'],
   [2,'Which step comes last when you’re fighting feedback?','Adjusting EQ','Muting unused mics','Moving the mic closer to the mouth','A small EQ cut helps, but it can’t rescue a mic that’s standing in front of a speaker.']],
  'pa-system':[
-  [1,'What does a subwoofer play?','Only the lowest notes','Only voices','Only the sound for the back row','Music and video need the low notes. Speech usually doesn’t.','pa-system'],
+  [1,'In a sound system, what does a subwoofer play?','Only the lowest notes','Only voices','Only the sound for the back row','Music and video need the low notes. Speech usually doesn’t.','pa-system'],
   [2,'What does a delay speaker do?','Helps the back of a long room hear clearly','Records the show a few seconds late','Adds an echo to the music as an effect','It sits partway down the room, so the front doesn’t have to be too loud.'],
   [3,'About how long does sound take to travel 60 feet?','53 milliseconds','5 seconds','Less than 1 millisecond','Sound covers close to one foot each millisecond, so far speakers are timed to match.'],
   [2,'Walk-in music plays, but the lectern mic is silent. What does that tell you?','The speakers are working','The speakers are broken','The power is off','One source gets through, so check the lectern channel before you touch the main level.'],
-  [2,'What are front fills?','Small speakers for the first rows','Lights along the edge of the stage','Large speakers for the low notes','The main speakers often miss the first rows. Front fills cover them.'],
+  [2,'A show’s sound plan lists “front fills.” What are they?','Small speakers for the first rows','Lights along the edge of the stage','Large speakers for the low notes','The main speakers often miss the first rows. Front fills cover them.'],
   [1,'A singer can’t hear themselves on stage. Which speaker helps?','A monitor','A subwoofer','A delay speaker','Monitors point at the people on stage. The others point at the audience.'],
   [2,'A voice sounds rough, even when it’s quiet. What do you turn down?','The gain','The master','The house music','Too much gain makes the sound rough as it enters the mixer. The master only makes the rough sound quieter.'],
   [3,'Why would a big hall use a line array?','More of the sound reaches the back rows','The sound travels through the air faster','It works well under a low ceiling','A line array sends sound in a wide, flat shape, so less of it hits the ceiling.']],
@@ -42,7 +42,7 @@ export const quiz:Record<string,Q[]>={
   [3,'A wall has a 2.5 mm pitch. What’s a common minimum distance for the first row?','2.5 meters','25 centimeters','25 meters','A simple rule allows one meter for each millimeter of pitch.'],
   [3,'A wall is 4.8 m wide with a 2.5 mm pitch. How many pixels across?','1,920','480','4,800','4,800 mm divided by 2.5 is 1,920.']],
  'led-vs-projection':[
-  [1,'Which one makes its own light?','An LED wall','A projection screen','Both of them do','A projector shines light onto a screen. An LED wall is made of tiny lights.','led-vs-projection'],
+  [1,'You’re choosing a big screen for an event. Which kind makes its own light?','An LED wall','A projection screen','Both of them do','A projector shines light onto a screen. An LED wall is made of tiny lights.','led-vs-projection'],
   [1,'Projector brightness is measured in what?','Lumens','Watts','Decibels','The larger the screen, the more those lumens spread out.'],
   [2,'Your event is in a bright lobby with daylight. Which display do you test first?','An LED wall','A projector','A printed poster','Daylight washes out a projected picture.'],
   [3,'What is a projector’s throw ratio?','Distance to the screen divided by picture width','Picture width divided by picture height','Brightness divided by the distance','Use it to check whether a projector and lens fit the room.'],
@@ -55,11 +55,11 @@ export const quiz:Record<string,Q[]>={
  'slide-size':[
   [1,'Why does this slide have black bars at the sides?','It’s 4:3 on a 16:9 screen','The projector is too close to the screen','The HDMI cable is loose','The bars mean the whole slide is showing. That’s often better than cropping it.','slide-size'],
   [2,'What happens if you stretch a 4:3 slide to fill a widescreen?','Circles turn into ovals','The text gets sharper and easier to read','The sound falls behind the picture','Stretching distorts faces and diagrams.'],
-  [2,'Which shape is widescreen?','16:9','4:3','1:1','Sixteen units wide for every nine units high.'],
+  [2,'You’re setting up slides for a modern event screen. Which shape is widescreen?','16:9','4:3','1:1','Sixteen units wide for every nine units high.'],
   [1,'When is the best time to check the shape of a slide deck?','Before the speaker starts designing','When the doors open','After the first session','Changing the shape later can move everything on every slide.']],
  imag:[
-  [1,'What is IMAG?','A live camera picture on big screens in the room','A slide format made for very wide screens','A way to record several cameras','It lets the back rows see faces and details.','imag'],
-  [2,'What’s the best way to show a software menu to a big room?','Send the laptop picture straight to the screen','Point a camera at the laptop from the aisle','Print the menu and hand it out','A camera adds a step and makes small labels harder to read.'],
+  [1,'An event quote lists “IMAG.” What is it?','A live camera picture on big screens in the room','A slide format made for very wide screens','A way to record several cameras','It lets the back rows see faces and details.','imag'],
+  [2,'A presenter is showing software from a laptop. What’s the best way to let a big room see its menus?','Send the laptop picture straight to the screen','Point a camera at the laptop from the aisle','Print the menu and hand it out','A camera adds a step and makes small labels harder to read.'],
   [3,'On a 120 fps recording, the screen is six frames behind the stage. How late is it?','50 milliseconds','6 seconds','200 milliseconds','Six divided by 120 is 0.05 seconds.'],
   [2,'You’re sitting up front, and the big screen looks a little late. What are you noticing?','The camera picture takes time to travel','The speaker is talking too fast','The screen is too big for the room','Every box the picture passes through adds a little delay.']],
  'confidence-monitor':[
@@ -70,17 +70,17 @@ export const quiz:Record<string,Q[]>={
  'live-streaming':[
   [1,'Which internet speed matters most when you’re sending a live stream?','Upload','Download','Neither','Your stream travels out of the building. Venues often advertise the download speed.'],
   [2,'Your stream and other traffic use 8 Mbps. What tested upload speed do many crews want?','At least 16 Mbps','Exactly 8 Mbps','4 Mbps','Twice the total leaves room for dips.'],
-  [2,'What does an encoder do?','Turns the program video into a stream','Makes the room mix louder','Turns speech into captions','It squeezes the video into a steady flow of data for the platform.'],
+  [2,'You’re streaming an event online. What does the encoder do?','Turns the program video into a stream','Makes the room mix louder','Turns speech into captions','It squeezes the video into a steady flow of data for the platform.'],
   [3,'Twice as many people watch your stream. What happens to the upload speed you need?','It stays the same','It doubles','It gets cut in half','You send one stream. The platform makes the copies.'],
   [2,'How do you find out what viewers see?','Watch the public stream on another network','Look at the screen on the camera','Check that the encoder light is on','A phone off the venue network shows you the same thing viewers get.']],
  'video-switchers':[
   [1,'On a video switcher, what is “program”?','The picture the audience sees now','The picture coming up next','The printed schedule for the day','Preview holds the next picture. Program is what’s on the screen.','video-switchers'],
-  [1,'Where do you check a picture before the audience sees it?','Preview','Program','The projector','Preview catches a mistake while nobody else can see it.'],
+  [1,'You’re running the video switcher at an event. Where do you check the next picture before the audience sees it?','Preview','Program','The projector','Preview catches a mistake while nobody else can see it.'],
   [2,'You’re changing from one camera to another and aren’t sure which move to use. What’s safest?','A cut','A long fade','A blank screen','A long fade between cameras can look like a mistake.'],
-  [2,'What does a multiview show?','Every source on one monitor','One source on every monitor','The audience from several angles','The operator can see all the choices at once.']],
+  [2,'A video operator watches a “multiview” during the show. What’s on it?','Every source on one monitor','One source on every monitor','The audience from several angles','The operator can see all the choices at once.']],
  'stage-lighting':[
-  [1,'Which light do you set first?','Front light','Back light','Side light','Front light shows the face, and that’s what the audience came to see.','stage-lighting'],
-  [2,'What does back light do?','Separates the speaker from the background','Helps the back row see the screen','Makes the speaker’s notes easier to read','It puts a thin bright edge on the shoulders and hair.'],
+  [1,'You’re lighting a speaker on stage. Which light do you set first?','Front light','Back light','Side light','Front light shows the face, and that’s what the audience came to see.','stage-lighting'],
+  [2,'What does a light behind a speaker do?','Separates the speaker from the background','Helps the back row see the screen','Makes the speaker’s notes easier to read','It puts a thin bright edge on the shoulders and hair.'],
   [2,'A light is too high. What do you see?','Shadows under the eyes','A shadow on the ceiling','A bright patch on the floor','If it’s too low, it shines in the speaker’s eyes.'],
   [2,'What’s a common starting angle for front light?','About 45 degrees up and to the side','Straight up from the front of the stage','Directly overhead, pointing down','Start there, then adjust for the ceiling, the screen, and the cameras.'],
   [1,'What’s a gobo?','A stencil that projects a pattern','A clamp that holds a light','A switch for the room lights','It sits inside the light, so the beam makes a shape or a logo.'],
@@ -93,7 +93,7 @@ export const quiz:Record<string,Q[]>={
   [3,'What goes in the last light on a DMX line?','A terminator','A Y cable','A second controller','It stops the signal from bouncing back and causing flicker.'],
   [3,'Lights flicker at random. What do you check first?','Cables and the terminator','Every light’s address','The brightness setting','Address mistakes usually make the wrong light respond. Random flicker points to the wiring.']],
  'color-temperature':[
-  [1,'Which light looks warmer?','3200 K','5600 K','They look the same','Lower numbers look more orange. Higher numbers look more blue.','color-temperature'],
+  [1,'Two stage lights have different color temperatures. Which one looks warmer?','3200 K','5600 K','They look the same','Lower numbers look more orange. Higher numbers look more blue.','color-temperature'],
   [2,'A speaker looks fine in the room but orange on screen. What do you check?','The camera’s white balance','The microphone','The slide size','The camera has to be told what counts as white under the show lights.'],
   [3,'Two lights are set to the same kelvin number, but one looks slightly green. Is that possible?','Yes, the tint can differ','No, the same number always matches','Only when one is much brighter','Kelvin describes warm to cool. It doesn’t cover green or magenta tint.'],
   [1,'You want two stage lights to look the same. What should match?','Their kelvin number','Their cable length','Their height from the floor','Kelvin tells you how warm or cool a light is. Match the number first, then check by eye.']],
@@ -152,7 +152,7 @@ export const quiz:Record<string,Q[]>={
   [1,'You’re packing a small kit for a meeting room. Which of these saves the most sessions?','A spare HDMI adapter','A second lectern','An extra banner','The small parts go missing first. Leave one in every room.'],
   [2,'The room hears a microphone clearly. What should you still check?','The recording can hear it too','The microphone’s color','The size of the mixer','A mic can reach the speakers and never reach the recording.']],
  'av-rfp':[
-  [2,'Which line helps a bidder most?','“Six people may speak at once. Two will walk around.”','“Good sound for a room of about 250 guests.”','“Standard microphones for our speakers.”','Say what must happen, and let each company suggest how.'],
+  [2,'You’re asking AV companies for quotes. Which line helps them most?','“Six people may speak at once. Two will walk around.”','“Good sound for a room of about 250 guests.”','“Standard microphones for our speakers.”','Say what must happen, and let each company suggest how.'],
   [1,'What does RFP stand for?','Request for proposal','Room floor plan','Ready for production','It gives every company the same event to price.'],
   [2,'You want useful answers from every company. What should you tell them?','What must happen in each room','The brand of every speaker','Only the date and the city','Describe the moment, and let each company suggest how to do it.'],
   [2,'Who should get your answer when one company asks a question?','Every company','Only the one who asked','Nobody, until you decide','If everyone has the same facts, their plans are easier to compare.']],
@@ -210,7 +210,7 @@ export const quiz:Record<string,Q[]>={
   [2,'A video is about to play. What do you do with the stage microphones?','Mute them','Turn them up','Unplug them','Nobody’s whisper should end up in the soundtrack.']],
  'wireless-microphones':[
   [1,'A wireless mic cuts out at the same spot on stage every time. What’s the likely cause?','Something blocks the path to the receiver','The speaker is talking too fast','The slides are too large','Walk the path again, and move the receiver where it can see that spot.'],
-  [1,'Where does the receiver belong?','Where it can see the stage','Inside a closed metal case','On the floor behind the LED wall','Metal, walls, and people all weaken the signal.'],
+  [1,'You’re using wireless microphones on stage. Where should their receiver go?','Where it can see the stage','Inside a closed metal case','On the floor behind the LED wall','Metal, walls, and people all weaken the signal.'],
   [2,'You’re about to scan for a clear channel. What do you do with the mic you’re setting up?','Turn it off','Hold it next to the receiver','Turn it up','Otherwise the scan finds your own mic and thinks that channel is busy.'],
   [2,'Two wireless mics need to work at the same time. What does each one need?','Its own channel','The same channel','Its own speaker','Two mics on one channel disturb each other, even on opposite sides of the stage.'],
   [3,'In the US, which range did most wireless mics have to leave by July 13, 2020?','600 MHz','50 Hz','5 GHz','Check the label on older microphones before you use them.']],
@@ -222,7 +222,7 @@ export const quiz:Record<string,Q[]>={
   [2,'You finish a job early. What’s next?','Ask the person who gave it to you for another','Sit on a road case','Go home','The crew chief decides when you’re done.']],
  'load-in-and-load-out':[
   [1,'What usually goes up first at a build?','Whatever hangs from the ceiling','The chairs','The flowers','Nobody may work below something that’s being lifted, so it’s done while the floor is empty.'],
-  [2,'When do the cables go down?','After the big pieces have stopped moving','Before the truck arrives','After the guests sit down','Otherwise a case rolls over them.'],
+  [2,'The crew is setting up an empty ballroom. When should the floor cables go down?','After the big pieces have stopped moving','Before the truck arrives','After the guests sit down','Otherwise a case rolls over them.'],
   [2,'What is a line check?','A quick test of every connection, one by one','A count of the people waiting outside','A look at whether the chairs are straight','It proves each microphone and screen works before the rehearsal starts.'],
   [2,'What should go into the truck last?','What you’ll need first next time','The heaviest case','Anything that’s broken','The last thing in is the first thing out.'],
   [1,'How do you plan the times for a show day?','Backward from when the doors open','Forward from when you wake up','By guessing and adding an hour','Take away the rehearsal, the testing, and the build. What’s left is when the truck arrives.']],
@@ -236,7 +236,7 @@ export const quiz:Record<string,Q[]>={
   [1,'What should you take off before you go on stage with a clip-on mic?','Your name badge','Your shoes','Your glasses','It knocks against the microphone and shines in photos.'],
   [2,'Why do crews ask speakers to skip tight stripes?','They can shimmer on camera','They make the voice quieter','They drain the battery','Fine patterns and camera pixels can clash. The effect is called moire.'],
   [1,'You press the clicker and nothing changes. What do you do?','Wait a moment before pressing again','Press it five times quickly','Leave the stage','There’s often a short delay, and extra presses skip slides.'],
-  [1,'When is your microphone on?','Assume always, until someone takes it off','Only while you’re talking','Only when you look at it','That includes the hallway and the restroom.'],
+  [1,'You’re wearing a wireless mic at an event. When should you think of it as on?','Assume always, until someone takes it off','Only while you’re talking','Only when you look at it','That includes the hallway and the restroom.'],
   [2,'What does a confidence monitor show?','Slides, notes, or a clock, for the speaker only','The audience’s phones','The name of the next guest, for the audience','Ask the crew which one you’ll get, and read it from your spot.']],
  'types-of-stage-lights':[
   [1,'Which light can make a sharp, straight edge?','A theater spotlight','A Fresnel','An LED bar','Metal blades inside, called shutters, cut the beam into a shape.','types-of-stage-lights'],
@@ -257,9 +257,9 @@ export const quiz:Record<string,Q[]>={
   [2,'Your screen is 10 feet wide and the throw ratio is 1.5. How far back does the projector go?','15 feet','6 feet','25 feet','Multiply the width by the throw ratio.','projector-setup'],
   [1,'The picture is wider at the top than at the bottom. What should you try first?','Raise the projector so it doesn’t have to tilt','Turn the focus ring','Use a brighter slide','Move the projector before you use the keystone menu.'],
   [2,'Which adjustment moves the picture without losing quality?','Lens shift','Keystone correction','Making the slide smaller','The lens itself moves, so the picture isn’t squeezed.'],
-  [1,'What do you do last?','Focus','Set the distance','Center the projector','Moving anything else would undo your focus.']],
+  [1,'You’re setting up a projector. Which step comes last?','Focus','Set the distance','Center the projector','Moving anything else would undo your focus.']],
  'sound-check':[
-  [1,'What does a line check prove?','Each microphone reaches the right channel','The band is ready','The room is full','Prove it works first. Make it sound good after that.','sound-check'],
+  [1,'Before a sound check, the crew does a line check. What does it prove?','Each microphone reaches the right channel','The band is ready','The room is full','Prove it works first. Make it sound good after that.','sound-check'],
   [2,'Someone talks into the Host microphone, and the Guest meter moves. What happened?','Two cables traded places','The battery is dead','The gain is too low','The signal is fine. It’s just arriving on the wrong channel.'],
   [1,'What’s a good way to test a microphone?','Talk into it','Blow on it','Tap it on the table','A voice shows you what the audience will hear.'],
   [3,'Five bands are playing. Whose sound check comes last?','The band that plays first','The band that plays last','The loudest band','Their gear is then already on stage when the doors open.']],
@@ -367,31 +367,31 @@ export const quiz:Record<string,Q[]>={
   [3,'A script has 1,300 words, read at 130 a minute. How long is it?','10 minutes','5 minutes','13 minutes','Then add time for laughs, claps, and videos.']],
  'live-interpretation':[
   [1,'What’s the difference between an interpreter and a translator?','One speaks, and one writes','None at all','One works faster','You may need both.','live-interpretation'],
-  [1,'What do guests use to listen?','A small receiver and earpiece','The main speakers','Their own voice','Each language has its own channel.'],
+  [1,'Interpreters are translating a talk live. What do guests use to listen?','A small receiver and earpiece','The main speakers','Their own voice','Each language has its own channel.'],
   [2,'Why are there two interpreters for one language?','They trade places, because it’s tiring','One is a spare','One speaks for each side of the room','Taking turns keeps the quality high.'],
   [2,'A guest shouts a question without a mic. Who misses it?','The interpreters, and everyone listening to them','Only the back row','Nobody','Put every question on a microphone.'],
   [3,'The French booth doesn’t know Japanese. What can it do?','Listen to the English booth','Guess from the slides','Wait until the end','That’s called relay.']],
  'stages-in-the-round':[
-  [1,'Where does the audience sit?','On every side','Behind a screen','Only in front','It feels like one group.','stages-in-the-round'],
-  [1,'Where do the screens go?','Above the stage, one facing each side','On the stage','Under the seats','A screen on the stage blocks somebody.'],
+  [1,'A stage is set “in the round.” Where does the audience sit?','On every side','Behind a screen','Only in front','It feels like one group.','stages-in-the-round'],
+  [1,'The audience sits on all four sides of a stage. Where do the big screens usually go?','Above the stage, one facing each side','On the stage','Under the seats','A screen on the stage blocks somebody.'],
   [2,'Which microphone suits this stage best?','A headset','One on a tall lectern','One on a table','Presenters turn around, and it turns with them.'],
   [2,'What should you take off the stage?','A tall lectern','A small water glass','A floor mark','Someone is always sitting behind it.'],
   [3,'Why use four or more light directions?','A front light for one side is a back light for the other','It uses less power','To warm the stage','Every side needs to see a lit face.']],
  'big-show-power':[
   [1,'Who connects the main power for a big show?','A qualified electrician','Whoever arrives first','The sound engineer','Everyone else leaves the distro alone.','big-show-power'],
   [1,'What does a distro do?','Splits one big supply into many circuits','Makes electricity','Stores batteries','It’s a box full of breakers.'],
-  [2,'Why balance the legs?','So one doesn’t trip while the others rest','To keep the box level','To match the colors','Spread the work evenly and write it down.'],
+  [2,'A big show’s power has three “legs.” Why spread the gear evenly across them?','So one doesn’t trip while the others rest','To keep the box level','To match the colors','Spread the work evenly and write it down.'],
   [2,'Sound buzzes whenever the lights dim. What might have helped?','Separate power for sound','Louder speakers','Longer cables','Lights and motors put noise on a line.'],
   [3,'In the US, a breaker is 200 amps. What do you generally plan for on a long show?','160 amps','200 amps','220 amps','That’s 80 percent.']],
  'wireless-frequency-plan':[
   [1,'What’s frequency coordination?','Planning channels so nothing clashes','Tuning the piano','Counting the speakers','On a big show, it’s one person’s job.','wireless-frequency-plan'],
   [1,'What should be switched on when you scan?','Everyone else’s wireless gear','Nothing at all','Only the lights','You want to see what’s really there on show day.'],
-  [2,'Why not space the mics evenly?','Their extra signals land on each other','It looks untidy','It uses more battery','Uneven gaps let the extras miss.'],
+  [2,'You’re choosing frequencies for many wireless mics. Why not space them evenly?','Their extra signals land on each other','It looks untidy','It uses more battery','Uneven gaps let the extras miss.'],
   [2,'You turn a mic off, and its receiver still shows a strong signal. Why?','Something else is on that channel','The battery is full','The receiver is asleep','Find it, or move to a spare.'],
   [3,'Mics are on 518 and 519. Where should a third one not go?','520','523','527.5','Twice 519, minus 518, is 520.']],
  'rigging-plan':[
   [1,'What does a rigging plan show?','What hangs from the ceiling, and where','Where guests park','The order of speakers','It’s a map of the ceiling.','rigging-plan'],
-  [1,'Who can approve one?','Qualified riggers and the venue','The guest speaker','Anyone with a ladder','Reading a plan isn’t the same as making one.'],
+  [1,'A rigging plan shows what will hang over a stage. Who can approve it?','Qualified riggers and the venue','The guest speaker','Anyone with a ladder','Reading a plan isn’t the same as making one.'],
   [2,'What does “Trim 24 feet” mean?','It stops 24 feet above the floor','It’s 24 feet wide','It’s 24 feet from the wall','Check which part they measured to.'],
   [2,'The motor lifts 2,000 pounds. The beam is approved for 1,000. What’s the limit?','1,000 pounds','2,000 pounds','3,000 pounds','The smaller number always wins.'],
   [3,'A heavy speaker hangs close to the left end of a truss. Which point carries more?','The left','The right','Both the same','The closer point takes the bigger share.']],
@@ -417,8 +417,8 @@ export const quiz:Record<string,Q[]>={
   [2,'Why does more front light make a “floating head” worse?','The camera closes down and dark things get darker','The curtain reflects it','The lens gets too warm','The face is bright already. The jacket and the curtain need the help.'],
   [1,'Which jacket stands out best against black drape?','Gray','Black','Navy so dark it looks black','A mid-tone makes its own edge.']],
  'camera-focus-and-exposure':[
-  [1,'When should you focus the camera?','After the exposure is set','Before the lights are up','Only when the picture looks soft','The lens opening changes how much stays sharp, so set it first.','camera-focus-and-exposure'],
-  [2,'Which one lets in more light?','f/2.8','f/5.6','f/11','The numbers run backward. A smaller number is a bigger opening.'],
+  [1,'You’re setting up a camera for an event. When should you focus it?','After the exposure is set','Before the lights are up','Only when the picture looks soft','The lens opening changes how much stays sharp, so set it first.','camera-focus-and-exposure'],
+  [2,'A room is dim, and you’re opening the camera’s iris. Which setting lets in more light?','f/2.8','f/5.6','f/11','The numbers run backward. A smaller number is a bigger opening.'],
   [2,'A speaker goes soft every time they step forward. What’s the best fix?','Add light and close the lens a little','Turn up the gain','Open the lens all the way','A smaller opening keeps more of the stage sharp, and the extra light makes up for it.'],
   [3,'The shot is sharp zoomed in and soft zoomed out. What needs adjusting?','The back focus','The white balance','The frame rate','It lines up the lens with the sensor, so focus holds through the whole zoom.']],
  'projecting-from-a-balcony':[
@@ -483,7 +483,7 @@ export const quiz:Record<string,Q[]>={
   [1,'What’s the safest way to run a live demo?','A wired line, with a copy that works offline','The hall’s Wi-Fi','A phone','Hall Wi-Fi is shared by everyone in the building.'],
   [2,'What should you send with your power order?','A drawing that shows where each outlet goes','A photo of your team','Your logo','Cables go down before the carpet, and moving one later is slow.']],
  'trade-show-move-in':[
-  [1,'What goes in before the carpet?','The power and internet cables','The chairs','The flowers','Otherwise somebody has to lift it later.','trade-show-move-in'],
+  [1,'You’re building a trade show booth. What goes in before the carpet?','The power and internet cables','The chairs','The flowers','Otherwise somebody has to lift it later.','trade-show-move-in'],
   [1,'What do you do with an empty case at move-in?','Label it and send it to storage','Hide it behind the wall','Leave it in the aisle','It comes back when the show closes.'],
   [2,'What’s a marshaling yard for?','Trucks wait there for their turn','Crew sleep there','Booths are built there','It keeps the loading dock from filling up.']],
  'show-floor-stage':[
@@ -507,7 +507,7 @@ export const quiz:Record<string,Q[]>={
   [2,'One laptop feeds a 4K screen and a 1080p screen through a splitter. What do you send?','1080p','4K','One of each','A splitter sends both screens the same picture.'],
   [3,'An old laptop can’t send anything the switcher takes. What helps?','A scaler','A longer cable','A plain converter','A scaler changes the picture’s size and speed.']],
  'gain-structure':[
-  [1,'Which level do you set first?','The microphone gain','The main speakers','The headphones','Everything after it copies what it did.','gain-structure'],
+  [1,'You’re setting up a microphone on a mixer. Which level do you set first?','The microphone gain','The main speakers','The headphones','Everything after it copies what it did.','gain-structure'],
   [1,'What does a red light on the meter mean?','It’s too loud, and it may sound harsh','It’s recording','It’s off','Turn the gain down a little.'],
   [2,'What does a fader at 0 do?','Passes the sound on without changing it','Mutes it','Doubles it','That’s called unity gain.'],
   [2,'You hear hiss whenever nobody’s talking. What’s likely?','The gain is too low, and something later is too high','The mic is too new','The room is too big','You’re turning up the noise along with the voice.'],
@@ -563,7 +563,7 @@ export const quiz:Record<string,Q[]>={
   [2,'Which plug has two cut corners at the bottom?','HDMI','DisplayPort','USB-C','DisplayPort has only one cut corner.'],
   [3,'A three-pin cable came from the lighting case. Can you be sure it’s a microphone cable?','No, it could be DMX','Yes, three pins always means audio','Yes, if it fits','DMX uses its own type of cable. Read the print along the jacket.']],
  'hdmi-vs-sdi':[
-  [1,'Which connector twists and locks?','SDI','HDMI','USB-C','An HDMI plug is held in by friction and can be pulled out by a foot.','hdmi-vs-sdi'],
+  [1,'You’re running a video cable across a stage. Which connector twists and locks?','SDI','HDMI','USB-C','An HDMI plug is held in by friction and can be pulled out by a foot.','hdmi-vs-sdi'],
   [2,'The switcher is 200 feet from the laptop. Which cable covers the distance?','SDI','HDMI','USB-C','Put a converter by the laptop and let SDI do the long run.'],
   [3,'A streaming movie goes black through a converter, but slides look fine. Why?','The movie is copy protected','The movie file is too long','The converter is too warm','Some movies and streams are locked and won’t pass through.'],
   [2,'A converter is labeled SDI to HDMI. Can it send your HDMI laptop to an SDI switcher?','No, it works the other way','Yes, converters work both ways','Yes, if you turn it around','Many converters work in one direction only. Read the label.']],
@@ -571,7 +571,7 @@ export const quiz:Record<string,Q[]>={
   [1,'What does a signal flow diagram show?','The path from each source to each destination','The order of cues from the first to the last','The route from the loading dock to the stage','Start with every place someone needs to see or hear something.','signal-flow'],
   [2,'The room hears a video, but the recording is silent. Where do you look?','The mixer’s feed to the recorder','The speakers in the room','The laptop’s video settings','The shared part of the path works. Check the branch that goes to the recorder.'],
   [2,'What’s the best place to start when a picture is missing?','The last point that still works','The most expensive piece of gear','The newest cable in the room','The problem is just after it.'],
-  [1,'Which one is a source?','A microphone','A speaker','A big screen','A source is where the sound or picture starts. The others are where it ends up.']],
+  [1,'In a sound or video system, which of these is a source?','A microphone','A speaker','A big screen','A source is where the sound or picture starts. The others are where it ends up.']],
  'what-is-av':[
   [1,'What does AV stand for?','Audiovisual','All venues','Active video','It covers the systems that help people hear, see, and join in.','what-is-av'],
   [1,'Every AV system has a source, a control, and what else?','A destination','A sponsor','A stage','A speaker, a screen, and a stream are all destinations.'],

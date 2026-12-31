@@ -1,3 +1,13 @@
+# 2.26.1 | Release 45 | Code Batch 31B
+
+The polls page: the bear stays in his spot.
+
+The quiz: no empty space under a question on phones, and no blank band at the top of the page. Each question names the guide it comes from, unless that gives the answer away. Thirty questions that were too short to follow now set the scene. Missed questions come back after question ten and say which one they are. How It Works explains scores, replays, and badges.
+
+Pictures: a new page, Using Our Pictures (/image-use/), linked in the footer. Every ImageObject on the site now has license and acquireLicensePage, which Search Console asked for.
+
+The homepage has more room between sections.
+
 # 2.26.0 | Release 44 | Code Batch 31A
 
 Today’s Poll is on the homepage, under the quiz question. The next poll in the list comes up each day, and a tap on an answer votes. Guests are asked to sign in, and their answer waits for them. See All Polls opens the polls page (src/lib/TodayPoll.astro, public/today-poll.js). public/poll-kit.js holds what both share.

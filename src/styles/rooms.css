@@ -201,7 +201,7 @@ event-lab .ev-list b{flex:none}
 /* The AV Quiz */
 .quiz{max-width:1040px;margin:0 auto}
 .quiz>p{max-width:56ch;font-size:19px;color:var(--slate)}
-av-quiz{display:block;min-height:660px;margin:26px 0 54px;scroll-margin-top:12px}
+av-quiz{display:block;margin:26px 0 54px;scroll-margin-top:12px}av-quiz:not(.ready){min-height:660px}
 .quiz ul{max-width:66ch}
 /* The quiz card: the question, three answers, and nothing else */
 main .quiz-ad{margin:0 0 56px;padding:64px 40px 40px!important;border:1px solid var(--line);border-radius:20px;background:var(--white);color:var(--ink);text-align:center}
@@ -216,7 +216,7 @@ main .quiz-ad .qa-more{max-width:none;margin:18px 0 0}
 main .qa-picks a:active{background:var(--deep);color:var(--white)}
 @media(max-width:760px){main .quiz-ad{padding:44px 20px 20px!important}main .quiz-ad .qa-kick{font-size:17px}.qa-picks{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}main .qa-picks a{min-height:62px;padding:12px 18px;font-size:17px}main .quiz-ad .qa-more{margin-top:12px}}
 @media(max-width:600px){main .hp-files a{padding-block:12px!important}}
-@media(max-width:700px){.quiz-on{scroll-padding-top:0}.quiz-on body>header{visibility:hidden}av-quiz{min-height:640px;scroll-margin-top:8px}}
+@media(max-width:700px){.quiz-on{scroll-padding-top:0}.quiz-on body>header{position:static}av-quiz{scroll-margin-top:8px}}
 /* Glossary letters */
 .letters{display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:6px!important;margin:18px 0 10px}
 .letters a{display:grid!important;place-items:center;min-width:44px;height:44px;border:2px solid #c2e0ff;border-bottom-width:4px;border-radius:11px;color:var(--signal);font-size:17px;font-weight:700;text-decoration:none!important}
@@ -226,3 +226,6 @@ main .qa-picks a:active{background:var(--deep);color:var(--white)}
 .term-list li:target strong{background:#fff1dc}
 
 .letters a[aria-current]{border-color:var(--signal);background:var(--signal);color:var(--white)}
+
+/* Homepage: more room between sections, and between the cards inside them */
+main .front>.hp,main .hp-try{padding-block:clamp(56px,7vw,104px)!important}main .hp-try .quiz-ad{margin:clamp(28px,3vw,44px) 0!important}main .hp-try .poll-today{margin-top:0!important}main .front .hp-head{margin-bottom:clamp(24px,2.6vw,36px)}

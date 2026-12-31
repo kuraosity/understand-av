@@ -51,6 +51,7 @@ const css=`
 .shot{width:100%;height:auto;aspect-ratio:1.778;object-fit:cover;border-radius:16px;background:var(--mist)}
 .tag{display:inline-block;margin-bottom:8px;padding:3px 11px;border-radius:20px;background:var(--mist);font-size:14px;font-weight:650;color:var(--signal)}
 .q{font-size:clamp(23px,3vw,30px);line-height:1.24;outline:0}
+.src{margin:0 0 8px;font-size:15px;line-height:1.4;color:var(--slate)}
 .picks{display:grid;gap:12px;margin-top:20px}
 .pick{display:flex;gap:14px;align-items:center;width:100%;min-height:62px;padding:12px 16px;border:2px solid var(--edge2);border-bottom-width:5px;border-radius:16px;color:var(--ink);font-size:18px;line-height:1.3;text-align:left}
 .pick:active:enabled{scale:1;translate:0 3px;border-bottom-width:2px;margin-bottom:3px}
@@ -103,7 +104,7 @@ export function mount(host,data){
   state='start';play(false)
   const score=k=>{const n=best.get(k);return n===null?'':'<small class="has">Best '+n+'/'+LENGTH+'</small>'}
   const any=Object.keys(best.all()).length
-  card.innerHTML='<div class="start"><button type="button" class="big" data-k="'+asked+'"><span><b>Start the '+(asked==='all'?'':name(asked)+' ')+'quiz</b><small>'+LENGTH+' questions, '+(asked==='all'?'all topics mixed':'easy ones first')+(best.get(asked)===null?'':'. Your best is '+best.get(asked)+'.')+'</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button><h2 tabindex="-1">Or Pick One Topic</h2><div class="tiles">'+TOPICS.map(t=>t[0]===asked?['all','All Topics']:t).map(([k,n])=>'<button type="button" class="tile" data-k="'+k+'"><img src="/'+(k==='all'?'home-phone':k+'-thumb')+'.webp" alt="" width="640" height="360"><span>'+n+(score(k)||'<small>'+(k==='all'?pool.length:pool.filter(x=>x.topic===k).length)+' questions</small>')+'</span></button>').join('')+'</div>'+(any?'<button type="button" class="wipe">Clear my scores</button>':'')+'</div>'
+  card.innerHTML='<div class="start"><button type="button" class="big" data-k="'+asked+'"><span><b>Start the '+(asked==='all'?'':name(asked)+' ')+'quiz</b><small>'+LENGTH+' questions, '+(asked==='all'?'all topics mixed':'easy ones first')+(best.get(asked)===null?'':'. Your best is '+best.get(asked)+'.')+'</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button><h2 tabindex="-1">Or Pick One Topic</h2><div class="tiles">'+TOPICS.map(t=>t[0]===asked?['all','All Topics']:t).map(([k,n])=>'<button type="button" class="tile" data-k="'+k+'"><img src="/'+(k==='all'?'home-phone':k+'-thumb')+'.webp" alt="" width="640" height="360"><span>'+n+(score(k)||'<small>'+(k==='all'?'For practice':'7 of 10 passes')+'</small>')+'</span></button>').join('')+'</div>'+(any?'<button type="button" class="wipe">Clear my scores</button>':'')+'</div>'
   card.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{topic=b.dataset.k;begin()})
   const w=$('.wipe');if(w)w.onclick=()=>{best.clear();start()}
   if(focus){view();$('.big').focus({preventScroll:true})}
@@ -128,8 +129,10 @@ export function mount(host,data){
   now=queue.shift();state='ask';meter();const kind=TOPICS.find(t=>t[0]===now.topic)
   const body=$('.body'),names=shuffle([now.right,...now.wrong])
   body.className='body'+(now.pic?' pic':'')
-  body.innerHTML=(now.pic?'<img class="shot" src="/'+now.pic+'-card.webp" alt="Picture for this question" width="480" height="270">':'')+'<div><p class="about" style="--tone:var(--'+(now.topic==='event-planning'?'planning':now.topic==='fundamentals'?'signal':now.topic)+')"><i></i>'+kind[1]+' · '+(now.at+1)+' of '+LENGTH+(now.tries?'<span class="tag">One more look</span>':'')+'</p><h2 class="q" tabindex="-1"></h2><div class="picks"></div></div>'
+  body.innerHTML=(now.pic?'<img class="shot" src="/'+now.pic+'-card.webp" alt="Picture for this question" width="480" height="270">':'')+'<div><p class="about" style="--tone:var(--'+(now.topic==='event-planning'?'planning':now.topic==='fundamentals'?'signal':now.topic)+')"><i></i>'+kind[1]+' · '+(now.tries?'One more look at question '+(now.at+1):(now.at+1)+' of '+LENGTH)+'</p><p class="src" hidden></p><h2 class="q" tabindex="-1"></h2><div class="picks"></div></div>'
   $('.q').textContent=now.q
+  // The guide's title sets the scene. It stays hidden if it would give the answer away.
+  const clue=now.right.toLowerCase().match(/[a-z0-9]{4,}/g)||[],from=$('.src');from.textContent='From the guide: '+now.title;from.hidden=clue.some(w=>now.title.toLowerCase().includes(w.replace(/s$/,'')))
   names.forEach((n,i)=>{
    const b=document.createElement('button');b.type='button';b.className='pick';b.innerHTML='<kbd aria-hidden="true">'+(i+1)+'</kbd><span></span>';b.lastChild.textContent=n
    b.onclick=()=>answer(b,n);$('.picks').append(b)
@@ -150,7 +153,7 @@ export function mount(host,data){
   meter()
   const dock=$('.dock');dock.className='dock '+(ok?'good':'bad')
   dock.firstChild.innerHTML='<strong></strong><p><span></span> <a target="_blank" rel="noopener">Read the guide<span class="sr"> in a new tab</span></a></p>'
-  dock.querySelector('strong').textContent=ok?(now.tries?'Now you’ve got it':row>2?row+' in a row':['Yes','That’s right','Exactly'][done%3]):'Not quite. We’ll come back to this one.'
+  dock.querySelector('strong').textContent=ok?(now.tries?'Now you’ve got it':row>2?row+' in a row':['Yes','That’s right','Exactly'][done%3]):now.tries?'Not quite. We’ll try it once more.':'Not quite. You’ll see it again after question ten.'
   dock.querySelector('p span').textContent=now.why;dock.querySelector('a').href='/guides/'+now.slug+'/'
   const go=document.createElement('button');go.type='button';go.className='main';go.textContent=done===LENGTH?'See your score':'Continue'
   go.onclick=()=>done===LENGTH?finish():ask();dock.append(go);go.focus({preventScroll:true})
@@ -207,4 +210,4 @@ export function mount(host,data){
  if(pick){history.replaceState(null,'','/quiz/');begin({q,pick})}
 }
 const host=document.querySelector('av-quiz')
-if(host)fetch('/quiz.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>mount(host,d)).catch(()=>{host.textContent='The quiz didn’t load. Refresh the page to try again.'})
+if(host)fetch('/quiz.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{mount(host,d);host.classList.add('ready')}).catch(()=>{host.textContent='The quiz didn’t load. Refresh the page to try again.'})

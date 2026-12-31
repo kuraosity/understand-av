@@ -29,6 +29,7 @@ export function GET(){
   ['/badges/','Badge Case','Every badge, what it means, and how to earn it.','badge badges medal medals rank ranks trophy trophies trophy case award awards bronze silver gold platinum achievement achievements level levels tier tiers earn'],
   ['/profile/','My Profile','Your saved guides, finished guides, scores, and games.','account login sign in saved save read later bookmark bookmarks progress finished member'],
   ['/contact/','Contact Us','Ask a question or report a problem.','email message help support question correction'],
+  ['/image-use/','Using Our Pictures','What you can do with our drawings and 3D pictures, and how to ask.','image images picture pictures license permission copyright use reuse illustration'],
   ['/credits/','Credits','The fonts and software we use, and their licenses.','credit license licenses copyright open source font fonts attribution'],
   ['/careers/','Careers in AV','Jobs, first steps, training, and meeting people.','career careers job jobs work hire hiring employment start in av'],
   ...careers.map(c=>['/careers/'+c.slug+'/',c.title,c.card,'career careers job jobs work pay salary training certificate cts network networking volunteer apprentice freelance resume'] as [string,string,string,string]),
